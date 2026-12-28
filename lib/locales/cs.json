@@ -59,13 +59,26 @@
     "deviceNotBound": "Tento telefon není propojen s vaším účtem. Vraťte se zpět a kontaktujte podporu, nebo resetujte tento telefon.",
     "firstLaunch": {
       "iosBanner": "Klepněte na Stáhnout a počkejte, až to skončí.",
-      "disclaimerTerms": "Klepnutím na Souhlasím přijímáte Podmínky použití a Zásady ochrany osobních údajů.",
+      "disclaimerTerms": "Klepnutím na Souhlasím přijímáš Podmínky použití a Zásady ochrany osobních údajů.",
       "agree": "Souhlasím",
       "privacy": "Zásady ochrany osobních údajů",
       "terms": "Podmínky použití",
       "faq": "Časté otázky",
       "protected": "Chráněno: {{protocol}}",
-      "welcome": "Vítejte v Mera News"
+      "welcome": "Vítejte v Mera News",
+      "protectedLine": "Osobní zprávy, soukromý profil",
+      "rules": {
+        "rule": "Jedno pravidlo: tvoje data zůstávají v telefonu a server si žádná neuchovává.",
+        "staysTitle": "Zůstává v telefonu",
+        "stays": "Co sdílíš s Mera, tvá místa, uložené články a historie čtení.",
+        "leavesTitle": "Opouští tvůj telefon",
+        "leaves": "Témata jako „Trh s bydlením v Amsterdamu“, podle kterých načítáme tvoje zprávy. Server neukládá, kdo se ptal. Odesílají se i slova, která hledáš.",
+        "aiTitle": "Když Mera AI čte za tebe",
+        "ai": "Co potřebuje, se nejdřív zašifruje v telefonu. Servery Mera to předají dál, ale nemohou to otevřít.",
+        "accountTitle": "Pro provoz tvého účtu",
+        "account": "Server uchovává tvé přihlášení, tarif, denní využití a nastavení zařízení.",
+        "readFull": "Přečíst celá pravidla"
+      }
     }
   },
   "account": {
@@ -569,9 +582,10 @@
       "travel_transportation": "Cestování a doprava"
     },
     "setup": {
-      "field": "Zdroj nebo země"
+      "field": "Město, obec nebo země"
     },
-    "pageRemoved": "{{name}} byl odebrán z Průzkumu."
+    "pageRemoved": "{{name}} byl odebrán z Průzkumu.",
+    "noPublications": "Není vybrané žádné vydavatelství"
   },
   "forYou": {
     "emptySection": {
@@ -702,7 +716,24 @@
     "addAsFactInstead": "Přidat místo toho jako fakt",
     "trendingThisYear": "Letos populární",
     "updatesBadge_few": "{{count}} nové",
-    "updatesBadge_many": "{{count}} nové"
+    "updatesBadge_many": "{{count}} nové",
+    "filter": {
+      "open": "Filtrovat",
+      "search": "Hledat",
+      "countries": "Země",
+      "noCountries": "Nenalezena žádná země",
+      "noPublications": "Nenalezeno žádné vydavatelství",
+      "clear": "Vymazat",
+      "showAll": "Zobrazit všechny články",
+      "show_one": "Zobrazit {{count}} článek",
+      "show_few": "Zobrazit {{count}} články",
+      "show_many": "Zobrazit {{count}} článku",
+      "show_other": "Zobrazit {{count}} článků",
+      "shown_one": "{{shown}} z {{count}} článku",
+      "shown_few": "{{shown}} z {{count}} článků",
+      "shown_many": "{{shown}} z {{count}} článku",
+      "shown_other": "{{shown}} z {{count}} článků"
+    }
   },
   "notificationCenter": {
     "empty": "Máte vyřízeno",
@@ -759,7 +790,7 @@
         "newsSentence": "Ukažte mi zprávy z místa: {blank}"
       },
       "follow": {
-        "sentence": "Chci sledovat {blank}",
+        "sentence": "Sledovat příběh",
         "field": "Příběh ke sledování",
         "pickOne": "Vyber ten, který myslíš.",
         "saveFailed": "Nepodařilo se to sledovat. Zkus jiný."
@@ -777,12 +808,12 @@
         "useThis": "Použít tohle"
       },
       "sources": {
-        "sentence": "Zdroje, které čtu: {blank}",
+        "sentence": "Které zdroje čteš?",
         "pickA11y": "Přidat {{name}} mezi své zdroje",
         "unpickA11y": "Odebrat {{name}} ze svých zdrojů"
       },
       "notify": {
-        "sentence": "Připomeň mi, ať si přečtu zprávy v",
+        "sentence": "Kdy ti má Mera připomenout, ať si projdeš zprávy?",
         "add": "Přidat",
         "addA11y": "Přidat čas",
         "remove": "Odebrat {{time}}",
@@ -814,19 +845,49 @@
         "publishedNoCount": "Články publikované dnes na celém světě",
         "never": "Nikdy nepřečteš všechno",
         "withNews": "Mera News, zdarma",
-        "withNewsLine": "Čti zprávy, kdykoli chceš, vlastním tempem",
+        "withNewsLine": "Přidávej a čti svá místa, vydavatelství a sledované příběhy, kdykoli chceš",
         "withAi": "S Mera AI",
-        "withAiLine": "Čte a filtruje zprávy pro tebe",
+        "withAiLine": "Řekni Mera, co je pro tebe důležité. Mera za tebe čte a vybírá zprávy.",
         "without": "Pokračovat bez Mera AI",
         "noCard": "Na zkušební verzi nepotřebuješ platební kartu.",
         "published_one": "článek publikován dnes na celém světě",
         "published_few": "články publikovány dnes na celém světě",
         "published_many": "článků publikováno dnes na celém světě",
-        "published_other": "článků publikováno dnes na celém světě"
+        "published_other": "článků publikováno dnes na celém světě",
+        "titleMore": "s nejvýkonnější funkcí Mera"
       },
       "ending": {
         "title": "Vše je nastaveno",
-        "start": "Začít číst"
+        "start": "Začít číst",
+        "tryOnce": "Až budeš v aplikaci, vyzkoušej tohle"
+      },
+      "card": {
+        "stories": "Sleduj příběhy tady",
+        "profile": "Řekni asistentovi Mera něco o sobě",
+        "profileMore": "Sdílej, co chceš, a Mera najde a přečte zprávy za tebe.",
+        "skipPlaces": "Místa můžeš přidat tady. Opravdu chceš tento krok přeskočit?",
+        "skipPublications": "Zdroje můžeš přidat tady. Opravdu chceš tento krok přeskočit?",
+        "skipStories": "Příběhy můžeš sledovat tady. Opravdu chceš tento krok přeskočit?",
+        "skipProfile": "Asistentovi Mera můžeš o sobě říct tady. Opravdu chceš tento krok přeskočit?",
+        "skipReminder": "Připomínku můžeš nastavit tady. Opravdu chceš tento krok přeskočit?",
+        "morePlaces": "Klepni tady a přidej další místa",
+        "morePublications": "Klepni tady a přidej další zdroje",
+        "placesAdded_one": "Místo přidáno. Přidej další, nebo klepni na Pokračovat.",
+        "placesAdded_few": "Místa přidána. Přidej další, nebo klepni na Pokračovat.",
+        "placesAdded_many": "Místa přidána. Přidej další, nebo klepni na Pokračovat.",
+        "placesAdded_other": "Místa přidána. Přidej další, nebo klepni na Pokračovat.",
+        "publicationsAdded_one": "Zdroj přidán. Přidej další, nebo klepni na Pokračovat.",
+        "publicationsAdded_few": "Zdroje přidány. Přidej další, nebo klepni na Pokračovat.",
+        "publicationsAdded_many": "Zdroje přidány. Přidej další, nebo klepni na Pokračovat.",
+        "publicationsAdded_other": "Zdroje přidány. Přidej další, nebo klepni na Pokračovat.",
+        "storiesFollowed_one": "Příběh sledován. Sleduj další, nebo klepni na Pokračovat.",
+        "storiesFollowed_few": "Příběhy sledovány. Sleduj další, nebo klepni na Pokračovat.",
+        "storiesFollowed_many": "Příběhy sledovány. Sleduj další, nebo klepni na Pokračovat.",
+        "storiesFollowed_other": "Příběhy sledovány. Sleduj další, nebo klepni na Pokračovat.",
+        "factsAdded_one": "Fakt přidán. Přidej další, nebo klepni na Pokračovat.",
+        "factsAdded_few": "Fakta přidána. Přidej další, nebo klepni na Pokračovat.",
+        "factsAdded_many": "Fakta přidána. Přidej další, nebo klepni na Pokračovat.",
+        "factsAdded_other": "Fakta přidána. Přidej další, nebo klepni na Pokračovat."
       }
     }
   },
@@ -3166,7 +3227,7 @@
       "backupOff": "Zálohování vypnuto",
       "backupOn": "Zálohování zapnuto",
       "developer": "Vývojář",
-      "developerHint": "Zobrazí export historie čtení a číslo sestavení na řádku verze.",
+      "developerHint": "Zobrazí číslo sestavení na řádku verze.",
       "developerMode": "Režim pro vývojáře",
       "developerOn": "Režim pro vývojáře zapnut",
       "groupGeneral": "Obecné",

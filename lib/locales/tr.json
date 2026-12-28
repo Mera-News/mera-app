@@ -65,7 +65,20 @@
       "terms": "Hizmet Şartları",
       "faq": "SSS",
       "protected": "{{protocol}} ile korunuyorsun",
-      "welcome": "Mera News'a hoş geldiniz"
+      "welcome": "Mera News'a hoş geldiniz",
+      "protectedLine": "Kişisel haberler, gizli profil",
+      "rules": {
+        "rule": "Tek kural: verilerin telefonunda kalır ve sunucu bunların hiçbirini saklamaz.",
+        "staysTitle": "Telefonunda kalanlar",
+        "stays": "Mera ile paylaştıkların, yerlerin, kaydettiğin makaleler ve okuma geçmişin.",
+        "leavesTitle": "Telefonundan çıkanlar",
+        "leaves": "Haberlerini getirmek için “Amsterdam konut piyasası” gibi konular. Sunucu kimin istediğini saklamaz. Arattığın kelimeler de gönderilir.",
+        "aiTitle": "Mera AI senin için okuduğunda",
+        "ai": "Gereken bilgiler önce telefonunda şifrelenir. Mera sunucuları bunları iletir ve açamaz.",
+        "accountTitle": "Hesabının çalışması için",
+        "account": "Sunucu, giriş bilgilerini, planını, günlük kullanımını ve cihaz ayarlarını saklar.",
+        "readFull": "Kuralların tamamını oku"
+      }
     }
   },
   "account": {
@@ -336,7 +349,7 @@
         "newsSentence": "Haberlerini görmek istediğim yer: {blank}"
       },
       "follow": {
-        "sentence": "Ben {blank} takip etmek istiyorum",
+        "sentence": "Bir hikayeyi takip et",
         "field": "Takip edilecek bir haber",
         "pickOne": "Kastettiğini seç.",
         "saveFailed": "Bunu takip edemedik. Başka bir haberi dene."
@@ -354,12 +367,12 @@
         "useThis": "Bunu kullan"
       },
       "sources": {
-        "sentence": "Okuduğum yayınlar {blank}",
+        "sentence": "Hangi yayınları okuyorsun?",
         "pickA11y": "{{name}} kaynaklarına ekle",
         "unpickA11y": "{{name}} kaynaklarından çıkar"
       },
       "notify": {
-        "sentence": "Haberlerime yetişmem için bana şu saatte hatırlat",
+        "sentence": "Gündemi yakalaman için Mera sana ne zaman hatırlatma yapsın?",
         "add": "Ekle",
         "addA11y": "Saat ekle",
         "remove": "{{time}} saatini kaldır",
@@ -391,17 +404,39 @@
         "publishedNoCount": "Dünya genelinde bugün yayımlanan makaleler",
         "never": "Bunların hepsini hiçbir zaman okuyamazsın",
         "withNews": "Mera News, ücretsiz",
-        "withNewsLine": "Haberleri istediğin zaman oku",
+        "withNewsLine": "Yerlerini, yayınlarını ve takip ettiğin hikayeleri ekle ve istediğin zaman oku",
         "withAi": "Mera AI ile",
-        "withAiLine": "Haberleri senin için okur ve süzer",
+        "withAiLine": "Senin için önemli olanları Mera ile paylaş. Mera haberleri senin için okur ve seçer.",
         "without": "Mera AI olmadan devam et",
         "noCard": "Deneme için kart gerekmez.",
         "published_one": "makale dünya genelinde bugün yayımlandı",
-        "published_other": "makale dünya genelinde bugün yayımlandı"
+        "published_other": "makale dünya genelinde bugün yayımlandı",
+        "titleMore": "en güçlü Mera özelliğiyle"
       },
       "ending": {
         "title": "Her şey hazır",
-        "start": "Okumaya başla"
+        "start": "Okumaya başla",
+        "tryOnce": "Bunları uygulamada bir kez dene"
+      },
+      "card": {
+        "stories": "Hikayeleri buradan takip et",
+        "profile": "Mera'ya kendinden bahset",
+        "profileMore": "İstediğin her şeyi paylaş, haberleri senin için bulup okusun.",
+        "skipPlaces": "Buraya yer ekleyebilirsin. Atlamak istediğine emin misin?",
+        "skipPublications": "Buraya yayın ekleyebilirsin. Atlamak istediğine emin misin?",
+        "skipStories": "Buradan hikaye takip edebilirsin. Atlamak istediğine emin misin?",
+        "skipProfile": "Burada Mera'ya kendinden bahsedebilirsin. Atlamak istediğine emin misin?",
+        "skipReminder": "Buradan hatırlatıcı kurabilirsin. Atlamak istediğine emin misin?",
+        "morePlaces": "Daha fazla yer eklemek için dokun",
+        "morePublications": "Daha fazla yayın eklemek için dokun",
+        "placesAdded_one": "Yer eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+        "placesAdded_other": "Yerler eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+        "publicationsAdded_one": "Yayın eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+        "publicationsAdded_other": "Yayınlar eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+        "storiesFollowed_one": "Hikaye takipte. Daha fazla takip et ya da Devam et'e dokun.",
+        "storiesFollowed_other": "Hikayeler takipte. Daha fazla takip et ya da Devam et'e dokun.",
+        "factsAdded_one": "Bilgi eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+        "factsAdded_other": "Bilgiler eklendi. Daha fazla ekle ya da Devam et'e dokun."
       }
     }
   },
@@ -1077,9 +1112,10 @@
       "travel_transportation": "Seyahat ve ulaşım"
     },
     "setup": {
-      "field": "Bir yayın veya ülke"
+      "field": "Şehir, ilçe, köy veya ülke"
     },
-    "pageRemoved": "{{name}}, Keşfet'ten kaldırıldı"
+    "pageRemoved": "{{name}}, Keşfet'ten kaldırıldı",
+    "noPublications": "Yayın seçilmedi"
   },
   "forYou": {
     "emptySection": {
@@ -1198,7 +1234,20 @@
     },
     "checkGap": "Mera {{from}} ile {{to}} arasını kontrol edemedi",
     "addAsFactInstead": "Bunun yerine bir gerçek olarak ekle",
-    "trendingThisYear": "Bu yıl gündemde"
+    "trendingThisYear": "Bu yıl gündemde",
+    "filter": {
+      "open": "Filtrele",
+      "search": "Ara",
+      "countries": "Ülkeler",
+      "noCountries": "Ülke bulunamadı",
+      "noPublications": "Yayın bulunamadı",
+      "clear": "Temizle",
+      "showAll": "Tüm haberleri göster",
+      "show_one": "{{count}} haberi göster",
+      "show_other": "{{count}} haberi göster",
+      "shown_one": "{{shown}}/{{count}} haber",
+      "shown_other": "{{shown}}/{{count}} haber"
+    }
   },
   "notificationCenter": {
     "empty": "Her şeyi okudun",
@@ -3026,7 +3075,7 @@
       "backupOff": "Yedekleme kapalı",
       "backupOn": "Yedekleme açık",
       "developer": "Geliştirici",
-      "developerHint": "Okuma geçmişi dışa aktarımını ve sürüm satırındaki derlemeyi gösterir.",
+      "developerHint": "Sürüm satırında derleme numarasını gösterir.",
       "developerMode": "Geliştirici modu",
       "developerOn": "Geliştirici modu açık",
       "groupGeneral": "Genel",

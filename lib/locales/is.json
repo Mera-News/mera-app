@@ -65,7 +65,20 @@
       "terms": "Notkunarskilmálar",
       "faq": "Algengar spurningar",
       "protected": "Vernduð: {{protocol}}",
-      "welcome": "Velkomin í Mera News"
+      "welcome": "Velkomin í Mera News",
+      "protectedLine": "Persónulegar fréttir, einkaprófíll",
+      "rules": {
+        "rule": "Ein regla: gögnin þín eru í símanum þínum og netþjónninn geymir ekkert af þeim.",
+        "staysTitle": "Er áfram í símanum þínum",
+        "stays": "Það sem þú segir Mera, staðirnir þínir, vistaðar greinar og lestrarferill.",
+        "leavesTitle": "Fer úr símanum þínum",
+        "leaves": "Efni eins og „húsnæðismarkaðurinn í Amsterdam“, til að sækja fréttirnar þínar. Netþjónninn geymir ekki hver spurði. Orðin sem þú leitar að eru send líka.",
+        "aiTitle": "Þegar Mera AI les fyrir þig",
+        "ai": "Það sem þarf er fyrst dulkóðað í símanum þínum. Netþjónar Mera senda það áfram og geta ekki opnað það.",
+        "accountTitle": "Til að reka aðganginn þinn",
+        "account": "Netþjónninn geymir innskráninguna þína, áskriftarleiðina, daglega notkun og stillingar tækisins.",
+        "readFull": "Lestu allar reglurnar"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Ferðalög og samgöngur"
     },
     "setup": {
-      "field": "Útgefandi eða land"
+      "field": "Borg, bær, þorp eða land"
     },
-    "pageRemoved": "Fjarlægði {{name}} úr Kanna"
+    "pageRemoved": "Fjarlægði {{name}} úr Kanna",
+    "noPublications": "Engin útgáfa valin"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera gat ekki athugað milli {{from}} og {{to}}",
     "addAsFactInstead": "Bæta frekar við sem staðreynd",
-    "trendingThisYear": "Í umræðunni í ár"
+    "trendingThisYear": "Í umræðunni í ár",
+    "filter": {
+      "open": "Sía",
+      "search": "Leita",
+      "countries": "Lönd",
+      "noCountries": "Engin lönd fundust",
+      "noPublications": "Engar útgáfur fundust",
+      "clear": "Hreinsa",
+      "showAll": "Sýna allar greinar",
+      "show_one": "Sýna {{count}} grein",
+      "show_other": "Sýna {{count}} greinar",
+      "shown_one": "{{shown}} af {{count}} grein",
+      "shown_other": "{{shown}} af {{count}} greinum"
+    }
   },
   "notificationCenter": {
     "empty": "Ekkert nýtt í bili",
@@ -701,7 +728,7 @@
         "newsSentence": "Sýndu mér fréttir frá: {blank}"
       },
       "follow": {
-        "sentence": "Ég vil fylgjast með {blank}",
+        "sentence": "Fylgjast með frétt",
         "field": "Frétt til að fylgjast með",
         "pickOne": "Veldu þá sem þú átt við.",
         "saveFailed": "Tókst ekki að fylgjast með því. Prófaðu annað."
@@ -719,12 +746,12 @@
         "useThis": "Nota þetta"
       },
       "sources": {
-        "sentence": "Fjölmiðlar sem ég les: {blank}",
+        "sentence": "Hvaða miðla lest þú?",
         "pickA11y": "Bæta {{name}} við heimildir þínar",
         "unpickA11y": "Fjarlægja {{name}} úr heimildum þínum"
       },
       "notify": {
-        "sentence": "Minntu mig á að fylgjast með fréttum kl.",
+        "sentence": "Hvenær á Mera að minna þig á að fylgjast með fréttum?",
         "add": "Bæta við",
         "addA11y": "Bæta við tíma",
         "remove": "Fjarlægja {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Greinar birtar um allan heim í dag",
         "never": "Þú nærð aldrei að lesa þetta allt",
         "withNews": "Mera News, ókeypis",
-        "withNewsLine": "Lestu fréttir á þínum eigin hraða",
+        "withNewsLine": "Bættu við stöðum, útgáfum og fréttum til að fylgjast með og lestu þegar þér hentar",
         "withAi": "Með Mera AI",
-        "withAiLine": "Les og síar fréttir fyrir þig",
+        "withAiLine": "Segðu Mera hvað skiptir þig máli. Mera les og síar fréttir fyrir þig.",
         "without": "Halda áfram án Mera AI",
         "noCard": "Þú þarft ekki greiðslukort fyrir prufuna.",
         "published_one": "grein birt um allan heim í dag",
-        "published_other": "greinar birtar um allan heim í dag"
+        "published_other": "greinar birtar um allan heim í dag",
+        "titleMore": "með öflugasta eiginleika Mera"
       },
       "ending": {
         "title": "Allt klárt",
-        "start": "Byrja að lesa"
+        "start": "Byrja að lesa",
+        "tryOnce": "Prófaðu þetta einu sinni í appinu"
+      },
+      "card": {
+        "stories": "Fylgstu með fréttum hér",
+        "profile": "Segðu Mera frá þér",
+        "profileMore": "Deildu hverju sem er, og Mera finnur og les fréttirnar fyrir þig.",
+        "skipPlaces": "Þú getur bætt við stöðum hér. Viltu örugglega sleppa þessu?",
+        "skipPublications": "Þú getur bætt við miðlum hér. Viltu örugglega sleppa þessu?",
+        "skipStories": "Þú getur fylgst með fréttum hér. Viltu örugglega sleppa þessu?",
+        "skipProfile": "Þú getur sagt Mera frá þér hér. Viltu örugglega sleppa þessu?",
+        "skipReminder": "Þú getur stillt áminningu hér. Viltu örugglega sleppa þessu?",
+        "morePlaces": "Ýttu hér til að bæta við fleiri stöðum",
+        "morePublications": "Ýttu hér til að bæta við fleiri miðlum",
+        "placesAdded_one": "Stað bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
+        "placesAdded_other": "Stöðum bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
+        "publicationsAdded_one": "Miðli bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
+        "publicationsAdded_other": "Miðlum bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
+        "storiesFollowed_one": "Fylgst með frétt. Fylgstu með fleiri eða ýttu á Halda áfram.",
+        "storiesFollowed_other": "Fylgst með fréttum. Fylgstu með fleiri eða ýttu á Halda áfram.",
+        "factsAdded_one": "Staðreynd bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
+        "factsAdded_other": "Staðreyndum bætt við. Bættu við fleiri eða ýttu á Halda áfram."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Öryggisafrit slökkt",
       "backupOn": "Öryggisafrit kveikt",
       "developer": "Forritari",
-      "developerHint": "Sýnir útflutning lestrarsögu og útgáfuna í útgáfulínunni.",
+      "developerHint": "Sýnir smíðanúmerið í útgáfulínunni.",
       "developerMode": "Forritarahamur",
       "developerOn": "Forritarahamur kveikt",
       "groupGeneral": "Almennt",

@@ -65,7 +65,20 @@
       "terms": "Podmienky používania",
       "faq": "Časté otázky",
       "protected": "Chránené: {{protocol}}",
-      "welcome": "Vitajte v Mera News"
+      "welcome": "Vitajte v Mera News",
+      "protectedLine": "Osobné správy, súkromný profil",
+      "rules": {
+        "rule": "Jedno pravidlo: vaše údaje zostávajú vo vašom telefóne a server z nich nič neuchováva.",
+        "staysTitle": "Zostáva vo vašom telefóne",
+        "stays": "To, čo poviete asistentovi Mera, vaše miesta, uložené články a história čítania.",
+        "leavesTitle": "Opúšťa váš telefón",
+        "leaves": "Témy ako „Trh s bývaním v Amsterdame“, aby sa načítali vaše správy. Server neukladá, kto sa pýtal. Hľadané slová sa odosielajú tiež.",
+        "aiTitle": "Keď Mera AI číta za vás",
+        "ai": "To, čo potrebuje, sa najskôr zašifruje vo vašom telefóne. Servery Mera to posielajú ďalej a nemôžu to otvoriť.",
+        "accountTitle": "Na prevádzku vášho účtu",
+        "account": "Server uchováva vaše prihlásenie, plán, denné využitie a nastavenia zariadenia.",
+        "readFull": "Prečítajte si úplné pravidlá"
+      }
     }
   },
   "account": {
@@ -569,9 +582,10 @@
       "travel_transportation": "Cestovanie a doprava"
     },
     "setup": {
-      "field": "Publikácia alebo krajina"
+      "field": "Mesto, mestečko, dedina alebo krajina"
     },
-    "pageRemoved": "{{name}} bol odstránený z Explore"
+    "pageRemoved": "{{name}} bol odstránený z Explore",
+    "noPublications": "Nie je vybrané žiadne médium"
   },
   "forYou": {
     "emptySection": {
@@ -702,7 +716,24 @@
     "addAsFactInstead": "Namiesto toho pridať ako fakt",
     "trendingThisYear": "Tento rok populárne",
     "updatesBadge_few": "{{count}} nové",
-    "updatesBadge_many": "{{count}} nové"
+    "updatesBadge_many": "{{count}} nové",
+    "filter": {
+      "open": "Filter",
+      "search": "Hľadať",
+      "countries": "Krajiny",
+      "noCountries": "Nenašli sa žiadne krajiny",
+      "noPublications": "Nenašli sa žiadne médiá",
+      "clear": "Vymazať",
+      "showAll": "Zobraziť všetky články",
+      "show_one": "Zobraziť {{count}} článok",
+      "show_few": "Zobraziť {{count}} články",
+      "show_many": "Zobraziť {{count}} článku",
+      "show_other": "Zobraziť {{count}} článkov",
+      "shown_one": "{{shown}} z {{count}} článku",
+      "shown_few": "{{shown}} z {{count}} článkov",
+      "shown_many": "{{shown}} z {{count}} článku",
+      "shown_other": "{{shown}} z {{count}} článkov"
+    }
   },
   "notificationCenter": {
     "empty": "Máte všetko prečítané",
@@ -759,7 +790,7 @@
         "newsSentence": "Ukážte mi správy z miesta: {blank}"
       },
       "follow": {
-        "sentence": "Chcem sledovať {blank}",
+        "sentence": "Sledovať príbeh",
         "field": "Príbeh na sledovanie",
         "pickOne": "Vyberte ten, ktorý myslíte.",
         "saveFailed": "Tento sa nepodarilo sledovať. Skúste iný."
@@ -777,12 +808,12 @@
         "useThis": "Použiť toto"
       },
       "sources": {
-        "sentence": "Médiá, ktoré čítam: {blank}",
+        "sentence": "Ktoré médiá čítate?",
         "pickA11y": "Pridať {{name}} do vašich zdrojov",
         "unpickA11y": "Odstrániť {{name}} zo zdrojov"
       },
       "notify": {
-        "sentence": "Pripomenúť mi, aby som si prečítal správy o",
+        "sentence": "Kedy vám má Mera pripomenúť, aby ste si pozreli novinky?",
         "add": "Pridať",
         "addA11y": "Pridať čas",
         "remove": "Odstrániť {{time}}",
@@ -814,19 +845,49 @@
         "publishedNoCount": "Články publikované dnes na celom svete",
         "never": "Nikdy neprečítate všetky tieto správy",
         "withNews": "Mera News, zadarmo",
-        "withNewsLine": "Čítajte správy vo svojom tempe",
+        "withNewsLine": "Pridávajte a čítajte svoje miesta, médiá a sledované príbehy vo svojom tempe",
         "withAi": "S Mera AI",
-        "withAiLine": "Číta a filtruje správy za vás",
+        "withAiLine": "Povedzte Mera, čo je pre vás dôležité. Správy za vás číta a vyberá.",
         "without": "Pokračovať bez Mera AI",
         "noCard": "Na skúšobnú verziu nie je potrebná karta.",
         "published_one": "článok publikovaný dnes na celom svete",
         "published_few": "články publikované dnes na celom svete",
         "published_many": "článkov publikovaných dnes na celom svete",
-        "published_other": "článkov publikovaných dnes na celom svete"
+        "published_other": "článkov publikovaných dnes na celom svete",
+        "titleMore": "s najvýkonnejšou funkciou, akú Mera má"
       },
       "ending": {
         "title": "Všetko je pripravené",
-        "start": "Začať čítať"
+        "start": "Začať čítať",
+        "tryOnce": "Vyskúšajte tieto funkcie v aplikácii"
+      },
+      "card": {
+        "stories": "Sledujte tu príbehy",
+        "profile": "Povedzte o sebe asistentovi Mera",
+        "profileMore": "Zdieľajte, čo chcete, a Mera pre vás nájde a prečíta správy.",
+        "skipPlaces": "Miesta môžete pridať tu. Naozaj chcete tento krok preskočiť?",
+        "skipPublications": "Médiá môžete pridať tu. Naozaj chcete tento krok preskočiť?",
+        "skipStories": "Príbehy môžete sledovať tu. Naozaj chcete tento krok preskočiť?",
+        "skipProfile": "Tu môžete asistentovi Mera povedať o sebe. Naozaj chcete tento krok preskočiť?",
+        "skipReminder": "Pripomienku môžete nastaviť tu. Naozaj chcete tento krok preskočiť?",
+        "morePlaces": "Ťuknite sem a pridajte ďalšie miesta.",
+        "morePublications": "Ťuknite sem a pridajte ďalšie médiá.",
+        "placesAdded_one": "Miesto bolo pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "placesAdded_few": "Miesta boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "placesAdded_many": "Miesta boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "placesAdded_other": "Miesta boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "publicationsAdded_one": "Médium bolo pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "publicationsAdded_few": "Médiá boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "publicationsAdded_many": "Médiá boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "publicationsAdded_other": "Médiá boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "storiesFollowed_one": "Príbeh sledujete. Sledujte ďalšie alebo ťuknite na Pokračovať.",
+        "storiesFollowed_few": "Príbehy sledujete. Sledujte ďalšie alebo ťuknite na Pokračovať.",
+        "storiesFollowed_many": "Sledujete viacero príbehov. Sledujte ďalšie alebo ťuknite na Pokračovať.",
+        "storiesFollowed_other": "Sledujete viacero príbehov. Sledujte ďalšie alebo ťuknite na Pokračovať.",
+        "factsAdded_one": "Fakt bol pridaný. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "factsAdded_few": "Fakty boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "factsAdded_many": "Fakty boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "factsAdded_other": "Fakty boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať."
       }
     }
   },
@@ -3166,7 +3227,7 @@
       "backupOff": "Zálohovanie vypnuté",
       "backupOn": "Zálohovanie zapnuté",
       "developer": "Vývojár",
-      "developerHint": "Zobrazuje export histórie čítania a zostavenie v riadku verzie.",
+      "developerHint": "Zobrazuje číslo zostavenia v riadku verzie.",
       "developerMode": "Režim vývojára",
       "developerOn": "Režim vývojára zapnutý",
       "groupGeneral": "Všeobecné",

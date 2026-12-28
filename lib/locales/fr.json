@@ -65,7 +65,20 @@
       "terms": "Conditions d'utilisation",
       "faq": "FAQ",
       "protected": "Protégé par {{protocol}}",
-      "welcome": "Bienvenue sur Mera News"
+      "welcome": "Bienvenue sur Mera News",
+      "protectedLine": "Actualités personnelles, profil privé",
+      "rules": {
+        "rule": "Une seule règle : vos données restent sur votre téléphone, et le serveur n'en garde aucune.",
+        "staysTitle": "Reste sur votre téléphone",
+        "stays": "Ce que vous dites à Mera, vos lieux, les articles enregistrés et votre historique de lecture.",
+        "leavesTitle": "Quitte votre téléphone",
+        "leaves": "Des sujets comme « marché immobilier à Amsterdam », pour récupérer vos actualités. Le serveur ne stocke pas qui a posé la question. Les mots que vous recherchez sont aussi envoyés.",
+        "aiTitle": "Quand Mera AI lit pour vous",
+        "ai": "Ce dont il a besoin est d'abord chiffré sur votre téléphone. Les serveurs de Mera le transmettent sans pouvoir l'ouvrir.",
+        "accountTitle": "Pour gérer votre compte",
+        "account": "Le serveur garde vos informations de connexion, votre forfait, votre utilisation quotidienne et les réglages de votre appareil.",
+        "readFull": "Lire les règles complètes"
+      }
     }
   },
   "account": {
@@ -354,7 +367,7 @@
         "newsSentence": "Montrez-moi l'actualité pour {blank}"
       },
       "follow": {
-        "sentence": "Je veux suivre {blank}",
+        "sentence": "Suivre une histoire",
         "field": "Une histoire à suivre",
         "pickOne": "Choisissez celui que vous voulez dire.",
         "saveFailed": "Impossible de suivre ce sujet. Essayez-en un autre."
@@ -372,12 +385,12 @@
         "useThis": "Utiliser ceci"
       },
       "sources": {
-        "sentence": "Publications que je lis : {blank}",
+        "sentence": "Quelles publications lisez-vous ?",
         "pickA11y": "Ajouter {{name}} à vos sources",
         "unpickA11y": "Retirer {{name}} de vos sources"
       },
       "notify": {
-        "sentence": "Rappelez-moi de rattraper mes actualités à",
+        "sentence": "Quand Mera doit-il vous rappeler de rattraper vos actus ?",
         "add": "Ajouter",
         "addA11y": "Ajouter une heure",
         "remove": "Retirer {{time}}",
@@ -409,18 +422,44 @@
         "publishedNoCount": "Articles publiés dans le monde entier aujourd'hui",
         "never": "Vous ne lirez jamais tout cela",
         "withNews": "Mera News, gratuit",
-        "withNewsLine": "Lisez l'actualité quand vous voulez, à votre rythme",
+        "withNewsLine": "Ajoutez et retrouvez à votre rythme vos lieux, publications et histoires suivies",
         "withAi": "Avec Mera AI",
-        "withAiLine": "Lit et filtre les actualités pour vous",
+        "withAiLine": "Dites à Mera ce qui compte pour vous. Il lit et filtre l'actualité pour vous.",
         "without": "Continuer sans Mera AI",
         "noCard": "Aucune carte n'est nécessaire pour l'essai.",
         "published_one": "article publié dans le monde entier aujourd'hui",
         "published_many": "d'articles publiés dans le monde entier aujourd'hui",
-        "published_other": "articles publiés dans le monde entier aujourd'hui"
+        "published_other": "articles publiés dans le monde entier aujourd'hui",
+        "titleMore": "avec la fonctionnalité la plus puissante de Mera"
       },
       "ending": {
         "title": "Tout est prêt",
-        "start": "Commencer la lecture"
+        "start": "Commencer la lecture",
+        "tryOnce": "Essayez-les une fois dans l'application"
+      },
+      "card": {
+        "stories": "Suivez des histoires ici",
+        "profile": "Parlez de vous à Mera",
+        "profileMore": "Partagez ce que vous voulez, et Mera trouve et lit l'actu pour vous.",
+        "skipPlaces": "Vous pouvez ajouter des lieux ici. Voulez-vous vraiment passer cette étape ?",
+        "skipPublications": "Vous pouvez ajouter des publications ici. Voulez-vous vraiment passer cette étape ?",
+        "skipStories": "Vous pouvez suivre des histoires ici. Voulez-vous vraiment passer cette étape ?",
+        "skipProfile": "Vous pouvez parler de vous à Mera ici. Voulez-vous vraiment passer cette étape ?",
+        "skipReminder": "Vous pouvez définir un rappel ici. Voulez-vous vraiment passer cette étape ?",
+        "morePlaces": "Touchez ici pour ajouter d'autres lieux",
+        "morePublications": "Ajoutez d'autres publications ici",
+        "placesAdded_one": "Lieu ajouté. Ajoutez-en d'autres ou touchez Continuer.",
+        "placesAdded_many": "Lieux ajoutés. Ajoutez-en d'autres ou touchez Continuer.",
+        "placesAdded_other": "Lieux ajoutés. Ajoutez-en d'autres ou touchez Continuer.",
+        "publicationsAdded_one": "Publication ajoutée. Ajoutez-en d'autres ou touchez Continuer.",
+        "publicationsAdded_many": "Publications ajoutées. Ajoutez-en d'autres ou touchez Continuer.",
+        "publicationsAdded_other": "Publications ajoutées. Ajoutez-en d'autres ou touchez Continuer.",
+        "storiesFollowed_one": "Histoire suivie. Suivez-en d'autres ou touchez Continuer.",
+        "storiesFollowed_many": "Histoires suivies. Suivez-en d'autres ou touchez Continuer.",
+        "storiesFollowed_other": "Histoires suivies. Suivez-en d'autres ou touchez Continuer.",
+        "factsAdded_one": "Fait ajouté. Ajoutez-en d'autres ou touchez Continuer.",
+        "factsAdded_many": "Faits ajoutés. Ajoutez-en d'autres ou touchez Continuer.",
+        "factsAdded_other": "Faits ajoutés. Ajoutez-en d'autres ou touchez Continuer."
       }
     }
   },
@@ -1102,9 +1141,10 @@
       "travel_transportation": "Voyages et transports"
     },
     "setup": {
-      "field": "Une publication ou un pays"
+      "field": "Ville, commune, village ou pays"
     },
-    "pageRemoved": "{{name}} retiré d'Explorer"
+    "pageRemoved": "{{name}} retiré d'Explorer",
+    "noPublications": "Aucune publication sélectionnée"
   },
   "forYou": {
     "emptySection": {
@@ -1229,7 +1269,22 @@
     "followTicked_many": "Suivre {{count}} actualités",
     "followingAll_many": "Vous suivez {{count}} actualités",
     "followingSome_many": "Vous suivez {{done}} sur {{count}} actualités",
-    "articlesCount_many": "{{count}} articles"
+    "articlesCount_many": "{{count}} articles",
+    "filter": {
+      "open": "Filtrer",
+      "search": "Rechercher",
+      "countries": "Pays",
+      "noCountries": "Aucun pays trouvé",
+      "noPublications": "Aucune publication trouvée",
+      "clear": "Effacer",
+      "showAll": "Afficher tous les articles",
+      "show_one": "Afficher {{count}} article",
+      "show_many": "Afficher {{count}} articles",
+      "show_other": "Afficher {{count}} articles",
+      "shown_one": "{{shown}} sur {{count}} article",
+      "shown_many": "{{shown}} sur {{count}} articles",
+      "shown_other": "{{shown}} sur {{count}} articles"
+    }
   },
   "notificationCenter": {
     "empty": "Vous êtes à jour",
@@ -3093,7 +3148,7 @@
       "backupOff": "Sauvegarde désactivée",
       "backupOn": "Sauvegarde activée",
       "developer": "Développeur",
-      "developerHint": "Affiche l'export de l'historique de lecture et la version de build dans la ligne de version.",
+      "developerHint": "Affiche le numéro de build dans la ligne de version.",
       "developerMode": "Mode développeur",
       "developerOn": "Mode développeur activé",
       "groupGeneral": "Général",

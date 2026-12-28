@@ -65,7 +65,20 @@
       "terms": "Ketentuan Layanan",
       "faq": "FAQ",
       "protected": "Dilindungi oleh {{protocol}}",
-      "welcome": "Selamat datang di Mera News"
+      "welcome": "Selamat datang di Mera News",
+      "protectedLine": "Berita personal, profil privat",
+      "rules": {
+        "rule": "Satu aturan: data Anda tersimpan di ponsel, dan server tidak menyimpan apa pun dari data itu.",
+        "staysTitle": "Tetap di ponsel Anda",
+        "stays": "Yang Anda sampaikan kepada Mera, lokasi Anda, artikel yang disimpan, dan riwayat bacaan Anda.",
+        "leavesTitle": "Meninggalkan ponsel Anda",
+        "leaves": "Topik seperti “pasar perumahan Amsterdam”, untuk mengambil berita Anda. Server tidak menyimpan siapa yang meminta. Kata yang Anda cari juga dikirim.",
+        "aiTitle": "Saat Mera AI membaca untuk Anda",
+        "ai": "Data yang dibutuhkannya dienkripsi di ponsel Anda terlebih dahulu. Server Mera meneruskannya dan tidak dapat membukanya.",
+        "accountTitle": "Untuk menjalankan akun Anda",
+        "account": "Server menyimpan data login, paket, pemakaian harian, dan pengaturan perangkat Anda.",
+        "readFull": "Baca aturan lengkapnya"
+      }
     }
   },
   "account": {
@@ -325,7 +338,7 @@
         "newsSentence": "Tampilkan berita dari {blank}"
       },
       "follow": {
-        "sentence": "Saya ingin mengikuti {blank}",
+        "sentence": "Ikuti cerita",
         "field": "Cerita yang ingin diikuti",
         "pickOne": "Pilih yang Anda maksud.",
         "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain."
@@ -343,12 +356,12 @@
         "useThis": "Pakai ini"
       },
       "sources": {
-        "sentence": "Media yang saya baca {blank}",
+        "sentence": "Media apa saja yang Anda baca?",
         "pickA11y": "Tambahkan {{name}} ke sumber Anda",
         "unpickA11y": "Hapus {{name}} dari sumber Anda"
       },
       "notify": {
-        "sentence": "Ingatkan saya untuk mengikuti berita saya pada",
+        "sentence": "Kapan Mera perlu mengingatkan Anda untuk mengikuti berita?",
         "add": "Tambah",
         "addA11y": "Tambahkan waktu",
         "remove": "Hapus {{time}}",
@@ -380,16 +393,34 @@
         "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
         "never": "Anda tidak akan pernah sempat membaca semuanya",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Baca berita sesuai waktu Anda",
+        "withNewsLine": "Tambahkan tempat, publikasi, dan cerita yang diikuti, lalu baca kapan pun Anda sempat",
         "withAi": "Dengan Mera AI",
-        "withAiLine": "Membaca dan menyaring berita untuk Anda",
+        "withAiLine": "Beri tahu Mera apa yang penting bagi Anda. Mera membaca dan menyaring berita untuk Anda.",
         "without": "Lanjutkan tanpa Mera AI",
         "noCard": "Tidak perlu kartu pembayaran untuk uji coba.",
-        "published_other": "artikel diterbitkan di seluruh dunia hari ini"
+        "published_other": "artikel diterbitkan di seluruh dunia hari ini",
+        "titleMore": "dengan fitur paling canggih dari Mera"
       },
       "ending": {
         "title": "Semua sudah siap",
-        "start": "Mulai membaca"
+        "start": "Mulai membaca",
+        "tryOnce": "Coba fitur-fitur ini sekali di aplikasi"
+      },
+      "card": {
+        "stories": "Ikuti cerita di sini",
+        "profile": "Ceritakan tentang diri Anda kepada Mera",
+        "profileMore": "Bagikan apa saja yang Anda suka, lalu Mera akan mencari dan membaca berita untuk Anda.",
+        "skipPlaces": "Anda bisa menambahkan tempat di sini. Yakin ingin melewatinya?",
+        "skipPublications": "Anda bisa menambahkan media di sini. Yakin ingin melewatinya?",
+        "skipStories": "Anda bisa mengikuti cerita di sini. Yakin ingin melewatinya?",
+        "skipProfile": "Anda bisa bercerita tentang diri Anda kepada Mera di sini. Yakin ingin melewatinya?",
+        "skipReminder": "Anda bisa mengatur pengingat di sini. Yakin ingin melewatinya?",
+        "morePlaces": "Ketuk di sini untuk menambah tempat",
+        "morePublications": "Ketuk di sini untuk menambah media",
+        "placesAdded_other": "Tempat ditambahkan. Tambah lagi, atau ketuk Lanjutkan.",
+        "publicationsAdded_other": "Media ditambahkan. Tambah lagi, atau ketuk Lanjutkan.",
+        "storiesFollowed_other": "Cerita diikuti. Ikuti lagi, atau ketuk Lanjutkan.",
+        "factsAdded_other": "Fakta ditambahkan. Tambah lagi, atau ketuk Lanjutkan."
       }
     }
   },
@@ -1060,9 +1091,10 @@
       "travel_transportation": "Perjalanan dan transportasi"
     },
     "setup": {
-      "field": "Publikasi atau negara"
+      "field": "Kota, kota kecil, desa, atau negara"
     },
-    "pageRemoved": "{{name}} dihapus dari Jelajah"
+    "pageRemoved": "{{name}} dihapus dari Jelajah",
+    "noPublications": "Belum ada publikasi yang dipilih"
   },
   "forYou": {
     "emptySection": {
@@ -1180,7 +1212,18 @@
     "checkGap": "Mera tidak dapat memeriksa antara {{from}} dan {{to}}",
     "addAsFactInstead": "Tambahkan sebagai fakta",
     "trendingThisYear": "Sedang tren tahun ini",
-    "updatesBadge_other": "{{count}} baru"
+    "updatesBadge_other": "{{count}} baru",
+    "filter": {
+      "open": "Filter",
+      "search": "Cari",
+      "countries": "Negara",
+      "noCountries": "Negara tidak ditemukan",
+      "noPublications": "Publikasi tidak ditemukan",
+      "clear": "Hapus",
+      "showAll": "Tampilkan semua artikel",
+      "show_other": "Tampilkan {{count}} artikel",
+      "shown_other": "{{shown}} dari {{count}} artikel"
+    }
   },
   "notificationCenter": {
     "empty": "Anda sudah mengikuti semua update",
@@ -3001,7 +3044,7 @@
       "backupOff": "Cadangan mati",
       "backupOn": "Cadangan aktif",
       "developer": "Pengembang",
-      "developerHint": "Menampilkan ekspor riwayat membaca dan build di baris versi.",
+      "developerHint": "Menampilkan nomor build di baris versi.",
       "developerMode": "Mode pengembang",
       "developerOn": "Mode pengembang aktif",
       "groupGeneral": "Umum",

@@ -65,7 +65,20 @@
       "terms": "Syarat penggunaan",
       "faq": "Soalan lazim",
       "protected": "Dilindungi oleh {{protocol}}",
-      "welcome": "Selamat datang ke Mera News"
+      "welcome": "Selamat datang ke Mera News",
+      "protectedLine": "Berita peribadi, profil persendirian",
+      "rules": {
+        "rule": "Satu peraturan: data anda kekal di telefon anda, dan pelayan tidak menyimpan apa-apa daripadanya.",
+        "staysTitle": "Kekal di telefon anda",
+        "stays": "Apa yang anda beritahu Mera, lokasi anda, artikel yang disimpan dan sejarah bacaan anda.",
+        "leavesTitle": "Keluar dari telefon anda",
+        "leaves": "Topik seperti “pasaran perumahan Amsterdam”, untuk mendapatkan berita anda. Pelayan tidak menyimpan maklumat tentang siapa yang bertanya. Perkataan yang anda cari turut dihantar.",
+        "aiTitle": "Apabila Mera AI membaca untuk anda",
+        "ai": "Apa yang diperlukannya disulitkan di telefon anda dahulu. Pelayan Mera menghantarnya dan tidak dapat membukanya.",
+        "accountTitle": "Untuk menjalankan akaun anda",
+        "account": "Pelayan menyimpan maklumat log masuk, pelan, penggunaan harian dan tetapan peranti anda.",
+        "readFull": "Baca peraturan penuh"
+      }
     }
   },
   "account": {
@@ -503,9 +516,10 @@
       "travel_transportation": "Perjalanan dan pengangkutan"
     },
     "setup": {
-      "field": "Penerbitan atau negara"
+      "field": "Bandar, pekan, kampung atau negara"
     },
-    "pageRemoved": "{{name}} dibuang daripada Explore"
+    "pageRemoved": "{{name}} dibuang daripada Explore",
+    "noPublications": "Tiada penerbitan dipilih"
   },
   "forYou": {
     "emptySection": {
@@ -619,7 +633,18 @@
     },
     "checkGap": "Mera tidak dapat menyemak antara {{from}} dan {{to}}",
     "addAsFactInstead": "Tambah sebagai fakta",
-    "trendingThisYear": "Popular tahun ini"
+    "trendingThisYear": "Popular tahun ini",
+    "filter": {
+      "open": "Tapis",
+      "search": "Cari",
+      "countries": "Negara",
+      "noCountries": "Tiada negara ditemui",
+      "noPublications": "Tiada penerbitan ditemui",
+      "clear": "Kosongkan",
+      "showAll": "Tunjukkan semua artikel",
+      "show_other": "Tunjukkan {{count}} artikel",
+      "shown_other": "{{shown}} daripada {{count}} artikel"
+    }
   },
   "notificationCenter": {
     "empty": "Anda sudah tidak ketinggalan apa-apa",
@@ -676,7 +701,7 @@
         "newsSentence": "Tunjukkan berita dari {blank}"
       },
       "follow": {
-        "sentence": "Saya mahu mengikuti {blank}",
+        "sentence": "Ikuti satu cerita",
         "field": "Cerita untuk diikuti",
         "pickOne": "Pilih yang anda maksudkan.",
         "saveFailed": "Tidak dapat mengikuti itu. Cuba yang lain."
@@ -694,12 +719,12 @@
         "useThis": "Guna ini"
       },
       "sources": {
-        "sentence": "Penerbitan yang saya baca {blank}",
+        "sentence": "Penerbitan mana yang anda baca?",
         "pickA11y": "Tambah {{name}} ke sumber anda",
         "unpickA11y": "Buang {{name}} daripada sumber anda"
       },
       "notify": {
-        "sentence": "Ingatkan saya untuk mengikuti berita saya pada",
+        "sentence": "Bila Mera patut mengingatkan anda untuk mengikuti berita?",
         "add": "Tambah",
         "addA11y": "Tambah masa",
         "remove": "Buang {{time}}",
@@ -731,16 +756,34 @@
         "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
         "never": "Anda tidak mungkin membaca semua ini",
         "withNews": "Mera News, percuma",
-        "withNewsLine": "Baca berita bila-bila masa dan mengikut kadar anda sendiri",
+        "withNewsLine": "Tambah dan baca tempat, penerbitan dan cerita yang anda ikuti pada bila-bila masa",
         "withAi": "Dengan Mera AI",
-        "withAiLine": "Membaca dan menapis berita untuk anda",
+        "withAiLine": "Beritahu Mera apa yang penting bagi anda. Ia membaca dan menapis berita untuk anda.",
         "without": "Teruskan tanpa Mera AI",
         "noCard": "Kad tidak diperlukan untuk percubaan.",
-        "published_other": "artikel diterbitkan di seluruh dunia hari ini"
+        "published_other": "artikel diterbitkan di seluruh dunia hari ini",
+        "titleMore": "dengan ciri Mera yang paling berkuasa"
       },
       "ending": {
         "title": "Anda sudah sedia",
-        "start": "Mula membaca"
+        "start": "Mula membaca",
+        "tryOnce": "Cuba ini sekali dalam aplikasi"
+      },
+      "card": {
+        "stories": "Ikuti cerita di sini",
+        "profile": "Beritahu Mera tentang diri anda",
+        "profileMore": "Kongsi apa sahaja, dan Mera akan mencari serta membaca berita untuk anda.",
+        "skipPlaces": "Anda boleh tambah tempat di sini. Pasti anda mahu langkau?",
+        "skipPublications": "Anda boleh tambah penerbitan di sini. Pasti anda mahu langkau?",
+        "skipStories": "Anda boleh ikuti cerita di sini. Pasti anda mahu langkau?",
+        "skipProfile": "Anda boleh beritahu Mera tentang diri anda di sini. Pasti anda mahu langkau?",
+        "skipReminder": "Anda boleh tetapkan peringatan di sini. Pasti anda mahu langkau?",
+        "morePlaces": "Ketik di sini untuk tambah tempat",
+        "morePublications": "Ketik di sini untuk tambah penerbitan",
+        "placesAdded_other": "Tempat telah ditambah. Tambah lagi atau ketik Teruskan.",
+        "publicationsAdded_other": "Penerbitan telah ditambah. Tambah lagi atau ketik Teruskan.",
+        "storiesFollowed_other": "Cerita telah diikuti. Ikuti lagi atau ketik Teruskan.",
+        "factsAdded_other": "Fakta telah ditambah. Tambah lagi atau ketik Teruskan."
       }
     }
   },
@@ -2960,7 +3003,7 @@
       "backupOff": "Sandaran dimatikan",
       "backupOn": "Sandaran dihidupkan",
       "developer": "Pembangun",
-      "developerHint": "Memaparkan eksport sejarah bacaan dan binaan dalam baris versi.",
+      "developerHint": "Memaparkan nombor binaan dalam baris versi.",
       "developerMode": "Mod pembangun",
       "developerOn": "Mod pembangun dihidupkan",
       "groupGeneral": "Umum",

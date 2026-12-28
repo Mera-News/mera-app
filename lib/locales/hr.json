@@ -65,7 +65,20 @@
       "terms": "Uvjeti korištenja",
       "faq": "Česta pitanja",
       "protected": "Zaštićeno: {{protocol}}",
-      "welcome": "Dobro došli u Mera News"
+      "welcome": "Dobro došli u Mera News",
+      "protectedLine": "Osobne vijesti, privatni profil",
+      "rules": {
+        "rule": "Jedno pravilo: tvoji podaci ostaju na tvom telefonu, a server ne čuva ništa od toga.",
+        "staysTitle": "Ostaje na tvom telefonu",
+        "stays": "Ono što kažeš asistentu Mera, tvoja mjesta, spremljeni članci i povijest čitanja.",
+        "leavesTitle": "Napušta tvoj telefon",
+        "leaves": "Teme poput „tržište stanova u Amsterdamu“, kako bi se dohvatile tvoje vijesti. Server ne pohranjuje tko je pitao. Riječi koje tražiš također se šalju.",
+        "aiTitle": "Kada Mera AI čita umjesto tebe",
+        "ai": "Podaci potrebni za to najprije se šifriraju na tvom telefonu. Mera serveri ih prosljeđuju i ne mogu ih otvoriti.",
+        "accountTitle": "Za rad tvog računa",
+        "account": "Server čuva tvoju prijavu, paket, dnevnu upotrebu i postavke uređaja.",
+        "readFull": "Pročitaj cijela pravila"
+      }
     }
   },
   "account": {
@@ -546,9 +559,10 @@
       "travel_transportation": "Putovanja i prijevoz"
     },
     "setup": {
-      "field": "Izdavač ili država"
+      "field": "Grad, mjesto, selo ili država"
     },
-    "pageRemoved": "Uklonjeno {{name}} iz odjeljka Istraži"
+    "pageRemoved": "Uklonjeno {{name}} iz odjeljka Istraži",
+    "noPublications": "Nije odabran nijedan izvor"
   },
   "forYou": {
     "emptySection": {
@@ -673,7 +687,22 @@
     "checkGap": "Mera nije mogla provjeriti između {{from}} i {{to}}",
     "addAsFactInstead": "Umjesto toga, dodaj kao činjenicu",
     "trendingThisYear": "Ove godine u trendu",
-    "updatesBadge_few": "{{count}} nova"
+    "updatesBadge_few": "{{count}} nova",
+    "filter": {
+      "open": "Filter",
+      "search": "Traži",
+      "countries": "Države",
+      "noCountries": "Nema pronađenih država",
+      "noPublications": "Nema pronađenih izvora",
+      "clear": "Očisti",
+      "showAll": "Prikaži sve članke",
+      "show_one": "Prikaži {{count}} članak",
+      "show_few": "Prikaži {{count}} članka",
+      "show_other": "Prikaži {{count}} članaka",
+      "shown_one": "{{shown}} od {{count}} članka",
+      "shown_few": "{{shown}} od {{count}} članka",
+      "shown_other": "{{shown}} od {{count}} članaka"
+    }
   },
   "notificationCenter": {
     "empty": "Sve je pregledano",
@@ -730,7 +759,7 @@
         "newsSentence": "Pokaži mi vijesti iz: {blank}"
       },
       "follow": {
-        "sentence": "Želim pratiti {blank}",
+        "sentence": "Prati priču",
         "field": "Priča koju želiš pratiti",
         "pickOne": "Odaberi onu koju misliš.",
         "saveFailed": "Nije moguće pratiti to. Pokušaj s nečim drugim."
@@ -748,12 +777,12 @@
         "useThis": "Koristi ovo"
       },
       "sources": {
-        "sentence": "Izvori koje čitam: {blank}",
+        "sentence": "Koje izvore čitaš?",
         "pickA11y": "Dodaj {{name}} među svoje izvore",
         "unpickA11y": "Ukloni {{name}} iz svojih izvora"
       },
       "notify": {
-        "sentence": "Podsjeti me da nadoknadim vijesti u",
+        "sentence": "Kada te Mera treba podsjetiti da nadoknadiš vijesti?",
         "add": "Dodaj",
         "addA11y": "Dodaj vrijeme",
         "remove": "Ukloni {{time}}",
@@ -785,18 +814,44 @@
         "publishedNoCount": "Članci objavljeni diljem svijeta danas",
         "never": "Sve ovo nikada nećeš pročitati",
         "withNews": "Mera News, besplatno",
-        "withNewsLine": "Čitaj vijesti kad god želiš, svojim tempom.",
+        "withNewsLine": "Dodaj i čitaj svoja mjesta, izvore i praćene priče kad ti odgovara",
         "withAi": "S Mera AI",
-        "withAiLine": "Čita i filtrira vijesti za tebe.",
+        "withAiLine": "Reci Mera što ti je važno. Mera će za tebe čitati i birati vijesti.",
         "without": "Nastavi bez Mera AI",
         "noCard": "Za probni period nije potrebna bankovna kartica.",
         "published_one": "članak objavljen diljem svijeta danas",
         "published_few": "članka objavljena diljem svijeta danas",
-        "published_other": "članaka objavljeno diljem svijeta danas"
+        "published_other": "članaka objavljeno diljem svijeta danas",
+        "titleMore": "uz najmoćniju značajku koju Mera nudi"
       },
       "ending": {
         "title": "Sve je spremno",
-        "start": "Počni čitati"
+        "start": "Počni čitati",
+        "tryOnce": "Isprobaj ovo jednom u aplikaciji"
+      },
+      "card": {
+        "stories": "Prati priče ovdje",
+        "profile": "Reci asistentu Mera nešto o sebi",
+        "profileMore": "Podijeli što god želiš, a Mera će pronaći i pročitati vijesti umjesto tebe.",
+        "skipPlaces": "Ovdje možeš dodati mjesta. Sigurno želiš preskočiti ovo?",
+        "skipPublications": "Ovdje možeš dodati izvore. Sigurno želiš preskočiti ovo?",
+        "skipStories": "Ovdje možeš pratiti priče. Sigurno želiš preskočiti ovo?",
+        "skipProfile": "Ovdje možeš asistentu Mera reći nešto o sebi. Sigurno želiš preskočiti ovo?",
+        "skipReminder": "Ovdje možeš postaviti podsjetnik. Sigurno želiš preskočiti ovo?",
+        "morePlaces": "Dodirni ovdje i dodaj još mjesta",
+        "morePublications": "Dodirni ovdje i dodaj još izvora",
+        "placesAdded_one": "Mjesto je dodano. Dodaj još ili dodirni Nastavi.",
+        "placesAdded_few": "Mjesta su dodana. Dodaj još ili dodirni Nastavi.",
+        "placesAdded_other": "Mjesta su dodana. Dodaj još ili dodirni Nastavi.",
+        "publicationsAdded_one": "Izvor je dodan. Dodaj još ili dodirni Nastavi.",
+        "publicationsAdded_few": "Izvori su dodani. Dodaj još ili dodirni Nastavi.",
+        "publicationsAdded_other": "Izvori su dodani. Dodaj još ili dodirni Nastavi.",
+        "storiesFollowed_one": "Sada pratiš priču. Prati još ili dodirni Nastavi.",
+        "storiesFollowed_few": "Sada pratiš priče. Prati još ili dodirni Nastavi.",
+        "storiesFollowed_other": "Sada pratiš priče. Prati još ili dodirni Nastavi.",
+        "factsAdded_one": "Činjenica je dodana. Dodaj još ili dodirni Nastavi.",
+        "factsAdded_few": "Činjenice su dodane. Dodaj još ili dodirni Nastavi.",
+        "factsAdded_other": "Činjenice su dodane. Dodaj još ili dodirni Nastavi."
       }
     }
   },
@@ -3096,7 +3151,7 @@
       "backupOff": "Sigurnosna kopija isključena",
       "backupOn": "Sigurnosna kopija uključena",
       "developer": "Za programere",
-      "developerHint": "Prikazuje izvoz povijesti čitanja i verziju builda u retku verzije.",
+      "developerHint": "Prikazuje broj builda u retku verzije.",
       "developerMode": "Način za programere",
       "developerOn": "Način za programere uključen",
       "groupGeneral": "Općenito",

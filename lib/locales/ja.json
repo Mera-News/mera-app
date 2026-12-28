@@ -65,7 +65,20 @@
       "terms": "利用規約",
       "faq": "よくある質問",
       "protected": "{{protocol}}で保護されています",
-      "welcome": "メラニュースへようこそ"
+      "welcome": "メラニュースへようこそ",
+      "protectedLine": "個人向けのニュース、非公開のプロフィール",
+      "rules": {
+        "rule": "ルールはひとつです。データはあなたのスマホにあり、サーバーには一切保存されません。",
+        "staysTitle": "スマホに残るもの",
+        "stays": "あなたがメラに伝える内容、設定した地域、保存した記事、閲覧履歴。",
+        "leavesTitle": "スマホの外に出るもの",
+        "leaves": "「アムステルダムの住宅市場」のようなトピック。ニュースを取得するために使われます。誰からのリクエストかはサーバーに保存されません。検索した語句も送信されます。",
+        "aiTitle": "メラ AIがあなたのために読むとき",
+        "ai": "必要な情報は、まずあなたのスマホで暗号化されます。メラのサーバーは中継するだけで、中身を開くことはできません。",
+        "accountTitle": "アカウントを運用するため",
+        "account": "サーバーには、サインイン情報、プラン、1日の利用状況、端末の設定が保存されます。",
+        "readFull": "ルールの全文を読む"
+      }
     }
   },
   "account": {
@@ -325,7 +338,7 @@
         "newsSentence": "{blank}のニュースを見せて"
       },
       "follow": {
-        "sentence": "{blank}をフォローしたいです",
+        "sentence": "ストーリーをフォロー",
         "field": "フォローするストーリー",
         "pickOne": "入力した内容に一番近いものを選んでください。",
         "saveFailed": "フォローできませんでした。別のものをお試しください。"
@@ -343,12 +356,12 @@
         "useThis": "これを使う"
       },
       "sources": {
-        "sentence": "私がよく読むメディアは{blank}",
+        "sentence": "よく読んでいるメディアはどれですか？",
         "pickA11y": "{{name}}をソースに追加",
         "unpickA11y": "{{name}}をソースから削除"
       },
       "notify": {
-        "sentence": "次の時刻にニュースを確認するよう通知してください",
+        "sentence": "メラからのニュースのリマインドは、いつがいいですか？",
         "add": "追加",
         "addA11y": "時刻を追加",
         "remove": "{{time}}を削除",
@@ -380,16 +393,34 @@
         "publishedNoCount": "本日世界中で公開された記事",
         "never": "すべてを読むのは誰にとっても無理です",
         "withNews": "メラニュース、無料",
-        "withNewsLine": "好きなときに、自分のペースでニュースを読めます",
+        "withNewsLine": "地域、媒体、フォロー中のストーリーを追加して、好きなときに読めます。",
         "withAi": "メラ AIで",
-        "withAiLine": "ニュースを読み、絞り込んでくれます",
+        "withAiLine": "関心のあることをメラに教えてください。ニュースを読んで、絞り込んでくれます。",
         "without": "メラ AI なしで続ける",
         "noCard": "お支払い用のカードは必要ありません。",
-        "published_other": "件の記事が本日、世界中で公開されました"
+        "published_other": "件の記事が本日、世界中で公開されました",
+        "titleMore": "メラの最も強力な機能で"
       },
       "ending": {
         "title": "準備ができました",
-        "start": "読みはじめる"
+        "start": "読みはじめる",
+        "tryOnce": "アプリで一度試してみてください"
+      },
+      "card": {
+        "stories": "ここでストーリーをフォローしましょう",
+        "profile": "メラに自分のことを教えましょう",
+        "profileMore": "何でも自由に共有すれば、メラがニュースを探して読んでくれます。",
+        "skipPlaces": "ここで場所を追加できます。スキップしてもよろしいですか？",
+        "skipPublications": "ここでメディアを追加できます。スキップしてもよろしいですか？",
+        "skipStories": "ここでストーリーをフォローできます。スキップしてもよろしいですか？",
+        "skipProfile": "ここでメラに自分のことを伝えられます。スキップしてもよろしいですか？",
+        "skipReminder": "ここでリマインダーを設定できます。スキップしてもよろしいですか？",
+        "morePlaces": "タップして場所をさらに追加",
+        "morePublications": "タップしてメディアをさらに追加",
+        "placesAdded_other": "場所を追加しました。さらに追加するか、「続ける」をタップしてください。",
+        "publicationsAdded_other": "メディアを追加しました。さらに追加するか、「続ける」をタップしてください。",
+        "storiesFollowed_other": "ストーリーをフォローしました。さらにフォローするか、「続ける」をタップしてください。",
+        "factsAdded_other": "ファクトを追加しました。さらに追加するか、「続ける」をタップしてください。"
       }
     }
   },
@@ -1060,9 +1091,10 @@
       "travel_transportation": "旅行・交通"
     },
     "setup": {
-      "field": "媒体または国"
+      "field": "都市、町、村、または国"
     },
-    "pageRemoved": "{{name}}を探索から削除しました"
+    "pageRemoved": "{{name}}を探索から削除しました",
+    "noPublications": "媒体が選択されていません"
   },
   "forYou": {
     "emptySection": {
@@ -1180,7 +1212,18 @@
     "checkGap": "メラは{{from}}から{{to}}の間を確認できませんでした",
     "addAsFactInstead": "代わりに事実として追加する",
     "trendingThisYear": "今年話題",
-    "updatesBadge_other": "新着{{count}}件"
+    "updatesBadge_other": "新着{{count}}件",
+    "filter": {
+      "open": "フィルター",
+      "search": "検索",
+      "countries": "国",
+      "noCountries": "国が見つかりませんでした",
+      "noPublications": "媒体が見つかりませんでした",
+      "clear": "クリア",
+      "showAll": "すべての記事を表示",
+      "show_other": "{{count}}件の記事を表示",
+      "shown_other": "{{count}}件中{{shown}}件の記事"
+    }
   },
   "notificationCenter": {
     "empty": "すべて確認済みです",
@@ -3001,7 +3044,7 @@
       "backupOff": "バックアップはオフ",
       "backupOn": "バックアップはオン",
       "developer": "開発者",
-      "developerHint": "読書履歴の書き出しとビルド番号を、バージョン表示に表示します。",
+      "developerHint": "ビルド番号をバージョンの行に表示します。",
       "developerMode": "開発者モード",
       "developerOn": "開発者モードはオン",
       "groupGeneral": "一般",

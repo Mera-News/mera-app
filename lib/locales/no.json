@@ -59,13 +59,26 @@
     "deviceNotBound": "Denne telefonen er ikke koblet til kontoen din. Gå tilbake for å kontakte støtte, eller tilbakestill denne telefonen.",
     "firstLaunch": {
       "iosBanner": "Trykk på Last ned og vent til den er ferdig.",
-      "disclaimerTerms": "Ved å trykke på Jeg godtar, godtar du bruksvilkårene og personvernerklæringen.",
+      "disclaimerTerms": "Ved å trykke på «Jeg godtar» godtar du bruksvilkårene og personvernerklæringen.",
       "agree": "Jeg godtar",
       "privacy": "Personvernerklæring",
       "terms": "Bruksvilkår",
       "faq": "Ofte stilte spørsmål",
       "protected": "Beskyttet av {{protocol}}",
-      "welcome": "Velkommen til Mera News"
+      "welcome": "Velkommen til Mera News",
+      "protectedLine": "Personlige nyheter, privat profil",
+      "rules": {
+        "rule": "Én regel: dataene dine ligger på telefonen din, og serveren lagrer ingenting av dem.",
+        "staysTitle": "Blir på telefonen din",
+        "stays": "Det du forteller Mera, stedene dine, lagrede artikler og lesehistorikk.",
+        "leavesTitle": "Forlater telefonen din",
+        "leaves": "Emner som «boligmarkedet i Amsterdam», for å hente nyhetene dine. Serveren lagrer ikke hvem som spurte. Ord du søker etter, sendes også.",
+        "aiTitle": "Når Mera AI leser for deg",
+        "ai": "Det den trenger, krypteres på telefonen din først. Meras servere videresender det og kan ikke åpne det.",
+        "accountTitle": "For å drive kontoen din",
+        "account": "Serveren lagrer innloggingen din, planen din, daglig bruk og innstillingene på enheten din.",
+        "readFull": "Les alle reglene"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Reise og transport"
     },
     "setup": {
-      "field": "En publikasjon eller et land"
+      "field": "By, tettsted, landsby eller land"
     },
-    "pageRemoved": "Fjernet {{name}} fra Utforsk"
+    "pageRemoved": "Fjernet {{name}} fra Utforsk",
+    "noPublications": "Ingen publikasjon valgt"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera klarte ikke å sjekke mellom {{from}} og {{to}}",
     "addAsFactInstead": "Legg til som et faktum i stedet",
-    "trendingThisYear": "Trender i år"
+    "trendingThisYear": "Trender i år",
+    "filter": {
+      "open": "Filter",
+      "search": "Søk",
+      "countries": "Land",
+      "noCountries": "Fant ingen land",
+      "noPublications": "Fant ingen publikasjoner",
+      "clear": "Tøm",
+      "showAll": "Vis alle artikler",
+      "show_one": "Vis {{count}} artikkel",
+      "show_other": "Vis {{count}} artikler",
+      "shown_one": "{{shown}} av {{count}} artikkel",
+      "shown_other": "{{shown}} av {{count}} artikler"
+    }
   },
   "notificationCenter": {
     "empty": "Du er helt oppdatert",
@@ -701,7 +728,7 @@
         "newsSentence": "Vis meg nyheter fra {blank}"
       },
       "follow": {
-        "sentence": "Jeg vil følge {blank}",
+        "sentence": "Følg en sak",
         "field": "En sak å følge",
         "pickOne": "Velg den du mener.",
         "saveFailed": "Kunne ikke følge den. Prøv en annen."
@@ -719,12 +746,12 @@
         "useThis": "Bruk denne"
       },
       "sources": {
-        "sentence": "Utgivelser jeg leser {blank}",
+        "sentence": "Hvilke publikasjoner leser du?",
         "pickA11y": "Legg {{name}} til i kildene dine",
         "unpickA11y": "Fjern {{name}} fra kildene dine"
       },
       "notify": {
-        "sentence": "Minn meg på å ta igjen nyhetene mine kl.",
+        "sentence": "Når skal Mera minne deg på å ta igjen nyhetene?",
         "add": "Legg til",
         "addA11y": "Legg til et tidspunkt",
         "remove": "Fjern {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Artikler publisert over hele verden i dag",
         "never": "Du kommer aldri til å lese alt dette",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Les nyheter i ditt eget tempo",
+        "withNewsLine": "Legg til steder, publikasjoner og saker du vil følge, og les i ditt eget tempo",
         "withAi": "Med Mera AI",
-        "withAiLine": "Leser og filtrerer nyheter for deg",
+        "withAiLine": "Fortell Mera hva som betyr noe for deg. Mera leser og velger ut nyheter for deg.",
         "without": "Fortsett uten Mera AI",
         "noCard": "Du trenger ikke bankkort for prøveperioden.",
         "published_one": "artikkel publisert over hele verden i dag",
-        "published_other": "artikler publisert over hele verden i dag"
+        "published_other": "artikler publisert over hele verden i dag",
+        "titleMore": "med den kraftigste funksjonen i Mera"
       },
       "ending": {
         "title": "Du er klar",
-        "start": "Begynn å lese"
+        "start": "Begynn å lese",
+        "tryOnce": "Prøv disse én gang i appen"
+      },
+      "card": {
+        "stories": "Følg saker her",
+        "profile": "Fortell Mera om deg selv",
+        "profileMore": "Del hva du vil, så finner Mera og leser nyhetene for deg.",
+        "skipPlaces": "Du kan legge til steder her. Er du sikker på at du vil hoppe over dette?",
+        "skipPublications": "Du kan legge til publikasjoner her. Er du sikker på at du vil hoppe over dette?",
+        "skipStories": "Du kan følge saker her. Er du sikker på at du vil hoppe over dette?",
+        "skipProfile": "Du kan fortelle Mera om deg selv her. Er du sikker på at du vil hoppe over dette?",
+        "skipReminder": "Du kan sette en påminnelse her. Er du sikker på at du vil hoppe over dette?",
+        "morePlaces": "Trykk her for å legge til flere steder",
+        "morePublications": "Legg til flere publikasjoner her",
+        "placesAdded_one": "Sted lagt til. Legg til flere, eller trykk på Fortsett.",
+        "placesAdded_other": "Steder lagt til. Legg til flere, eller trykk på Fortsett.",
+        "publicationsAdded_one": "Publikasjon lagt til. Legg til flere, eller trykk på Fortsett.",
+        "publicationsAdded_other": "Publikasjoner lagt til. Legg til flere, eller trykk på Fortsett.",
+        "storiesFollowed_one": "Du følger saken. Følg flere, eller trykk på Fortsett.",
+        "storiesFollowed_other": "Du følger sakene. Følg flere, eller trykk på Fortsett.",
+        "factsAdded_one": "Faktum lagt til. Legg til flere, eller trykk på Fortsett.",
+        "factsAdded_other": "Fakta lagt til. Legg til flere, eller trykk på Fortsett."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Sikkerhetskopi av",
       "backupOn": "Sikkerhetskopi på",
       "developer": "Utvikler",
-      "developerHint": "Viser eksport av lesehistorikk og byggversjonen i versjonslinjen.",
+      "developerHint": "Viser byggversjonen i versjonslinjen.",
       "developerMode": "Utviklermodus",
       "developerOn": "Utviklermodus på",
       "groupGeneral": "Generelt",

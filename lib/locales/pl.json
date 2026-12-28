@@ -59,13 +59,26 @@
     "deviceNotBound": "Ten telefon nie jest połączony z Twoim kontem. Wróć, aby skontaktować się z pomocą albo zresetować ten telefon.",
     "firstLaunch": {
       "iosBanner": "Stuknij Pobierz i poczekaj, aż się skończy.",
-      "disclaimerTerms": "Stukając Zgadzam się, akceptujesz Warunki Korzystania i Polityka Prywatności.",
+      "disclaimerTerms": "Stukając „Zgadzam się”, akceptujesz Warunki Korzystania i Politykę Prywatności.",
       "agree": "Zgadzam się",
       "privacy": "Polityka Prywatności",
       "terms": "Warunki Korzystania",
       "faq": "FAQ",
       "protected": "Chroniony przez: {{protocol}}",
-      "welcome": "Witamy w Mera News"
+      "welcome": "Witamy w Mera News",
+      "protectedLine": "Osobiste wiadomości, prywatny profil",
+      "rules": {
+        "rule": "Jedna zasada: Twoje dane zostają na Twoim telefonie, a serwer nie przechowuje żadnych z nich.",
+        "staysTitle": "Zostaje na Twoim telefonie",
+        "stays": "To, co mówisz asystentowi Mera, Twoje miejsca, zapisane artykuły i historia czytania.",
+        "leavesTitle": "Opuszcza Twój telefon",
+        "leaves": "Tematy takie jak „Rynek mieszkaniowy w Amsterdamie”, aby pobrać Twoje wiadomości. Serwer nie zapisuje, kto pyta. Wysyłane są też słowa, których szukasz.",
+        "aiTitle": "Kiedy Mera AI czyta za Ciebie",
+        "ai": "To, czego potrzebuje, najpierw jest szyfrowane na Twoim telefonie. Serwery Mera przekazują to dalej i nie mogą tego otworzyć.",
+        "accountTitle": "Do obsługi Twojego konta",
+        "account": "Serwer przechowuje Twoje dane logowania, plan, dzienne zużycie i ustawienia urządzenia.",
+        "readFull": "Przeczytaj pełne zasady"
+      }
     }
   },
   "account": {
@@ -388,7 +401,7 @@
         "newsSentence": "Pokaż wiadomości z miejsca: {blank}"
       },
       "follow": {
-        "sentence": "Chcę śledzić {blank}",
+        "sentence": "Śledź historię",
         "field": "Historia do śledzenia",
         "pickOne": "Wybierz tę, którą masz na myśli.",
         "saveFailed": "Nie udało się tego śledzić. Spróbuj inną."
@@ -406,12 +419,12 @@
         "useThis": "Użyj tego"
       },
       "sources": {
-        "sentence": "Portale, które czytam: {blank}",
+        "sentence": "Które portale czytasz?",
         "pickA11y": "Dodaj {{name}} do swoich źródeł",
         "unpickA11y": "Usuń {{name}} ze swoich źródeł"
       },
       "notify": {
-        "sentence": "Przypomnij mi o przeglądzie wiadomości o",
+        "sentence": "Kiedy Mera ma Ci przypominać o przeglądzie wiadomości?",
         "add": "Dodaj",
         "addA11y": "Dodaj godzinę",
         "remove": "Usuń {{time}}",
@@ -443,19 +456,49 @@
         "publishedNoCount": "Artykuły opublikowane dziś na całym świecie",
         "never": "Nigdy nie przeczytasz wszystkiego",
         "withNews": "Mera News, za darmo",
-        "withNewsLine": "Czytaj wiadomości, kiedy chcesz, we własnym tempie",
+        "withNewsLine": "Dodawaj i czytaj swoje miejsca, źródła oraz śledzone historie we własnym tempie",
         "withAi": "Z Mera AI",
-        "withAiLine": "Czyta i filtruje wiadomości za Ciebie",
+        "withAiLine": "Powiedz Mera, co jest dla Ciebie ważne. Mera czyta i wybiera wiadomości za Ciebie.",
         "without": "Kontynuuj bez Mera AI",
         "noCard": "Karta płatnicza nie jest potrzebna do wersji próbnej.",
         "published_one": "artykuł opublikowany dziś na całym świecie",
         "published_few": "artykuły opublikowane dziś na całym świecie",
         "published_many": "artykułów opublikowanych dziś na całym świecie",
-        "published_other": "artykułów opublikowanych dziś na całym świecie"
+        "published_other": "artykułów opublikowanych dziś na całym świecie",
+        "titleMore": "z najmocniejszą funkcją Mera"
       },
       "ending": {
         "title": "Wszystko gotowe",
-        "start": "Zacznij czytać"
+        "start": "Zacznij czytać",
+        "tryOnce": "Po wejściu do aplikacji wypróbuj te funkcje"
+      },
+      "card": {
+        "stories": "Śledź historie tutaj",
+        "profile": "Opowiedz asystentowi Mera o sobie",
+        "profileMore": "Podziel się, czym chcesz, a Mera znajdzie i przeczyta wiadomości dla Ciebie.",
+        "skipPlaces": "Tutaj możesz dodać miejsca. Na pewno chcesz pominąć ten krok?",
+        "skipPublications": "Tutaj możesz dodać portale. Na pewno chcesz pominąć ten krok?",
+        "skipStories": "Tutaj możesz śledzić historie. Na pewno chcesz pominąć ten krok?",
+        "skipProfile": "Tutaj możesz opowiedzieć asystentowi Mera o sobie. Na pewno chcesz to pominąć?",
+        "skipReminder": "Tutaj możesz ustawić przypomnienie. Na pewno chcesz pominąć ten krok?",
+        "morePlaces": "Dotknij tutaj, aby dodać więcej miejsc",
+        "morePublications": "Dotknij tutaj, aby dodać więcej portali",
+        "placesAdded_one": "Dodano miejsce. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "placesAdded_few": "Dodano miejsca. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "placesAdded_many": "Dodano miejsca. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "placesAdded_other": "Dodano miejsca. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "publicationsAdded_one": "Dodano portal. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "publicationsAdded_few": "Dodano portale. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "publicationsAdded_many": "Dodano portale. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "publicationsAdded_other": "Dodano portale. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "storiesFollowed_one": "Śledzisz historię. Śledź kolejne albo dotknij przycisku Kontynuuj.",
+        "storiesFollowed_few": "Śledzisz historie. Śledź kolejne albo dotknij przycisku Kontynuuj.",
+        "storiesFollowed_many": "Śledzisz historie. Śledź kolejne albo dotknij przycisku Kontynuuj.",
+        "storiesFollowed_other": "Śledzisz historie. Śledź kolejne albo dotknij przycisku Kontynuuj.",
+        "factsAdded_one": "Dodano fakt. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "factsAdded_few": "Dodano fakty. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "factsAdded_many": "Dodano fakty. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "factsAdded_other": "Dodano fakty. Dodaj kolejne albo dotknij przycisku Kontynuuj."
       }
     }
   },
@@ -1143,9 +1186,10 @@
       "travel_transportation": "Podróże i transport"
     },
     "setup": {
-      "field": "Publikacja lub kraj"
+      "field": "Miasto, miejscowość, wieś lub kraj"
     },
-    "pageRemoved": "Usunięto {{name}} z sekcji Odkrywaj"
+    "pageRemoved": "Usunięto {{name}} z sekcji Odkrywaj",
+    "noPublications": "Nie wybrano źródła"
   },
   "forYou": {
     "emptySection": {
@@ -1276,7 +1320,24 @@
     "updatesBadge_one": "{{count}} nowy",
     "updatesBadge_few": "{{count}} nowe",
     "updatesBadge_many": "{{count}} nowych",
-    "updatesBadge_other": "{{count}} nowych"
+    "updatesBadge_other": "{{count}} nowych",
+    "filter": {
+      "open": "Filtr",
+      "search": "Szukaj",
+      "countries": "Kraje",
+      "noCountries": "Nie znaleziono krajów",
+      "noPublications": "Nie znaleziono źródeł",
+      "clear": "Wyczyść",
+      "showAll": "Pokaż wszystkie artykuły",
+      "show_one": "Pokaż {{count}} artykuł",
+      "show_few": "Pokaż {{count}} artykuły",
+      "show_many": "Pokaż {{count}} artykułów",
+      "show_other": "Pokaż {{count}} artykułów",
+      "shown_one": "{{shown}} z {{count}} artykułu",
+      "shown_few": "{{shown}} z {{count}} artykułów",
+      "shown_many": "{{shown}} z {{count}} artykułów",
+      "shown_other": "{{shown}} z {{count}} artykułów"
+    }
   },
   "notificationCenter": {
     "empty": "Jesteś na bieżąco",
@@ -3176,7 +3237,7 @@
       "backupOff": "Kopia zapasowa wyłączona",
       "backupOn": "Kopia zapasowa włączona",
       "developer": "Deweloperskie",
-      "developerHint": "Pokazuje eksport historii czytania i wersję kompilacji w linii wersji.",
+      "developerHint": "Pokazuje numer kompilacji w wierszu wersji.",
       "developerMode": "Tryb dewelopera",
       "developerOn": "Tryb dewelopera włączony",
       "groupGeneral": "Ogólne",

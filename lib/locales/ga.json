@@ -59,13 +59,26 @@
     "deviceNotBound": "Níl an fón seo nasctha le do chuntas. Gabh ar ais chun teagmháil a dhéanamh le tacaíocht nó athshocraigh an fón seo.",
     "firstLaunch": {
       "iosBanner": "Tapáil Íoslódáil agus fan go dtí go bhfuil sé críochnaithe.",
-      "disclaimerTerms": "Trí thapáil Aontaím, glacann tú le Téarmaí úsáide agus Beartas príobháideachta.",
+      "disclaimerTerms": "Trí Aontaím a thapáil, glacann tú le Téarmaí úsáide agus Beartas príobháideachta.",
       "agree": "Aontaím",
       "privacy": "Beartas príobháideachta",
       "terms": "Téarmaí úsáide",
       "faq": "Ceisteanna coitianta",
       "protected": "Cosanta ag {{protocol}}",
-      "welcome": "Fáilte go Mera News"
+      "welcome": "Fáilte go Mera News",
+      "protectedLine": "Nuacht phearsanta, próifíl phríobháideach",
+      "rules": {
+        "rule": "Riail amháin: fanann do shonraí ar do ghuthán, agus ní choinníonn an freastalaí aon chuid díobh.",
+        "staysTitle": "Fanann ar do ghuthán",
+        "stays": "A n-insíonn tú do Mera, d'áiteanna, ailt shábháilte agus stair léitheoireachta.",
+        "leavesTitle": "Imíonn ó do ghuthán",
+        "leaves": "Topaicí ar nós “margadh tithíochta Amstardam”, chun do nuacht a fháil. Ní stórálann an freastalaí cé a d'iarr. Seoltar na focail a chuardaíonn tú freisin.",
+        "aiTitle": "Nuair a léann Mera AI duit",
+        "ai": "Déantar a bhfuil de dhíth air a chriptiú ar do ghuthán ar dtús. Cuireann freastalaithe Mera ar aghaidh é agus ní féidir leo é a oscailt.",
+        "accountTitle": "Chun do chuntas a reáchtáil",
+        "account": "Coinníonn an freastalaí do shonraí sínithe isteach, do phlean, d'úsáid laethúil agus socruithe do ghléis.",
+        "readFull": "Léigh na rialacha iomlána"
+      }
     }
   },
   "account": {
@@ -592,9 +605,10 @@
       "travel_transportation": "Taisteal agus iompar"
     },
     "setup": {
-      "field": "Foilsitheoir nó tír"
+      "field": "Cathair, baile, sráidbhaile nó tír"
     },
-    "pageRemoved": "Bainte {{name}} as Explore"
+    "pageRemoved": "Bainte {{name}} as Explore",
+    "noPublications": "Níor roghnaíodh aon fhoilseachán"
   },
   "forYou": {
     "emptySection": {
@@ -731,7 +745,26 @@
     "trendingThisYear": "Ag tarraingt aird i mbliana",
     "updatesBadge_two": "{{count}} nua",
     "updatesBadge_few": "{{count}} nua",
-    "updatesBadge_many": "{{count}} nua"
+    "updatesBadge_many": "{{count}} nua",
+    "filter": {
+      "open": "Scag",
+      "search": "Cuardaigh",
+      "countries": "Tíortha",
+      "noCountries": "Níor aimsíodh aon tír",
+      "noPublications": "Níor aimsíodh aon fhoilseachán",
+      "clear": "Glan",
+      "showAll": "Taispeáin gach alt",
+      "show_one": "Taispeáin {{count}} alt",
+      "show_two": "Taispeáin {{count}} alt",
+      "show_few": "Taispeáin {{count}} alt",
+      "show_many": "Taispeáin {{count}} n-alt",
+      "show_other": "Taispeáin {{count}} alt",
+      "shown_one": "{{shown}} as {{count}} alt",
+      "shown_two": "{{shown}} as {{count}} alt",
+      "shown_few": "{{shown}} as {{count}} alt",
+      "shown_many": "{{shown}} as {{count}} n-alt",
+      "shown_other": "{{shown}} as {{count}} alt"
+    }
   },
   "notificationCenter": {
     "empty": "Tá gach rud léite agat",
@@ -788,7 +821,7 @@
         "newsSentence": "Taispeáin nuacht dom ón áit seo: {blank}"
       },
       "follow": {
-        "sentence": "Ba mhaith liom leanúint {blank}",
+        "sentence": "Lean scéal",
         "field": "Scéal le leanúint",
         "pickOne": "Roghnaigh an ceann atá i gceist agat.",
         "saveFailed": "Níorbh fhéidir é sin a leanúint. Bain triail as ceann eile."
@@ -806,12 +839,12 @@
         "useThis": "Úsáid seo"
       },
       "sources": {
-        "sentence": "Foilseacháin a léann mé: {blank}",
+        "sentence": "Cé na foilseacháin a léann tú?",
         "pickA11y": "Cuir {{name}} le do fhoinsí",
         "unpickA11y": "Bain {{name}} de do fhoinsí"
       },
       "notify": {
-        "sentence": "Cuir i gcuimhne dom mo nuacht a léamh ag",
+        "sentence": "Cathain ar mhaith leat go gcuirfeadh Mera an nuacht i gcuimhne duit?",
         "add": "Cuir leis",
         "addA11y": "Cuir am leis",
         "remove": "Bain {{time}}",
@@ -843,20 +876,54 @@
         "publishedNoCount": "Altanna foilsithe ar fud an domhain inniu",
         "never": "Ní léifidh tú an méid seo go léir choíche",
         "withNews": "Mera News, saor in aisce",
-        "withNewsLine": "Léigh an nuacht nuair is mian leat",
+        "withNewsLine": "Cuir d'áiteanna, d'fhoilseacháin agus do scéalta leanta leis agus léigh iad ar do chaoithiúlacht",
         "withAi": "Le Mera AI",
-        "withAiLine": "Léann agus scagann sé an nuacht duit",
+        "withAiLine": "Inis do Mera cad atá tábhachtach duit. Léann agus roghnaíonn Mera an nuacht duit.",
         "without": "Lean ar aghaidh gan Mera AI",
         "noCard": "Ní gá cárta bainc don triail.",
         "published_one": "alt foilsithe ar fud an domhain inniu",
         "published_two": "alt foilsithe ar fud an domhain inniu",
         "published_few": "alt foilsithe ar fud an domhain inniu",
         "published_many": "n-alt foilsithe ar fud an domhain inniu",
-        "published_other": "alt foilsithe ar fud an domhain inniu"
+        "published_other": "alt foilsithe ar fud an domhain inniu",
+        "titleMore": "leis an ngné is cumhachtaí de chuid Mera"
       },
       "ending": {
         "title": "Tá tú réidh",
-        "start": "Tosaigh ag léamh"
+        "start": "Tosaigh ag léamh",
+        "tryOnce": "Bain triail astu seo uair amháin san aip"
+      },
+      "card": {
+        "stories": "Lean scéalta anseo",
+        "profile": "Inis do Mera fút féin",
+        "profileMore": "Roinn aon rud is mian leat, agus aimseoidh agus léifidh sé an nuacht duit.",
+        "skipPlaces": "Is féidir áiteanna a chur leis anseo. Cinnte gur mhaith leat é seo a scipeáil?",
+        "skipPublications": "Is féidir foilseacháin a chur leis anseo. Cinnte gur mhaith leat é a scipeáil?",
+        "skipStories": "Is féidir scéalta a leanúint anseo. Cinnte gur mhaith leat é seo a scipeáil?",
+        "skipProfile": "Is féidir insint do Mera fút féin anseo. Cinnte gur mhaith leat é a scipeáil?",
+        "skipReminder": "Is féidir meabhrúchán a shocrú anseo. Cinnte gur mhaith leat é seo a scipeáil?",
+        "morePlaces": "Tapáil: cuir tuilleadh áiteanna leis",
+        "morePublications": "Tapáil: cuir tuilleadh foilseachán leis",
+        "placesAdded_one": "Áit curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "placesAdded_two": "Áiteanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "placesAdded_few": "Áiteanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "placesAdded_many": "Áiteanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "placesAdded_other": "Áiteanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "publicationsAdded_one": "Foilseachán curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "publicationsAdded_two": "Foilseacháin curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "publicationsAdded_few": "Foilseacháin curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "publicationsAdded_many": "Foilseacháin curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "publicationsAdded_other": "Foilseacháin curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "storiesFollowed_one": "Scéal á leanúint. Lean tuilleadh, nó tapáil Lean ar aghaidh.",
+        "storiesFollowed_two": "Scéalta á leanúint. Lean tuilleadh, nó tapáil Lean ar aghaidh.",
+        "storiesFollowed_few": "Scéalta á leanúint. Lean tuilleadh, nó tapáil Lean ar aghaidh.",
+        "storiesFollowed_many": "Scéalta á leanúint. Lean tuilleadh, nó tapáil Lean ar aghaidh.",
+        "storiesFollowed_other": "Scéalta á leanúint. Lean tuilleadh, nó tapáil Lean ar aghaidh.",
+        "factsAdded_one": "Fíric curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "factsAdded_two": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "factsAdded_few": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "factsAdded_many": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "factsAdded_other": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh."
       }
     }
   },
@@ -3236,7 +3303,7 @@
       "backupOff": "Cúltaca as",
       "backupOn": "Cúltaca air",
       "developer": "Forbróir",
-      "developerHint": "Taispeánann sé onnmhairiú stair léitheoireachta agus an tógáil sa líne leagan.",
+      "developerHint": "Taispeánann sé an tógáil i líne an leagain.",
       "developerMode": "Mód forbróra",
       "developerOn": "Mód forbróra air",
       "groupGeneral": "Ginearálta",

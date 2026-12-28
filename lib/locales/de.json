@@ -59,13 +59,26 @@
     "deviceNotBound": "Dieses Telefon ist nicht mit deinem Konto verknüpft. Geh zurück, um dich an den Support zu wenden oder dieses Telefon zurückzusetzen.",
     "firstLaunch": {
       "iosBanner": "Tippe auf Laden und warte, bis es fertig ist.",
-      "disclaimerTerms": "Wenn du auf Ich stimme zu tippst, akzeptierst du die Nutzungsbedingungen und die Datenschutzrichtlinie.",
+      "disclaimerTerms": "Wenn du auf „Ich stimme zu“ tippst, akzeptierst du die Nutzungsbedingungen und die Datenschutzrichtlinie.",
       "agree": "Ich stimme zu",
       "privacy": "Datenschutzrichtlinie",
       "terms": "Nutzungsbedingungen",
       "faq": "FAQ",
       "protected": "Geschützt durch {{protocol}}",
-      "welcome": "Willkommen bei Mera News"
+      "welcome": "Willkommen bei Mera News",
+      "protectedLine": "Persönliche Nachrichten, privates Profil",
+      "rules": {
+        "rule": "Eine Regel: Deine Daten bleiben auf deinem Handy, und der Server speichert davon nichts.",
+        "staysTitle": "Bleibt auf deinem Handy",
+        "stays": "Was du Mera sagst, deine Orte, gespeicherte Artikel und dein Leseverlauf.",
+        "leavesTitle": "Verlässt dein Handy",
+        "leaves": "Themen wie „Amsterdamer Wohnungsmarkt“, um deine Nachrichten abzurufen. Der Server speichert nicht, wer gefragt hat. Suchbegriffe werden ebenfalls gesendet.",
+        "aiTitle": "Wenn Mera AI für dich liest",
+        "ai": "Was dafür nötig ist, wird zuerst auf deinem Handy verschlüsselt. Die Server von Mera geben es weiter und können es nicht öffnen.",
+        "accountTitle": "Für deinen Account",
+        "account": "Der Server speichert deine Anmeldung, deinen Tarif, deine tägliche Nutzung und deine Geräteeinstellungen.",
+        "readFull": "Lies die kompletten Regeln"
+      }
     }
   },
   "account": {
@@ -336,7 +349,7 @@
         "newsSentence": "Zeig mir Nachrichten aus: {blank}"
       },
       "follow": {
-        "sentence": "Ich möchte {blank} folgen",
+        "sentence": "Folge einer Geschichte",
         "field": "Eine Geschichte zum Folgen",
         "pickOne": "Wähle die Option, die du meinst.",
         "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte."
@@ -354,12 +367,12 @@
         "useThis": "Übernehmen"
       },
       "sources": {
-        "sentence": "Publikationen, die ich lese: {blank}",
+        "sentence": "Welche Publikationen liest du?",
         "pickA11y": "{{name}} zu deinen Quellen hinzufügen",
         "unpickA11y": "{{name}} aus deinen Quellen entfernen"
       },
       "notify": {
-        "sentence": "Erinnere mich, meine Nachrichten nachzulesen um",
+        "sentence": "Wann soll Mera dich erinnern, deine Nachrichten nachzulesen?",
         "add": "Hinzufügen",
         "addA11y": "Uhrzeit hinzufügen",
         "remove": "{{time}} entfernen",
@@ -391,17 +404,39 @@
         "publishedNoCount": "Artikel heute weltweit veröffentlicht",
         "never": "Du wirst nie alles davon lesen können",
         "withNews": "Mera News, kostenlos",
-        "withNewsLine": "Lies Nachrichten in deinem Tempo",
+        "withNewsLine": "Füge Orte, Medien und Geschichten zum Folgen hinzu und lies in deinem Tempo",
         "withAi": "Mit Mera AI",
-        "withAiLine": "Liest und filtert Nachrichten für dich",
+        "withAiLine": "Sag Mera, was dir wichtig ist. Mera liest und filtert Nachrichten für dich.",
         "without": "Weiter ohne Mera AI",
         "noCard": "Für den Test brauchst du keine Zahlungskarte.",
         "published_one": "Artikel heute weltweit veröffentlicht",
-        "published_other": "Artikel heute weltweit veröffentlicht"
+        "published_other": "Artikel heute weltweit veröffentlicht",
+        "titleMore": "mit der stärksten Funktion von Mera"
       },
       "ending": {
         "title": "Du bist startklar",
-        "start": "Los geht's"
+        "start": "Los geht's",
+        "tryOnce": "Probier das einmal in der App aus"
+      },
+      "card": {
+        "stories": "Folge hier Geschichten",
+        "profile": "Erzähl Mera von dir",
+        "profileMore": "Teile alles, was du möchtest, und Mera findet und liest die Nachrichten für dich.",
+        "skipPlaces": "Hier kannst du Orte hinzufügen. Willst du das wirklich überspringen?",
+        "skipPublications": "Hier kannst du Publikationen hinzufügen. Willst du das wirklich überspringen?",
+        "skipStories": "Hier kannst du Geschichten folgen. Willst du das wirklich überspringen?",
+        "skipProfile": "Hier kannst du Mera von dir erzählen. Willst du das wirklich überspringen?",
+        "skipReminder": "Hier kannst du eine Erinnerung einstellen. Willst du das wirklich überspringen?",
+        "morePlaces": "Tippe hier, um Orte hinzuzufügen",
+        "morePublications": "Tippe hier für mehr Publikationen",
+        "placesAdded_one": "Ort hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
+        "placesAdded_other": "Orte hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
+        "publicationsAdded_one": "Publikation hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
+        "publicationsAdded_other": "Publikationen hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
+        "storiesFollowed_one": "Du folgst jetzt einer Geschichte. Folge weiteren oder tippe auf Weiter.",
+        "storiesFollowed_other": "Du folgst jetzt mehreren Geschichten. Folge weiteren oder tippe auf Weiter.",
+        "factsAdded_one": "Fakt hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
+        "factsAdded_other": "Fakten hinzugefügt. Füge weitere hinzu oder tippe auf Weiter."
       }
     }
   },
@@ -1077,9 +1112,10 @@
       "travel_transportation": "Reisen und Verkehr"
     },
     "setup": {
-      "field": "Eine Publikation oder ein Land"
+      "field": "Stadt, Ort, Dorf oder Land"
     },
-    "pageRemoved": "{{name}} wurde aus Explore entfernt"
+    "pageRemoved": "{{name}} wurde aus Explore entfernt",
+    "noPublications": "Kein Medium ausgewählt"
   },
   "forYou": {
     "emptySection": {
@@ -1198,7 +1234,20 @@
     "addAsFactInstead": "Stattdessen als Fakt hinzufügen",
     "trendingThisYear": "Dieses Jahr im Trend",
     "updatesBadge_one": "{{count}} neu",
-    "updatesBadge_other": "{{count}} neu"
+    "updatesBadge_other": "{{count}} neu",
+    "filter": {
+      "open": "Filter",
+      "search": "Suchen",
+      "countries": "Länder",
+      "noCountries": "Keine Länder gefunden",
+      "noPublications": "Keine Medien gefunden",
+      "clear": "Löschen",
+      "showAll": "Alle Artikel anzeigen",
+      "show_one": "{{count}} Artikel anzeigen",
+      "show_other": "{{count}} Artikel anzeigen",
+      "shown_one": "{{shown}} von {{count}} Artikel",
+      "shown_other": "{{shown}} von {{count}} Artikeln"
+    }
   },
   "notificationCenter": {
     "empty": "Du bist auf dem neuesten Stand",
@@ -3026,7 +3075,7 @@
       "backupOff": "Backup aus",
       "backupOn": "Backup an",
       "developer": "Entwickler",
-      "developerHint": "Zeigt den Export des Leseverlaufs und den Build in der Versionszeile.",
+      "developerHint": "Zeigt die Build-Nummer in der Versionszeile.",
       "developerMode": "Entwicklermodus",
       "developerOn": "Entwicklermodus an",
       "groupGeneral": "Allgemein",

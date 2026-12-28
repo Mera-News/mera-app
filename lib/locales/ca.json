@@ -65,7 +65,20 @@
       "terms": "Condicions d'ús",
       "faq": "Preguntes freqüents",
       "protected": "Protegit per {{protocol}}",
-      "welcome": "Et donem la benvinguda a Mera News"
+      "welcome": "Et donem la benvinguda a Mera News",
+      "protectedLine": "Notícies personals, perfil privat",
+      "rules": {
+        "rule": "Una regla: les teves dades es queden al teu telèfon, i el servidor no en guarda cap.",
+        "staysTitle": "Es queda al teu telèfon",
+        "stays": "El que li expliques a Mera, els teus llocs, els articles desats i l'historial de lectura.",
+        "leavesTitle": "Surt del teu telèfon",
+        "leaves": "Temes com «mercat de l'habitatge a Amsterdam», per obtenir les teves notícies. El servidor no guarda qui ha fet la consulta. Les paraules que cerques també s'envien.",
+        "aiTitle": "Quan Mera AI llegeix per a tu",
+        "ai": "Allò que necessita es xifra primer al teu telèfon. Els servidors de Mera el transmeten i no el poden obrir.",
+        "accountTitle": "Per gestionar el teu compte",
+        "account": "El servidor guarda el teu inici de sessió, el pla, l'ús diari i la configuració del dispositiu.",
+        "readFull": "Llegeix les normes completes"
+      }
     }
   },
   "account": {
@@ -546,9 +559,10 @@
       "travel_transportation": "Viatges i transport"
     },
     "setup": {
-      "field": "Una publicació o un país"
+      "field": "Ciutat, poble, vila o país"
     },
-    "pageRemoved": "{{name}} s'ha tret d'Explora"
+    "pageRemoved": "{{name}} s'ha tret d'Explora",
+    "noPublications": "Cap publicació seleccionada"
   },
   "forYou": {
     "emptySection": {
@@ -673,7 +687,22 @@
     "checkGap": "Mera no ha pogut comprovar entre {{from}} i {{to}}",
     "addAsFactInstead": "Afegeix-ho com a fet",
     "trendingThisYear": "Tendència aquest any",
-    "updatesBadge_many": "{{count}} noves"
+    "updatesBadge_many": "{{count}} noves",
+    "filter": {
+      "open": "Filtra",
+      "search": "Cerca",
+      "countries": "Països",
+      "noCountries": "No s'ha trobat cap país",
+      "noPublications": "No s'ha trobat cap publicació",
+      "clear": "Esborra",
+      "showAll": "Mostra tots els articles",
+      "show_one": "Mostra {{count}} article",
+      "show_many": "Mostra {{count}} articles",
+      "show_other": "Mostra {{count}} articles",
+      "shown_one": "{{shown}} de {{count}} article",
+      "shown_many": "{{shown}} de {{count}} articles",
+      "shown_other": "{{shown}} de {{count}} articles"
+    }
   },
   "notificationCenter": {
     "empty": "Ja ho tens tot al dia",
@@ -730,7 +759,7 @@
         "newsSentence": "Mostra'm notícies d'aquest lloc: {blank}"
       },
       "follow": {
-        "sentence": "Vull seguir {blank}",
+        "sentence": "Segueix una història",
         "field": "Una notícia per seguir",
         "pickOne": "Tria la que vols dir.",
         "saveFailed": "No s'ha pogut seguir. Prova-ho amb una altra."
@@ -748,12 +777,12 @@
         "useThis": "Usa-ho"
       },
       "sources": {
-        "sentence": "Publicacions que llegeixo: {blank}",
+        "sentence": "Quines publicacions llegeixes?",
         "pickA11y": "Afegeix {{name}} a les teves fonts",
         "unpickA11y": "Treu {{name}} de les teves fonts"
       },
       "notify": {
-        "sentence": "Recorda'm que em posi al dia de les notícies a les",
+        "sentence": "Quan vols que Mera et recordi que et posis al dia?",
         "add": "Afegeix",
         "addA11y": "Afegeix una hora",
         "remove": "Treu {{time}}",
@@ -785,18 +814,44 @@
         "publishedNoCount": "Articles publicats arreu del món avui",
         "never": "Mai no podràs llegir-ho tot",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Llegeix les notícies quan vulguis, al teu ritme.",
+        "withNewsLine": "Afegeix i llegeix els teus llocs, publicacions i històries seguides quan et convingui",
         "withAi": "Amb Mera AI",
-        "withAiLine": "Llegeix i filtra les notícies per tu.",
+        "withAiLine": "Digues a Mera què t'importa. Mera llegeix i selecciona les notícies per a tu.",
         "without": "Continua sense Mera AI",
         "noCard": "No cal targeta per a la prova.",
         "published_one": "article publicat arreu del món avui",
         "published_many": "d'articles publicats arreu del món avui",
-        "published_other": "articles publicats arreu del món avui"
+        "published_other": "articles publicats arreu del món avui",
+        "titleMore": "amb la funció més potent de Mera"
       },
       "ending": {
         "title": "Ja ho tens tot a punt",
-        "start": "Comença a llegir"
+        "start": "Comença a llegir",
+        "tryOnce": "Prova aquestes funcions quan siguis a l'app"
+      },
+      "card": {
+        "stories": "Segueix històries aquí",
+        "profile": "Explica a Mera qui ets",
+        "profileMore": "Comparteix el que vulguis, i Mera trobarà i llegirà les notícies per a tu.",
+        "skipPlaces": "Aquí pots afegir llocs. Segur que vols saltar-ho?",
+        "skipPublications": "Aquí pots afegir publicacions. Segur que vols saltar-ho?",
+        "skipStories": "Aquí pots seguir històries. Segur que vols saltar-ho?",
+        "skipProfile": "Aquí pots explicar a Mera qui ets. Segur que vols saltar-ho?",
+        "skipReminder": "Aquí pots definir un recordatori. Segur que vols saltar-ho?",
+        "morePlaces": "Toca aquí per afegir més llocs",
+        "morePublications": "Toca aquí per afegir més publicacions",
+        "placesAdded_one": "Lloc afegit. Afegeix-ne més o continua.",
+        "placesAdded_many": "Llocs afegits. Afegeix-ne més o continua.",
+        "placesAdded_other": "Llocs afegits. Afegeix-ne més o continua.",
+        "publicationsAdded_one": "Publicació afegida. Afegeix-ne més o continua.",
+        "publicationsAdded_many": "Publicacions afegides. Afegeix-ne més o continua.",
+        "publicationsAdded_other": "Publicacions afegides. Afegeix-ne més o continua.",
+        "storiesFollowed_one": "Història seguida. Segueix-ne més o continua.",
+        "storiesFollowed_many": "Històries seguides. Segueix-ne més o continua.",
+        "storiesFollowed_other": "Històries seguides. Segueix-ne més o continua.",
+        "factsAdded_one": "Fet afegit. Afegeix-ne més o continua.",
+        "factsAdded_many": "Fets afegits. Afegeix-ne més o continua.",
+        "factsAdded_other": "Fets afegits. Afegeix-ne més o continua."
       }
     }
   },
@@ -3096,7 +3151,7 @@
       "backupOff": "Còpia de seguretat desactivada",
       "backupOn": "Còpia de seguretat activada",
       "developer": "Desenvolupador",
-      "developerHint": "Mostra l'exportació de l'historial de lectura i la compilació a la línia de la versió.",
+      "developerHint": "Mostra el número de compilació a la línia de la versió.",
       "developerMode": "Mode desenvolupador",
       "developerOn": "Mode desenvolupador activat",
       "groupGeneral": "General",

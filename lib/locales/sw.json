@@ -65,7 +65,20 @@
       "terms": "Sharti za matumizi",
       "faq": "Maswali (FAQ)",
       "protected": "Inalindwa na {{protocol}}",
-      "welcome": "Karibu Mera News"
+      "welcome": "Karibu Mera News",
+      "protectedLine": "Habari binafsi, wasifu wa faragha",
+      "rules": {
+        "rule": "Kanuni moja: taarifa zako zinakaa kwenye simu yako, na seva haihifadhi chochote kati yake.",
+        "staysTitle": "Zinakaa kwenye simu yako",
+        "stays": "Unachomwambia Mera, maeneo yako, makala ulizohifadhi na historia yako ya kusoma.",
+        "leavesTitle": "Zinatoka kwenye simu yako",
+        "leaves": "Mada kama “soko la nyumba Amsterdam”, ili kupata habari zako. Seva haihifadhi aliyeuliza. Maneno unayotafuta pia yanatumwa.",
+        "aiTitle": "Mera AI inaposoma kwa ajili yako",
+        "ai": "Kile kinachohitajika kinasimbwa kwanza kwenye simu yako. Seva za Mera zinakipitisha lakini haziwezi kukifungua.",
+        "accountTitle": "Kuendesha akaunti yako",
+        "account": "Seva inahifadhi kuingia kwako, mpango wako, matumizi ya kila siku na mipangilio ya kifaa.",
+        "readFull": "Soma kanuni zote"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Safari na usafiri"
     },
     "setup": {
-      "field": "Chapisho au nchi"
+      "field": "Jiji, mji, kijiji au nchi"
     },
-    "pageRemoved": "{{name}} imeondolewa kwenye Gundua"
+    "pageRemoved": "{{name}} imeondolewa kwenye Gundua",
+    "noPublications": "Hakuna chapisho lililochaguliwa"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera haikuweza kukagua kati ya {{from}} na {{to}}",
     "addAsFactInstead": "Badala yake, ongeza kama ukweli",
-    "trendingThisYear": "Zinavuma mwaka huu"
+    "trendingThisYear": "Zinavuma mwaka huu",
+    "filter": {
+      "open": "Chuja",
+      "search": "Tafuta",
+      "countries": "Nchi",
+      "noCountries": "Hakuna nchi iliyopatikana",
+      "noPublications": "Hakuna machapisho yaliyopatikana",
+      "clear": "Futa",
+      "showAll": "Onyesha makala zote",
+      "show_one": "Onyesha makala {{count}}",
+      "show_other": "Onyesha makala {{count}}",
+      "shown_one": "{{shown}} kati ya makala {{count}}",
+      "shown_other": "{{shown}} kati ya makala {{count}}"
+    }
   },
   "notificationCenter": {
     "empty": "Hakuna jipya kwa sasa",
@@ -701,7 +728,7 @@
         "newsSentence": "Nionyeshe habari kutoka {blank}"
       },
       "follow": {
-        "sentence": "Nataka kufuatilia {blank}",
+        "sentence": "Fuatilia hadithi",
         "field": "Habari ya kufuatilia",
         "pickOne": "Chagua ile unayomaanisha.",
         "saveFailed": "Imeshindwa kufuatilia hiyo. Jaribu nyingine."
@@ -719,12 +746,12 @@
         "useThis": "Tumia hii"
       },
       "sources": {
-        "sentence": "Machapisho ninayosoma {blank}",
+        "sentence": "Ni machapisho gani unayosoma?",
         "pickA11y": "Ongeza {{name}} kwenye vyanzo vyako",
         "unpickA11y": "Ondoa {{name}} kwenye vyanzo vyako"
       },
       "notify": {
-        "sentence": "Nikumbushe kusoma habari zangu saa",
+        "sentence": "Mera inapaswa kukukumbusha kusoma habari saa ngapi?",
         "add": "Ongeza",
         "addA11y": "Ongeza muda",
         "remove": "Ondoa {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Makala zilizochapishwa duniani kote leo",
         "never": "Hutaweza kusoma haya yote kamwe",
         "withNews": "Mera News, bure",
-        "withNewsLine": "Soma habari kwa wakati wako mwenyewe",
+        "withNewsLine": "Ongeza na usome maeneo, machapisho na hadithi unazofuatilia kwa wakati wako mwenyewe",
         "withAi": "Na Mera AI",
-        "withAiLine": "Anasoma na kuchuja habari kwa ajili yako",
+        "withAiLine": "Mwambie Mera mambo muhimu kwako. Inasoma na kuchuja habari kwa ajili yako.",
         "without": "Endelea bila Mera AI",
         "noCard": "Huhitaji kadi ya benki kwa jaribio.",
         "published_one": "makala iliyochapishwa duniani kote leo",
-        "published_other": "makala zilizochapishwa duniani kote leo"
+        "published_other": "makala zilizochapishwa duniani kote leo",
+        "titleMore": "kwa kutumia kipengele chenye nguvu zaidi cha Mera"
       },
       "ending": {
         "title": "Uko tayari",
-        "start": "Anza kusoma"
+        "start": "Anza kusoma",
+        "tryOnce": "Jaribu haya angalau mara moja kwenye programu"
+      },
+      "card": {
+        "stories": "Fuatilia hadithi hapa",
+        "profile": "Mwambie Mera kuhusu wewe mwenyewe",
+        "profileMore": "Shiriki chochote unachotaka, na Mera itatafuta na kusoma habari kwa ajili yako.",
+        "skipPlaces": "Unaweza kuongeza maeneo hapa. Una uhakika unataka kuruka hatua hii?",
+        "skipPublications": "Unaweza kuongeza machapisho hapa. Una uhakika unataka kuruka hatua hii?",
+        "skipStories": "Unaweza kufuatilia hadithi hapa. Una uhakika unataka kuruka hatua hii?",
+        "skipProfile": "Unaweza kumwambia Mera kuhusu wewe hapa. Una uhakika unataka kuruka hatua hii?",
+        "skipReminder": "Unaweza kuweka kikumbusho hapa. Una uhakika unataka kuruka hatua hii?",
+        "morePlaces": "Gusa hapa kuongeza maeneo zaidi",
+        "morePublications": "Gusa hapa kuongeza machapisho zaidi",
+        "placesAdded_one": "Eneo limeongezwa. Ongeza zaidi, au bonyeza Endelea.",
+        "placesAdded_other": "Maeneo yameongezwa. Ongeza zaidi, au bonyeza Endelea.",
+        "publicationsAdded_one": "Chapisho limeongezwa. Ongeza zaidi, au bonyeza Endelea.",
+        "publicationsAdded_other": "Machapisho yameongezwa. Ongeza zaidi, au bonyeza Endelea.",
+        "storiesFollowed_one": "Hadithi imefuatiliwa. Fuatilia zaidi, au bonyeza Endelea.",
+        "storiesFollowed_other": "Hadithi zimefuatiliwa. Fuatilia zaidi, au bonyeza Endelea.",
+        "factsAdded_one": "Taarifa imeongezwa. Ongeza zaidi, au bonyeza Endelea.",
+        "factsAdded_other": "Taarifa zimeongezwa. Ongeza zaidi, au bonyeza Endelea."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Hifadhi nakala imezimwa",
       "backupOn": "Hifadhi nakala imewashwa",
       "developer": "Msanidi",
-      "developerHint": "Inaonyesha usafirishaji wa historia ya kusoma na toleo la programu kwenye mstari wa toleo.",
+      "developerHint": "Inaonyesha nambari ya muundo kwenye mstari wa toleo.",
       "developerMode": "Hali ya msanidi",
       "developerOn": "Hali ya msanidi imewashwa",
       "groupGeneral": "Jumla",

@@ -65,7 +65,20 @@
       "terms": "Termeni de utilizare",
       "faq": "Întrebări frecvente",
       "protected": "Protejat de {{protocol}}",
-      "welcome": "Bun venit la Mera News"
+      "welcome": "Bun venit la Mera News",
+      "protectedLine": "Știri personale, profil privat",
+      "rules": {
+        "rule": "O regulă: datele tale rămân pe telefonul tău, iar serverul nu păstrează nimic din ele.",
+        "staysTitle": "Rămâne pe telefonul tău",
+        "stays": "Ce îi spui lui Mera, locurile tale, articolele salvate și istoricul de citire.",
+        "leavesTitle": "Părăsește telefonul tău",
+        "leaves": "Subiecte precum „piața imobiliară din Amsterdam”, pentru a-ți aduce știrile. Serverul nu stochează cine le-a cerut. Cuvintele pe care le cauți sunt trimise și ele.",
+        "aiTitle": "Când Mera AI citește pentru tine",
+        "ai": "Datele necesare sunt mai întâi criptate pe telefonul tău. Serverele Mera le transmit mai departe și nu le pot deschide.",
+        "accountTitle": "Pentru a-ți administra contul",
+        "account": "Serverul păstrează autentificarea, planul, utilizarea zilnică și setările dispozitivului.",
+        "readFull": "Citește regulile complete"
+      }
     }
   },
   "account": {
@@ -546,9 +559,10 @@
       "travel_transportation": "Călătorii și transport"
     },
     "setup": {
-      "field": "O publicație sau o țară"
+      "field": "Oraș, localitate, sat sau țară"
     },
-    "pageRemoved": "{{name}} a fost eliminat din Explorare."
+    "pageRemoved": "{{name}} a fost eliminat din Explorare.",
+    "noPublications": "Nicio publicație selectată"
   },
   "forYou": {
     "emptySection": {
@@ -673,7 +687,22 @@
     "checkGap": "Mera nu a putut verifica între {{from}} și {{to}}",
     "addAsFactInstead": "Adaugă în schimb ca fapt",
     "trendingThisYear": "În trend anul acesta",
-    "updatesBadge_few": "{{count}} noi"
+    "updatesBadge_few": "{{count}} noi",
+    "filter": {
+      "open": "Filtru",
+      "search": "Caută",
+      "countries": "Țări",
+      "noCountries": "Nicio țară găsită",
+      "noPublications": "Nicio publicație găsită",
+      "clear": "Șterge",
+      "showAll": "Arată toate articolele",
+      "show_one": "Arată {{count}} articol",
+      "show_few": "Arată {{count}} articole",
+      "show_other": "Arată {{count}} de articole",
+      "shown_one": "{{shown}} din {{count}} articol",
+      "shown_few": "{{shown}} din {{count}} articole",
+      "shown_other": "{{shown}} din {{count}} de articole"
+    }
   },
   "notificationCenter": {
     "empty": "Ești la zi",
@@ -730,7 +759,7 @@
         "newsSentence": "Arată-mi știri din {blank}"
       },
       "follow": {
-        "sentence": "Vreau să urmăresc {blank}",
+        "sentence": "Urmărește o poveste",
         "field": "O poveste de urmărit",
         "pickOne": "Alege-o pe cea la care te referi.",
         "saveFailed": "Nu am putut urmări asta. Încearcă altceva."
@@ -748,12 +777,12 @@
         "useThis": "Folosește asta"
       },
       "sources": {
-        "sentence": "Publicații pe care le citesc: {blank}",
+        "sentence": "Ce publicații citești?",
         "pickA11y": "Adaugă {{name}} la sursele tale",
         "unpickA11y": "Elimină {{name}} din sursele tale"
       },
       "notify": {
-        "sentence": "Amintește-mi să-mi citesc știrile la",
+        "sentence": "Când ar trebui Mera să-ți amintească să te pui la curent?",
         "add": "Adaugă",
         "addA11y": "Adaugă o oră",
         "remove": "Elimină {{time}}",
@@ -785,18 +814,44 @@
         "publishedNoCount": "Articole publicate azi în toată lumea",
         "never": "Nu vei citi niciodată tot ce apare",
         "withNews": "Mera News, gratuit",
-        "withNewsLine": "Citește știrile când vrei, în ritmul tău",
+        "withNewsLine": "Adaugă locuri, publicații și povești de urmărit și citește-le în ritmul tău",
         "withAi": "Cu Mera AI",
-        "withAiLine": "Citește și filtrează știrile pentru tine",
+        "withAiLine": "Spune-i lui Mera ce contează pentru tine. Mera citește și selectează știrile pentru tine.",
         "without": "Continuă fără Mera AI",
         "noCard": "Nu ai nevoie de card pentru perioada de probă.",
         "published_one": "articol publicat azi în toată lumea",
         "published_few": "articole publicate azi în toată lumea",
-        "published_other": "de articole publicate azi în toată lumea"
+        "published_other": "de articole publicate azi în toată lumea",
+        "titleMore": "cu cea mai puternică funcție a lui Mera"
       },
       "ending": {
         "title": "Totul e gata",
-        "start": "Începe să citești"
+        "start": "Începe să citești",
+        "tryOnce": "Încearcă-le o dată în aplicație"
+      },
+      "card": {
+        "stories": "Urmărește poveștile aici",
+        "profile": "Spune-i lui Mera despre tine",
+        "profileMore": "Spune orice vrei, iar Mera găsește și citește știrile pentru tine.",
+        "skipPlaces": "Poți adăuga locuri aici. Sigur vrei să treci peste acest pas?",
+        "skipPublications": "Poți adăuga publicații aici. Sigur vrei să treci peste acest pas?",
+        "skipStories": "Poți urmări povești aici. Sigur vrei să treci peste acest pas?",
+        "skipProfile": "Poți să-i spui lui Mera despre tine aici. Sigur vrei să treci peste acest pas?",
+        "skipReminder": "Poți seta un memento aici. Sigur vrei să treci peste acest pas?",
+        "morePlaces": "Atinge aici ca să mai adaugi locuri",
+        "morePublications": "Atinge aici ca să mai adaugi publicații",
+        "placesAdded_one": "Loc adăugat. Adaugă altele sau apasă pe Continuă.",
+        "placesAdded_few": "Locuri adăugate. Adaugă altele sau apasă pe Continuă.",
+        "placesAdded_other": "Locuri adăugate. Adaugă altele sau apasă pe Continuă.",
+        "publicationsAdded_one": "Publicație adăugată. Adaugă altele sau apasă pe Continuă.",
+        "publicationsAdded_few": "Publicații adăugate. Adaugă altele sau apasă pe Continuă.",
+        "publicationsAdded_other": "Publicații adăugate. Adaugă altele sau apasă pe Continuă.",
+        "storiesFollowed_one": "Poveste urmărită. Urmărește altele sau apasă pe Continuă.",
+        "storiesFollowed_few": "Povești urmărite. Urmărește altele sau apasă pe Continuă.",
+        "storiesFollowed_other": "Povești urmărite. Urmărește altele sau apasă pe Continuă.",
+        "factsAdded_one": "Fapt adăugat. Adaugă altele sau apasă pe Continuă.",
+        "factsAdded_few": "Fapte adăugate. Adaugă altele sau apasă pe Continuă.",
+        "factsAdded_other": "Fapte adăugate. Adaugă altele sau apasă pe Continuă."
       }
     }
   },
@@ -3096,7 +3151,7 @@
       "backupOff": "Backup dezactivat",
       "backupOn": "Backup activat",
       "developer": "Dezvoltator",
-      "developerHint": "Afișează exportul istoricului de citire și versiunea compilată în linia de versiune.",
+      "developerHint": "Afișează numărul compilării în linia de versiune.",
       "developerMode": "Modul dezvoltator",
       "developerOn": "Modul dezvoltator activat",
       "groupGeneral": "General",

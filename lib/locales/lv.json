@@ -59,13 +59,26 @@
     "deviceNotBound": "Šis tālrunis nav saistīts ar tavu kontu. Atgriezies un sazinies ar atbalstu vai atiestati šo tālruni.",
     "firstLaunch": {
       "iosBanner": "Pieskaries Lejupielādēt un pagaidi, līdz tas pabeidzas.",
-      "disclaimerTerms": "Pieskaroties Piekrītu, tu apstiprini lietošanas noteikumus un privātuma politiku.",
+      "disclaimerTerms": "Pieskaroties „Piekrītu”, tu pieņem lietošanas noteikumus un privātuma politiku.",
       "agree": "Piekrītu",
       "privacy": "Privātuma politika",
       "terms": "Lietošanas noteikumi",
       "faq": "BUJ",
       "protected": "Aizsargā {{protocol}}",
-      "welcome": "Laipni lūdzam Mera News"
+      "welcome": "Laipni lūdzam Mera News",
+      "protectedLine": "Personīgas ziņas, privāts profils",
+      "rules": {
+        "rule": "Viens noteikums: tavi dati glabājas tavā tālrunī, un serveris neko no tiem nepatur.",
+        "staysTitle": "Paliek tavā tālrunī",
+        "stays": "Tas, ko pastāsti Mera, tavas vietas, saglabātie raksti un lasīšanas vēsture.",
+        "leavesTitle": "Tiek nosūtīts no tava tālruņa",
+        "leaves": "Tēmas, piemēram, „Amsterdamas mājokļu tirgus”, lai iegūtu tavas ziņas. Serveris nesaglabā, kurš jautāja. Arī vārdi, ko meklē, tiek nosūtīti.",
+        "aiTitle": "Kad Mera AI lasa tavā vietā",
+        "ai": "Tas, kas tai vajadzīgs, vispirms tiek šifrēts tavā tālrunī. Mera serveri to pārsūta tālāk un nevar atvērt.",
+        "accountTitle": "Lai darbotos tavs konts",
+        "account": "Serveris glabā tavus pierakstīšanās datus, plānu, ikdienas lietojumu un ierīces iestatījumus.",
+        "readFull": "Lasīt visus noteikumus"
+      }
     }
   },
   "account": {
@@ -542,9 +555,10 @@
       "travel_transportation": "Ceļojumi un transports"
     },
     "setup": {
-      "field": "Publikācija vai valsts"
+      "field": "Pilsēta, mazpilsēta, ciems vai valsts"
     },
-    "pageRemoved": "{{name}} noņemts no sadaļas Izpēte"
+    "pageRemoved": "{{name}} noņemts no sadaļas Izpēte",
+    "noPublications": "Nav izvēlēts neviens izdevums"
   },
   "forYou": {
     "emptySection": {
@@ -669,7 +683,22 @@
     "checkGap": "Mera nevarēja pārbaudīt laiku no {{from}} līdz {{to}}",
     "addAsFactInstead": "Pievienot tā vietā kā faktu",
     "trendingThisYear": "Šogad populāri",
-    "updatesBadge_zero": "{{count}} jauni"
+    "updatesBadge_zero": "{{count}} jauni",
+    "filter": {
+      "open": "Filtrēt",
+      "search": "Meklēt",
+      "countries": "Valstis",
+      "noCountries": "Neviena valsts nav atrasta",
+      "noPublications": "Neviens izdevums nav atrasts",
+      "clear": "Notīrīt",
+      "showAll": "Rādīt visus rakstus",
+      "show_zero": "Rādīt {{count}} rakstu",
+      "show_one": "Rādīt {{count}} rakstu",
+      "show_other": "Rādīt {{count}} rakstus",
+      "shown_zero": "{{shown}} no {{count}} rakstiem",
+      "shown_one": "{{shown}} no {{count}} raksta",
+      "shown_other": "{{shown}} no {{count}} rakstiem"
+    }
   },
   "notificationCenter": {
     "empty": "Tu esi visu apskatījis",
@@ -726,7 +755,7 @@
         "newsSentence": "Vieta, kuras ziņas man rādīt: {blank}"
       },
       "follow": {
-        "sentence": "Es gribu sekot {blank}",
+        "sentence": "Sekot stāstam",
         "field": "Stāsts, kam sekot",
         "pickOne": "Izvēlies to, ko domā.",
         "saveFailed": "Nevarēja sekot. Izvēlies citu."
@@ -744,12 +773,12 @@
         "useThis": "Izmantot šo"
       },
       "sources": {
-        "sentence": "Izdevumi, kurus lasu: {blank}",
+        "sentence": "Kurus izdevumus tu lasi?",
         "pickA11y": "Pievienot {{name}} tavos avotos",
         "unpickA11y": "Noņemt {{name}} no tavajiem avotiem"
       },
       "notify": {
-        "sentence": "Atgādini man aplūkot ziņas plkst.",
+        "sentence": "Kad lai Mera tev atgādina aplūkot ziņas?",
         "add": "Pievienot",
         "addA11y": "Pievienot laiku",
         "remove": "Noņemt {{time}}",
@@ -781,18 +810,44 @@
         "publishedNoCount": "Raksti, kas šodien publicēti visā pasaulē",
         "never": "Visu to tu nekad neizlasīsi",
         "withNews": "Mera News, bez maksas",
-        "withNewsLine": "Lasi ziņas savā tempā, kad vien vēlies",
+        "withNewsLine": "Pievieno savas vietas, izdevumus un stāstus, kam seko, un lasi sev ērtā laikā",
         "withAi": "Ar Mera AI",
-        "withAiLine": "Lasa un filtrē ziņas tavā vietā",
+        "withAiLine": "Pastāsti Mera, kas tev ir svarīgi. Mera lasa un atlasa ziņas tavā vietā.",
         "without": "Turpināt bez Mera AI",
         "noCard": "Izmēģinājumam karte nav vajadzīga.",
         "published_zero": "rakstu šodien publicēti visā pasaulē",
         "published_one": "raksts šodien publicēts visā pasaulē",
-        "published_other": "raksti šodien publicēti visā pasaulē"
+        "published_other": "raksti šodien publicēti visā pasaulē",
+        "titleMore": "ar Mera jaudīgāko funkciju"
       },
       "ending": {
         "title": "Viss gatavs",
-        "start": "Sākt lasīt"
+        "start": "Sākt lasīt",
+        "tryOnce": "Izmēģini šīs iespējas, kad esi lietotnē"
+      },
+      "card": {
+        "stories": "Seko stāstiem šeit",
+        "profile": "Pastāsti Mera par sevi",
+        "profileMore": "Stāsti, ko vien vēlies, un Mera atradīs un izlasīs ziņas tavā vietā.",
+        "skipPlaces": "Šeit vari pievienot vietas. Vai tiešām vēlies to izlaist?",
+        "skipPublications": "Šeit vari pievienot izdevumus. Vai tiešām vēlies to izlaist?",
+        "skipStories": "Šeit vari sekot stāstiem. Vai tiešām vēlies to izlaist?",
+        "skipProfile": "Šeit vari pastāstīt Mera par sevi. Vai tiešām vēlies to izlaist?",
+        "skipReminder": "Šeit vari iestatīt atgādinājumu. Vai tiešām vēlies to izlaist?",
+        "morePlaces": "Pieskaries, lai pievienotu vēl vietas",
+        "morePublications": "Pieskaries, lai pievienotu vēl izdevumus",
+        "placesAdded_zero": "Vietas pievienotas. Pievieno vēl vai spied “Turpināt”.",
+        "placesAdded_one": "Vieta pievienota. Pievieno vēl vai spied “Turpināt”.",
+        "placesAdded_other": "Vietas pievienotas. Pievieno vēl vai spied “Turpināt”.",
+        "publicationsAdded_zero": "Izdevumi pievienoti. Pievieno vēl vai spied “Turpināt”.",
+        "publicationsAdded_one": "Izdevums pievienots. Pievieno vēl vai spied “Turpināt”.",
+        "publicationsAdded_other": "Izdevumi pievienoti. Pievieno vēl vai spied “Turpināt”.",
+        "storiesFollowed_zero": "Tu seko stāstiem. Seko vēl citiem vai spied “Turpināt”.",
+        "storiesFollowed_one": "Tu seko stāstam. Seko vēl citiem vai spied “Turpināt”.",
+        "storiesFollowed_other": "Tu seko stāstiem. Seko vēl citiem vai spied “Turpināt”.",
+        "factsAdded_zero": "Fakti pievienoti. Pievieno vēl vai spied “Turpināt”.",
+        "factsAdded_one": "Fakts pievienots. Pievieno vēl vai spied “Turpināt”.",
+        "factsAdded_other": "Fakti pievienoti. Pievieno vēl vai spied “Turpināt”."
       }
     }
   },
@@ -3092,7 +3147,7 @@
       "backupOff": "Dublēšana izslēgta",
       "backupOn": "Dublēšana ieslēgta",
       "developer": "Izstrādātājs",
-      "developerHint": "Versijas rindā rāda lasīšanas vēstures eksportu un versiju.",
+      "developerHint": "Versijas rindā rāda būvējuma numuru.",
       "developerMode": "Izstrādātāja režīms",
       "developerOn": "Izstrādātāja režīms ieslēgts",
       "groupGeneral": "Vispārīgi",

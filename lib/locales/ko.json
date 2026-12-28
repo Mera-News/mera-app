@@ -65,7 +65,20 @@
       "terms": "서비스 이용약관",
       "faq": "자주 묻는 질문",
       "protected": "{{protocol}} 보호됨",
-      "welcome": "메라 뉴스에 오신 걸 환영해요"
+      "welcome": "메라 뉴스에 오신 걸 환영해요",
+      "protectedLine": "나만의 뉴스, 비공개 프로필",
+      "rules": {
+        "rule": "원칙은 하나예요: 내 데이터는 내 휴대폰에 있고, 서버는 그 데이터를 보관하지 않아요.",
+        "staysTitle": "내 휴대폰에 머물러요",
+        "stays": "메라에게 알려 주는 내용, 내 장소, 저장한 기사와 읽기 기록.",
+        "leavesTitle": "휴대폰 밖으로 전송돼요",
+        "leaves": "뉴스를 가져오기 위한 “암스테르담 주택 시장” 같은 토픽이에요. 서버는 누가 요청했는지 저장하지 않아요. 검색하는 단어도 함께 전송돼요.",
+        "aiTitle": "메라 AI가 대신 읽을 때",
+        "ai": "필요한 정보는 먼저 내 휴대폰에서 암호화돼요. 메라 서버는 이를 전달할 뿐 열어 볼 수 없어요.",
+        "accountTitle": "계정을 운영하기 위해",
+        "account": "서버는 로그인 정보, 요금제, 하루 사용량, 기기 설정을 보관해요.",
+        "readFull": "전체 규칙 읽기"
+      }
     }
   },
   "account": {
@@ -325,7 +338,7 @@
         "newsSentence": "{blank} 뉴스 보여 주세요"
       },
       "follow": {
-        "sentence": "{blank} 팔로우하고 싶어요",
+        "sentence": "스토리 팔로우",
         "field": "팔로우할 스토리",
         "pickOne": "원하시는 것을 골라 주세요.",
         "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요."
@@ -343,12 +356,12 @@
         "useThis": "이걸로 저장"
       },
       "sources": {
-        "sentence": "제가 읽는 매체 {blank}",
+        "sentence": "어떤 매체를 읽으세요?",
         "pickA11y": "{{name}}을(를) 소스에 추가",
         "unpickA11y": "{{name}}을(를) 소스에서 삭제"
       },
       "notify": {
-        "sentence": "다음 시간에 뉴스를 따라잡도록 알려 주세요",
+        "sentence": "밀린 뉴스를 보도록 메라가 언제 알려 드릴까요?",
         "add": "추가",
         "addA11y": "시간 추가",
         "remove": "{{time}} 삭제",
@@ -380,16 +393,34 @@
         "publishedNoCount": "오늘 전 세계에서 발행된 기사",
         "never": "이 많은 뉴스를 다 읽을 수는 없어요",
         "withNews": "메라 뉴스, 무료",
-        "withNewsLine": "원하는 때에 원하는 속도로 뉴스를 읽어요.",
+        "withNewsLine": "원하는 때에 장소, 언론사, 팔로우한 스토리를 추가하고 읽어 보세요",
         "withAi": "메라 AI와 함께",
-        "withAiLine": "뉴스를 읽고 골라 줘요.",
+        "withAiLine": "메라에게 관심 있는 것을 알려 주세요. 메라가 뉴스를 읽고 골라 줘요.",
         "without": "메라 AI 없이 계속하기",
         "noCard": "체험에는 카드가 필요 없어요.",
-        "published_other": "오늘 전 세계에서 발행된 기사"
+        "published_other": "오늘 전 세계에서 발행된 기사",
+        "titleMore": "메라의 가장 강력한 기능과 함께"
       },
       "ending": {
         "title": "준비가 끝났어요",
-        "start": "읽기 시작하기"
+        "start": "읽기 시작하기",
+        "tryOnce": "앱에서 한 번씩 사용해 보세요"
+      },
+      "card": {
+        "stories": "여기서 스토리를 팔로우하세요",
+        "profile": "메라에게 나를 소개해 주세요",
+        "profileMore": "원하는 것을 무엇이든 공유하면, 메라가 뉴스를 찾아 대신 읽어 드려요.",
+        "skipPlaces": "여기서 장소를 추가할 수 있어요. 정말 건너뛰시겠어요?",
+        "skipPublications": "여기서 매체를 추가할 수 있어요. 정말 건너뛰시겠어요?",
+        "skipStories": "여기서 스토리를 팔로우할 수 있어요. 정말 건너뛰시겠어요?",
+        "skipProfile": "여기서 메라에게 나를 소개할 수 있어요. 정말 건너뛰시겠어요?",
+        "skipReminder": "여기서 알림을 설정할 수 있어요. 정말 건너뛰시겠어요?",
+        "morePlaces": "장소를 더 추가하려면 여기를 누르세요",
+        "morePublications": "매체를 더 추가하려면 여기를 누르세요",
+        "placesAdded_other": "장소가 추가됐어요. 더 추가하거나 계속 버튼을 눌러 주세요.",
+        "publicationsAdded_other": "매체가 추가됐어요. 더 추가하거나 계속 버튼을 눌러 주세요.",
+        "storiesFollowed_other": "스토리를 팔로우했어요. 더 팔로우하거나 계속 버튼을 눌러 주세요.",
+        "factsAdded_other": "사실이 추가됐어요. 더 추가하거나 계속 버튼을 눌러 주세요."
       }
     }
   },
@@ -1060,9 +1091,10 @@
       "travel_transportation": "여행·교통"
     },
     "setup": {
-      "field": "언론사 또는 국가"
+      "field": "도시, 마을 또는 국가"
     },
-    "pageRemoved": "{{name}} 페이지를 탐색에서 삭제했어요"
+    "pageRemoved": "{{name}} 페이지를 탐색에서 삭제했어요",
+    "noPublications": "선택한 언론사가 없어요"
   },
   "forYou": {
     "emptySection": {
@@ -1180,7 +1212,18 @@
     "checkGap": "메라가 {{from}}부터 {{to}}까지 확인하지 못했어요",
     "addAsFactInstead": "대신 사실로 추가",
     "trendingThisYear": "올해 인기",
-    "updatesBadge_other": "새 소식 {{count}}개"
+    "updatesBadge_other": "새 소식 {{count}}개",
+    "filter": {
+      "open": "필터",
+      "search": "검색",
+      "countries": "국가",
+      "noCountries": "찾는 국가가 없어요",
+      "noPublications": "찾는 언론사가 없어요",
+      "clear": "지우기",
+      "showAll": "모든 기사 보기",
+      "show_other": "기사 {{count}}개 보기",
+      "shown_other": "기사 {{count}}개 중 {{shown}}개 표시"
+    }
   },
   "notificationCenter": {
     "empty": "모두 확인하셨습니다",
@@ -3001,7 +3044,7 @@
       "backupOff": "백업 꺼짐",
       "backupOn": "백업 켜짐",
       "developer": "개발자",
-      "developerHint": "버전 정보에 읽기 기록 내보내기와 빌드 정보를 표시해요.",
+      "developerHint": "빌드 번호를 버전 정보에 표시해요.",
       "developerMode": "개발자 모드",
       "developerOn": "개발자 모드 켜짐",
       "groupGeneral": "일반",

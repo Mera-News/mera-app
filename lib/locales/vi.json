@@ -65,7 +65,20 @@
       "terms": "Điều khoản dịch vụ",
       "faq": "Câu hỏi thường gặp",
       "protected": "Được bảo vệ bởi {{protocol}}",
-      "welcome": "Chào mừng bạn đến với Mera News"
+      "welcome": "Chào mừng bạn đến với Mera News",
+      "protectedLine": "Tin tức cá nhân, hồ sơ riêng tư",
+      "rules": {
+        "rule": "Một quy tắc duy nhất: dữ liệu của bạn nằm trên điện thoại, và máy chủ không giữ lại bất kỳ phần nào.",
+        "staysTitle": "Ở lại trên điện thoại của bạn",
+        "stays": "Những gì bạn chia sẻ với Mera, các địa điểm của bạn, bài viết đã lưu và lịch sử đọc.",
+        "leavesTitle": "Rời khỏi điện thoại của bạn",
+        "leaves": "Các chủ đề như “thị trường nhà đất Amsterdam”, để tải tin tức của bạn. Máy chủ không lưu ai đã hỏi. Những từ bạn tìm kiếm cũng được gửi đi.",
+        "aiTitle": "Khi Mera AI đọc thay bạn",
+        "ai": "Nội dung cần xử lý được mã hóa trên điện thoại của bạn trước. Máy chủ của Mera chỉ chuyển tiếp và không thể mở ra.",
+        "accountTitle": "Để vận hành tài khoản của bạn",
+        "account": "Máy chủ giữ thông tin đăng nhập, gói dịch vụ, mức sử dụng hằng ngày và cài đặt thiết bị của bạn.",
+        "readFull": "Đọc toàn bộ quy tắc"
+      }
     }
   },
   "account": {
@@ -326,7 +339,7 @@
         "newsSentence": "Cho tôi xem tin tức từ {blank}"
       },
       "follow": {
-        "sentence": "Tôi muốn theo dõi {blank}",
+        "sentence": "Theo dõi một câu chuyện",
         "field": "Một câu chuyện để theo dõi",
         "pickOne": "Hãy chọn mục bạn muốn.",
         "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác."
@@ -344,12 +357,12 @@
         "useThis": "Dùng cái này"
       },
       "sources": {
-        "sentence": "Các báo tôi đọc {blank}",
+        "sentence": "Bạn đọc những báo nào?",
         "pickA11y": "Thêm {{name}} vào nguồn của bạn",
         "unpickA11y": "Xóa {{name}} khỏi nguồn của bạn"
       },
       "notify": {
-        "sentence": "Nhắc tôi đọc tin tức của mình lúc",
+        "sentence": "Khi nào Mera nên nhắc bạn đọc tin tức?",
         "add": "Thêm",
         "addA11y": "Thêm một giờ",
         "remove": "Xóa {{time}}",
@@ -381,16 +394,34 @@
         "publishedNoCount": "Bài báo được đăng trên toàn thế giới hôm nay",
         "never": "Bạn sẽ không bao giờ đọc hết tất cả những tin này",
         "withNews": "Mera News, miễn phí",
-        "withNewsLine": "Đọc tin tức theo thời gian của bạn",
+        "withNewsLine": "Thêm và đọc về địa điểm, nguồn tin và câu chuyện bạn theo dõi vào lúc bạn muốn",
         "withAi": "Với Mera AI",
-        "withAiLine": "Đọc và lọc tin tức cho bạn",
+        "withAiLine": "Cho Mera biết điều bạn quan tâm. Mera sẽ đọc và chọn lọc tin tức cho bạn.",
         "without": "Tiếp tục không dùng Mera AI",
         "noCard": "Không cần thẻ thanh toán để dùng thử.",
-        "published_other": "bài báo được đăng trên toàn thế giới hôm nay"
+        "published_other": "bài báo được đăng trên toàn thế giới hôm nay",
+        "titleMore": "với tính năng mạnh nhất của Mera"
       },
       "ending": {
         "title": "Bạn đã sẵn sàng",
-        "start": "Bắt đầu đọc"
+        "start": "Bắt đầu đọc",
+        "tryOnce": "Dùng thử các tính năng này một lần trong ứng dụng"
+      },
+      "card": {
+        "stories": "Theo dõi câu chuyện tại đây",
+        "profile": "Cho Mera biết về bạn",
+        "profileMore": "Chia sẻ bất cứ điều gì bạn thích, và Mera sẽ tìm và đọc tin tức cho bạn.",
+        "skipPlaces": "Bạn có thể thêm địa điểm tại đây. Bạn có chắc muốn bỏ qua không?",
+        "skipPublications": "Bạn có thể thêm báo tại đây. Bạn có chắc muốn bỏ qua không?",
+        "skipStories": "Bạn có thể theo dõi câu chuyện tại đây. Bạn có chắc muốn bỏ qua không?",
+        "skipProfile": "Bạn có thể cho Mera biết về bản thân tại đây. Bạn có chắc muốn bỏ qua không?",
+        "skipReminder": "Bạn có thể đặt lời nhắc tại đây. Bạn có chắc muốn bỏ qua không?",
+        "morePlaces": "Nhấn vào đây để thêm địa điểm khác",
+        "morePublications": "Nhấn vào đây để thêm báo khác",
+        "placesAdded_other": "Đã thêm địa điểm. Thêm nữa, hoặc nhấn Tiếp tục.",
+        "publicationsAdded_other": "Đã thêm báo. Thêm nữa, hoặc nhấn Tiếp tục.",
+        "storiesFollowed_other": "Đã theo dõi câu chuyện. Theo dõi thêm, hoặc nhấn Tiếp tục.",
+        "factsAdded_other": "Đã thêm dữ kiện. Thêm nữa, hoặc nhấn Tiếp tục."
       }
     }
   },
@@ -1063,9 +1094,10 @@
       "travel_transportation": "Du lịch và giao thông"
     },
     "setup": {
-      "field": "Một báo hoặc một quốc gia"
+      "field": "Thành phố, thị trấn, làng hoặc quốc gia"
     },
-    "pageRemoved": "Đã xóa {{name}} khỏi Khám phá"
+    "pageRemoved": "Đã xóa {{name}} khỏi Khám phá",
+    "noPublications": "Chưa chọn nguồn tin nào"
   },
   "forYou": {
     "emptySection": {
@@ -1183,7 +1215,18 @@
     "checkGap": "Mera không thể kiểm tra từ {{from}} đến {{to}}",
     "addAsFactInstead": "Thêm như một sự kiện",
     "trendingThisYear": "Đang thịnh hành năm nay",
-    "updatesBadge_other": "{{count}} mới"
+    "updatesBadge_other": "{{count}} mới",
+    "filter": {
+      "open": "Lọc",
+      "search": "Tìm kiếm",
+      "countries": "Quốc gia",
+      "noCountries": "Không tìm thấy quốc gia nào",
+      "noPublications": "Không tìm thấy nguồn tin nào",
+      "clear": "Xóa",
+      "showAll": "Hiển thị tất cả bài viết",
+      "show_other": "Hiển thị {{count}} bài viết",
+      "shown_other": "{{shown}} trên {{count}} bài viết"
+    }
   },
   "notificationCenter": {
     "empty": "Bạn đã xem hết rồi",
@@ -3004,7 +3047,7 @@
       "backupOff": "Đã tắt sao lưu",
       "backupOn": "Đã bật sao lưu",
       "developer": "Nhà phát triển",
-      "developerHint": "Hiển thị mục xuất lịch sử đọc và bản build trong dòng phiên bản.",
+      "developerHint": "Hiển thị bản build trong dòng phiên bản.",
       "developerMode": "Chế độ nhà phát triển",
       "developerOn": "Chế độ nhà phát triển đang bật",
       "groupGeneral": "Chung",

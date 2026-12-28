@@ -59,13 +59,26 @@
     "deviceNotBound": "Ta telefon ni povezan z vašim računom. Vrnite se in stopite v stik s podporo ali ponastavite ta telefon.",
     "firstLaunch": {
       "iosBanner": "Tapnite Prenesi in počakajte, da se konča.",
-      "disclaimerTerms": "Z izbiro Strinjam se sprejemate Pogoje uporabe in Politiko zasebnosti.",
+      "disclaimerTerms": "Z izbiro »Strinjam se« sprejemate Pogoje uporabe in Politiko zasebnosti.",
       "agree": "Strinjam se",
       "privacy": "Politika zasebnosti",
       "terms": "Pogoji uporabe",
       "faq": "Pogosta vprašanja",
       "protected": "Zaščita: {{protocol}}",
-      "welcome": "Dobrodošli v Mera News"
+      "welcome": "Dobrodošli v Mera News",
+      "protectedLine": "Osebne novice, zasebni profil",
+      "rules": {
+        "rule": "Eno pravilo: vaši podatki so na vašem telefonu, strežnik pa jih ne hrani.",
+        "staysTitle": "Ostane na vašem telefonu",
+        "stays": "Kar poveste pomočniku Mera, vaši kraji, shranjeni članki in zgodovina branja.",
+        "leavesTitle": "Zapusti vaš telefon",
+        "leaves": "Teme, kot je »stanovanjski trg v Amsterdamu«, za pridobivanje vaših novic. Strežnik ne hrani, kdo je vprašal. Poslani so tudi iskalni izrazi.",
+        "aiTitle": "Ko Mera AI bere namesto vas",
+        "ai": "Kar potrebuje, je najprej šifrirano na vašem telefonu. Strežniki Mera to posredujejo in tega ne morejo odpreti.",
+        "accountTitle": "Za vodenje vašega računa",
+        "account": "Strežnik hrani vašo prijavo, paket, dnevno uporabo in nastavitve naprave.",
+        "readFull": "Preberi celotna pravila"
+      }
     }
   },
   "account": {
@@ -569,9 +582,10 @@
       "travel_transportation": "Potovanja in promet"
     },
     "setup": {
-      "field": "Medij ali država"
+      "field": "Mesto, kraj, vas ali država"
     },
-    "pageRemoved": "{{name}} je odstranjen iz Raziskovanja"
+    "pageRemoved": "{{name}} je odstranjen iz Raziskovanja",
+    "noPublications": "Ni izbranega medija"
   },
   "forYou": {
     "emptySection": {
@@ -702,7 +716,24 @@
     "addAsFactInstead": "Namesto tega dodaj kot dejstvo",
     "trendingThisYear": "Letos v trendu",
     "updatesBadge_two": "{{count}} novi",
-    "updatesBadge_few": "{{count}} nove"
+    "updatesBadge_few": "{{count}} nove",
+    "filter": {
+      "open": "Filter",
+      "search": "Iskanje",
+      "countries": "Države",
+      "noCountries": "Ni najdenih držav",
+      "noPublications": "Ni najdenih medijev",
+      "clear": "Počisti",
+      "showAll": "Pokaži vse članke",
+      "show_one": "Pokaži {{count}} članek",
+      "show_two": "Pokaži {{count}} članka",
+      "show_few": "Pokaži {{count}} članke",
+      "show_other": "Pokaži {{count}} člankov",
+      "shown_one": "{{shown}} od {{count}} članka",
+      "shown_two": "{{shown}} od {{count}} člankov",
+      "shown_few": "{{shown}} od {{count}} člankov",
+      "shown_other": "{{shown}} od {{count}} člankov"
+    }
   },
   "notificationCenter": {
     "empty": "Vse je pregledano",
@@ -759,7 +790,7 @@
         "newsSentence": "Pokaži mi novice iz: {blank}"
       },
       "follow": {
-        "sentence": "Želim spremljati {blank}",
+        "sentence": "Spremljaj zgodbo",
         "field": "Zgodba za spremljanje",
         "pickOne": "Izberite tisto, ki jo mislite.",
         "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo."
@@ -777,12 +808,12 @@
         "useThis": "Uporabi to"
       },
       "sources": {
-        "sentence": "Mediji, ki jih berem: {blank}",
+        "sentence": "Katere medije berete?",
         "pickA11y": "Dodaj {{name}} med vire",
         "unpickA11y": "Odstrani {{name}} iz virov"
       },
       "notify": {
-        "sentence": "Opomnite me, naj nadoknadim svoje novice ob",
+        "sentence": "Kdaj naj vas Mera opomni, da nadoknadite novice?",
         "add": "Dodaj",
         "addA11y": "Dodaj čas",
         "remove": "Odstrani {{time}}",
@@ -814,19 +845,49 @@
         "publishedNoCount": "Članki, objavljeni po vsem svetu danes",
         "never": "Vsega tega ne boste nikoli prebrali",
         "withNews": "Mera News, brezplačno",
-        "withNewsLine": "Berite novice, kadar vam ustreza, v svojem tempu.",
+        "withNewsLine": "Dodajte in berite svoje kraje, medije in spremljane zgodbe, kadar vam ustreza.",
         "withAi": "Z Mera AI",
-        "withAiLine": "Bere in filtrira novice za vas.",
+        "withAiLine": "Povejte Mera, kaj vam je pomembno. Bere in ureja novice za vas.",
         "without": "Nadaljujte brez Mera AI",
         "noCard": "Za preizkus ni potrebna plačilna kartica.",
         "published_one": "članek, objavljen po vsem svetu danes",
         "published_two": "članka, objavljena po vsem svetu danes",
         "published_few": "članki, objavljeni po vsem svetu danes",
-        "published_other": "člankov, objavljenih po vsem svetu danes"
+        "published_other": "člankov, objavljenih po vsem svetu danes",
+        "titleMore": "z najmočnejšo funkcijo, ki jo ponuja Mera"
       },
       "ending": {
         "title": "Vse je pripravljeno",
-        "start": "Začni brati"
+        "start": "Začni brati",
+        "tryOnce": "Ko boste v aplikaciji, preizkusite še to"
+      },
+      "card": {
+        "stories": "Spremljajte zgodbe tukaj",
+        "profile": "Povejte pomočniku Mera nekaj o sebi",
+        "profileMore": "Delite, kar koli želite, Mera pa poišče in prebere novice namesto vas.",
+        "skipPlaces": "Tukaj lahko dodate kraje. Ste prepričani, da želite to preskočiti?",
+        "skipPublications": "Tukaj lahko dodate medije. Ste prepričani, da želite to preskočiti?",
+        "skipStories": "Tukaj lahko spremljate zgodbe. Ste prepričani, da želite to preskočiti?",
+        "skipProfile": "Tukaj lahko pomočniku Mera poveste kaj o sebi. Želite to res preskočiti?",
+        "skipReminder": "Tukaj lahko nastavite opomnik. Ste prepričani, da želite to preskočiti?",
+        "morePlaces": "Tapnite tukaj, da dodate več krajev",
+        "morePublications": "Tapnite tukaj, da dodate več medijev",
+        "placesAdded_one": "Kraj je dodan. Dodajte še ali tapnite Naprej.",
+        "placesAdded_two": "Kraja sta dodana. Dodajte še ali tapnite Naprej.",
+        "placesAdded_few": "Kraji so dodani. Dodajte še ali tapnite Naprej.",
+        "placesAdded_other": "Kraji so dodani. Dodajte še ali tapnite Naprej.",
+        "publicationsAdded_one": "Medij je dodan. Dodajte še ali tapnite Naprej.",
+        "publicationsAdded_two": "Medija sta dodana. Dodajte še ali tapnite Naprej.",
+        "publicationsAdded_few": "Mediji so dodani. Dodajte še ali tapnite Naprej.",
+        "publicationsAdded_other": "Mediji so dodani. Dodajte še ali tapnite Naprej.",
+        "storiesFollowed_one": "Zdaj spremljate zgodbo. Spremljajte še druge ali tapnite Naprej.",
+        "storiesFollowed_two": "Zdaj spremljate zgodbi. Spremljajte še druge ali tapnite Naprej.",
+        "storiesFollowed_few": "Zdaj spremljate zgodbe. Spremljajte še druge ali tapnite Naprej.",
+        "storiesFollowed_other": "Zdaj spremljate zgodbe. Spremljajte še druge ali tapnite Naprej.",
+        "factsAdded_one": "Dejstvo je dodano. Dodajte še ali tapnite Naprej.",
+        "factsAdded_two": "Dejstvi sta dodani. Dodajte še ali tapnite Naprej.",
+        "factsAdded_few": "Dejstva so dodana. Dodajte še ali tapnite Naprej.",
+        "factsAdded_other": "Dejstva so dodana. Dodajte še ali tapnite Naprej."
       }
     }
   },
@@ -3166,7 +3227,7 @@
       "backupOff": "Varnostna kopija izklopljena",
       "backupOn": "Varnostna kopija vklopljena",
       "developer": "Razvijalec",
-      "developerHint": "V vrstici z različico prikazuje izvoz zgodovine branja in različico gradnje.",
+      "developerHint": "Prikaže številko gradnje v vrstici z različico.",
       "developerMode": "Razvijalski način",
       "developerOn": "Razvijalski način vklopljen",
       "groupGeneral": "Splošno",

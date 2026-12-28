@@ -65,7 +65,20 @@
       "terms": "服务条款",
       "faq": "常见问题",
       "protected": "已由{{protocol}}保护",
-      "welcome": "欢迎来到梅拉新闻"
+      "welcome": "欢迎来到梅拉新闻",
+      "protectedLine": "专属新闻，私密个人资料",
+      "rules": {
+        "rule": "只有一条规则：你的数据保存在手机上，服务器不保存其中任何内容。",
+        "staysTitle": "保留在你的手机上",
+        "stays": "你告诉梅拉的内容、你的地点、收藏的文章和阅读记录。",
+        "leavesTitle": "会离开你的手机",
+        "leaves": "用于获取新闻的话题，例如“阿姆斯特丹住房市场”。服务器不会存储是谁提出的请求。你搜索的词语也会一并发送。",
+        "aiTitle": "梅拉 AI 为你阅读时",
+        "ai": "所需内容会先在你的手机上加密。梅拉的服务器只负责转发，无法打开。",
+        "accountTitle": "用于运行你的账户",
+        "account": "服务器保存你的登录信息、套餐、每日用量和设备设置。",
+        "readFull": "阅读完整规则"
+      }
     }
   },
   "account": {
@@ -325,7 +338,7 @@
         "newsSentence": "显示来自{blank}的新闻"
       },
       "follow": {
-        "sentence": "我想关注{blank}",
+        "sentence": "关注报道",
         "field": "要关注的报道",
         "pickOne": "请选出你指的那一个。",
         "saveFailed": "无法关注该报道。请换一条试试。"
@@ -343,12 +356,12 @@
         "useThis": "用这个"
       },
       "sources": {
-        "sentence": "我常看的媒体{blank}",
+        "sentence": "你常读哪些媒体？",
         "pickA11y": "将{{name}}添加到你的来源",
         "unpickA11y": "将{{name}}从你的来源中移除"
       },
       "notify": {
-        "sentence": "提醒我在这些时间查看新闻",
+        "sentence": "梅拉应该在什么时候提醒你查看新闻？",
         "add": "添加",
         "addA11y": "添加时间",
         "remove": "移除{{time}}",
@@ -380,16 +393,34 @@
         "publishedNoCount": "今天在全球发布的文章",
         "never": "新闻太多，没人能全部读完",
         "withNews": "梅拉新闻，免费",
-        "withNewsLine": "随时按自己的节奏阅读新闻",
+        "withNewsLine": "添加并阅读你关注的地点、媒体和报道，按自己的节奏来",
         "withAi": "搭配梅拉 AI",
-        "withAiLine": "为你阅读并筛选新闻",
+        "withAiLine": "告诉梅拉什么对你重要。它会为你阅读并筛选新闻。",
         "without": "不使用梅拉 AI 继续",
         "noCard": "试用无需绑定银行卡。",
-        "published_other": "篇文章今天在全球发布"
+        "published_other": "篇文章今天在全球发布",
+        "titleMore": "借助梅拉最强大的功能"
       },
       "ending": {
         "title": "一切就绪",
-        "start": "开始阅读"
+        "start": "开始阅读",
+        "tryOnce": "在应用中试用这些功能"
+      },
+      "card": {
+        "stories": "在这里关注报道",
+        "profile": "向梅拉介绍你自己",
+        "profileMore": "分享任何你感兴趣的内容，它会为你查找并阅读相关新闻。",
+        "skipPlaces": "你可以在这里添加地点。确定要跳过吗？",
+        "skipPublications": "你可以在这里添加媒体。确定要跳过吗？",
+        "skipStories": "你可以在这里关注报道。确定要跳过吗？",
+        "skipProfile": "你可以在这里向梅拉介绍你自己。确定要跳过吗？",
+        "skipReminder": "你可以在这里设置提醒。确定要跳过吗？",
+        "morePlaces": "点击这里添加更多地点",
+        "morePublications": "点击这里添加更多媒体",
+        "placesAdded_other": "已添加地点，可以继续添加，或点击“继续”。",
+        "publicationsAdded_other": "已添加媒体，可以继续添加，或点击“继续”。",
+        "storiesFollowed_other": "已关注报道，可以继续关注，或点击“继续”。",
+        "factsAdded_other": "已添加事实，可以继续添加，或点击“继续”。"
       }
     }
   },
@@ -1060,9 +1091,10 @@
       "travel_transportation": "旅行与交通"
     },
     "setup": {
-      "field": "一家媒体或一个国家"
+      "field": "城市、乡镇、村庄或国家"
     },
-    "pageRemoved": "已从探索中移除{{name}}"
+    "pageRemoved": "已从探索中移除{{name}}",
+    "noPublications": "还没有选择媒体"
   },
   "forYou": {
     "emptySection": {
@@ -1180,7 +1212,18 @@
     "checkGap": "梅拉无法检查 {{from}} 到 {{to}} 之间的内容",
     "addAsFactInstead": "改为添加为事实",
     "trendingThisYear": "今年热门",
-    "updatesBadge_other": "{{count}} 条更新"
+    "updatesBadge_other": "{{count}} 条更新",
+    "filter": {
+      "open": "筛选",
+      "search": "搜索",
+      "countries": "国家/地区",
+      "noCountries": "没有找到国家或地区",
+      "noPublications": "没有找到媒体",
+      "clear": "清除",
+      "showAll": "显示所有文章",
+      "show_other": "显示 {{count}} 篇文章",
+      "shown_other": "在 {{count}} 篇文章中显示 {{shown}} 篇"
+    }
   },
   "notificationCenter": {
     "empty": "你已经查看完所有内容",
@@ -3001,7 +3044,7 @@
       "backupOff": "备份已关闭",
       "backupOn": "备份已开启",
       "developer": "开发者",
-      "developerHint": "在版本信息中显示阅读记录导出和构建版本。",
+      "developerHint": "在版本信息中显示构建号。",
       "developerMode": "开发者模式",
       "developerOn": "开发者模式已开启",
       "groupGeneral": "通用",

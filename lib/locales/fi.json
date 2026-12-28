@@ -65,7 +65,20 @@
       "terms": "Käyttöehdot",
       "faq": "UKK",
       "protected": "Suojattu: {{protocol}}",
-      "welcome": "Tervetuloa Mera News -sovellukseen"
+      "welcome": "Tervetuloa Mera News -sovellukseen",
+      "protectedLine": "Henkilökohtaiset uutiset, yksityinen profiili",
+      "rules": {
+        "rule": "Yksi sääntö: tietosi pysyvät puhelimellasi, eikä palvelin säilytä niistä mitään.",
+        "staysTitle": "Pysyy puhelimellasi",
+        "stays": "Mitä kerrot Mera-assistentille, paikkasi, tallennetut artikkelit ja lukuhistoriasi.",
+        "leavesTitle": "Lähtee puhelimeltasi",
+        "leaves": "Aiheet, kuten ”Amsterdamin asuntomarkkinat”, joiden perusteella uutisesi haetaan. Palvelin ei tallenna, kuka kysyi. Myös hakusanasi lähetetään.",
+        "aiTitle": "Kun Mera AI lukee puolestasi",
+        "ai": "Tarvittavat tiedot salataan ensin puhelimellasi. Mera-palvelimet välittävät ne eteenpäin eivätkä pysty avaamaan niitä.",
+        "accountTitle": "Tilisi toimintaan",
+        "account": "Palvelin säilyttää kirjautumistietosi, tilauksesi, päivittäisen käytön ja laitteen asetukset.",
+        "readFull": "Lue kaikki säännöt"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Matkailu ja liikenne"
     },
     "setup": {
-      "field": "Julkaisu tai maa"
+      "field": "Kaupunki, kylä tai maa"
     },
-    "pageRemoved": "{{name}} poistettiin Tutustu-osiosta"
+    "pageRemoved": "{{name}} poistettiin Tutustu-osiosta",
+    "noPublications": "Ei valittua julkaisua"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera ei voinut tarkistaa ajanjaksoa {{from}} ja {{to}} välillä",
     "addAsFactInstead": "Lisää sen sijaan faktana",
-    "trendingThisYear": "Tänä vuonna suosiossa"
+    "trendingThisYear": "Tänä vuonna suosiossa",
+    "filter": {
+      "open": "Suodata",
+      "search": "Haku",
+      "countries": "Maat",
+      "noCountries": "Maita ei löytynyt",
+      "noPublications": "Julkaisuja ei löytynyt",
+      "clear": "Tyhjennä",
+      "showAll": "Näytä kaikki artikkelit",
+      "show_one": "Näytä {{count}} artikkeli",
+      "show_other": "Näytä {{count}} artikkelia",
+      "shown_one": "{{shown}} / {{count}} artikkeli",
+      "shown_other": "{{shown}} / {{count}} artikkelia"
+    }
   },
   "notificationCenter": {
     "empty": "Olet ajan tasalla",
@@ -701,7 +728,7 @@
         "newsSentence": "Näytä uutisia alueelta: {blank}"
       },
       "follow": {
-        "sentence": "Haluan seurata {blank}",
+        "sentence": "Seuraa juttua",
         "field": "Juttu, jota seurata",
         "pickOne": "Valitse se, jonka tarkoitat.",
         "saveFailed": "Seuraamista ei voitu tallentaa. Kokeile toista."
@@ -719,12 +746,12 @@
         "useThis": "Käytä tätä"
       },
       "sources": {
-        "sentence": "Julkaisut, joita luen: {blank}",
+        "sentence": "Mitä julkaisuja luet?",
         "pickA11y": "Lisää {{name}} lähteisiisi",
         "unpickA11y": "Poista {{name}} lähteistäsi"
       },
       "notify": {
-        "sentence": "Muistuta minua seuraamaan uutisia kello",
+        "sentence": "Milloin Mera saa muistuttaa sinua seuraamaan uutisia?",
         "add": "Lisää",
         "addA11y": "Lisää aika",
         "remove": "Poista {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Artikkeleita julkaistu tänään ympäri maailmaa",
         "never": "Kaikkea tätä ei ehdi lukea kukaan",
         "withNews": "Mera News, ilmainen",
-        "withNewsLine": "Lue uutisia omaan tahtiisi milloin vain",
+        "withNewsLine": "Lisää ja lue omat paikkasi, julkaisusi ja seuraamasi jutut omaan tahtiisi",
         "withAi": "Mera AI mukana",
-        "withAiLine": "Lukee ja suodattaa uutisia puolestasi",
+        "withAiLine": "Kerro, mikä sinulle on tärkeää. Mera lukee ja suodattaa uutisia puolestasi.",
         "without": "Jatka ilman Mera AI -palvelua",
         "noCard": "Kokeiluun ei tarvita korttia.",
         "published_one": "artikkeli julkaistu tänään ympäri maailmaa",
-        "published_other": "artikkelia julkaistu tänään ympäri maailmaa"
+        "published_other": "artikkelia julkaistu tänään ympäri maailmaa",
+        "titleMore": "Mera-avustajan tehokkaimman ominaisuuden avulla"
       },
       "ending": {
         "title": "Kaikki on valmista",
-        "start": "Aloita lukeminen"
+        "start": "Aloita lukeminen",
+        "tryOnce": "Kokeile näitä, kun olet sovelluksessa"
+      },
+      "card": {
+        "stories": "Seuraa juttuja täällä",
+        "profile": "Kerro itsestäsi Mera-avustajalle",
+        "profileMore": "Jaa mitä tahansa, niin se etsii ja lukee uutiset puolestasi.",
+        "skipPlaces": "Voit lisätä paikkoja täällä. Haluatko varmasti ohittaa tämän?",
+        "skipPublications": "Voit lisätä julkaisuja täällä. Haluatko varmasti ohittaa tämän?",
+        "skipStories": "Voit seurata juttuja täällä. Haluatko varmasti ohittaa tämän?",
+        "skipProfile": "Voit kertoa itsestäsi täällä. Haluatko varmasti ohittaa tämän?",
+        "skipReminder": "Voit asettaa muistutuksen täällä. Haluatko varmasti ohittaa tämän?",
+        "morePlaces": "Napauta tästä lisätäksesi paikkoja",
+        "morePublications": "Napauta tästä lisätäksesi julkaisuja",
+        "placesAdded_one": "Paikka lisätty. Lisää vielä tai napauta Jatka.",
+        "placesAdded_other": "Paikkoja lisätty. Lisää vielä tai napauta Jatka.",
+        "publicationsAdded_one": "Julkaisu lisätty. Lisää vielä tai napauta Jatka.",
+        "publicationsAdded_other": "Julkaisuja lisätty. Lisää vielä tai napauta Jatka.",
+        "storiesFollowed_one": "Juttua seurataan. Seuraa lisää tai napauta Jatka.",
+        "storiesFollowed_other": "Juttuja seurataan. Seuraa lisää tai napauta Jatka.",
+        "factsAdded_one": "Fakta lisätty. Lisää vielä tai napauta Jatka.",
+        "factsAdded_other": "Faktoja lisätty. Lisää vielä tai napauta Jatka."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Varmuuskopiointi pois päältä",
       "backupOn": "Varmuuskopiointi päällä",
       "developer": "Kehittäjä",
-      "developerHint": "Näyttää lukuhistorian viennin ja koontiversion versiorivillä.",
+      "developerHint": "Näyttää koontiversion versiorivillä.",
       "developerMode": "Kehittäjätila",
       "developerOn": "Kehittäjätila päällä",
       "groupGeneral": "Yleiset",

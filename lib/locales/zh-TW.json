@@ -65,7 +65,20 @@
       "terms": "服務條款",
       "faq": "常見問題",
       "protected": "已受{{protocol}}保護",
-      "welcome": "歡迎來到梅拉新聞"
+      "welcome": "歡迎來到梅拉新聞",
+      "protectedLine": "專屬你的新聞，私密的個人檔案",
+      "rules": {
+        "rule": "只有一條規則：你的資料存放在你的手機上，伺服器一筆都不保留。",
+        "staysTitle": "留在你的手機上",
+        "stays": "你告訴梅拉的內容、你的地點、收藏的報導和閱讀紀錄。",
+        "leavesTitle": "離開你的手機",
+        "leaves": "「阿姆斯特丹房屋市場」之類的主題，用來取得你的新聞。伺服器不會儲存是誰提出要求。你搜尋的字詞也會一併傳送。",
+        "aiTitle": "梅拉 AI 為你閱讀時",
+        "ai": "所需內容會先在你的手機上加密。梅拉的伺服器會轉傳這些內容，但無法打開。",
+        "accountTitle": "用於運作你的帳號",
+        "account": "伺服器會保存你的登入資訊、方案、每日使用量和裝置設定。",
+        "readFull": "閱讀完整規則"
+      }
     }
   },
   "account": {
@@ -325,7 +338,7 @@
         "newsSentence": "顯示{blank}的新聞"
       },
       "follow": {
-        "sentence": "我想追蹤{blank}",
+        "sentence": "追蹤報導",
         "field": "要追蹤的報導",
         "pickOne": "請選出你要的那一個。",
         "saveFailed": "無法追蹤這則報導。請試試另一則。"
@@ -343,12 +356,12 @@
         "useThis": "使用這個"
       },
       "sources": {
-        "sentence": "我常看的媒體{blank}",
+        "sentence": "你常看哪些媒體？",
         "pickA11y": "將 {{name}} 加入你的來源",
         "unpickA11y": "將 {{name}} 從你的來源移除"
       },
       "notify": {
-        "sentence": "提醒我在以下時間看看新聞",
+        "sentence": "梅拉應該在什麼時候提醒你看新聞？",
         "add": "新增",
         "addA11y": "新增時間",
         "remove": "移除{{time}}",
@@ -380,16 +393,34 @@
         "publishedNoCount": "今天在全球發布的文章",
         "never": "你永遠讀不完這些新聞",
         "withNews": "梅拉新聞，免費",
-        "withNewsLine": "想看的時候，依自己的步調閱讀新聞",
+        "withNewsLine": "依自己的步調新增並閱讀你的地點、媒體與追蹤的報導",
         "withAi": "使用梅拉 AI",
-        "withAiLine": "為你閱讀並篩選新聞",
+        "withAiLine": "告訴梅拉什麼對你重要，它會為你閱讀並篩選新聞。",
         "without": "不用梅拉 AI 繼續",
         "noCard": "試用不需要信用卡。",
-        "published_other": "篇文章今天在全球發布"
+        "published_other": "篇文章今天在全球發布",
+        "titleMore": "靠梅拉最強大的功能"
       },
       "ending": {
         "title": "都準備好了",
-        "start": "開始閱讀"
+        "start": "開始閱讀",
+        "tryOnce": "進入應用程式後，試試這些功能"
+      },
+      "card": {
+        "stories": "在這裡追蹤報導",
+        "profile": "告訴梅拉關於你的事",
+        "profileMore": "想分享什麼都可以，梅拉會幫你找新聞、讀新聞。",
+        "skipPlaces": "你可以在這裡新增地點。確定要略過嗎？",
+        "skipPublications": "你可以在這裡新增媒體。確定要略過嗎？",
+        "skipStories": "你可以在這裡追蹤報導。確定要略過嗎？",
+        "skipProfile": "你可以在這裡告訴梅拉關於你的事。確定要略過嗎？",
+        "skipReminder": "你可以在這裡設定提醒。確定要略過嗎？",
+        "morePlaces": "點這裡新增更多地點",
+        "morePublications": "點這裡新增更多媒體",
+        "placesAdded_other": "已新增地點，你可以再新增，或點選繼續。",
+        "publicationsAdded_other": "已新增媒體，你可以再新增，或點選繼續。",
+        "storiesFollowed_other": "已追蹤報導，你可以再追蹤，或點選繼續。",
+        "factsAdded_other": "已新增事實，你可以再新增，或點選繼續。"
       }
     }
   },
@@ -1060,9 +1091,10 @@
       "travel_transportation": "旅遊與交通"
     },
     "setup": {
-      "field": "一家媒體或一個國家"
+      "field": "城市、城鎮、村莊或國家"
     },
-    "pageRemoved": "已從探索移除{{name}}"
+    "pageRemoved": "已從探索移除{{name}}",
+    "noPublications": "尚未選擇媒體"
   },
   "forYou": {
     "emptySection": {
@@ -1180,7 +1212,18 @@
     "checkGap": "梅拉無法檢查 {{from}} 到 {{to}} 這段期間的新文章",
     "addAsFactInstead": "改為新增為事實",
     "trendingThisYear": "今年熱門",
-    "updatesBadge_other": "{{count}} 則更新"
+    "updatesBadge_other": "{{count}} 則更新",
+    "filter": {
+      "open": "篩選",
+      "search": "搜尋",
+      "countries": "國家",
+      "noCountries": "找不到國家",
+      "noPublications": "找不到媒體",
+      "clear": "清除",
+      "showAll": "顯示所有文章",
+      "show_other": "顯示 {{count}} 篇文章",
+      "shown_other": "{{count}} 篇文章中顯示 {{shown}} 篇"
+    }
   },
   "notificationCenter": {
     "empty": "你已經看完所有內容",
@@ -3001,7 +3044,7 @@
       "backupOff": "備份已關閉",
       "backupOn": "備份已開啟",
       "developer": "開發者",
-      "developerHint": "在版本資訊中顯示閱讀紀錄匯出與建置版本。",
+      "developerHint": "在版本資訊中顯示建置編號。",
       "developerMode": "開發者模式",
       "developerOn": "開發者模式已開啟",
       "groupGeneral": "一般",

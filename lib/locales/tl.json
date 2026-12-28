@@ -59,13 +59,26 @@
     "deviceNotBound": "Hindi naka-link ang telepono na ito sa account mo. Bumalik para makipag-ugnayan sa support o i-reset ang telepono na ito.",
     "firstLaunch": {
       "iosBanner": "I-tap ang Download at hintayin itong matapos.",
-      "disclaimerTerms": "Sa pag-tap ng Sumasang-ayon ako, tinatanggap mo ang Terms of use at Privacy policy.",
+      "disclaimerTerms": "Sa pag-tap sa Sumasang-ayon ako, tinatanggap mo ang Mga tuntunin ng paggamit at Patakaran sa privacy.",
       "agree": "Sumasang-ayon ako",
       "privacy": "Patakaran sa privacy",
       "terms": "Mga tuntunin ng paggamit",
       "faq": "FAQ",
       "protected": "Protektado ng {{protocol}}",
-      "welcome": "Maligayang pagdating sa Mera News"
+      "welcome": "Maligayang pagdating sa Mera News",
+      "protectedLine": "Personal na balita, pribadong profile",
+      "rules": {
+        "rule": "Isang panuntunan: nasa iyong telepono ang data mo, at walang anuman dito ang itinatago ng server.",
+        "staysTitle": "Nananatili sa iyong telepono",
+        "stays": "Ang mga sinasabi mo sa Mera, iyong mga lugar, mga na-save na artikulo at history ng pagbabasa.",
+        "leavesTitle": "Lumalabas sa iyong telepono",
+        "leaves": "Mga paksang gaya ng “merkado ng pabahay sa Amsterdam”, para makuha ang balita mo. Hindi itinatago ng server kung sino ang humiling. Ipinapadala rin ang mga salitang hinahanap mo.",
+        "aiTitle": "Kapag nagbabasa ang Mera AI para sa iyo",
+        "ai": "Ine-encrypt muna sa iyong telepono ang mga kailangan nito. Ipinapasa ito ng mga server ng Mera at hindi nila ito mabubuksan.",
+        "accountTitle": "Para mapatakbo ang account mo",
+        "account": "Itinatago ng server ang iyong sign-in, plan, arawang paggamit at mga setting ng device.",
+        "readFull": "Basahin ang lahat ng panuntunan"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Biyahe at transportasyon"
     },
     "setup": {
-      "field": "Isang publikasyon o bansa"
+      "field": "Lungsod, bayan, nayon o bansa"
     },
-    "pageRemoved": "Naalis ang {{name}} sa Explore"
+    "pageRemoved": "Naalis ang {{name}} sa Explore",
+    "noPublications": "Walang napiling publication"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Hindi nasuri ni Mera ang panahon sa pagitan ng {{from}} at {{to}}",
     "addAsFactInstead": "Idagdag na lang bilang katotohanan",
-    "trendingThisYear": "Trending ngayong taon"
+    "trendingThisYear": "Trending ngayong taon",
+    "filter": {
+      "open": "I-filter",
+      "search": "Maghanap",
+      "countries": "Mga Bansa",
+      "noCountries": "Walang nakitang bansa",
+      "noPublications": "Walang nakitang publication",
+      "clear": "I-clear",
+      "showAll": "Ipakita lahat ng artikulo",
+      "show_one": "Ipakita ang {{count}} artikulo",
+      "show_other": "Ipakita ang {{count}} na artikulo",
+      "shown_one": "{{shown}} sa {{count}} artikulo",
+      "shown_other": "{{shown}} sa {{count}} na artikulo"
+    }
   },
   "notificationCenter": {
     "empty": "Wala ka nang kailangang tingnan",
@@ -701,7 +728,7 @@
         "newsSentence": "Ipakita sa akin ang balita mula sa {blank}"
       },
       "follow": {
-        "sentence": "Gusto kong sundan ang {blank}",
+        "sentence": "Sundan ang isang kuwento",
         "field": "Kuwentong susundan",
         "pickOne": "Piliin ang tinutukoy mo.",
         "saveFailed": "Hindi ito nasundan. Subukan ang iba."
@@ -719,12 +746,12 @@
         "useThis": "Gamitin ito"
       },
       "sources": {
-        "sentence": "Mga publikasyong binabasa ko {blank}",
+        "sentence": "Aling mga publikasyon ang binabasa mo?",
         "pickA11y": "Idagdag ang {{name}} sa iyong mga source",
         "unpickA11y": "Alisin ang {{name}} sa iyong mga source"
       },
       "notify": {
-        "sentence": "Paalalahanan mo ako na basahin ang balita ko nang",
+        "sentence": "Kailan ka dapat paalalahanan ng Mera na humabol sa balita?",
         "add": "Idagdag",
         "addA11y": "Magdagdag ng oras",
         "remove": "Alisin ang {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Mga artikulong nalathala sa buong mundo ngayong araw",
         "never": "Hindi mo mababasa ang lahat ng ito",
         "withNews": "Mera News, libre",
-        "withNewsLine": "Magbasa ng balita sa sarili mong oras",
+        "withNewsLine": "Idagdag at basahin ang iyong mga lugar, publication, at sinusundang kuwento sa sarili mong oras",
         "withAi": "Kasama ang Mera AI",
-        "withAiLine": "Binabasa at sinasala ang balita para sa iyo",
+        "withAiLine": "Sabihin sa Mera kung ano ang mahalaga sa iyo. Binabasa at pinipili nito ang balita para sa iyo.",
         "without": "Magpatuloy nang walang Mera AI",
         "noCard": "Hindi kailangan ng credit card para sa trial.",
         "published_one": "artikulo ang nalathala sa buong mundo ngayong araw",
-        "published_other": "na artikulo ang nalathala sa buong mundo ngayong araw"
+        "published_other": "na artikulo ang nalathala sa buong mundo ngayong araw",
+        "titleMore": "gamit ang pinakamakapangyarihang feature ng Mera"
       },
       "ending": {
         "title": "Handa ka na",
-        "start": "Simulan ang pagbabasa"
+        "start": "Simulan ang pagbabasa",
+        "tryOnce": "Subukan ang mga ito sa app"
+      },
+      "card": {
+        "stories": "Sundan ang mga kuwento rito",
+        "profile": "Magkuwento sa Mera tungkol sa iyo",
+        "profileMore": "Ibahagi ang kahit anong gusto mo, at hahanapin at babasahin nito ang balita para sa iyo.",
+        "skipPlaces": "Puwede kang magdagdag ng mga lugar dito. Sigurado ka bang lalaktawan mo ito?",
+        "skipPublications": "Puwede kang magdagdag ng mga publikasyon dito. Sigurado ka bang lalaktawan mo ito?",
+        "skipStories": "Puwede mong sundan ang mga kuwento rito. Sigurado ka bang lalaktawan mo ito?",
+        "skipProfile": "Puwede kang magkuwento sa Mera tungkol sa iyo dito. Sigurado ka bang lalaktawan mo ito?",
+        "skipReminder": "Puwede kang magtakda ng paalala dito. Sigurado ka bang lalaktawan mo ito?",
+        "morePlaces": "Mag-tap dito para magdagdag ng lugar",
+        "morePublications": "Mag-tap dito para dagdag publikasyon",
+        "placesAdded_one": "May nadagdag na lugar. Magdagdag pa, o i-tap ang Magpatuloy.",
+        "placesAdded_other": "Nadagdag na ang mga lugar. Magdagdag pa, o i-tap ang Magpatuloy.",
+        "publicationsAdded_one": "May nadagdag na publikasyon. Magdagdag pa, o i-tap ang Magpatuloy.",
+        "publicationsAdded_other": "Nadagdag na ang mga publikasyon. Magdagdag pa, o i-tap ang Magpatuloy.",
+        "storiesFollowed_one": "May sinusundan ka nang kuwento. Sundan pa ang iba, o i-tap ang Magpatuloy.",
+        "storiesFollowed_other": "Sinusundan mo na ang mga kuwento. Sundan pa ang iba, o i-tap ang Magpatuloy.",
+        "factsAdded_one": "May nadagdag na fact. Magdagdag pa, o i-tap ang Magpatuloy.",
+        "factsAdded_other": "Nadagdag na ang mga fact. Magdagdag pa, o i-tap ang Magpatuloy."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Naka-off ang backup",
       "backupOn": "Naka-on ang backup",
       "developer": "Developer",
-      "developerHint": "Makikita rito ang export ng kasaysayan ng pagbasa at ang build sa linya ng bersyon.",
+      "developerHint": "Ipinapakita ang build sa linya ng bersyon.",
       "developerMode": "Developer mode",
       "developerOn": "Naka-on ang developer mode",
       "groupGeneral": "Pangkalahatan",

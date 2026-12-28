@@ -65,7 +65,20 @@
       "terms": "Användarvillkor",
       "faq": "Vanliga frågor",
       "protected": "Skyddad av {{protocol}}",
-      "welcome": "Välkommen till Mera News"
+      "welcome": "Välkommen till Mera News",
+      "protectedLine": "Personliga nyheter, privat profil",
+      "rules": {
+        "rule": "En regel: dina uppgifter finns i telefonen, och servern sparar inga av dem.",
+        "staysTitle": "Stannar i din telefon",
+        "stays": "Det du berättar för Mera, dina platser, sparade artiklar och din läshistorik.",
+        "leavesTitle": "Lämnar din telefon",
+        "leaves": "Ämnen som ”Amsterdams bostadsmarknad”, för att hämta dina nyheter. Servern lagrar inte vem som frågade. Ord du söker efter skickas också.",
+        "aiTitle": "När Mera AI läser åt dig",
+        "ai": "Det som behövs krypteras först i din telefon. Servrarna hos Mera skickar det vidare och kan inte öppna det.",
+        "accountTitle": "För att sköta ditt konto",
+        "account": "Servern sparar din inloggning, din plan, din dagliga användning och dina enhetsinställningar.",
+        "readFull": "Läs alla regler"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Resor och transport"
     },
     "setup": {
-      "field": "En publikation eller ett land"
+      "field": "Stad, ort, by eller land"
     },
-    "pageRemoved": "Tog bort {{name}} från Utforska"
+    "pageRemoved": "Tog bort {{name}} från Utforska",
+    "noPublications": "Ingen publikation vald"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera kunde inte kontrollera mellan {{from}} och {{to}}",
     "addAsFactInstead": "Lägg istället till som ett faktum",
-    "trendingThisYear": "Trendar i år"
+    "trendingThisYear": "Trendar i år",
+    "filter": {
+      "open": "Filter",
+      "search": "Sök",
+      "countries": "Länder",
+      "noCountries": "Inga länder hittades",
+      "noPublications": "Inga publikationer hittades",
+      "clear": "Rensa",
+      "showAll": "Visa alla artiklar",
+      "show_one": "Visa {{count}} artikel",
+      "show_other": "Visa {{count}} artiklar",
+      "shown_one": "{{shown}} av {{count}} artikel",
+      "shown_other": "{{shown}} av {{count}} artiklar"
+    }
   },
   "notificationCenter": {
     "empty": "Du har inget nytt",
@@ -701,7 +728,7 @@
         "newsSentence": "Visa mig nyheter från {blank}"
       },
       "follow": {
-        "sentence": "Jag vill följa {blank}",
+        "sentence": "Följ en berättelse",
         "field": "En berättelse att följa",
         "pickOne": "Välj den du menar.",
         "saveFailed": "Kunde inte följa den. Prova en annan."
@@ -719,12 +746,12 @@
         "useThis": "Använd den här"
       },
       "sources": {
-        "sentence": "Publikationer jag läser: {blank}",
+        "sentence": "Vilka publikationer läser du?",
         "pickA11y": "Lägg till {{name}} i dina källor",
         "unpickA11y": "Ta bort {{name}} från dina källor"
       },
       "notify": {
-        "sentence": "Påminn mig om att ta del av nyheterna kl.",
+        "sentence": "När ska Mera påminna dig om att komma ikapp?",
         "add": "Lägg till",
         "addA11y": "Lägg till en tid",
         "remove": "Ta bort {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Artiklar publicerade över hela världen idag",
         "never": "Du hinner aldrig läsa allt det här",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Läs nyheter i din egen takt",
+        "withNewsLine": "Lägg till och läs dina platser, publikationer och följda berättelser i din egen takt",
         "withAi": "Med Mera AI",
-        "withAiLine": "Läser och filtrerar nyheter åt dig",
+        "withAiLine": "Berätta för Mera vad som är viktigt för dig. Mera läser och filtrerar nyheter åt dig.",
         "without": "Fortsätt utan Mera AI",
         "noCard": "Inget kort behövs för provperioden.",
         "published_one": "artikel publicerad över hela världen idag",
-        "published_other": "artiklar publicerade över hela världen idag"
+        "published_other": "artiklar publicerade över hela världen idag",
+        "titleMore": "med den kraftfullaste funktionen i Mera"
       },
       "ending": {
         "title": "Allt är klart",
-        "start": "Börja läsa"
+        "start": "Börja läsa",
+        "tryOnce": "Testa de här när du är inne i appen"
+      },
+      "card": {
+        "stories": "Följ berättelser här",
+        "profile": "Berätta om dig själv för Mera",
+        "profileMore": "Dela vad du vill, så hittar och läser Mera nyheterna åt dig.",
+        "skipPlaces": "Du kan lägga till platser här. Är du säker på att du vill hoppa över det?",
+        "skipPublications": "Du kan lägga till publikationer här. Är du säker på att du vill hoppa över det?",
+        "skipStories": "Du kan följa berättelser här. Är du säker på att du vill hoppa över det?",
+        "skipProfile": "Du kan berätta om dig själv för Mera här. Är du säker på att du vill hoppa över det?",
+        "skipReminder": "Du kan ställa in en påminnelse här. Är du säker på att du vill hoppa över det?",
+        "morePlaces": "Tryck här för fler platser",
+        "morePublications": "Tryck här för fler publikationer",
+        "placesAdded_one": "Plats tillagd. Lägg till fler, eller tryck på Fortsätt.",
+        "placesAdded_other": "Platser tillagda. Lägg till fler, eller tryck på Fortsätt.",
+        "publicationsAdded_one": "Publikation tillagd. Lägg till fler, eller tryck på Fortsätt.",
+        "publicationsAdded_other": "Publikationer tillagda. Lägg till fler, eller tryck på Fortsätt.",
+        "storiesFollowed_one": "Du följer nu berättelsen. Följ fler, eller tryck på Fortsätt.",
+        "storiesFollowed_other": "Du följer nu berättelserna. Följ fler, eller tryck på Fortsätt.",
+        "factsAdded_one": "Faktum tillagt. Lägg till fler, eller tryck på Fortsätt.",
+        "factsAdded_other": "Fakta tillagda. Lägg till fler, eller tryck på Fortsätt."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Säkerhetskopiering av",
       "backupOn": "Säkerhetskopiering på",
       "developer": "Utvecklare",
-      "developerHint": "Visar exporten av läshistoriken och bygget på versionsraden.",
+      "developerHint": "Visar byggnumret på versionsraden.",
       "developerMode": "Utvecklarläge",
       "developerOn": "Utvecklarläge på",
       "groupGeneral": "Allmänt",

@@ -59,13 +59,26 @@
     "deviceNotBound": "Telefòn sa a pa lye ak kont ou. Retounen pou kontakte sipò oswa reyinisyalize telefòn sa a.",
     "firstLaunch": {
       "iosBanner": "Tape Telechaje epi tann jouk li fini.",
-      "disclaimerTerms": "Lè ou tape Mwen dakò, ou aksepte Kondisyon itilizasyon yo ak Politik konfidansyalite a.",
-      "agree": "Mwen dakò",
+      "disclaimerTerms": "Lè ou tape Dakò, ou aksepte Kondisyon itilizasyon ak Politik konfidansyalite.",
+      "agree": "Dakò",
       "privacy": "Politik konfidansyalite",
       "terms": "Kondisyon itilizasyon",
       "faq": "Kesyon ki pose souvan",
       "protected": "Pwoteje pa {{protocol}}",
-      "welcome": "Byenveni nan Mera News"
+      "welcome": "Byenveni nan Mera News",
+      "protectedLine": "Nouvèl pèsonèl, pwofil prive",
+      "rules": {
+        "rule": "Yon sèl règ: done ou yo rete sou telefon ou, epi sèvè a pa kenbe okenn ladan yo.",
+        "staysTitle": "Rete sou telefon ou",
+        "stays": "Sa ou di Mera, kote ou yo, atik ou anrejistre ak istorik lekti ou.",
+        "leavesTitle": "Soti sou telefon ou",
+        "leaves": "Sijè tankou “mache lojman nan Amsterdam”, pou al chèche nouvèl ou yo. Sèvè a pa estoke kiyès ki mande. Mo ou chèche yo ale tou.",
+        "aiTitle": "Lè Mera AI ap li pou ou",
+        "ai": "Sa li bezwen an ankripte sou telefon ou anvan. Sèvè Mera yo fè l pase epi yo pa ka louvri l.",
+        "accountTitle": "Pou fè kont ou mache",
+        "account": "Sèvè a kenbe enfòmasyon koneksyon ou, plan ou, itilizasyon ou chak jou ak paramèt aparèy ou.",
+        "readFull": "Li tout règ yo"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Vwayaj ak transpò"
     },
     "setup": {
-      "field": "Yon piblikasyon oswa yon peyi"
+      "field": "Vil, bouk, vilaj oswa peyi"
     },
-    "pageRemoved": "{{name}} retire nan Explore"
+    "pageRemoved": "{{name}} retire nan Explore",
+    "noPublications": "Ou poko chwazi okenn piblikasyon"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera pa t ka tcheke ant {{from}} ak {{to}}",
     "addAsFactInstead": "Ajoute li kòm yon reyalite",
-    "trendingThisYear": "Popilè nan ane sa a"
+    "trendingThisYear": "Popilè nan ane sa a",
+    "filter": {
+      "open": "Filtre",
+      "search": "Chèche",
+      "countries": "Peyi",
+      "noCountries": "Nou pa jwenn okenn peyi",
+      "noPublications": "Nou pa jwenn okenn piblikasyon",
+      "clear": "Efase",
+      "showAll": "Montre tout atik yo",
+      "show_one": "Montre {{count}} atik",
+      "show_other": "Montre {{count}} atik",
+      "shown_one": "{{shown}} sou {{count}} atik",
+      "shown_other": "{{shown}} sou {{count}} atik"
+    }
   },
   "notificationCenter": {
     "empty": "Ou fin tout bagay",
@@ -701,7 +728,7 @@
         "newsSentence": "Montre m nouvèl ki soti nan {blank}"
       },
       "follow": {
-        "sentence": "Mwen vle swiv {blank}",
+        "sentence": "Swiv yon istwa",
         "field": "Yon istwa pou swiv",
         "pickOne": "Chwazi sa ou vle di a.",
         "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt."
@@ -719,12 +746,12 @@
         "useThis": "Itilize sa a"
       },
       "sources": {
-        "sentence": "Piblikasyon mwen li {blank}",
+        "sentence": "Ki piblikasyon ou li?",
         "pickA11y": "Ajoute {{name}} nan sous ou yo",
         "unpickA11y": "Retire {{name}} nan sous ou yo"
       },
       "notify": {
-        "sentence": "Raple m pou m li nouvèl mwen yo a",
+        "sentence": "Kilè pou Mera fè w sonje pou w mete w ajou?",
         "add": "Ajoute",
         "addA11y": "Ajoute yon lè",
         "remove": "Retire {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Atik ki pibliye atravè mond lan jodi a",
         "never": "Ou p ap janm ka li tout bagay sa a",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Li nouvèl yo lè ou vle",
+        "withNewsLine": "Ajoute epi li kote pa ou yo, piblikasyon yo ak istwa w ap swiv yo lè ou vle",
         "withAi": "Ak Mera AI",
-        "withAiLine": "L ap li ak filtre nouvèl pou ou",
+        "withAiLine": "Di Mera sa ki enpòtan pou ou. L ap li nouvèl yo epi triye yo pou ou.",
         "without": "Kontinye san Mera AI",
         "noCard": "Pa bezwen kat bank pou esè gratis la.",
         "published_one": "atik pibliye atravè mond lan jodi a",
-        "published_other": "atik pibliye atravè mond lan jodi a"
+        "published_other": "atik pibliye atravè mond lan jodi a",
+        "titleMore": "ak fonksyon Mera ki pi pwisan an"
       },
       "ending": {
         "title": "Ou fin pare!",
-        "start": "Kòmanse li"
+        "start": "Kòmanse li",
+        "tryOnce": "Eseye sa yo lè ou nan aplikasyon an"
+      },
+      "card": {
+        "stories": "Swiv istwa yo isit la",
+        "profile": "Pale Mera de ou",
+        "profileMore": "Pataje nenpòt sa ou vle, epi l ap chèche nouvèl yo e li yo pou ou.",
+        "skipPlaces": "Ou ka ajoute kote isit la. Ou sèten ou vle sote sa?",
+        "skipPublications": "Ou ka ajoute piblikasyon isit la. Ou sèten ou vle sote sa?",
+        "skipStories": "Ou ka swiv istwa isit la. Ou sèten ou vle sote sa?",
+        "skipProfile": "Ou ka pale Mera de ou isit la. Ou sèten ou vle sote sa?",
+        "skipReminder": "Ou ka mete yon rapèl isit la. Ou sèten ou vle sote sa?",
+        "morePlaces": "Peze la pou ajoute plis kote",
+        "morePublications": "Peze la pou ajoute plis piblikasyon",
+        "placesAdded_one": "Kote a ajoute. Ajoute plis, oswa peze Kontinye.",
+        "placesAdded_other": "Kote yo ajoute. Ajoute plis, oswa peze Kontinye.",
+        "publicationsAdded_one": "Piblikasyon an ajoute. Ajoute plis, oswa peze Kontinye.",
+        "publicationsAdded_other": "Piblikasyon yo ajoute. Ajoute plis, oswa peze Kontinye.",
+        "storiesFollowed_one": "Ou swiv istwa a. Swiv plis, oswa peze Kontinye.",
+        "storiesFollowed_other": "Ou swiv istwa yo. Swiv plis, oswa peze Kontinye.",
+        "factsAdded_one": "Reyalite a ajoute. Ajoute plis, oswa peze Kontinye.",
+        "factsAdded_other": "Reyalite yo ajoute. Ajoute plis, oswa peze Kontinye."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Sovgad etenn",
       "backupOn": "Sovgad aktive",
       "developer": "Developè",
-      "developerHint": "Montre ekspòtasyon istorik lekti a ak build la nan liy vèsyon an.",
+      "developerHint": "Montre build la nan liy vèsyon an.",
       "developerMode": "Mòd developè",
       "developerOn": "Mòd developè aktive",
       "groupGeneral": "Jeneral",

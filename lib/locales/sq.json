@@ -59,13 +59,26 @@
     "deviceNotBound": "Ky telefon nuk është i lidhur me llogarinë tënde. Kthehu për të kontaktuar mbështetjen ose rivendos këtë telefon.",
     "firstLaunch": {
       "iosBanner": "Trokit Shkarko dhe prit deri sa të përfundojë.",
-      "disclaimerTerms": "Duke trokitur Pranoj, pranon Kushtet e përdorimit dhe Politikën e privatësisë.",
+      "disclaimerTerms": "Duke trokitur te Pranoj, pranon Kushtet e përdorimit dhe Politikën e privatësisë.",
       "agree": "Pranoj",
       "privacy": "Politika e privatësisë",
       "terms": "Kushtet e përdorimit",
       "faq": "Pyetje të shpeshta",
       "protected": "Të mbrojtur nga {{protocol}}",
-      "welcome": "Mirë se erdhe në Mera News"
+      "welcome": "Mirë se erdhe në Mera News",
+      "protectedLine": "Lajme personale, profil privat",
+      "rules": {
+        "rule": "Një rregull: të dhënat e tua qëndrojnë në telefonin tënd dhe serveri nuk ruan asnjë prej tyre.",
+        "staysTitle": "Qëndron në telefonin tënd",
+        "stays": "Ato që i thua Mera, vendet e tua, artikujt e ruajtur dhe historiku i leximit.",
+        "leavesTitle": "Del nga telefoni yt",
+        "leaves": "Tema si “tregu i banesave në Amsterdam”, për të marrë lajmet e tua. Serveri nuk ruan se kush i ka kërkuar. Fjalët që kërkon dërgohen gjithashtu.",
+        "aiTitle": "Kur Mera AI lexon për ty",
+        "ai": "Ajo që i nevojitet enkriptohet fillimisht në telefonin tënd. Serverët e Mera e përcjellin dhe nuk mund ta hapin.",
+        "accountTitle": "Për të administruar llogarinë tënde",
+        "account": "Serveri ruan të dhënat e hyrjes, planin, përdorimin ditor dhe cilësimet e pajisjes.",
+        "readFull": "Lexo rregullat e plota"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Udhëtime dhe transport"
     },
     "setup": {
-      "field": "Një botim ose vend"
+      "field": "Qytet, qytezë, fshat ose vend"
     },
-    "pageRemoved": "{{name}} u hoq nga Eksploro"
+    "pageRemoved": "{{name}} u hoq nga Eksploro",
+    "noPublications": "Asnjë publikim nuk është zgjedhur"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera nuk mundi të kontrollonte midis {{from}} dhe {{to}}",
     "addAsFactInstead": "Në vend të kësaj, shto si fakt",
-    "trendingThisYear": "Në tendencë këtë vit"
+    "trendingThisYear": "Në tendencë këtë vit",
+    "filter": {
+      "open": "Filtro",
+      "search": "Kërko",
+      "countries": "Vendet",
+      "noCountries": "Nuk u gjet asnjë vend",
+      "noPublications": "Nuk u gjet asnjë publikim",
+      "clear": "Pastro",
+      "showAll": "Shfaq të gjithë artikujt",
+      "show_one": "Shfaq {{count}} artikull",
+      "show_other": "Shfaq {{count}} artikuj",
+      "shown_one": "{{shown}} nga {{count}} artikull",
+      "shown_other": "{{shown}} nga {{count}} artikuj"
+    }
   },
   "notificationCenter": {
     "empty": "Ke parë gjithçka",
@@ -701,7 +728,7 @@
         "newsSentence": "Më trego lajme nga {blank}"
       },
       "follow": {
-        "sentence": "Dua të ndjek {blank}",
+        "sentence": "Ndiq një histori",
         "field": "Një histori për të ndjekur",
         "pickOne": "Zgjidh atë që ke parasysh.",
         "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër."
@@ -719,12 +746,12 @@
         "useThis": "Përdor këtë"
       },
       "sources": {
-        "sentence": "Publikimet që lexoj {blank}",
+        "sentence": "Cilat publikime lexon ti?",
         "pickA11y": "Shto {{name}} te burimet e tua",
         "unpickA11y": "Hiq {{name}} nga burimet e tua"
       },
       "notify": {
-        "sentence": "Më kujto të lexoj lajmet e mia në",
+        "sentence": "Kur të të kujtojë Mera të shohësh lajmet?",
         "add": "Shto",
         "addA11y": "Shto një orë",
         "remove": "Hiq {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Artikuj të publikuar në mbarë botën sot",
         "never": "Nuk do t'i lexosh kurrë gjithçka",
         "withNews": "Mera News, falas",
-        "withNewsLine": "Lexo lajmet në kohën tënde",
+        "withNewsLine": "Shto dhe lexo në kohën tënde vendet, publikimet dhe historitë që ndjek",
         "withAi": "Me Mera AI",
-        "withAiLine": "Lexon dhe filtron lajmet për ty",
+        "withAiLine": "Tregoji asistentit Mera çfarë ka rëndësi për ty. Mera lexon dhe përzgjedh lajmet për ty.",
         "without": "Vazhdo pa Mera AI",
         "noCard": "Nuk të duhet kartë pagese për provën.",
         "published_one": "artikull i publikuar në mbarë botën sot",
-        "published_other": "artikuj të publikuar në mbarë botën sot"
+        "published_other": "artikuj të publikuar në mbarë botën sot",
+        "titleMore": "me veçorinë më të fuqishme nga Mera"
       },
       "ending": {
         "title": "Je gati",
-        "start": "Fillo leximin"
+        "start": "Fillo leximin",
+        "tryOnce": "Provoji këto kur të hysh në aplikacion"
+      },
+      "card": {
+        "stories": "Ndiq historitë këtu",
+        "profile": "Tregoji asistentes Mera për veten",
+        "profileMore": "Ndaj çfarëdo që të pëlqen, dhe ajo gjen dhe lexon lajmet për ty.",
+        "skipPlaces": "Mund të shtosh vende këtu. Ke siguri që dëshiron ta kalosh?",
+        "skipPublications": "Mund të shtosh publikime këtu. Ke siguri që dëshiron ta kalosh?",
+        "skipStories": "Mund të ndjekësh histori këtu. Ke siguri që dëshiron ta kalosh?",
+        "skipProfile": "Këtu mund t'i tregosh asistentes Mera për veten. Ke siguri që dëshiron ta kalosh?",
+        "skipReminder": "Mund të vendosësh një kujtesë këtu. Ke siguri që dëshiron ta kalosh?",
+        "morePlaces": "Prek për të shtuar më shumë vende",
+        "morePublications": "Prek për të shtuar më shumë publikime",
+        "placesAdded_one": "Vendi u shtua. Shto më shumë ose prek Vazhdo.",
+        "placesAdded_other": "Vendet u shtuan. Shto më shumë ose prek Vazhdo.",
+        "publicationsAdded_one": "Publikimi u shtua. Shto më shumë ose prek Vazhdo.",
+        "publicationsAdded_other": "Publikimet u shtuan. Shto më shumë ose prek Vazhdo.",
+        "storiesFollowed_one": "Historia u ndoq. Ndiq më shumë ose prek Vazhdo.",
+        "storiesFollowed_other": "Historitë u ndoqën. Ndiq më shumë ose prek Vazhdo.",
+        "factsAdded_one": "Fakti u shtua. Shto më shumë ose prek Vazhdo.",
+        "factsAdded_other": "Faktet u shtuan. Shto më shumë ose prek Vazhdo."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Rezervimi joaktiv",
       "backupOn": "Rezervimi aktiv",
       "developer": "Zhvilluesi",
-      "developerHint": "Shfaq eksportimin e historikut të leximit dhe ndërtimin në rreshtin e versionit.",
+      "developerHint": "Shfaq numrin e ndërtimit në rreshtin e versionit.",
       "developerMode": "Modaliteti i zhvilluesit",
       "developerOn": "Modaliteti i zhvilluesit aktiv",
       "groupGeneral": "Të përgjithshme",

@@ -65,7 +65,20 @@
       "terms": "Condicións de uso",
       "faq": "Preguntas frecuentes",
       "protected": "Protexido por {{protocol}}",
-      "welcome": "Dámosche a benvida a Mera News"
+      "welcome": "Dámosche a benvida a Mera News",
+      "protectedLine": "Noticias persoais, perfil privado",
+      "rules": {
+        "rule": "Unha regra: os teus datos quedan no teu teléfono e o servidor non garda ningún.",
+        "staysTitle": "Queda no teu teléfono",
+        "stays": "O que lle contas a Mera, os teus lugares, os artigos gardados e o historial de lectura.",
+        "leavesTitle": "Sae do teu teléfono",
+        "leaves": "Temas como «mercado da vivenda en Ámsterdam», para buscar as túas noticias. O servidor non garda quen o pediu. As palabras que buscas tamén se envían.",
+        "aiTitle": "Cando Mera AI le por ti",
+        "ai": "O que precisa cífrase primeiro no teu teléfono. Os servidores de Mera pásano adiante e non o poden abrir.",
+        "accountTitle": "Para manter a túa conta",
+        "account": "O servidor garda o teu inicio de sesión, o plan, o uso diario e os axustes do dispositivo.",
+        "readFull": "Ler as normas completas"
+      }
     }
   },
   "account": {
@@ -544,9 +557,10 @@
       "travel_transportation": "Viaxes e transporte"
     },
     "setup": {
-      "field": "Unha publicación ou país"
+      "field": "Cidade, vila, aldea ou país"
     },
-    "pageRemoved": "{{name}} eliminado de Explorar"
+    "pageRemoved": "{{name}} eliminado de Explorar",
+    "noPublications": "Non se seleccionou ningunha publicación"
   },
   "forYou": {
     "emptySection": {
@@ -670,7 +684,20 @@
     },
     "checkGap": "Mera non puido comprobar entre {{from}} e {{to}}",
     "addAsFactInstead": "Engade como feito",
-    "trendingThisYear": "En tendencia este ano"
+    "trendingThisYear": "En tendencia este ano",
+    "filter": {
+      "open": "Filtrar",
+      "search": "Buscar",
+      "countries": "Países",
+      "noCountries": "Non se atoparon países",
+      "noPublications": "Non se atoparon publicacións",
+      "clear": "Limpar",
+      "showAll": "Mostrar todos os artigos",
+      "show_one": "Mostrar {{count}} artigo",
+      "show_other": "Mostrar {{count}} artigos",
+      "shown_one": "{{shown}} de {{count}} artigo",
+      "shown_other": "{{shown}} de {{count}} artigos"
+    }
   },
   "notificationCenter": {
     "empty": "Xa está todo al día",
@@ -727,7 +754,7 @@
         "newsSentence": "Móstrame noticias deste lugar: {blank}"
       },
       "follow": {
-        "sentence": "Quero seguir {blank}",
+        "sentence": "Segue unha historia",
         "field": "Unha historia para seguir",
         "pickOne": "Escolle a que queres dicir.",
         "saveFailed": "Non se puido seguir esa. Proba con outra."
@@ -745,12 +772,12 @@
         "useThis": "Usar este"
       },
       "sources": {
-        "sentence": "Publicacións que leo: {blank}",
+        "sentence": "Que publicacións les?",
         "pickA11y": "Engadir {{name}} ás túas fontes",
         "unpickA11y": "Quitar {{name}} das túas fontes"
       },
       "notify": {
-        "sentence": "Lémbrame poñerme al día coas noticias ás",
+        "sentence": "Cando debe Mera lembrarche que te poñas ao día?",
         "add": "Engadir",
         "addA11y": "Engadir unha hora",
         "remove": "Quitar {{time}}",
@@ -782,17 +809,39 @@
         "publishedNoCount": "Artigos publicados hoxe en todo o mundo",
         "never": "Nunca vas ler todo isto",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Le as noticias cando queiras, ao teu ritmo.",
+        "withNewsLine": "Engade e le os teus lugares, publicacións e historias seguidas cando queiras.",
         "withAi": "Con Mera AI",
-        "withAiLine": "Lee e filtra as noticias por ti.",
+        "withAiLine": "Dille a Mera o que che importa. Mera le e selecciona as noticias por ti.",
         "without": "Seguir sen Mera AI",
         "noCard": "Non fai falta tarxeta para a proba.",
         "published_one": "artigo publicado hoxe en todo o mundo",
-        "published_other": "artigos publicados hoxe en todo o mundo"
+        "published_other": "artigos publicados hoxe en todo o mundo",
+        "titleMore": "coa función máis potente de Mera"
       },
       "ending": {
         "title": "Xa está todo listo",
-        "start": "Comezar a ler"
+        "start": "Comezar a ler",
+        "tryOnce": "Proba estas funcións cando esteas na app"
+      },
+      "card": {
+        "stories": "Segue historias aquí",
+        "profile": "Fálalle a Mera de ti",
+        "profileMore": "Comparte o que queiras e Mera atopa e le as noticias por ti.",
+        "skipPlaces": "Podes engadir lugares aquí. Seguro que queres saltalo?",
+        "skipPublications": "Podes engadir publicacións aquí. Seguro que queres saltalo?",
+        "skipStories": "Podes seguir historias aquí. Seguro que queres saltalo?",
+        "skipProfile": "Podes falarlle a Mera de ti aquí. Seguro que queres saltalo?",
+        "skipReminder": "Podes poñer un recordatorio aquí. Seguro que queres saltalo?",
+        "morePlaces": "Toca aquí para engadir máis lugares",
+        "morePublications": "Toca aquí para engadir máis publicacións",
+        "placesAdded_one": "Lugar engadido. Engade máis ou toca en Seguir.",
+        "placesAdded_other": "Lugares engadidos. Engade máis ou toca en Seguir.",
+        "publicationsAdded_one": "Publicación engadida. Engade máis ou toca en Seguir.",
+        "publicationsAdded_other": "Publicacións engadidas. Engade máis ou toca en Seguir.",
+        "storiesFollowed_one": "Historia seguida. Segue máis ou toca en Seguir.",
+        "storiesFollowed_other": "Historias seguidas. Segue máis ou toca en Seguir.",
+        "factsAdded_one": "Dato engadido. Engade máis ou toca en Seguir.",
+        "factsAdded_other": "Datos engadidos. Engade máis ou toca en Seguir."
       }
     }
   },
@@ -3092,7 +3141,7 @@
       "backupOff": "Copia de seguridade desactivada",
       "backupOn": "Copia de seguridade activada",
       "developer": "Programador",
-      "developerHint": "Mostra a exportación do historial de lectura e a compilación na liña da versión.",
+      "developerHint": "Mostra a compilación na liña da versión.",
       "developerMode": "Modo programador",
       "developerOn": "Modo programador activado",
       "groupGeneral": "Xeral",

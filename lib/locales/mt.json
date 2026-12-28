@@ -59,13 +59,26 @@
     "deviceNotBound": "Dan it-telefon mhuwiex marbut mal-kont tiegħek. Mur lura biex tikkuntattja l-appoġġ jew ireset dan it-telefon.",
     "firstLaunch": {
       "iosBanner": "Ikklikkja Niżżel u stenna sakemm jispiċċa.",
-      "disclaimerTerms": "Billi tikklikkja Naqbel, taċċetta t-Termini tal-użu u l-Politika tal-privatezza.",
+      "disclaimerTerms": "Meta tagħfas Naqbel, taċċetta t-Termini tal-użu u l-Politika tal-privatezza.",
       "agree": "Naqbel",
       "privacy": "Politika tal-privatezza",
       "terms": "Termini tal-użu",
       "faq": "FAQ",
       "protected": "Protett b'{{protocol}}",
-      "welcome": "Merħba f'Mera News"
+      "welcome": "Merħba f'Mera News",
+      "protectedLine": "Aħbarijiet personali, profil privat",
+      "rules": {
+        "rule": "Regola waħda: id-data tiegħek tgħix fuq it-telefon tiegħek, u s-server ma jżomm xejn minnha.",
+        "staysTitle": "Jibqa' fuq it-telefon tiegħek",
+        "stays": "Dak li tgħid lil Mera, il-postijiet tiegħek, l-artikli ssejvjati u l-istorja tal-qari tiegħek.",
+        "leavesTitle": "Joħroġ mit-telefon tiegħek",
+        "leaves": "Suġġetti bħal “is-suq tad-djar f'Amsterdam”, biex jinġiebu l-aħbarijiet tiegħek. Is-server ma jaħżinx min staqsa. Il-kliem li tfittex jintbagħat ukoll.",
+        "aiTitle": "Meta Mera AI taqra għalik",
+        "ai": "Dak li jkollha bżonn l-ewwel jiġi kkriptat fuq it-telefon tiegħek. Is-servers ta' Mera jgħadduh u ma jistgħux jiftħuh.",
+        "accountTitle": "Biex jitħaddem il-kont tiegħek",
+        "account": "Is-server iżomm id-dettalji tad-dħul tiegħek, il-pjan, l-użu ta' kuljum u s-settings tal-apparat.",
+        "readFull": "Aqra r-regoli kollha"
+      }
     }
   },
   "account": {
@@ -592,9 +605,10 @@
       "travel_transportation": "Ivvjaġġar u trasport"
     },
     "setup": {
-      "field": "Pubblikazzjoni jew pajjiż"
+      "field": "Belt, belt żgħira, raħal jew pajjiż"
     },
-    "pageRemoved": "Tneħħa {{name}} minn Explore"
+    "pageRemoved": "Tneħħa {{name}} minn Explore",
+    "noPublications": "Ma ntgħażlet l-ebda pubblikazzjoni"
   },
   "forYou": {
     "emptySection": {
@@ -731,7 +745,26 @@
     "trendingThisYear": "Popolari din is-sena",
     "updatesBadge_two": "{{count}} ġodda",
     "updatesBadge_few": "{{count}} ġodda",
-    "updatesBadge_many": "{{count}} ġdid"
+    "updatesBadge_many": "{{count}} ġdid",
+    "filter": {
+      "open": "Iffiltra",
+      "search": "Fittex",
+      "countries": "Pajjiżi",
+      "noCountries": "Ma nstab l-ebda pajjiż",
+      "noPublications": "Ma nstabet l-ebda pubblikazzjoni",
+      "clear": "Neħħi",
+      "showAll": "Uri l-artikli kollha",
+      "show_one": "Uri {{count}} artiklu",
+      "show_two": "Uri {{count}} artikli",
+      "show_few": "Uri {{count}} artikli",
+      "show_many": "Uri {{count}}-il artiklu",
+      "show_other": "Uri {{count}} artiklu",
+      "shown_one": "{{shown}} minn {{count}} artiklu",
+      "shown_two": "{{shown}} minn {{count}} artikli",
+      "shown_few": "{{shown}} minn {{count}} artikli",
+      "shown_many": "{{shown}} minn {{count}}-il artiklu",
+      "shown_other": "{{shown}} minn {{count}} artiklu"
+    }
   },
   "notificationCenter": {
     "empty": "Kollox aġġornat",
@@ -788,7 +821,7 @@
         "newsSentence": "Urini aħbarijiet minn: {blank}"
       },
       "follow": {
-        "sentence": "Nixtieq nissegwi {blank}",
+        "sentence": "Segwi storja",
         "field": "Storja biex tissegwi",
         "pickOne": "Agħżel dik li tfisser.",
         "saveFailed": "Ma rnexxiex nissegwi dik. Ipprova oħra."
@@ -806,12 +839,12 @@
         "useThis": "Uża dan"
       },
       "sources": {
-        "sentence": "Pubblikazzjonijiet li naqra {blank}",
+        "sentence": "Liema pubblikazzjonijiet taqra?",
         "pickA11y": "Żid lil {{name}} fis-sorsi tiegħek",
         "unpickA11y": "Neħħi lil {{name}} mis-sorsi tiegħek"
       },
       "notify": {
-        "sentence": "Ftakar-li biex naqra l-aħbarijiet tiegħi fi",
+        "sentence": "Meta għandha Mera tfakkrek biex tara l-aħbarijiet?",
         "add": "Żid",
         "addA11y": "Żid ħin",
         "remove": "Neħħi {{time}}",
@@ -843,20 +876,54 @@
         "publishedNoCount": "Artikli ppubblikati madwar id-dinja illum",
         "never": "Qatt ma tkun tista' taqra dan kollu",
         "withNews": "Mera News, b'xejn",
-        "withNewsLine": "Aqra l-aħbarijiet meta tixtieq, bil-pass tiegħek.",
+        "withNewsLine": "Żid u aqra l-postijiet, il-pubblikazzjonijiet u l-istejjer li ssegwi fil-ħin li jaqbillek",
         "withAi": "B'Mera AI",
-        "withAiLine": "Taqra u tiffiltra l-aħbarijiet għalik.",
+        "withAiLine": "Għid lil Mera x'inhu importanti għalik. Hija taqra u tagħżel l-aħbarijiet għalik.",
         "without": "Kompli mingħajr Mera AI",
         "noCard": "M'hemmx bżonn karta tal-bank għall-prova.",
         "published_one": "artiklu ppubblikat madwar id-dinja illum",
         "published_two": "artikli ppubblikati madwar id-dinja illum",
         "published_few": "artikli ppubblikati madwar id-dinja illum",
         "published_many": "artiklu ppubblikat madwar id-dinja illum",
-        "published_other": "artiklu ppubblikat madwar id-dinja illum"
+        "published_other": "artiklu ppubblikat madwar id-dinja illum",
+        "titleMore": "bl-aktar karatteristika qawwija ta' Mera"
       },
       "ending": {
         "title": "Kollox lest",
-        "start": "Ibda taqra"
+        "start": "Ibda taqra",
+        "tryOnce": "Ipprova dawn darba fl-app"
+      },
+      "card": {
+        "stories": "Segwi l-istejjer hawn",
+        "profile": "Għid lil Mera dwarek",
+        "profileMore": "Aqsam li trid, u Mera ssib u taqra l-aħbarijiet għalik.",
+        "skipPlaces": "Tista' żżid postijiet hawn. Żgur li trid taqbeż din il-mistoqsija?",
+        "skipPublications": "Tista' żżid pubblikazzjonijiet hawn. Żgur li trid taqbeż din il-mistoqsija?",
+        "skipStories": "Tista' ssegwi stejjer hawn. Żgur li trid taqbeż din il-mistoqsija?",
+        "skipProfile": "Tista' tgħid lil Mera dwarek hawn. Żgur li trid taqbeż din il-mistoqsija?",
+        "skipReminder": "Tista' tissettja tfakkira hawn. Żgur li trid taqbeż din il-mistoqsija?",
+        "morePlaces": "Żid aktar postijiet minn hawn",
+        "morePublications": "Żid aktar pubblikazzjonijiet minn hawn",
+        "placesAdded_one": "Żdied post. Żid aktar, jew agħfas Kompli.",
+        "placesAdded_two": "Żdiedu l-postijiet. Żid aktar, jew agħfas Kompli.",
+        "placesAdded_few": "Żdiedu l-postijiet. Żid aktar, jew agħfas Kompli.",
+        "placesAdded_many": "Żdiedu l-postijiet. Żid aktar, jew agħfas Kompli.",
+        "placesAdded_other": "Żdiedu l-postijiet. Żid aktar, jew agħfas Kompli.",
+        "publicationsAdded_one": "Żdiedet pubblikazzjoni. Żid aktar, jew agħfas Kompli.",
+        "publicationsAdded_two": "Żdiedu l-pubblikazzjonijiet. Żid aktar, jew agħfas Kompli.",
+        "publicationsAdded_few": "Żdiedu l-pubblikazzjonijiet. Żid aktar, jew agħfas Kompli.",
+        "publicationsAdded_many": "Żdiedu l-pubblikazzjonijiet. Żid aktar, jew agħfas Kompli.",
+        "publicationsAdded_other": "Żdiedu l-pubblikazzjonijiet. Żid aktar, jew agħfas Kompli.",
+        "storiesFollowed_one": "Qed issegwi storja. Segwi aktar, jew agħfas Kompli.",
+        "storiesFollowed_two": "Qed issegwi l-istejjer. Segwi aktar, jew agħfas Kompli.",
+        "storiesFollowed_few": "Qed issegwi l-istejjer. Segwi aktar, jew agħfas Kompli.",
+        "storiesFollowed_many": "Qed issegwi l-istejjer. Segwi aktar, jew agħfas Kompli.",
+        "storiesFollowed_other": "Qed issegwi l-istejjer. Segwi aktar, jew agħfas Kompli.",
+        "factsAdded_one": "Żdied fatt. Żid aktar, jew agħfas Kompli.",
+        "factsAdded_two": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli.",
+        "factsAdded_few": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli.",
+        "factsAdded_many": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli.",
+        "factsAdded_other": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli."
       }
     }
   },
@@ -3236,7 +3303,7 @@
       "backupOff": "Backup mitfi",
       "backupOn": "Backup mixgħul",
       "developer": "Żviluppatur",
-      "developerHint": "Juri l-esportazzjoni tal-istorja tal-qari u l-build fil-linja tal-verżjoni.",
+      "developerHint": "Turi l-build fil-linja tal-verżjoni.",
       "developerMode": "Modalità tal-iżviluppatur",
       "developerOn": "Modalità tal-iżviluppatur mixgħula",
       "groupGeneral": "Ġenerali",

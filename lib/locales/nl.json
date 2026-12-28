@@ -59,13 +59,26 @@
     "deviceNotBound": "Deze telefoon is niet gekoppeld aan je account. Ga terug om contact op te nemen met support of deze telefoon te resetten.",
     "firstLaunch": {
       "iosBanner": "Tik op Download en wacht tot het klaar is.",
-      "disclaimerTerms": "Door op Ik ga akkoord te tikken accepteer je de Servicevoorwaarden en het Privacybeleid.",
+      "disclaimerTerms": "Door op Ik ga akkoord te tikken, accepteer je de Servicevoorwaarden en het Privacybeleid.",
       "agree": "Ik ga akkoord",
       "privacy": "Privacybeleid",
       "terms": "Servicevoorwaarden",
       "faq": "FAQ",
       "protected": "Beschermd door {{protocol}}",
-      "welcome": "Welkom bij Mera News"
+      "welcome": "Welkom bij Mera News",
+      "protectedLine": "Persoonlijk nieuws, privéprofiel",
+      "rules": {
+        "rule": "Eén regel: je gegevens staan op je telefoon en de server bewaart er niets van.",
+        "staysTitle": "Blijft op je telefoon",
+        "stays": "Wat je aan Mera vertelt, je locaties, opgeslagen artikelen en leesgeschiedenis.",
+        "leavesTitle": "Verlaat je telefoon",
+        "leaves": "Onderwerpen zoals “woningmarkt Amsterdam”, om je nieuws op te halen. De server slaat niet op wie erom vroeg. Woorden waarop je zoekt worden ook verstuurd.",
+        "aiTitle": "Wanneer Mera AI voor je leest",
+        "ai": "Wat nodig is, wordt eerst op je telefoon versleuteld. De servers van Mera geven het door en kunnen het niet openen.",
+        "accountTitle": "Om je account te laten werken",
+        "account": "De server bewaart je inlog, abonnement, dagelijks gebruik en apparaatinstellingen.",
+        "readFull": "Lees de volledige regels"
+      }
     }
   },
   "account": {
@@ -336,7 +349,7 @@
         "newsSentence": "Laat me nieuws zien uit {blank}"
       },
       "follow": {
-        "sentence": "Ik wil {blank} volgen",
+        "sentence": "Een verhaal volgen",
         "field": "Een verhaal om te volgen",
         "pickOne": "Kies degene die je bedoelt.",
         "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal."
@@ -354,12 +367,12 @@
         "useThis": "Gebruik dit"
       },
       "sources": {
-        "sentence": "Media die ik lees: {blank}",
+        "sentence": "Welke media lees je?",
         "pickA11y": "{{name}} toevoegen aan je bronnen",
         "unpickA11y": "{{name}} verwijderen uit je bronnen"
       },
       "notify": {
-        "sentence": "Herinner me om mijn nieuws bij te lezen om",
+        "sentence": "Wanneer moet Mera je eraan herinneren om je nieuws bij te lezen?",
         "add": "Toevoegen",
         "addA11y": "Een tijd toevoegen",
         "remove": "{{time}} verwijderen",
@@ -391,17 +404,39 @@
         "publishedNoCount": "Artikelen wereldwijd vandaag gepubliceerd",
         "never": "Je zult nooit alles lezen",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Lees het nieuws in je eigen tempo",
+        "withNewsLine": "Voeg je plaatsen, publicaties en gevolgde verhalen toe en lees ze in je eigen tempo",
         "withAi": "Met Mera AI",
-        "withAiLine": "Leest en filtert nieuws voor je",
+        "withAiLine": "Vertel Mera wat je belangrijk vindt. Mera leest en selecteert nieuws voor je.",
         "without": "Doorgaan zonder Mera AI",
         "noCard": "Geen betaalkaart nodig voor de proefperiode.",
         "published_one": "artikel wereldwijd vandaag gepubliceerd",
-        "published_other": "artikelen wereldwijd vandaag gepubliceerd"
+        "published_other": "artikelen wereldwijd vandaag gepubliceerd",
+        "titleMore": "met Mera's krachtigste functie"
       },
       "ending": {
         "title": "Je bent helemaal klaar",
-        "start": "Begin met lezen"
+        "start": "Begin met lezen",
+        "tryOnce": "Probeer deze een keer in de app"
+      },
+      "card": {
+        "stories": "Volg verhalen hier",
+        "profile": "Vertel Mera over jezelf",
+        "profileMore": "Deel alles wat je wilt, dan zoekt en leest Mera het nieuws voor je.",
+        "skipPlaces": "Je kunt hier plaatsen toevoegen. Weet je zeker dat je dit wilt overslaan?",
+        "skipPublications": "Je kunt hier media toevoegen. Weet je zeker dat je dit wilt overslaan?",
+        "skipStories": "Je kunt hier verhalen volgen. Weet je zeker dat je dit wilt overslaan?",
+        "skipProfile": "Je kunt hier iets over jezelf aan Mera vertellen. Weet je zeker dat je dit wilt overslaan?",
+        "skipReminder": "Je kunt hier een herinnering instellen. Weet je zeker dat je dit wilt overslaan?",
+        "morePlaces": "Tik hier om meer plaatsen toe te voegen",
+        "morePublications": "Tik hier om meer media toe te voegen",
+        "placesAdded_one": "Plaats toegevoegd. Voeg meer toe of tik op Doorgaan.",
+        "placesAdded_other": "Plaatsen toegevoegd. Voeg meer toe of tik op Doorgaan.",
+        "publicationsAdded_one": "Medium toegevoegd. Voeg meer toe of tik op Doorgaan.",
+        "publicationsAdded_other": "Media toegevoegd. Voeg meer toe of tik op Doorgaan.",
+        "storiesFollowed_one": "Verhaal gevolgd. Volg meer, of tik op Doorgaan.",
+        "storiesFollowed_other": "Verhalen gevolgd. Volg meer, of tik op Doorgaan.",
+        "factsAdded_one": "Feit toegevoegd. Voeg meer toe of tik op Doorgaan.",
+        "factsAdded_other": "Feiten toegevoegd. Voeg meer toe of tik op Doorgaan."
       }
     }
   },
@@ -1077,9 +1112,10 @@
       "travel_transportation": "Reizen en vervoer"
     },
     "setup": {
-      "field": "Een publicatie of land"
+      "field": "Stad, stadje, dorp of land"
     },
-    "pageRemoved": "{{name}} is uit Explore verwijderd"
+    "pageRemoved": "{{name}} is uit Explore verwijderd",
+    "noPublications": "Geen publicatie geselecteerd"
   },
   "forYou": {
     "emptySection": {
@@ -1198,7 +1234,20 @@
     "addAsFactInstead": "Voeg het liever toe als feit",
     "trendingThisYear": "Dit jaar populair",
     "updatesBadge_one": "{{count}} nieuw",
-    "updatesBadge_other": "{{count}} nieuw"
+    "updatesBadge_other": "{{count}} nieuw",
+    "filter": {
+      "open": "Filter",
+      "search": "Zoeken",
+      "countries": "Landen",
+      "noCountries": "Geen landen gevonden",
+      "noPublications": "Geen publicaties gevonden",
+      "clear": "Wissen",
+      "showAll": "Toon alle artikelen",
+      "show_one": "Toon {{count}} artikel",
+      "show_other": "Toon {{count}} artikelen",
+      "shown_one": "{{shown}} van {{count}} artikel",
+      "shown_other": "{{shown}} van {{count}} artikelen"
+    }
   },
   "notificationCenter": {
     "empty": "Je bent helemaal bij",
@@ -3026,7 +3075,7 @@
       "backupOff": "Back-up uit",
       "backupOn": "Back-up aan",
       "developer": "Ontwikkelaar",
-      "developerHint": "Toont de export van de leesgeschiedenis en de build in de versieregel.",
+      "developerHint": "Toont de build in de versieregel.",
       "developerMode": "Ontwikkelaarsmodus",
       "developerOn": "Ontwikkelaarsmodus aan",
       "groupGeneral": "Algemeen",

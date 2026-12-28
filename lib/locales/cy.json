@@ -60,12 +60,25 @@
     "firstLaunch": {
       "iosBanner": "Tapiwch Lawrlwytho ac arhoswch nes ei fod wedi gorffen.",
       "disclaimerTerms": "Drwy dapio Cytuno, rydych yn derbyn y Telerau defnyddio a'r Polisi preifatrwydd.",
-      "agree": "Rwy'n cytuno",
+      "agree": "Cytuno",
       "privacy": "Polisi preifatrwydd",
       "terms": "Telerau defnyddio",
       "faq": "Cwestiynau cyffredin",
       "protected": "Wedi'i warchod gan {{protocol}}",
-      "welcome": "Croeso i Mera News"
+      "welcome": "Croeso i Mera News",
+      "protectedLine": "Newyddion personol, proffil preifat",
+      "rules": {
+        "rule": "Un rheol: mae eich data yn byw ar eich ffôn, ac nid yw'r gweinydd yn cadw dim ohono.",
+        "staysTitle": "Yn aros ar eich ffôn",
+        "stays": "Yr hyn rydych yn ei ddweud wrth Mera, eich lleoedd, erthyglau wedi'u cadw a'ch hanes darllen.",
+        "leavesTitle": "Yn gadael eich ffôn",
+        "leaves": "Pynciau fel ‘marchnad dai Amsterdam’, i nôl eich newyddion. Nid yw'r gweinydd yn storio pwy ofynnodd. Mae geiriau rydych yn chwilio amdanynt yn cael eu hanfon hefyd.",
+        "aiTitle": "Pan fydd Mera AI yn darllen ar eich rhan",
+        "ai": "Mae'r hyn sydd ei angen arno yn cael ei amgryptio ar eich ffôn yn gyntaf. Mae gweinyddion Mera yn ei basio ymlaen ac ni allant ei agor.",
+        "accountTitle": "I redeg eich cyfrif",
+        "account": "Mae'r gweinydd yn cadw eich manylion mewngofnodi, eich cynllun, eich defnydd dyddiol a gosodiadau eich dyfais.",
+        "readFull": "Darllenwch y rheolau llawn"
+      }
     }
   },
   "account": {
@@ -611,9 +624,10 @@
       "travel_transportation": "Teithio a chludiant"
     },
     "setup": {
-      "field": "Cyhoeddiad neu wlad"
+      "field": "Dinas, tref, pentref neu wlad"
     },
-    "pageRemoved": "Tynnwyd {{name}} o Archwilio"
+    "pageRemoved": "Tynnwyd {{name}} o Archwilio",
+    "noPublications": "Dim cyhoeddiad wedi'i ddewis"
   },
   "forYou": {
     "emptySection": {
@@ -756,7 +770,28 @@
     "updatesBadge_zero": "{{count}} newydd",
     "updatesBadge_two": "{{count}} newydd",
     "updatesBadge_few": "{{count}} newydd",
-    "updatesBadge_many": "{{count}} newydd"
+    "updatesBadge_many": "{{count}} newydd",
+    "filter": {
+      "open": "Hidlo",
+      "search": "Chwilio",
+      "countries": "Gwledydd",
+      "noCountries": "Heb ganfod gwledydd",
+      "noPublications": "Heb ganfod cyhoeddiadau",
+      "clear": "Clirio",
+      "showAll": "Dangos pob erthygl",
+      "show_zero": "Dangos {{count}} erthygl",
+      "show_one": "Dangos {{count}} erthygl",
+      "show_two": "Dangos {{count}} erthygl",
+      "show_few": "Dangos {{count}} erthygl",
+      "show_many": "Dangos {{count}} erthygl",
+      "show_other": "Dangos {{count}} erthygl",
+      "shown_zero": "{{shown}} o {{count}} erthygl",
+      "shown_one": "{{shown}} o {{count}} erthygl",
+      "shown_two": "{{shown}} o {{count}} erthygl",
+      "shown_few": "{{shown}} o {{count}} erthygl",
+      "shown_many": "{{shown}} o {{count}} erthygl",
+      "shown_other": "{{shown}} o {{count}} erthygl"
+    }
   },
   "notificationCenter": {
     "empty": "Rydych yn gyfoes â phopeth",
@@ -813,7 +848,7 @@
         "newsSentence": "Dangoswch newyddion o'r lle hwn i mi: {blank}"
       },
       "follow": {
-        "sentence": "Rwyf eisiau dilyn {blank}",
+        "sentence": "Dilyn stori",
         "field": "Stori i'w dilyn",
         "pickOne": "Dewiswch yr un rydych yn ei olygu.",
         "saveFailed": "Methu dilyn hynny. Rhowch gynnig ar un arall."
@@ -831,12 +866,12 @@
         "useThis": "Defnyddio hwn"
       },
       "sources": {
-        "sentence": "Cyhoeddiadau rwy'n eu darllen {blank}",
+        "sentence": "Pa gyhoeddiadau ydych chi'n eu darllen?",
         "pickA11y": "Ychwanegu {{name}} at eich ffynonellau",
         "unpickA11y": "Tynnu {{name}} o'ch ffynonellau"
       },
       "notify": {
-        "sentence": "Atgoffwch fi i ddal i fyny â'm newyddion am",
+        "sentence": "Pryd ddylai Mera eich atgoffa i ddal i fyny?",
         "add": "Ychwanegu",
         "addA11y": "Ychwanegu amser",
         "remove": "Tynnu {{time}}",
@@ -868,9 +903,9 @@
         "publishedNoCount": "Erthyglau a gyhoeddwyd ledled y byd heddiw",
         "never": "Fyddwch chi byth yn darllen hyn i gyd",
         "withNews": "Mera News, am ddim",
-        "withNewsLine": "Darllenwch newyddion yn eich amser eich hun",
+        "withNewsLine": "Ychwanegwch a darllenwch eich lleoedd, eich cyhoeddiadau a'r straeon rydych yn eu dilyn yn eich amser eich hun",
         "withAi": "Gyda Mera AI",
-        "withAiLine": "Mae'n darllen ac yn hidlo newyddion i chi",
+        "withAiLine": "Dywedwch wrth Mera beth sy'n bwysig i chi. Mae'n darllen ac yn dethol newyddion i chi.",
         "without": "Parhau heb Mera AI",
         "noCard": "Dim angen cerdyn ar gyfer y treial.",
         "published_zero": "erthygl a gyhoeddwyd ledled y byd heddiw",
@@ -878,11 +913,49 @@
         "published_two": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_few": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_many": "erthygl a gyhoeddwyd ledled y byd heddiw",
-        "published_other": "erthygl a gyhoeddwyd ledled y byd heddiw"
+        "published_other": "erthygl a gyhoeddwyd ledled y byd heddiw",
+        "titleMore": "gyda nodwedd fwyaf pwerus Mera"
       },
       "ending": {
         "title": "Rydych chi'n barod",
-        "start": "Dechrau darllen"
+        "start": "Dechrau darllen",
+        "tryOnce": "Rhowch gynnig ar y rhain pan fyddwch yn yr ap"
+      },
+      "card": {
+        "stories": "Dilynwch straeon yma",
+        "profile": "Dywedwch wrth Mera amdanoch eich hun",
+        "profileMore": "Rhannwch unrhyw beth, a bydd Mera'n canfod ac yn darllen y newyddion i chi.",
+        "skipPlaces": "Gallwch ychwanegu lleoedd yma. Ydych chi'n siŵr eich bod am hepgor hyn?",
+        "skipPublications": "Gallwch ychwanegu cyhoeddiadau yma. Ydych chi'n siŵr eich bod am hepgor hyn?",
+        "skipStories": "Gallwch ddilyn straeon yma. Ydych chi'n siŵr eich bod am hepgor hyn?",
+        "skipProfile": "Gallwch sôn wrth Mera amdanoch eich hun yma. Ydych chi'n siŵr eich bod am hepgor hyn?",
+        "skipReminder": "Gallwch osod nodyn atgoffa yma. Ydych chi'n siŵr eich bod am hepgor hyn?",
+        "morePlaces": "Tapiwch yma i ychwanegu mwy o leoedd",
+        "morePublications": "Tapiwch i ychwanegu mwy o gyhoeddiadau",
+        "placesAdded_zero": "Lleoedd wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "placesAdded_one": "Lle wedi'i ychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "placesAdded_two": "Lleoedd wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "placesAdded_few": "Lleoedd wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "placesAdded_many": "Lleoedd wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "placesAdded_other": "Lleoedd wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "publicationsAdded_zero": "Cyhoeddiadau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "publicationsAdded_one": "Cyhoeddiad wedi'i ychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "publicationsAdded_two": "Cyhoeddiadau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "publicationsAdded_few": "Cyhoeddiadau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "publicationsAdded_many": "Cyhoeddiadau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "publicationsAdded_other": "Cyhoeddiadau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "storiesFollowed_zero": "Straeon wedi'u dilyn. Dilynwch fwy, neu tapiwch Parhau.",
+        "storiesFollowed_one": "Stori wedi'i dilyn. Dilynwch fwy, neu tapiwch Parhau.",
+        "storiesFollowed_two": "Straeon wedi'u dilyn. Dilynwch fwy, neu tapiwch Parhau.",
+        "storiesFollowed_few": "Straeon wedi'u dilyn. Dilynwch fwy, neu tapiwch Parhau.",
+        "storiesFollowed_many": "Straeon wedi'u dilyn. Dilynwch fwy, neu tapiwch Parhau.",
+        "storiesFollowed_other": "Straeon wedi'u dilyn. Dilynwch fwy, neu tapiwch Parhau.",
+        "factsAdded_zero": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "factsAdded_one": "Ffaith wedi'i hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "factsAdded_two": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "factsAdded_few": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "factsAdded_many": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "factsAdded_other": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau."
       }
     }
   },
@@ -3302,7 +3375,7 @@
       "backupOff": "Copi wrth gefn i ffwrdd",
       "backupOn": "Copi wrth gefn ymlaen",
       "developer": "Datblygwr",
-      "developerHint": "Yn dangos allforio hanes darllen a'r fersiwn adeiladu yn y llinell fersiwn.",
+      "developerHint": "Yn dangos y fersiwn adeiladu yn y llinell fersiwn.",
       "developerMode": "Modd datblygwr",
       "developerOn": "Modd datblygwr ymlaen",
       "groupGeneral": "Cyffredinol",

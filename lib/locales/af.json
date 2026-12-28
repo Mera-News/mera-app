@@ -65,7 +65,20 @@
       "terms": "Gebruiksvoorwaardes",
       "faq": "Gereelde vrae",
       "protected": "Beskerm deur {{protocol}}",
-      "welcome": "Welkom by Mera News"
+      "welcome": "Welkom by Mera News",
+      "protectedLine": "Persoonlike nuus, privaat profiel",
+      "rules": {
+        "rule": "Een reël: jou data bly op jou foon, en die bediener hou niks daarvan nie.",
+        "staysTitle": "Bly op jou foon",
+        "stays": "Wat jy vir Mera sê, jou plekke, gestoorde artikels en leesgeskiedenis.",
+        "leavesTitle": "Verlaat jou foon",
+        "leaves": "Onderwerpe soos “Amsterdamse behuisingsmark”, om jou nuus op te haal. Die bediener stoor nie wie gevra het nie. Woorde wat jy soek, word ook gestuur.",
+        "aiTitle": "Wanneer Mera KI vir jou lees",
+        "ai": "Wat dit nodig het, word eers op jou foon geënkripteer. Mera se bedieners stuur dit deur en kan dit nie oopmaak nie.",
+        "accountTitle": "Om jou rekening te laat werk",
+        "account": "Die bediener hou jou aanmelding, plan, daaglikse gebruik en toestelinstellings.",
+        "readFull": "Lees die volledige reëls"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Reis en vervoer"
     },
     "setup": {
-      "field": "'n Publikasie of land"
+      "field": "Stad, dorp, dorpie of land"
     },
-    "pageRemoved": "{{name}} is uit Verken verwyder"
+    "pageRemoved": "{{name}} is uit Verken verwyder",
+    "noPublications": "Geen publikasie gekies nie"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera kon nie tussen {{from}} en {{to}} nagaan nie",
     "addAsFactInstead": "Voeg eerder as 'n feit by",
-    "trendingThisYear": "Vanjaar gewild"
+    "trendingThisYear": "Vanjaar gewild",
+    "filter": {
+      "open": "Filter",
+      "search": "Soek",
+      "countries": "Lande",
+      "noCountries": "Geen lande gevind nie",
+      "noPublications": "Geen publikasies gevind nie",
+      "clear": "Maak skoon",
+      "showAll": "Wys alle artikels",
+      "show_one": "Wys {{count}} artikel",
+      "show_other": "Wys {{count}} artikels",
+      "shown_one": "{{shown}} van {{count}} artikel",
+      "shown_other": "{{shown}} van {{count}} artikels"
+    }
   },
   "notificationCenter": {
     "empty": "Jy is almal op datum",
@@ -701,7 +728,7 @@
         "newsSentence": "Wys my nuus uit {blank}"
       },
       "follow": {
-        "sentence": "Ek wil {blank} volg",
+        "sentence": "Volg 'n verhaal",
         "field": "'n Storie om te volg",
         "pickOne": "Kies die een wat jy bedoel.",
         "saveFailed": "Kon nie daardie volg nie. Probeer 'n ander een."
@@ -719,12 +746,12 @@
         "useThis": "Gebruik hierdie"
       },
       "sources": {
-        "sentence": "Publikasies wat ek lees {blank}",
+        "sentence": "Watter publikasies lees jy?",
         "pickA11y": "Voeg {{name}} by jou bronne",
         "unpickA11y": "Verwyder {{name}} uit jou bronne"
       },
       "notify": {
-        "sentence": "Herinner my om my nuus in te haal om",
+        "sentence": "Wanneer moet Mera jou herinner om jou nuus in te haal?",
         "add": "Voeg by",
         "addA11y": "Voeg 'n tyd by",
         "remove": "Verwyder {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Artikels wat vandag wêreldwyd gepubliseer is",
         "never": "Jy sal nooit al hierdie nuus lees nie",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Lees nuus op jou eie tyd",
+        "withNewsLine": "Voeg jou plekke, publikasies en gevolgde verhale by en lees op jou eie tyd",
         "withAi": "Met Mera KI",
-        "withAiLine": "Lees en filtreer nuus vir jou",
+        "withAiLine": "Vertel Mera wat vir jou belangrik is. Dit lees en kies nuus vir jou.",
         "without": "Gaan voort sonder Mera KI",
         "noCard": "Geen kaart nodig vir die proef nie.",
         "published_one": "artikel wat vandag wêreldwyd gepubliseer is",
-        "published_other": "artikels wat vandag wêreldwyd gepubliseer is"
+        "published_other": "artikels wat vandag wêreldwyd gepubliseer is",
+        "titleMore": "met die kragtigste kenmerk van Mera"
       },
       "ending": {
         "title": "Alles is gereed",
-        "start": "Begin lees"
+        "start": "Begin lees",
+        "tryOnce": "Probeer hierdie kenmerke een keer in die app"
+      },
+      "card": {
+        "stories": "Volg verhale hier",
+        "profile": "Vertel Mera van jouself",
+        "profileMore": "Deel enigiets wat jy wil, en Mera soek en lees die nuus vir jou.",
+        "skipPlaces": "Jy kan hier plekke byvoeg. Is jy seker jy wil dit oorslaan?",
+        "skipPublications": "Jy kan hier publikasies byvoeg. Is jy seker jy wil dit oorslaan?",
+        "skipStories": "Jy kan hier verhale volg. Is jy seker jy wil dit oorslaan?",
+        "skipProfile": "Jy kan Mera hier van jouself vertel. Is jy seker jy wil dit oorslaan?",
+        "skipReminder": "Jy kan hier 'n herinnering instel. Is jy seker jy wil dit oorslaan?",
+        "morePlaces": "Tik hier om meer plekke by te voeg",
+        "morePublications": "Tik hier om meer publikasies by te voeg",
+        "placesAdded_one": "Plek bygevoeg. Voeg meer by, of tik op Gaan voort.",
+        "placesAdded_other": "Plekke bygevoeg. Voeg meer by, of tik op Gaan voort.",
+        "publicationsAdded_one": "Publikasie bygevoeg. Voeg meer by, of tik op Gaan voort.",
+        "publicationsAdded_other": "Publikasies bygevoeg. Voeg meer by, of tik op Gaan voort.",
+        "storiesFollowed_one": "Verhaal gevolg. Volg meer, of tik op Gaan voort.",
+        "storiesFollowed_other": "Verhale gevolg. Volg meer, of tik op Gaan voort.",
+        "factsAdded_one": "Feit bygevoeg. Voeg meer by, of tik op Gaan voort.",
+        "factsAdded_other": "Feite bygevoeg. Voeg meer by, of tik op Gaan voort."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Rugsteun af",
       "backupOn": "Rugsteun aan",
       "developer": "Ontwikkelaar",
-      "developerHint": "Wys die leesgeskiedenis-uitvoer en die bou in die weergawe-reël.",
+      "developerHint": "Wys die bougetal in die weergawe-reël.",
       "developerMode": "Ontwikkelaarmodus",
       "developerOn": "Ontwikkelaarmodus aan",
       "groupGeneral": "Algemeen",

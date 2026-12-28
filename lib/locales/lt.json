@@ -59,13 +59,26 @@
     "deviceNotBound": "Šis telefonas nesusietas su jūsų paskyra. Grįžkite, kad susisiektumėte su palaikymo komanda, arba iš naujo nustatykite šį telefoną.",
     "firstLaunch": {
       "iosBanner": "Palieskite Atsisiųsti ir palaukite, kol baigsis.",
-      "disclaimerTerms": "Paliesdami Sutinku, priimate Naudojimo sąlygas ir Privatumo politiką.",
+      "disclaimerTerms": "Jei paliesi „Sutinku“, priimi Naudojimo sąlygas ir Privatumo politiką.",
       "agree": "Sutinku",
       "privacy": "Privatumo politika",
       "terms": "Naudojimo sąlygos",
       "faq": "DUK",
       "protected": "Apsaugota: {{protocol}}",
-      "welcome": "Sveiki atvykę į Mera News"
+      "welcome": "Sveiki atvykę į Mera News",
+      "protectedLine": "Asmeninės naujienos, privatus profilis",
+      "rules": {
+        "rule": "Viena taisyklė: tavo duomenys lieka tavo telefone, o serveris jų nesaugo.",
+        "staysTitle": "Lieka tavo telefone",
+        "stays": "Ką pasakai Mera, tavo vietos, išsaugoti straipsniai ir skaitymo istorija.",
+        "leavesTitle": "Išsiunčiama iš tavo telefono",
+        "leaves": "Temos, pavyzdžiui „Amsterdamo būsto rinka“, naujienoms gauti. Serveris nesaugo, kas užklausė. Siunčiami ir ieškomi žodžiai.",
+        "aiTitle": "Kai Mera AI skaito tau",
+        "ai": "Duomenys, kurių jam reikia, pirmiausia užšifruojami tavo telefone. Mera serveriai juos perduoda ir negali atverti.",
+        "accountTitle": "Paskyrai valdyti",
+        "account": "Serveris saugo tavo prisijungimą, planą, kasdienį naudojimą ir įrenginio nustatymus.",
+        "readFull": "Perskaityk visas taisykles"
+      }
     }
   },
   "account": {
@@ -569,9 +582,10 @@
       "travel_transportation": "Kelionės ir transportas"
     },
     "setup": {
-      "field": "Leidinys ar šalis"
+      "field": "Miestas, miestelis, kaimas ar šalis"
     },
-    "pageRemoved": "{{name}} pašalintas iš Naršyti"
+    "pageRemoved": "{{name}} pašalintas iš Naršyti",
+    "noPublications": "Leidinys nepasirinktas"
   },
   "forYou": {
     "emptySection": {
@@ -702,7 +716,24 @@
     "addAsFactInstead": "Pridėti kaip faktą",
     "trendingThisYear": "Šiais metais populiaru",
     "updatesBadge_few": "{{count}} nauji",
-    "updatesBadge_many": "{{count}} naujų"
+    "updatesBadge_many": "{{count}} naujų",
+    "filter": {
+      "open": "Filtras",
+      "search": "Ieškoti",
+      "countries": "Šalys",
+      "noCountries": "Šalių nerasta",
+      "noPublications": "Leidinių nerasta",
+      "clear": "Išvalyti",
+      "showAll": "Rodyti visus straipsnius",
+      "show_one": "Rodyti {{count}} straipsnį",
+      "show_few": "Rodyti {{count}} straipsnius",
+      "show_many": "Rodyti {{count}} straipsnio",
+      "show_other": "Rodyti {{count}} straipsnių",
+      "shown_one": "{{shown}} iš {{count}} straipsnio",
+      "shown_few": "{{shown}} iš {{count}} straipsnių",
+      "shown_many": "{{shown}} iš {{count}} straipsnio",
+      "shown_other": "{{shown}} iš {{count}} straipsnių"
+    }
   },
   "notificationCenter": {
     "empty": "Viskas perskaityta",
@@ -759,7 +790,7 @@
         "newsSentence": "Rodyti naujienas: {blank}"
       },
       "follow": {
-        "sentence": "Noriu sekti {blank}",
+        "sentence": "Sekti istoriją",
         "field": "Istorija, kurią sekti",
         "pickOne": "Pasirinkite tą, kurį turite omenyje.",
         "saveFailed": "Nepavyko to sekti. Bandykite kitą."
@@ -777,12 +808,12 @@
         "useThis": "Naudoti šį"
       },
       "sources": {
-        "sentence": "Leidiniai, kuriuos skaitau: {blank}",
+        "sentence": "Kokius leidinius skaitai?",
         "pickA11y": "Pridėti {{name}} prie šaltinių",
         "unpickA11y": "Pašalinti {{name}} iš šaltinių"
       },
       "notify": {
-        "sentence": "Priminti man pasižiūrėti naujienas",
+        "sentence": "Kada Mera turėtų priminti pasižiūrėti naujienas?",
         "add": "Pridėti",
         "addA11y": "Pridėti laiką",
         "remove": "Pašalinti {{time}}",
@@ -814,19 +845,49 @@
         "publishedNoCount": "Straipsniai paskelbti visame pasaulyje šiandien",
         "never": "Visko niekada neperskaitysite",
         "withNews": "Mera News, nemokamai",
-        "withNewsLine": "Skaitykite naujienas savo tempu",
+        "withNewsLine": "Pridėk savo vietas, leidinius bei sekamas istorijas ir skaityk savu tempu",
         "withAi": "Su Mera AI",
-        "withAiLine": "Skaito ir filtruoja jums naujienas",
+        "withAiLine": "Pasakyk Mera, kas tau svarbu. Mera skaito ir atrenka tau naujienas.",
         "without": "Tęsti be Mera AI",
         "noCard": "Bandymui kortelės nereikia.",
         "published_one": "straipsnis, paskelbtas visame pasaulyje šiandien",
         "published_few": "straipsniai, paskelbti visame pasaulyje šiandien",
         "published_many": "straipsnių, paskelbtų visame pasaulyje šiandien",
-        "published_other": "straipsnių, paskelbtų visame pasaulyje šiandien"
+        "published_other": "straipsnių, paskelbtų visame pasaulyje šiandien",
+        "titleMore": "su galingiausia Mera funkcija"
       },
       "ending": {
         "title": "Viskas paruošta",
-        "start": "Pradėti skaityti"
+        "start": "Pradėti skaityti",
+        "tryOnce": "Išbandyk šias funkcijas, kai būsi programėlėje"
+      },
+      "card": {
+        "stories": "Sek istorijas čia",
+        "profile": "Papasakok Mera apie save",
+        "profileMore": "Pasidalyk kuo nori, o Mera suras ir perskaitys tau naujienas.",
+        "skipPlaces": "Čia gali pridėti vietų. Tikrai nori praleisti?",
+        "skipPublications": "Čia gali pridėti leidinių. Tikrai nori praleisti?",
+        "skipStories": "Čia gali sekti istorijas. Tikrai nori praleisti?",
+        "skipProfile": "Čia gali papasakoti Mera apie save. Tikrai nori praleisti?",
+        "skipReminder": "Čia gali nustatyti priminimą. Tikrai nori praleisti?",
+        "morePlaces": "Spustelėk ir pridėk daugiau vietų",
+        "morePublications": "Spustelėk ir pridėk daugiau leidinių",
+        "placesAdded_one": "Pridėta vieta. Pridėk dar arba spustelėk „Tęsti“.",
+        "placesAdded_few": "Pridėtos vietos. Pridėk dar arba spustelėk „Tęsti“.",
+        "placesAdded_many": "Pridėta vietų. Pridėk dar arba spustelėk „Tęsti“.",
+        "placesAdded_other": "Pridėta vietų. Pridėk dar arba spustelėk „Tęsti“.",
+        "publicationsAdded_one": "Pridėtas leidinys. Pridėk dar arba spustelėk „Tęsti“.",
+        "publicationsAdded_few": "Pridėti leidiniai. Pridėk dar arba spustelėk „Tęsti“.",
+        "publicationsAdded_many": "Pridėta leidinių. Pridėk dar arba spustelėk „Tęsti“.",
+        "publicationsAdded_other": "Pridėta leidinių. Pridėk dar arba spustelėk „Tęsti“.",
+        "storiesFollowed_one": "Istorija sekama. Sek dar arba spustelėk „Tęsti“.",
+        "storiesFollowed_few": "Istorijos sekamos. Sek dar arba spustelėk „Tęsti“.",
+        "storiesFollowed_many": "Istorijos sekamos. Sek dar arba spustelėk „Tęsti“.",
+        "storiesFollowed_other": "Istorijos sekamos. Sek dar arba spustelėk „Tęsti“.",
+        "factsAdded_one": "Faktas pridėtas. Pridėk dar arba spustelėk „Tęsti“.",
+        "factsAdded_few": "Faktai pridėti. Pridėk dar arba spustelėk „Tęsti“.",
+        "factsAdded_many": "Faktų pridėta. Pridėk dar arba spustelėk „Tęsti“.",
+        "factsAdded_other": "Faktų pridėta. Pridėk dar arba spustelėk „Tęsti“."
       }
     }
   },
@@ -3166,7 +3227,7 @@
       "backupOff": "Atsarginė kopija išjungta",
       "backupOn": "Atsarginė kopija įjungta",
       "developer": "Kūrėjas",
-      "developerHint": "Versijos eilutėje rodomas skaitymo istorijos eksportas ir kūrimo versija.",
+      "developerHint": "Rodomas kūrimo numeris versijos eilutėje.",
       "developerMode": "Kūrėjo režimas",
       "developerOn": "Kūrėjo režimas įjungtas",
       "groupGeneral": "Bendra",

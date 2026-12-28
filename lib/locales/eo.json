@@ -65,7 +65,20 @@
       "terms": "Uzkondiĉoj",
       "faq": "Oftaj demandoj",
       "protected": "Protektita per {{protocol}}",
-      "welcome": "Bonvenon al Mera News"
+      "welcome": "Bonvenon al Mera News",
+      "protectedLine": "Personaj novaĵoj, privata profilo",
+      "rules": {
+        "rule": "Unu regulo: viaj datumoj troviĝas en via telefono, kaj la servilo konservas neniun el ili.",
+        "staysTitle": "Restas en via telefono",
+        "stays": "Tio, kion vi diras al Mera, viaj lokoj, konservitaj artikoloj kaj legohistorio.",
+        "leavesTitle": "Forlasas vian telefonon",
+        "leaves": "Temoj kiel „Amsterdama loĝejmerkato“, por alporti viajn novaĵojn. La servilo ne konservas, kiu petis. Ankaŭ la vortoj, kiujn vi serĉas, estas sendataj.",
+        "aiTitle": "Kiam Mera AI legas por vi",
+        "ai": "Tio, kion ĝi bezonas, unue ĉifriĝas en via telefono. La serviloj de Mera transsendas ĝin kaj ne povas malfermi ĝin.",
+        "accountTitle": "Por funkciigi vian konton",
+        "account": "La servilo konservas vian ensaluton, abonplanon, ĉiutagan uzon kaj agordojn de la aparato.",
+        "readFull": "Legi la tutajn regulojn"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Vojaĝado kaj transporto"
     },
     "setup": {
-      "field": "Gazeto aŭ lando"
+      "field": "Urbo, urbeto, vilaĝo aŭ lando"
     },
-    "pageRemoved": "Forigis {{name}} el Esplori"
+    "pageRemoved": "Forigis {{name}} el Esplori",
+    "noPublications": "Neniu gazeto elektita"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera ne povis kontroli inter {{from}} kaj {{to}}",
     "addAsFactInstead": "Aldoni kiel faktaĵon anstataŭe",
-    "trendingThisYear": "Ĉi-jare tendencas"
+    "trendingThisYear": "Ĉi-jare tendencas",
+    "filter": {
+      "open": "Filtri",
+      "search": "Serĉi",
+      "countries": "Landoj",
+      "noCountries": "Neniu lando troviĝis",
+      "noPublications": "Neniu gazeto troviĝis",
+      "clear": "Forigi",
+      "showAll": "Montri ĉiujn artikolojn",
+      "show_one": "Montri {{count}} artikolon",
+      "show_other": "Montri {{count}} artikolojn",
+      "shown_one": "{{shown}} el {{count}} artikolo",
+      "shown_other": "{{shown}} el {{count}} artikoloj"
+    }
   },
   "notificationCenter": {
     "empty": "Vi estas ĝisdate",
@@ -701,7 +728,7 @@
         "newsSentence": "Montru al mi novaĵojn el {blank}"
       },
       "follow": {
-        "sentence": "Mi volas sekvi {blank}",
+        "sentence": "Sekvi rakonton",
         "field": "Temo por sekvi",
         "pickOne": "Elektu la unu, kiun vi celas.",
         "saveFailed": "Ne eblis sekvi tion. Provu alian."
@@ -719,12 +746,12 @@
         "useThis": "Uzi ĉi tion"
       },
       "sources": {
-        "sentence": "Gazetoj, kiujn mi legas {blank}",
+        "sentence": "Kiujn gazetojn vi legas?",
         "pickA11y": "Aldoni {{name}} al viaj fontoj",
         "unpickA11y": "Forigi {{name}} el viaj fontoj"
       },
       "notify": {
-        "sentence": "Memorigu min kapti miajn novaĵojn je",
+        "sentence": "Kiam Mera memorigu vin pri la novaĵoj?",
         "add": "Aldoni",
         "addA11y": "Aldoni horon",
         "remove": "Forigi {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Artikoloj publikigitaj tutmonde hodiaŭ",
         "never": "Vi neniam legos ĉion ĉi",
         "withNews": "Mera News, senpaga",
-        "withNewsLine": "Legu novaĵojn kiam vi volas, laŭ via propra rapido.",
+        "withNewsLine": "Aldonu kaj legu viajn lokojn, gazetojn kaj sekvatajn rakontojn laŭ via propra rapido.",
         "withAi": "Kun Mera AI",
-        "withAiLine": "Legas kaj filtras novaĵojn por vi.",
+        "withAiLine": "Diru al Mera, kio gravas al vi. Ĝi legas kaj elektas novaĵojn por vi.",
         "without": "Daŭrigi sen Mera AI",
         "noCard": "Por la provo ne necesas bankkarto.",
         "published_one": "artikolo publikigita tutmonde hodiaŭ",
-        "published_other": "artikoloj publikigitaj tutmonde hodiaŭ"
+        "published_other": "artikoloj publikigitaj tutmonde hodiaŭ",
+        "titleMore": "kun la plej potenca trajto de Mera"
       },
       "ending": {
         "title": "Ĉio pretas",
-        "start": "Komenci legi"
+        "start": "Komenci legi",
+        "tryOnce": "Provu ĉi tiujn, kiam vi estos en la aplikaĵo"
+      },
+      "card": {
+        "stories": "Sekvu rakontojn ĉi tie",
+        "profile": "Rakontu al Mera pri vi",
+        "profileMore": "Kunhavigu kion ajn vi volas, kaj Mera trovos kaj legos novaĵojn por vi.",
+        "skipPlaces": "Vi povas aldoni lokojn ĉi tie. Ĉu vi certe volas preterlasi ĉi tion?",
+        "skipPublications": "Vi povas aldoni gazetojn ĉi tie. Ĉu vi certe volas preterlasi ĉi tion?",
+        "skipStories": "Vi povas sekvi rakontojn ĉi tie. Ĉu vi certe volas preterlasi ĉi tion?",
+        "skipProfile": "Vi povas rakonti al Mera pri vi ĉi tie. Ĉu vi certe volas preterlasi ĉi tion?",
+        "skipReminder": "Vi povas agordi memorigilon ĉi tie. Ĉu vi certe volas preterlasi ĉi tion?",
+        "morePlaces": "Tuŝu ĉi tie por aldoni pliajn lokojn",
+        "morePublications": "Tuŝu ĉi tie por aldoni pliajn gazetojn",
+        "placesAdded_one": "Loko aldonita. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
+        "placesAdded_other": "Lokoj aldonitaj. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
+        "publicationsAdded_one": "Gazeto aldonita. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
+        "publicationsAdded_other": "Gazetoj aldonitaj. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
+        "storiesFollowed_one": "Rakonto sekvata. Sekvu pliajn, aŭ tuŝu Daŭrigi.",
+        "storiesFollowed_other": "Rakontoj sekvataj. Sekvu pliajn, aŭ tuŝu Daŭrigi.",
+        "factsAdded_one": "Fakto aldonita. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
+        "factsAdded_other": "Faktoj aldonitaj. Aldonu pliajn, aŭ tuŝu Daŭrigi."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Savkopio malŝaltita",
       "backupOn": "Savkopio ŝaltita",
       "developer": "Programisto",
-      "developerHint": "Montras la eksporton de legohistorio kaj la konstruon en la versia linio.",
+      "developerHint": "Montras la konstrunumeron en la versia linio.",
       "developerMode": "Programista reĝimo",
       "developerOn": "Programista reĝimo ŝaltita",
       "groupGeneral": "Ĝenerala",

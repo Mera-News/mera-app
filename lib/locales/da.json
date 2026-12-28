@@ -65,7 +65,20 @@
       "terms": "Brugsvilkår",
       "faq": "Ofte stillede spørgsmål",
       "protected": "Beskyttet af {{protocol}}",
-      "welcome": "Velkommen til Mera News"
+      "welcome": "Velkommen til Mera News",
+      "protectedLine": "Personlige nyheder, privat profil",
+      "rules": {
+        "rule": "Én regel: dine data ligger på din telefon, og serveren gemmer ingen af dem.",
+        "staysTitle": "Bliver på din telefon",
+        "stays": "Det du fortæller Mera, dine steder, gemte artikler og læsehistorik.",
+        "leavesTitle": "Forlader din telefon",
+        "leaves": "Emner som „boligmarkedet i Amsterdam“ bruges til at hente dine nyheder. Serveren gemmer ikke, hvem der har spurgt. Ord, du søger efter, sendes også.",
+        "aiTitle": "Når Mera AI læser for dig",
+        "ai": "Det den har brug for, krypteres først på din telefon. Serverne fra Mera videresender det, men kan ikke åbne det.",
+        "accountTitle": "Til at håndtere din konto",
+        "account": "Serveren gemmer dit login, din plan, dit daglige forbrug og dine enhedsindstillinger.",
+        "readFull": "Læs de fulde regler"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Rejser og transport"
     },
     "setup": {
-      "field": "En avis eller et land"
+      "field": "Storby, by, landsby eller land"
     },
-    "pageRemoved": "{{name}} er fjernet fra Udforsk"
+    "pageRemoved": "{{name}} er fjernet fra Udforsk",
+    "noPublications": "Ingen publikation valgt"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera kunne ikke tjekke mellem {{from}} og {{to}}",
     "addAsFactInstead": "Tilføj i stedet som et faktum",
-    "trendingThisYear": "Trender i år"
+    "trendingThisYear": "Trender i år",
+    "filter": {
+      "open": "Filter",
+      "search": "Søg",
+      "countries": "Lande",
+      "noCountries": "Ingen lande fundet",
+      "noPublications": "Ingen publikationer fundet",
+      "clear": "Ryd",
+      "showAll": "Vis alle artikler",
+      "show_one": "Vis {{count}} artikel",
+      "show_other": "Vis {{count}} artikler",
+      "shown_one": "{{shown}} af {{count}} artikel",
+      "shown_other": "{{shown}} af {{count}} artikler"
+    }
   },
   "notificationCenter": {
     "empty": "Du er helt ajour",
@@ -701,7 +728,7 @@
         "newsSentence": "Vis mig nyheder fra {blank}"
       },
       "follow": {
-        "sentence": "Jeg vil følge {blank}",
+        "sentence": "Følg en historie",
         "field": "En historie at følge",
         "pickOne": "Vælg den, du mener.",
         "saveFailed": "Kunne ikke følge den. Prøv en anden."
@@ -719,12 +746,12 @@
         "useThis": "Brug denne"
       },
       "sources": {
-        "sentence": "Publikationer jeg læser: {blank}",
+        "sentence": "Hvilke medier læser du?",
         "pickA11y": "Tilføj {{name}} til dine kilder",
         "unpickA11y": "Fjern {{name}} fra dine kilder"
       },
       "notify": {
-        "sentence": "Påmind mig om at følge med i nyhederne kl.",
+        "sentence": "Hvornår skal Mera minde dig om at følge med i nyhederne?",
         "add": "Tilføj",
         "addA11y": "Tilføj et tidspunkt",
         "remove": "Fjern {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Artikler udgivet i hele verden i dag",
         "never": "Du når aldrig at læse det hele",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Læs nyheder i dit eget tempo, når det passer dig.",
+        "withNewsLine": "Tilføj og læs dine steder, publikationer og fulgte historier i dit eget tempo",
         "withAi": "Med Mera AI",
-        "withAiLine": "Læser og filtrerer nyheder for dig",
+        "withAiLine": "Fortæl Mera, hvad der betyder noget for dig. Mera læser og udvælger nyheder for dig.",
         "without": "Fortsæt uden Mera AI",
         "noCard": "Intet kort nødvendigt til prøveperioden.",
         "published_one": "artikel udgivet i hele verden i dag",
-        "published_other": "artikler udgivet i hele verden i dag"
+        "published_other": "artikler udgivet i hele verden i dag",
+        "titleMore": "med den mest kraftfulde funktion i Mera"
       },
       "ending": {
         "title": "Alt er klar",
-        "start": "Begynd at læse"
+        "start": "Begynd at læse",
+        "tryOnce": "Prøv disse, når du er inde i appen"
+      },
+      "card": {
+        "stories": "Følg historier her",
+        "profile": "Fortæl Mera om dig selv",
+        "profileMore": "Del hvad du vil, så finder og læser Mera nyhederne for dig.",
+        "skipPlaces": "Du kan tilføje steder her. Er du sikker på, at du vil springe over?",
+        "skipPublications": "Du kan tilføje medier her. Er du sikker på, at du vil springe over?",
+        "skipStories": "Du kan følge historier her. Er du sikker på, at du vil springe over?",
+        "skipProfile": "Du kan fortælle Mera om dig selv her. Er du sikker på, at du vil springe over?",
+        "skipReminder": "Du kan sætte en påmindelse her. Er du sikker på, at du vil springe over?",
+        "morePlaces": "Tryk her for at tilføje flere steder",
+        "morePublications": "Tryk her for at tilføje flere medier",
+        "placesAdded_one": "Sted tilføjet. Tilføj flere, eller tryk på Fortsæt.",
+        "placesAdded_other": "Steder tilføjet. Tilføj flere, eller tryk på Fortsæt.",
+        "publicationsAdded_one": "Medie tilføjet. Tilføj flere, eller tryk på Fortsæt.",
+        "publicationsAdded_other": "Medier tilføjet. Tilføj flere, eller tryk på Fortsæt.",
+        "storiesFollowed_one": "Historie fulgt. Følg flere, eller tryk på Fortsæt.",
+        "storiesFollowed_other": "Historier fulgt. Følg flere, eller tryk på Fortsæt.",
+        "factsAdded_one": "Faktum tilføjet. Tilføj flere, eller tryk på Fortsæt.",
+        "factsAdded_other": "Fakta tilføjet. Tilføj flere, eller tryk på Fortsæt."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Backup fra",
       "backupOn": "Backup til",
       "developer": "Udvikler",
-      "developerHint": "Viser eksport af læsehistorik og buildet i versionslinjen.",
+      "developerHint": "Viser byggenummeret i versionslinjen.",
       "developerMode": "Udviklertilstand",
       "developerOn": "Udviklertilstand til",
       "groupGeneral": "Generelt",

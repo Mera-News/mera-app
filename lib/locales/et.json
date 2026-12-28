@@ -65,7 +65,20 @@
       "terms": "Kasutustingimused",
       "faq": "KKK",
       "protected": "Kaitstud: {{protocol}}",
-      "welcome": "Tere tulemast rakendusse Mera News"
+      "welcome": "Tere tulemast rakendusse Mera News",
+      "protectedLine": "Isiklikud uudised, privaatne profiil",
+      "rules": {
+        "rule": "Üks reegel: sinu andmed jäävad sinu telefoni ja server ei hoia neist midagi.",
+        "staysTitle": "Jääb sinu telefoni",
+        "stays": "See, mida sa assistendile Mera ütled, sinu kohad, salvestatud artiklid ja lugemisajalugu.",
+        "leavesTitle": "Lahkub sinu telefonist",
+        "leaves": "Teemad nagu „Amsterdami elamuturg“, et tuua sulle uudiseid. Server ei salvesta, kes päringu tegi. Ka otsitavad sõnad saadetakse.",
+        "aiTitle": "Kui Mera AI loeb sinu eest",
+        "ai": "See, mida Mera AI vajab, krüpteeritakse kõigepealt sinu telefonis. Mera serverid edastavad selle, kuid ei saa seda avada.",
+        "accountTitle": "Sinu konto haldamiseks",
+        "account": "Server hoiab sinu sisselogimist, paketti, päevast kasutust ja seadme seadeid.",
+        "readFull": "Loe kõiki reegleid"
+      }
     }
   },
   "account": {
@@ -523,9 +536,10 @@
       "travel_transportation": "Reisimine ja transport"
     },
     "setup": {
-      "field": "Väljaanne või riik"
+      "field": "Linn, alev, küla või riik"
     },
-    "pageRemoved": "{{name}} eemaldati jaotisest Avasta"
+    "pageRemoved": "{{name}} eemaldati jaotisest Avasta",
+    "noPublications": "Väljaannet pole veel valitud"
   },
   "forYou": {
     "emptySection": {
@@ -644,7 +658,20 @@
     },
     "checkGap": "Mera ei saanud kontrollida ajavahemikku {{from}} kuni {{to}}",
     "addAsFactInstead": "Lisa hoopis faktina",
-    "trendingThisYear": "Sel aastal populaarne"
+    "trendingThisYear": "Sel aastal populaarne",
+    "filter": {
+      "open": "Filter",
+      "search": "Otsi",
+      "countries": "Riigid",
+      "noCountries": "Riike ei leitud",
+      "noPublications": "Väljaandeid ei leitud",
+      "clear": "Tühjenda",
+      "showAll": "Näita kõiki artikleid",
+      "show_one": "Näita {{count}} artikkel",
+      "show_other": "Näita {{count}} artiklit",
+      "shown_one": "{{shown}} / {{count}} artikkel",
+      "shown_other": "{{shown}} / {{count}} artiklit"
+    }
   },
   "notificationCenter": {
     "empty": "Oled kõigega kursis",
@@ -701,7 +728,7 @@
         "newsSentence": "Näita mulle uudiseid: {blank}"
       },
       "follow": {
-        "sentence": "Tahan jälgida {blank}",
+        "sentence": "Jälgi lugu",
         "field": "Lugu, mida jälgida",
         "pickOne": "Vali see, mida silmas pead.",
         "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud."
@@ -719,12 +746,12 @@
         "useThis": "Kasuta seda"
       },
       "sources": {
-        "sentence": "Väljaanded, mida loen: {blank}",
+        "sentence": "Milliseid väljaandeid sa loed?",
         "pickA11y": "Lisa {{name}} oma allikate hulka",
         "unpickA11y": "Eemalda {{name}} oma allikate hulgast"
       },
       "notify": {
-        "sentence": "Tuleta mulle meelde oma uudistega kursis olla kell",
+        "sentence": "Millal peaks Mera sulle meelde tuletama, et uudised üle vaataksid?",
         "add": "Lisa",
         "addA11y": "Lisa aeg",
         "remove": "Eemalda {{time}}",
@@ -756,17 +783,39 @@
         "publishedNoCount": "Artikleid avaldati täna üle maailma",
         "never": "Sa ei jõua kunagi kõike seda lugeda",
         "withNews": "Mera News, tasuta",
-        "withNewsLine": "Loe uudiseid, millal sulle sobib",
+        "withNewsLine": "Lisa oma kohad, väljaanded ja jälgitavad lood ning loe neid just siis, kui sulle sobib",
         "withAi": "Mera AI-ga",
-        "withAiLine": "Loeb ja filtreerib sinu jaoks uudiseid",
+        "withAiLine": "Räägi, mis on sulle oluline. Mera loeb ja valib sinu jaoks uudiseid.",
         "without": "Jäta Mera AI vahele",
         "noCard": "Pangakaarti pole prooviks vaja.",
         "published_one": "artikkel avaldati täna üle maailma",
-        "published_other": "artiklit avaldati täna üle maailma"
+        "published_other": "artiklit avaldati täna üle maailma",
+        "titleMore": "Mera kõige võimsama funktsiooniga"
       },
       "ending": {
         "title": "Kõik on valmis",
-        "start": "Alusta lugemist"
+        "start": "Alusta lugemist",
+        "tryOnce": "Proovi neid korra rakenduses"
+      },
+      "card": {
+        "stories": "Jälgi lugusid siin",
+        "profile": "Räägi endast, et Mera sind paremini tunneks",
+        "profileMore": "Jaga, mida iganes soovid, ja Mera leiab ning loeb uudised sinu eest läbi.",
+        "skipPlaces": "Siia saad lisada kohti. Kas oled kindel, et tahad selle vahele jätta?",
+        "skipPublications": "Siia saad lisada väljaandeid. Kas oled kindel, et tahad selle vahele jätta?",
+        "skipStories": "Siin saad lugusid jälgida. Kas oled kindel, et tahad selle vahele jätta?",
+        "skipProfile": "Siin saad endast rääkida. Kas oled kindel, et tahad selle vahele jätta?",
+        "skipReminder": "Siin saad seada meeldetuletuse. Kas oled kindel, et tahad selle vahele jätta?",
+        "morePlaces": "Puuduta, et lisada veel kohti",
+        "morePublications": "Puuduta, et lisada veel väljaandeid",
+        "placesAdded_one": "Koht lisatud. Lisa veel või vajuta nuppu Jätka.",
+        "placesAdded_other": "Kohad lisatud. Lisa veel või vajuta nuppu Jätka.",
+        "publicationsAdded_one": "Väljaanne lisatud. Lisa veel või vajuta nuppu Jätka.",
+        "publicationsAdded_other": "Väljaanded lisatud. Lisa veel või vajuta nuppu Jätka.",
+        "storiesFollowed_one": "Jälgid nüüd seda lugu. Jälgi veel või vajuta nuppu Jätka.",
+        "storiesFollowed_other": "Jälgid nüüd neid lugusid. Jälgi veel või vajuta nuppu Jätka.",
+        "factsAdded_one": "Fakt lisatud. Lisa veel või vajuta nuppu Jätka.",
+        "factsAdded_other": "Faktid lisatud. Lisa veel või vajuta nuppu Jätka."
       }
     }
   },
@@ -3026,7 +3075,7 @@
       "backupOff": "Varundus väljas",
       "backupOn": "Varundus sees",
       "developer": "Arendaja",
-      "developerHint": "Versiooni real kuvatakse lugemisajaloo eksport ja ehitusnumber.",
+      "developerHint": "Kuvab versioonireal ehitusnumbri.",
       "developerMode": "Arendajarežiim",
       "developerOn": "Arendajarežiim sees",
       "groupGeneral": "Üldine",
