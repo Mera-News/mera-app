@@ -7,9 +7,10 @@ import { Text } from '@/components/ui/text';
 import { useForYouDeviceProcessing } from '@/lib/stores/selectors';
 import { useIsConnected } from '@/lib/stores/network-store';
 
-import IdleScene from '@/components/custom/IdleScene';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
+import { useColors } from '@/lib/theme/tokens';
 import ProcessingArea from './ProcessingArea';
-import { PROCESSING_CARD_HEIGHT } from './types';
+import { PROCESSING_CARD_HEIGHT, PROCESSING_SCENE_SIZE } from './types';
 import { useProcessingSnapshot } from './use-processing-snapshot';
 
 /**
@@ -43,6 +44,7 @@ import { useProcessingSnapshot } from './use-processing-snapshot';
  */
 const FeedProcessingCard: React.FC = () => {
     const { t } = useTranslation();
+    const colors = useColors();
     const snapshot = useProcessingSnapshot();
     const { isDeviceProcessing } = useForYouDeviceProcessing();
     // Offline, "as soon as they're ready" would promise forever: say why.
@@ -60,8 +62,8 @@ const FeedProcessingCard: React.FC = () => {
                 // the list is empty and no work is in flight, which in practice
                 // is a first launch before any run has finished.
                 //
-                // It used to be two lines of grey text on an empty card. It now
-                // carries the idle scene (IdleScene) at PROCESSING_SCENE_SIZE.
+                // No work is running here, so the drawing stands still. Its box is the
+                // processing area's, so the swap between them does not jump.
                 //
                 // The copy stays because it is TRUE here and the caught-up copy
                 // would not be: this branch is reached while a first feed is
@@ -69,8 +71,11 @@ const FeedProcessingCard: React.FC = () => {
                 // caught up would be the same false claim the offline and
                 // capped states were just fixed to stop making.
                 <View style={{ alignItems: 'center' }}>
-                    <Box className="mb-6">
-                        <IdleScene testID="feed-preparing-idle-scene" />
+                    <Box
+                        className="mb-6 items-center justify-center"
+                        style={{ width: PROCESSING_SCENE_SIZE, height: PROCESSING_SCENE_SIZE }}
+                    >
+                        <StateGlyph testID="feed-preparing-glyph" kind="tray" size={56} color={colors.ink2} moving={false} />
                     </Box>
                     <Text size="md" numberOfLines={2} className="text-ink text-center" testID="feed-preparing-title">
                         {t('feed.findingStories')}

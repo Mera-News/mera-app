@@ -1,15 +1,12 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, ClipPath, G, Path, Rect } from 'react-native-svg';
 import Animated, {
-    cancelAnimation,
     Easing,
-    makeMutable,
     useAnimatedStyle,
     withRepeat,
     withSequence,
     withTiming,
-    type SharedValue,
 } from 'react-native-reanimated';
 
 import {
@@ -26,6 +23,7 @@ import {
     VB_Y,
     VIEW_BOX,
 } from '@/components/custom/mera-logo-geometry';
+import { useClock, type Clock } from '@/components/custom/state-glyph/work-clock';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
@@ -65,13 +63,8 @@ const CLIP = { x0: 279, x1: 745, y0: 304, y1: 720 } as const;
 // ── One clock for every mark ────────────────────────────────────────────────
 // Every moving mark reads the SAME two shared values, so all marks on screen
 // are in phase and a remount (a tab switch) never restarts the sweep. The
-// clock runs only while at least one mark that may move is on screen: each
-// one holds a reference while its gate is open (focused, foregrounded, not
-// Lite, not Reduce Motion). The last release pauses it where it is and the
-// next first acquire resumes from there. Created lazily: suites that mock
-// reanimated without `makeMutable` only meet it when a moving mark mounts.
-
-type Clock = { value: SharedValue<number> | null; users: number; start: (v: SharedValue<number>) => void };
+// clock runs only while at least one mark that may move is on screen (focused,
+// foregrounded, not Lite, not Reduce Motion): state-glyph/work-clock.
 
 const sweepEase = Easing.inOut(Easing.ease);
 
@@ -108,26 +101,6 @@ const cardClock: Clock = {
         );
     },
 };
-
-function clockValue(clock: Clock, initial: number): SharedValue<number> {
-    if (!clock.value) clock.value = makeMutable(initial);
-    return clock.value;
-}
-
-/** Holds the clock while `on`; returns its shared value. */
-function useClock(clock: Clock, initial: number, on: boolean): SharedValue<number> {
-    const value = clockValue(clock, initial);
-    useEffect(() => {
-        if (!on) return;
-        clock.users += 1;
-        if (clock.users === 1) clock.start(value);
-        return () => {
-            clock.users -= 1;
-            if (clock.users === 0) cancelAnimation(value);
-        };
-    }, [clock, value, on]);
-    return value;
-}
 
 // ── Static pieces ───────────────────────────────────────────────────────────
 

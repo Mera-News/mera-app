@@ -34,6 +34,7 @@
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
 import StatusIndicator from '@/components/custom/chat/StatusIndicator';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import { removeFactFromTap } from '@/lib/chat-session/fact-removal';
 import { TOPICS_ASK_REMOVAL } from '@/lib/database/services/topic-generation-status-service';
@@ -52,7 +53,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { GlyphSafeButton } from './glyph-safe';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
@@ -66,7 +67,7 @@ import { appearIn } from '@/components/ui/appear/presets';
  * This is NOT the old 60s timeout, which decided the card's state: it flipped a
  * running generation to a terminal-looking one, which is exactly why "no rows
  * yet" and "no rows ever" were indistinguishable. This decides nothing. The
- * status stays `pending`, the spinner keeps spinning, and the only change is
+ * status stays `pending`, the glyph keeps moving, and the only change is
  * that a Try again appears beside it. Do not fold it back into a state machine.
  */
 export const OFFER_RETRY_AFTER_MS = 75_000;
@@ -403,7 +404,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
           // Nothing to open while the fact waits on the button below.
           disabled={askRemoval}
           accessibilityState={askRemoval ? { disabled: true } : { expanded }}
-          // The spinner is decorative, so the state reaches assistive tech
+          // The glyph is decorative, so the state reaches assistive tech
           // here, in the header's own label.
           accessibilityLabel={`${
             askRemoval
@@ -444,14 +445,16 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
 
             {/* Small and muted on purpose: a finished background job should be
                 confirmable at a glance, not announce itself. */}
-            {/* A small spinner while generating. Without one the rows ran one
+            {/* A small glyph while generating. Without one the rows ran one
                 at a time with nothing moving, and the card read as finished
                 (audit F13). The card still opens itself when topics land. */}
             {status === 'pending' && (
-              <ActivityIndicator
-                size="small"
+              <StateGlyph
+                kind="list"
+                size={16}
                 color={colors.ink2}
-                testID={`chat-topics-spinner-${factId}`}
+                moving
+                testID={`chat-topics-glyph-${factId}`}
               />
             )}
 
@@ -498,7 +501,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
 
       {expanded && !askRemoval && (
         <View style={styles.body}>
-          {/* The spinner and the words live ONLY here. Opening the card is the
+          {/* The glyph and the words live ONLY here. Opening the card is the
               user asking about progress; until then the work is quiet. */}
           {status === 'pending' && (
             <View style={styles.progressRow} testID="chat-topics-progress">

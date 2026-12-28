@@ -18,7 +18,7 @@
 // The app's Add a fact sheet hosts this page too (`host="sheet"`): no page slot, never a later visit, and
 // only PICK. Fill-in-the-blank starts stand in for the examples, and the card's Add closes the sheet; the
 // new fact's card on Profile shows the rest.
-import MeraLogo from '@/components/custom/MeraLogo';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import React, { useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -266,7 +266,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
           style={styles.writing}
           testID="onboarding-fact-writing"
         >
-          <MeraLogo size={56} animated scrollCards />
+          <StateGlyph kind="sheet" size={56} color={colors.ink2} moving />
         </View>
       ) : null}
       {ask ? (

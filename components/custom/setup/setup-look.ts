@@ -1,5 +1,4 @@
 // Setup's three light colours and its glows (owner). A glow never moves its shadow: the view's opacity does.
-import { SCAN_BLUE } from '@/components/custom/browser/PageScan';
 import type { SetupLevel } from '@/lib/setup/setup-store';
 import { tint, useColors, useThemeMode } from '@/lib/theme/tokens';
 
@@ -20,7 +19,7 @@ const GLOWS: Record<GlowKind, readonly (readonly [number, number, number])[]> = 
 export function useSetupLook() {
     const colors = useColors();
     const light = useThemeMode() === 'light';
-    const ink: Record<SetupTone, string> = { blue: light ? colors.info : SCAN_BLUE, green: colors.positive, crimson: colors.accentMark };
+    const ink: Record<SetupTone, string> = { blue: light ? colors.info : colors.work, green: colors.positive, crimson: colors.accentMark };
     const glow = (kind: GlowKind, tone: SetupTone = 'blue'): string =>
         GLOWS[kind].map(([blur, spread, alpha]) => `0 0 ${blur}px ${spread}px ${tint(ink[tone], light ? alpha * 0.9 : alpha)}`).join(', ');
     return { ink, glow };

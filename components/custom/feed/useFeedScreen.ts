@@ -28,6 +28,7 @@ import {
 import { useSessionGeoLanguageContext, withLiveMutes } from '@/components/custom/feed/use-session-geo-context';
 import { useFeedWarmup } from '@/components/custom/feed/use-feed-warmup';
 import { useVisibleIndex, type SeenBand } from './use-visible-index';
+import { rowsOnScreen } from '@/components/custom/state-glyph/work-clock';
 import { useFeedFunnelLog } from './use-feed-funnel-log';
 import {
   countUnviewed,
@@ -474,6 +475,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const minimapLast = useSharedValue(0);
   const onScreenChangedRef = useRef((ids: ReadonlySet<string>) => {
     onScreenIdsRef.current = ids;
+    // For the state glyphs, which move only on a row in this list. A shared value: no render.
+    rowsOnScreen().value = Array.from(ids);
     if (ids.size > 0 && seenBandRef.current()) readerSawRef.current = true;
     recomputeNewBelowRef.current();
     steadyOnScreenRef.current();

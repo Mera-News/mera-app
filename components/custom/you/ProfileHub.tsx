@@ -107,12 +107,12 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
         if (tag) AccessibilityInfo.setAccessibilityFocus(tag);
     };
 
-    const renderItem = ({ item }: { item: Fact }) => (
+    const renderItem = ({ item, index }: { item: Fact; index: number }) => (
         <Animated.View
             entering={first && !first.has(item.id) ? appearIn() : undefined}
             exiting={appearOut()}
         >
-            <FactCard {...cardOf(item).props} onPress={inSetup ? undefined : () => openFactPage(item)} onRemove={() => void remove(item)} />
+            <FactCard {...cardOf(item).props} lag={index} onPress={inSetup ? undefined : () => openFactPage(item)} onRemove={() => void remove(item)} />
         </Animated.View>
     );
 

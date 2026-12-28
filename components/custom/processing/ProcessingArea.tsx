@@ -4,13 +4,15 @@ import { useTranslation } from 'react-i18next';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import MultiStepProgressBar from '@/components/custom/MultiStepProgressBar';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { Text } from '@/components/ui/text';
+import { useColors } from '@/lib/theme/tokens';
 
-import ProcessingStageAnimation from './ProcessingStageAnimation';
-import { FETCHING_SUBLINE_KEY, stageDef } from './processing-stages';
+import { FETCHING_SUBLINE_KEY, STAGE_GLYPH, stageDef } from './processing-stages';
 import {
     PROCESSING_HEADLINE_CYCLE_MS,
     PROCESSING_METRICS as M,
+    PROCESSING_SCENE_SIZE,
     PROCESSING_TOTAL_STAGES,
     type ProcessingSnapshot,
 } from './types';
@@ -51,6 +53,7 @@ interface ProcessingAreaProps {
  */
 const ProcessingArea: React.FC<ProcessingAreaProps> = ({ snapshot, onDevice = false }) => {
     const { t } = useTranslation();
+    const colors = useColors();
     const tAny = t as unknown as (key: string, opts?: object) => string | string[];
 
     const stage = snapshot.stage;
@@ -143,11 +146,9 @@ const ProcessingArea: React.FC<ProcessingAreaProps> = ({ snapshot, onDevice = fa
 
     return (
         <View testID="processing-area" style={{ width: '100%', alignItems: 'center' }}>
-            <ProcessingStageAnimation
-                stage={stage}
-                isStatic={snapshot.isStatic}
-                animationsActive={snapshot.animationsActive}
-            />
+            <View style={{ width: PROCESSING_SCENE_SIZE, height: PROCESSING_SCENE_SIZE, alignItems: 'center', justifyContent: 'center' }}>
+                <StateGlyph testID={`processing-glyph-${stage}`} kind={STAGE_GLYPH[stage]} size={56} color={colors.ink2} moving />
+            </View>
 
             <Text
                 testID="processing-stage-label"

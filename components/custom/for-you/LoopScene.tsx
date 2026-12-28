@@ -1,7 +1,6 @@
 // A looping Lottie at a fixed size, held on frame 0 when nobody is looking,
-// under Reduce Motion or in Lite mode. The empty-state heroes and the status
-// card's 20pt stage scene draw through it. Same gate as IdleScene: a held
-// frame, never an empty box (the asset gate keeps frame 0 meaningful).
+// under Reduce Motion or in Lite mode. The empty-state heroes draw through it.
+// A held frame, never an empty box (the asset gate keeps frame 0 meaningful).
 
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import LottieView from 'lottie-react-native';

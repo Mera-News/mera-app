@@ -7,7 +7,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import MeraLogo from '@/components/custom/MeraLogo';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import FactFeedScreen from '@/components/custom/for-you/FactFeedScreen';
 import { useProcessingSnapshot } from '@/components/custom/processing/use-processing-snapshot';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
@@ -73,7 +73,7 @@ export default function NewsPage({ kind, group, title, onShownChange, embedded, 
   }, [connected, inline, cards.length]);
 
   const loader = (
-    // A fact's news comes from the feed's own reading: the moving mark alone says it is on its way, no stage
+    // A fact's news comes from the feed's own reading: the moving tray alone says it is on its way, no stage
     // count (owner). A follow runs blank headlines instead (NewsRun).
     <View
       style={[styles.center, factId ? styles.inList : null, embedded && styles.centerEmbedded]}
@@ -82,7 +82,7 @@ export default function NewsPage({ kind, group, title, onShownChange, embedded, 
       accessibilityLabel={stageLabel}
       testID="onboarding-news-loading"
     >
-      <MeraLogo size={96} animated scrollCards />
+      <StateGlyph kind="tray" size={56} color={colors.ink2} moving />
     </View>
   );
   // Came back with nothing: under the pick, one line saying Mera keeps at it (owner).

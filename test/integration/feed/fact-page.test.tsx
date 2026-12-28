@@ -273,14 +273,22 @@ it("the line says the fact card's words while Mera works on it, and returns afte
   await open();
   const reach = () => screen.getByTestId('fact-reach');
   expect(reach()).toHaveTextContent(/^2 articles/);
-  const scoring = (asyncJobPhase: 'idle' | 'relevance') => act(async () => useForYouStore.setState({ asyncJobPhase }));
-  await scoring('relevance');
+  // A live run that is reading this fact's unread article.
+  const scoring = (on: boolean) =>
+    act(async () =>
+      useForYouStore.setState({
+        relevanceRun: on ? { runKey: 'r1', total: new Set(['c']), known: new Set<string>(), reading: new Set(['c']) } : null,
+      }),
+    );
+  await scoring(true);
   expect(reach()).toHaveTextContent(i18n.t('onboarding.v2.news.reading'));
-  await scoring('idle');
+  // The line's sheet, and the unread row's.
+  expect(screen.getAllByTestId('state-glyph-sheet', { includeHiddenElements: true }).length).toBeGreaterThan(1);
+  await scoring(false);
   expect(reach()).toHaveTextContent(/^2 articles/);
-  await scoring('relevance');
+  await scoring(true);
   expect(spoken.mock.calls).toEqual([[i18n.t('onboarding.v2.news.reading'), { queue: true }]]);
-  await scoring('idle');
+  await scoring(false);
   spoken.mockRestore();
 });
 

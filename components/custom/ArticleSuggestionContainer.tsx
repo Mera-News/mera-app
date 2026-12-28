@@ -29,8 +29,11 @@ import { HERO_TARGET_PX } from '@/lib/images/upgrade-image-url';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useIsReasonBeingWritten, useIsRowReading } from '@/lib/stores/selectors';
+import { useColors } from '@/lib/theme/tokens';
 import { useShownHeadline } from '@/lib/headline-titles/use-shown-headline';
 import ReasonNote, { notePendingMode } from '@/components/custom/cards/ReasonNote';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { showsBelowGate, showsChipOnly } from '@/components/custom/cards/note-pending-mode';
 import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
 import { useReadHeld } from '@/components/custom/cards/use-read-held';
@@ -40,6 +43,7 @@ import { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { ArticleSuggestionStatus } from '@/lib/database/article-suggestion-status';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 type ArticleSuggestionContainerVariant = 'card' | 'screen';
 
@@ -197,6 +201,9 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
         : false;
     // Mera read it and scored it below its bar: no note is owed (the card's rule).
     const belowGate = suggestion ? showsBelowGate(suggestion) : false;
+    const colors = useColors();
+    const rowReading = useIsRowReading(suggestion?._id ?? '');
+    const writingNow = useIsReasonBeingWritten(suggestion?._id ?? '');
 
     const isCard = variant === 'card';
     const displayTitle = titleEnglish || t('feed.newsCluster');
@@ -251,15 +258,24 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
                     ? t(noteHeldLineKey({ resetAt: readHeld.resetAt }), { time: limitUnlockTime(readHeld.resetAt) })
                     : undefined
             }
+            writingNow={writingNow}
             topicIds={suggestion?.userTopicIds}
             testID="detail-reason"
             belowGate={belowGate}
             showTranslatedGlyph={!isCard}
         />
     ) : isSuggestion && suggestion && isNotRead(suggestion) ? (
-        <Text size="sm" className="text-ink-3" testID="detail-not-read">
-            {t(notReadLineKey(readHeld), { time: limitUnlockTime(readHeld.resetAt) })}
-        </Text>
+        // Said instead of the not-read line while Mera reads this very story.
+        rowReading ? (
+            <View testID="detail-not-read" style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <StateGlyph kind="sheet" size={16} color={colors.ink3} moving />
+                <Text size="sm" className="text-ink-3">{t('onboarding.v2.news.reading')}</Text>
+            </View>
+        ) : (
+            <Text size="sm" className="text-ink-3" testID="detail-not-read">
+                {t(notReadLineKey(readHeld), { time: limitUnlockTime(readHeld.resetAt) })}
+            </Text>
+        )
     ) : null;
 
     if (isCard) {

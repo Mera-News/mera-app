@@ -1,5 +1,5 @@
 """
-The chat animation pieces: seven secure-wait strips and eight step glyphs.
+The chat animation pieces: seven secure-wait strips and seven step glyphs.
 
     python3 scripts/animations/gen_chat.py <out-dir>
     python3 scripts/animations/validate.py <out-dir>
@@ -31,7 +31,7 @@ import sys
 
 from lib_bodymovin import (
     ACCENT, WHITE, comp, stat, keys, layer, ks, path, stroke, fill, rect,
-    ellipse, tr, trim, matte, matted,
+    ellipse, tr, matte, matted,
 )
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out-chat"
@@ -403,20 +403,6 @@ def glyph_place():
     ]
 
 
-def glyph_write():
-    """A line is written on the card. Frame 0 shows it written; each cycle
-    fades it, resets it while hidden and writes it again."""
-    ind, period = Ind(), f(1.3)
-    op = 2 * period
-    end = keys(cycles(2, period, [(0, [100]), (8, [100], "hold"), (9, [0]), (10, [0]),
-                                  (10 + round(period * 0.6), [100]), (period, [100])]))
-    o = keys(cycles(2, period, [(0, [100]), (8, [0]), (10, [100]), (period, [100])]))
-    return op, [
-        lay(ind(), "accent", [("ink", path("M6 10.5h7", S) + [trim(0, end), sk(ACCENT, 1.6)])], op, o=o),
-        lay(ind(), "ink", [("card", [box(3, 3, 13, 14, 2)] + ln("M6 7h7M6 14h4"))], op),
-    ]
-
-
 def glyph_remove():
     """The card slides out and comes back. Started from the board's 12% point
     so frame 0 shows the card at rest."""
@@ -472,7 +458,6 @@ STEPS = {
     "chat-step-skill": glyph_skill,
     "chat-step-facts": glyph_facts,
     "chat-step-place": glyph_place,
-    "chat-step-write": glyph_write,
     "chat-step-remove": glyph_remove,
     "chat-step-ask": glyph_ask,
     "chat-step-web": glyph_web,

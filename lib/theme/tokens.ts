@@ -69,6 +69,9 @@ export interface ThemeColors {
     /** `info` deepened for a small glyph that must read through a dim (the
      *  download notice's inline ↓ under iOS's sheet: >= 3:1 after a 40% dim). */
     infoStrong: string;
+    /** Mera at work (the fact card's bar, the Feed's progress line, the translation sweep):
+     *  one blue in both themes, 4.5:1 on the dark surface and 3.1:1 on the light one. */
+    work: string;
     /** A header over scrolling content: the opaque page colour. */
     chrome: string;
     /** The Feed and Explore tab headers' fill: the opaque page colour. */
@@ -114,6 +117,7 @@ export const COLORS: Record<ThemeMode, ThemeColors> = {
         warning: '#E3A33B',
         info: '#4DAAFC',
         infoStrong: '#4DAAFC',
+        work: '#2F8BFF',
         chrome: '#1F1F1F',
         headerFill: '#1F1F1F',
     },
@@ -150,6 +154,7 @@ export const COLORS: Record<ThemeMode, ThemeColors> = {
         warning: '#8F610C',
         info: '#2F6AB0',
         infoStrong: '#245A99',
+        work: '#2F8BFF',
         chrome: '#EEEEF2',
         headerFill: '#EEEEF2',
     },

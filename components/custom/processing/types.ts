@@ -65,7 +65,7 @@ export const PROCESSING_TOTAL_STAGES = PROCESSING_STAGE_COUNT;
  * the Explore button while every per-element assertion stayed green.
  */
 export const PROCESSING_METRICS = {
-  /** The square animation block. */
+  /** The square block the stage's drawing is centred in. */
   sceneSize: 96,
   labelGap: 12,
   labelLineHeight: 22,
@@ -80,28 +80,11 @@ export const PROCESSING_METRICS = {
   progressLineHeight: 17,
 } as const;
 
-/** The square animation block inside the card, in points. */
+/** The square block of the drawing inside the card, in points. */
 export const PROCESSING_SCENE_SIZE = PROCESSING_METRICS.sceneSize;
 
 /** How long a rotating headline holds before the crossfade. */
 export const PROCESSING_HEADLINE_CYCLE_MS = 5000;
-
-/**
- * What one stage draws when no animation file exists for it.
- *
- * A UNION of kinds, and every consumer switches on it ABOVE the component
- * boundary, never inside one. `reactCompiler: true` is on, so a component that
- * branches on a union's `kind` and also calls `useSharedValue` has a
- * conditional hook; `MeraLogo.tsx` documents the same discipline. One component
- * per kind, each owning its own shared values, with a pure dispatcher above.
- */
-export type StageFallbackKind =
-  | 'converge'
-  | 'descend'
-  | 'merge'
-  | 'sweep'
-  | 'write'
-  | 'stack';
 
 /**
  * One row of the six-stage registry. Pure data: i18n KEY STRINGS only, never a
@@ -124,8 +107,6 @@ export interface ProcessingStageDef<
   /** `t()` key for the rotating headline pool (resolves to an ARRAY), or null when the stage's headline is
    *  built from live progress (analysing, summarising) in ProcessingArea. */
   readonly headlinesKey: H | null;
-  /** Drawn when `animation-registry.ts` has no entry for this stage. */
-  readonly fallback: StageFallbackKind;
 }
 
 /** Everything the presentational components need, in one object. Produced by

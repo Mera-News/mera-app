@@ -1,6 +1,5 @@
 """
-The nineteen generated mera-news bodymovin pieces: six processing stages,
-twelve tutorial chapter heroes, and the card idle loop.
+The twelve generated mera-news bodymovin pieces: the tutorial chapter heroes.
 
 `assets/animations/` holds MORE than this script writes. The seven
 `tutorial-hint-*` gesture loops and `game-mark-earn` arrived as finished files
@@ -16,7 +15,7 @@ It takes the output directory as its one argument and defaults to `out`, so a
 run cannot overwrite the shipped assets by accident. Regenerate into a scratch
 directory, validate there, and copy across the file you actually changed.
 
-── The house style, decided once and applied to all eighteen ────────────────
+── The house style, decided once and applied to all of them ────────────────
 
 These play over the app's abstract gradient backdrop on black, so the asset is
 transparent and the composition has to hold against a field that is itself
@@ -68,222 +67,6 @@ class Ind:
     def __call__(self):
         self.n += 1
         return self.n
-
-
-# ════════════════════════════════════════════════════════════════════════════
-# PROCESSING STAGES
-# ════════════════════════════════════════════════════════════════════════════
-
-# ── 1 · processing-fetching · "Finding today's news" ────────────────────────
-# Signals arriving from the rim toward one soft centre. Abstract on purpose:
-# this stage is two network round trips and a diff, and there is nothing
-# literal to draw. Ten marks on ten radial lines, each fading up as it sets off
-# and out as it lands, so the rim is never crowded and the boundary is empty.
-def processing_fetching():
-    import math
-    ind = Ind()
-    N, TOTAL = 96, 96
-    layers = []
-    layers.append(ring(ind(), "hub", 150, WHITE, 3, stat([CX, CY, 0]),
-                       stat(26), stroke_op=100, op=TOTAL))
-    layers.append(ring(ind(), "hub-core", 62, ACCENT, 0, stat([CX, CY, 0]),
-                       stat(100), stroke_op=0, fill_colour=ACCENT,
-                       fill_op=100, op=TOTAL,
-                       scale=keys([(0, [100, 100, 100]), (48, [112, 112, 100]),
-                                   (TOTAL, [100, 100, 100])], dim=3)))
-    for i in range(10):
-        ang = math.radians(i * 36 + 9)
-        start = (i * 9) % 60
-        end = start + 36
-        r0, r1 = 300, 118
-        layers.append(dot(
-            ind(), f"signal-{i}", 34, ACCENT,
-            keys([(start, [CX + r0 * math.cos(ang), CY + r0 * math.sin(ang), 0]),
-                  (end, [CX + r1 * math.cos(ang), CY + r1 * math.sin(ang), 0])], dim=3),
-            bell(start, start + 12, end - 8, end, high=92),
-            op=TOTAL,
-        ))
-    return N, layers
-
-
-# ── 2 · processing-downloading · "Downloading articles" ─────────────────────
-# Articles landing on a shelf that is already partly full. The stack does NOT
-# grow across the loop: each arriving card fades out as it meets the shelf and
-# the resident rows hold, which is what lets frame 0 and frame N be the same
-# picture without the pile visibly resetting.
-def processing_downloading():
-    ind = Ind()
-    TOTAL = 102
-    layers = []
-    for i, y in enumerate((196, 250, 304)):
-        layers.append(bar(ind(), f"shelf-{i}", 430, 26, 13, WHITE,
-                          stat([CX, CY + y, 0]), stat(20), op=TOTAL))
-    for i, y in enumerate((196, 250)):
-        layers.append(bar(ind(), f"resident-{i}", 430, 26, 13, ACCENT,
-                          stat([CX, CY + y, 0]), stat(58), op=TOTAL))
-    # Every window ends inside TOTAL, opacity 0 at both of its own ends. A
-    # window that runs past the last frame leaves a mark half-lit at the seam,
-    # which is the one defect a still frame cannot show.
-    for i, start in enumerate((0, 20, 40, 58)):
-        end = start + 40
-        layers.append(bar(
-            ind(), f"falling-{i}", 430, 26, 13, ACCENT,
-            keys([(start, [CX, CY - 250, 0]), (end, [CX, CY + 160, 0])], dim=3),
-            bell(start, start + 10, end - 10, end, high=95),
-            op=TOTAL,
-        ))
-    return TOTAL, layers
-
-
-# ── 3 · processing-grouping · "Grouping duplicate stories" ──────────────────
-# The spike's piece 1, re-authored with the travel windows pulled in so the
-# whole sweep sits inside the safe box rather than grazing it: the original
-# reached x 149..855 against an allowed 150..850, which the capture could not
-# have caught and the validator does.
-def processing_grouping():
-    ind = Ind()
-    TOTAL = 90
-    CORES = [(-140, -60), (124, -92), (22, 108)]
-    MARKS = [
-        (-278, -200, 0, 0), (-312, 32, 0, 7), (-232, 166, 0, 14),
-        (256, -208, 1, 3), (318, -16, 1, 10), (200, 186, 1, 17),
-        (-92, 226, 2, 5), (108, 234, 2, 12), (6, -238, 2, 19),
-    ]
-    layers = []
-    for i, (fx, fy, core, start) in enumerate(MARKS):
-        tx, ty = CORES[core]
-        end = start + 60
-        layers.append(dot(
-            ind(), f"mark-{i}", 44, ACCENT,
-            keys([(start, [CX + fx, CY + fy, 0]), (end, [CX + tx, CY + ty, 0])], dim=3),
-            bell(start, start + 22, start + 38, end, high=90),
-            op=TOTAL,
-        ))
-    for i, (x, y) in enumerate(CORES):
-        layers.append(ring(ind(), f"core-{i}", 164, WHITE, 2,
-                           stat([CX + x, CY + y, 0]), stat(100),
-                           stroke_op=100, fill_colour=ACCENT, fill_op=16, op=TOTAL))
-    return TOTAL, layers
-
-
-# ── 4 · processing-analysing · "Analysing relevance" ────────────────────────
-# A reading sweep crossing a field of articles, each one lighting as it passes
-# and settling back. The field holds perfectly still: the stage is about
-# attention moving over the set, not about the set changing.
-def processing_analysing():
-    ind = Ind()
-    TOTAL = 96
-    COLS, ROWS, STEP = 4, 4, 140
-    x0 = CX - STEP * (COLS - 1) / 2
-    y0 = CY - STEP * (ROWS - 1) / 2
-    layers = []
-    for r in range(ROWS):
-        for c in range(COLS):
-            layers.append(dot(ind(), f"rest-{r}{c}", 46, WHITE,
-                              stat([x0 + c * STEP, y0 + r * STEP, 0]),
-                              stat(16), op=TOTAL))
-    layers.append(bar(ind(), "sweep", 8, 520, 4, ACCENT,
-                      keys([(0, [CX - 250, CY, 0]), (48, [CX + 250, CY, 0]),
-                            (TOTAL, [CX - 250, CY, 0])], dim=3),
-                      keys([(0, [0]), (14, [55]), (34, [55]), (48, [0]),
-                            (62, [55]), (82, [55]), (TOTAL, [0])]),
-                      op=TOTAL))
-    # A column lights when the sweep is over it, on the way out AND on the way
-    # back, so both halves of the travel are doing the same work.
-    for c in range(COLS):
-        out_t = 6 + c * 12
-        back_t = 54 + (COLS - 1 - c) * 12
-        for r in range(ROWS):
-            layers.append(dot(
-                ind(), f"lit-{r}{c}", 46, ACCENT,
-                stat([x0 + c * STEP, y0 + r * STEP, 0]),
-                keys([(0, [0]), (out_t, [0]), (out_t + 8, [95]), (out_t + 20, [0]),
-                      (back_t, [0]), (back_t + 8, [95]), (back_t + 20, [0]),
-                      (TOTAL, [0])]),
-                op=TOTAL,
-            ))
-    return TOTAL, layers
-
-
-# ── 5 · processing-summarising · "Writing your notes" ───────────────────────
-# Four lines being written inside a note, left to right, with the writing head
-# running along each. The card outline holds, and so do the lines: each one
-# RESTS at a dim accent and brightens as the head crosses it.
-#
-# The lines used to grow from zero width, drawn by an x SCALE anchored at their
-# left edge. That was wrong for the reader who never sees the motion.
-# `staticGradient` defaults ON below 6 GB of RAM, so a held frame 0 is the
-# normal rendering for a large share of the fleet, and a line that grows from
-# nothing is simply ABSENT there: the piece froze as a lone note glyph with
-# none of its lines. A still presentation may drop the MOTION; it may not drop
-# the GEOMETRY that carries the meaning, and on a piece called "writing your
-# notes" the notes are the meaning.
-#
-# So the width is fixed and the beat is carried by brightness over the same
-# start..end window the head travels, on the same schedule. Nothing is retimed.
-# The head keeps the exception in FRAME0_REST_EXCEPTIONS: a cursor is motion,
-# and it now rests over a line the reader can already see.
-def processing_summarising():
-    ind = Ind()
-    TOTAL = 114
-    LINES = [(0, 400), (1, 340), (2, 380), (3, 250)]
-    LEFT = CX - 210
-    # Written, but not the line being worked on. Well clear of validate.py's 8%
-    # visible floor rather than grazing it, and the same resting value
-    # `welcome-what` gives its `story-*` bars for the same "there, not lit" job.
-    REST = 24
-    layers = [outline(ind(), "note", 470, 400, 34, ACCENT, 6,
-                      stat([CX, CY, 0]), stat(100), stroke_op=55,
-                      fill_colour=ACCENT, fill_op=8, op=TOTAL)]
-    for i, width in LINES:
-        y = CY - 120 + i * 80
-        start = 6 + i * 22
-        end = start + 20
-        # Drawn to the RIGHT of the layer origin, so the line occupies its full
-        # width from the first frame. No scale: a static full-width rect is the
-        # thing that makes frame 0 the composition at rest.
-        layers.append(bar(
-            ind(), f"line-{i}", width, 22, 11, ACCENT,
-            stat([LEFT, y, 0]),
-            keys([(0, [REST]), (start, [REST]), (end, [88]), (94, [88]),
-                  (TOTAL, [REST])]),
-            op=TOTAL, offset=(width / 2, 0),
-        ))
-        layers.append(dot(
-            ind(), f"head-{i}", 20, WHITE,
-            keys([(start, [LEFT, y, 0]), (end, [LEFT + width, y, 0])], dim=3),
-            keys([(start, [0]), (start + 4, [70]), (end - 3, [70]), (end, [0])]),
-            op=TOTAL,
-        ))
-    return TOTAL, layers
-
-
-# ── 6 · processing-preparing · "Preparing your feed" ────────────────────────
-# Cards arriving from alternating sides and squaring up into a deck. The deck
-# outline is already there, so the loop is cards joining an arrangement rather
-# than an arrangement being built and torn down.
-def processing_preparing():
-    ind = Ind()
-    TOTAL = 114
-    SLOTS = [-180, -60, 60, 180]
-    W = 440
-    layers = []
-    for i, y in enumerate(SLOTS):
-        layers.append(outline(ind(), f"slot-{i}", W, 96, 26, WHITE, 3,
-                              stat([CX, CY + y, 0]), stat(18), op=TOTAL))
-    # A card comes in from beside and above its slot rather than from off the
-    # canvas: a 440-wide card entering from CX+330 reaches x 1065, and the
-    # contained 200pt block would letterbox it away entirely.
-    for i, (y, start) in enumerate(zip(SLOTS, (0, 18, 36, 52))):
-        end = start + 40
-        dx = 100 if i % 2 == 0 else -100
-        layers.append(outline(
-            ind(), f"card-{i}", W, 96, 26, ACCENT, 5,
-            keys([(start, [CX + dx, CY + y - 95, 0]), (end, [CX, CY + y, 0])], dim=3),
-            bell(start, start + 12, end + 8, end + 18, high=96),
-            stroke_op=100, fill_colour=ACCENT, fill_op=12, op=TOTAL,
-        ))
-    return TOTAL, layers
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -702,60 +485,7 @@ def protocol_one_screen():
     return TOTAL, layers
 
 
-# ── game-hud-idle · the rest state on AllCaughtUpCard ───────────────────────
-# "A slow calm watch": one point breathing, nothing arriving. It is what the
-# roomy AllCaughtUpCard draws when there is no sync in flight.
-#
-# Symmetric by construction: frame 0, the midpoint and frame N share the low
-# value, so the loop closes on every animated property AND frame 0 is genuinely
-# the calm frame rather than a mid-motion slice. That second half matters more
-# than it looks — `staticGradient` defaults ON below 6 GB of RAM, so a held
-# frame 0 is the NORMAL rendering on a large share of the fleet, not a rare
-# degradation. The face ring is constant across all 96 frames precisely so the
-# held frame is the complete composition at its resting brightness.
-#
-# ── Why the subject is 540 units and not 140 ────────────────────────────────
-# This piece began life as a header-HUD moment, drawn into a band a few points
-# tall, and its subject occupied 14% of the canvas. On the card it renders into
-# a 96pt box with `resizeMode="contain"`, where 14% put the ring at 13.4pt with
-# a 0.19pt stroke — 0.58 of a physical pixel at 3x, i.e. below the rendering
-# floor, in place of a 100pt logo.
-#
-# So the drawing is unchanged and the SCALE is not: every dimension is
-# multiplied so the subject occupies ~54% of the canvas, which is where the six
-# processing scenes it swaps with sit (47-66%). The two cards never render at
-# once, so matching their occupancy is what stops the swap from changing the
-# scene's weight. The ratio between the ring and the dot is preserved exactly
-# (0.4); the stroke is rounded up from 7.7 to a whole 8, which lands it at
-# 0.77pt, a visible hairline.
-#
-# The general lesson, and the reason this comment is long: canvas occupancy is
-# part of the contract even though `validate.py` does not check it. The
-# safe-area sweep only proves a subject is not too BIG.
-def game_hud_idle():
-    ind = Ind()
-    TOTAL = 96  # 3.2s at 30fps
-    layers = [
-        ring(ind(), "face", 540, WHITE, 8, stat([CX, CY, 0]), stat(14),
-             stroke_op=100, op=TOTAL),
-        dot(
-            ind(), "watch", 216, ACCENT, stat([CX, CY, 0]),
-            keys([(0, [58]), (48, [82]), (TOTAL, [58])]),
-            op=TOTAL,
-            scale=keys([(0, [100, 100, 100]), (48, [112, 112, 100]),
-                        (TOTAL, [100, 100, 100])], dim=3),
-        ),
-    ]
-    return TOTAL, layers
-
-
 PIECES = {
-    "processing-fetching": processing_fetching,
-    "processing-downloading": processing_downloading,
-    "processing-grouping": processing_grouping,
-    "processing-analysing": processing_analysing,
-    "processing-summarising": processing_summarising,
-    "processing-preparing": processing_preparing,
     "welcome-what": welcome_what,
     "facts-a-fact-is": facts_a_fact_is,
     "feed-two-lists": feed_two_lists,
@@ -768,7 +498,6 @@ PIECES = {
     "signal-the-dial": signal_the_dial,
     "chat-where-mera-is": chat_where_mera_is,
     "protocol-one-screen": protocol_one_screen,
-    "game-hud-idle": game_hud_idle,
 }
 
 for name, builder in PIECES.items():

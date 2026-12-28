@@ -2,9 +2,10 @@
 // (`useStatsCardItem`, the list header), so it scrolls away and a page swipe
 // carries it like any row. When it shows and whether it is open live in
 // feed-status-card.ts. There is never an overlay and never two. A slim row,
-// no box, a hairline under it: the Mera mark in ink (`StatusMark`, moving while
-// a run is in flight: the Feed header has no status icon, so this is the
-// Feed's "working"; never red, owner) and one status line. The line has NO
+// no box, a hairline under it: a mark in ink (`StatusMark`: the drawing of the
+// run's stage while a run is in flight, else the still Mera mark; the Feed header
+// has no status icon, so this is the Feed's "working"; never red, owner) and one
+// status line. The line has NO
 // chevron: the line itself is the button, and the open state is the
 // panel below it.
 //
@@ -24,9 +25,11 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { setFeedSort, setStatusCardExpanded, statsCardShown, useFeedStatusCard, type FeedSort } from './feed-status-card';
 import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import MeraLogo from '@/components/custom/MeraLogo';
+import { STAGE_GLYPH } from '@/components/custom/processing/processing-stages';
+import { useProcessingSnapshot } from '@/components/custom/processing/use-processing-snapshot';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { ShimmerText } from '@/components/ui/shimmer';
 import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
 import Animated from 'react-native-reanimated';
@@ -69,22 +72,6 @@ function FeedSortChip() {
     );
 }
 
-/** The status line. While a sync runs a soft light sweeps across it
- *  (ShimmerText owns Reduce Motion and Lite). */
-function StatusLine({ label, syncing }: { label: string; syncing: boolean }) {
-    const colors = useColors();
-    const style = [styles.line, { color: colors.ink }];
-    return syncing ? (
-        <ShimmerText style={styles.line} numberOfLines={1} testID="dashboard-stats-card-state">
-            {label}
-        </ShimmerText>
-    ) : (
-        <Text numberOfLines={1} style={style} testID="dashboard-stats-card-state">
-            {label}
-        </Text>
-    );
-}
-
 const MARK_SIZE = 16;
 const MARK_GAP = 8;
 const BAR_PAD = 16;
@@ -121,17 +108,19 @@ function GapBar({ read, waiting, label }: { read: number; waiting: number; label
     );
 }
 
-/** The Mera mark, always at the sentence's start (owner): moving while a run
- *  is in flight, a still frame when idle, in ink in every state. MeraLogo
- *  itself holds still in Lite, under Reduce Motion and off screen. */
-function StatusMark({ working, size }: { working: boolean; size: number }) {
+/** At the sentence's start (owner), in ink in every state: what the run is doing now, else the
+ *  still Mera mark (idle, held, failed, offline). Both hold still in Lite, under Reduce Motion
+ *  and off screen. */
+function StatusMark({ working }: { working: boolean }) {
     const colors = useColors();
-    // MeraLogo centres its glyph in a square box, so centring the box in the
-    // row's icon slot centres the hexagon on the slot (the shortcut tile's
-    // centre); a mark taller than the 40pt slot overflows it, unclipped.
+    const { stage } = useProcessingSnapshot();
     return (
         <View>
-            <MeraLogo size={size} color={colors.ink} animated={working} />
+            {working && stage ? (
+                <StateGlyph kind={STAGE_GLYPH[stage]} size={MARK_SIZE} color={colors.ink} moving />
+            ) : (
+                <MeraLogo size={MARK_SIZE} color={colors.ink} />
+            )}
         </View>
     );
 }
@@ -195,7 +184,7 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                 <View style={styles.leadRow}>
                     <View style={styles.leadMain}>
                         <View style={styles.row} pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                            <StatusMark working={processing} size={MARK_SIZE} />
+                            <StatusMark working={processing} />
                             <View style={styles.texts}>
                                 {barLine || barStories ? (
                                     <Text
@@ -209,7 +198,9 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                                         {line}
                                     </Text>
                                 ) : (
-                                    <StatusLine label={stateLabel} syncing={processing} />
+                                    <Text numberOfLines={1} style={[styles.line, { color: colors.ink }]} testID="dashboard-stats-card-state">
+                                        {stateLabel}
+                                    </Text>
                                 )}
                             </View>
                         </View>

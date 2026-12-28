@@ -7,10 +7,10 @@ import { StatusIndicator } from '@/components/custom/chat/StatusIndicator';
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
 import { useFactStories } from '@/components/custom/for-you/useFactStories';
-import MeraLogo from '@/components/custom/MeraLogo';
 import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import { clearHeaderBottom, reportHeaderBottom } from '@/components/custom/nav/current-surface';
 import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { useHubFacts } from '@/components/custom/you/use-hub-data';
 import { Group, GroupLabel, Row } from '@/components/custom/you/rows';
@@ -31,6 +31,7 @@ import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
 import logger from '@/lib/logger';
 import { primaryStatement } from '@/lib/stores/fact-rows-selector';
+import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
@@ -173,6 +174,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     const cardOf = useFactCardOf(factRows, active);
     const work = useFactWork(fact ? cardOf(fact).props : null);
     const doing = work.step === 'empty' ? null : work.words;
+    const syncing = useSchedulerStore((s) => s.taskCurrentStatus['feed-sync'] === 'running');
     const heard = useRef<string | null>(null);
     useEffect(() => {
         if (!active || tab !== 'articles' || !doing || doing === heard.current) return;
@@ -270,9 +272,10 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                 <>
                     {/* The row keeps the toggle's height, so the list never jumps as its words change. */}
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}>
-                        <View style={{ flex: 1 }}>
+                        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                            {doing && work.glyph ? <StateGlyph kind={work.glyph} size={14} color={colors.ink2} moving={work.moving} /> : null}
                             {line ? (
-                                <Text testID="fact-reach" numberOfLines={2} style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
+                                <Text testID="fact-reach" numberOfLines={2} style={{ flexShrink: 1, color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
                                     {line}
                                 </Text>
                             ) : null}
@@ -390,7 +393,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                         accessibilityLabel={t('chatTopics.finding')}
                         style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 8 }}
                     >
-                        <MeraLogo size={26} animated />
+                        <StateGlyph kind="list" size={16} color={colors.ink2} moving />
                         <Text style={{ color: colors.ink2, fontSize: 14 }}>{t('chatTopics.finding')}</Text>
                     </View>
                 ) : askRemoval ? null : (
@@ -467,7 +470,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
             {factRows && data.length === 0 ? (
                 waiting && total === 0 && !discardedOnly ? (
                     <ForYouEmptyState
-                        icon="hourglass-empty"
+                        glyph={<StateGlyph kind="tray" size={56} color={colors.ink2} moving={syncing} />}
                         body={findingExpired ? t('forYou.emptySection.awaiting') : t('interests.findingStories')}
                         testID="fact-feed-empty-section"
                     />

@@ -84,6 +84,7 @@ import AllCaughtUpCard from '@/components/custom/AllCaughtUpCard';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
 import FeedProcessingCard from '@/components/custom/processing/FeedProcessingCard';
 import { useStatsCardItem } from '@/components/custom/for-you/DashboardStatsCard';
+import { RowContext } from '@/components/custom/state-glyph/work-clock';
 import ForYouEmptyState, { FeedNoFacts } from '@/components/custom/for-you/ForYouEmptyState';
 import { showsProcessingScene, useNotReadWaiting } from '@/components/custom/for-you/feed-status-card';
 import ReadHoldUpgradeButton, { useUpgradeFrom } from '@/components/custom/for-you/ReadHoldUpgradeButton';
@@ -218,6 +219,8 @@ const FeedRow = React.memo(function FeedRow({
   return (
     // The wrapper is UNCONDITIONAL and only `entering` varies, so the tree
     // shape never changes between renders of the same row.
+    // A glyph inside moves only while this row is on screen.
+    <RowContext.Provider value={item.id}>
     <Animated.View
       ref={registerRow(item.id)}
       entering={arrives ? appearIn() : undefined}
@@ -259,6 +262,7 @@ const FeedRow = React.memo(function FeedRow({
     />
     )}
     </Animated.View>
+    </RowContext.Provider>
   );
 });
 
@@ -529,12 +533,15 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     const item = noFacts ? <FeedNoFacts /> : cardItem;
     if (!item && !processingOnTop) return null;
     return (
-      <View onLayout={onHeaderLayout}>
-        {item}
-        {processingOnTop ? <FeedProcessingCard /> : null}
-      </View>
+      // Scrolled away, its glyphs rest: no row on screen has this id.
+      <RowContext.Provider value={pastHeader ? 'feed-header' : null}>
+        <View onLayout={onHeaderLayout}>
+          {item}
+          {processingOnTop ? <FeedProcessingCard /> : null}
+        </View>
+      </RowContext.Provider>
     );
-  }, [noFacts, cardItem, onHeaderLayout, processingOnTop]);
+  }, [noFacts, cardItem, onHeaderLayout, processingOnTop, pastHeader]);
 
   return (
     // No backdrop and no header: the tab (TabPages) draws both.

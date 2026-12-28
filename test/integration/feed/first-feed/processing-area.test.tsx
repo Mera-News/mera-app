@@ -20,7 +20,7 @@ jest.mock('react-native-reanimated', () => {
     cancelAnimation: () => {},
   };
 });
-jest.mock('@/components/custom/processing/ProcessingStageAnimation', () => () => null);
+jest.mock('@/components/custom/state-glyph/StateGlyph', () => () => null);
 jest.mock('@/components/custom/MultiStepProgressBar', () => () => null);
 
 const snap = (over: Partial<ProcessingSnapshot>): ProcessingSnapshot => ({

@@ -1,7 +1,8 @@
-// One step's 20pt glyph: pending loops its Lottie, landing shows it briefly and
+// One step's 20pt glyph: pending loops its Lottie (writing has the app's pen), landing shows it briefly and
 // then the tick, done is the still tick. Decorative: the row's words are
 // the accessible element, so everything here is hidden from the tree.
 
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import type { StepKind } from '@/lib/services/chat-phase';
 import { useColors } from '@/lib/theme/tokens';
@@ -58,6 +59,8 @@ export const StepGlyph: React.FC<StepGlyphProps> = ({ kind, state, delayMs = 0 }
   let body: React.ReactNode;
   if (showTick) {
     body = <Tick color={colors.ink2} />;
+  } else if (kind === 'write') {
+    body = <StateGlyph kind="pen" size={20} color={colors.ink2} moving />;
   } else {
     // A plain working row has no file of its own: it plays the thinking one, so the row a
     // reader watches during a model call is never a still dot.

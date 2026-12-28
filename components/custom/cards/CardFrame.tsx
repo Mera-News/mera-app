@@ -28,6 +28,8 @@ interface CardFrameProps {
     readonly extraAction?: { readonly name: string; readonly label: string; readonly onPress: () => void };
     /** Setup's question this card answers: its cover leaves the card open. */
     readonly question: 'follow' | 'facts';
+    /** Drawn on the card's border, over everything, taking no layout (the fact card's work bar). */
+    readonly edge?: React.ReactNode;
     readonly children: React.ReactNode;
 }
 
@@ -43,6 +45,7 @@ const CardFrame: React.FC<CardFrameProps> = ({
     bodyRef,
     extraAction,
     question,
+    edge,
     children,
 }) => {
     const dir = useOnboardingDirection();
@@ -88,6 +91,7 @@ const CardFrame: React.FC<CardFrameProps> = ({
                 {open ? <GlowHere level="quiet" r={11} style={styles.removeGlow} name="minus" /> : null}
                 <MaterialIcons name="remove-circle-outline" size={20} color={c.ink3} />
             </Pressable>
+            {edge}
         </View>
     );
 

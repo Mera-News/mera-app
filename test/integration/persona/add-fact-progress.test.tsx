@@ -68,6 +68,7 @@ it('goes from Finding topics to Fetching news to no stories, and says each step 
     const fact = await pending('I row on the Amstel');
     await show();
     await says(fact.id, 'Finding topics');
+    expect(screen.getByTestId(`fact-card-glyph-${fact.id}`, { includeHiddenElements: true })).toBeTruthy();
     await topicsLand(fact.id);
     await says(fact.id, 'Fetching news');
     await syncStarts();
@@ -100,7 +101,7 @@ it.each([
     await syncStarts();
     await syncEnds(how);
     await says(fact.id, words);
-    expect(screen.queryByTestId(`fact-card-spinner-${fact.id}`)).toBeNull();
+    expect(screen.queryByTestId(`fact-card-glyph-${fact.id}`, { includeHiddenElements: true })).toBeNull();
 });
 
 it('waits for a connection, then goes on by itself', async () => {

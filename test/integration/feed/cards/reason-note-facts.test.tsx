@@ -1,5 +1,6 @@
 // The matched-facts line is for a row WITHOUT a reason only (owner): once the reason is written it
-// says why on its own, and a facts line under it repeats it. The only fake is the facts query.
+// says why on its own, and a facts line under it repeats it. The fakes are the facts query and the
+// glyph, which only shows what it was asked to draw.
 import { act, render } from '@testing-library/react-native';
 import React from 'react';
 import ReasonNote from '@/components/custom/cards/ReasonNote';
@@ -10,6 +11,14 @@ jest.mock('@/lib/database/services/fact-service', () => ({
     ...jest.requireActual('@/lib/database/services/fact-service'),
     getFactsForTopicTexts: (...a: unknown[]) => mockFacts(...a),
 }));
+
+jest.mock('@/components/custom/state-glyph/StateGlyph', () => {
+    const { View } = require('react-native');
+    return {
+        __esModule: true,
+        default: ({ kind, moving }: { kind: string; moving: boolean }) => <View testID={`glyph-${kind}-${moving ? 'moving' : 'still'}`} />,
+    };
+});
 
 beforeAll(initI18nEn);
 
@@ -22,5 +31,17 @@ describe('ReasonNote with a reason', () => {
         await act(async () => {});
         expect(getByText('A transfer story.')).toBeTruthy();
         expect(queryByText(/Follows Arsenal/)).toBeNull();
+    });
+});
+
+describe('ReasonNote waiting for a reason', () => {
+    it('moves the pen only while Mera writes this very note', async () => {
+        mockFacts.mockResolvedValue([]);
+        const note = (writingNow: boolean) => <ReasonNote relevance={0.8} reason="" pendingMode="writing" writingNow={writingNow} />;
+        const view = await render(note(false));
+        await act(async () => {});
+        expect(view.getByTestId('glyph-pen-still', { includeHiddenElements: true })).toBeTruthy();
+        await view.rerender(note(true));
+        expect(view.getByTestId('glyph-pen-moving', { includeHiddenElements: true })).toBeTruthy();
     });
 });

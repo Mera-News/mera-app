@@ -15,10 +15,11 @@
 
 import { Text } from '@/components/ui/text';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { type ReactNode } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 
@@ -32,8 +33,8 @@ export interface StatusIndicatorProps {
   errorText?: string;
   size?: 'sm' | 'md';
   /** Replaces the leading glyph for pending and done: the chat's steps pass a
-   *  `StepGlyph` (its own loop, the landing tick). Without it: the plain
-   *  spinner and a still tick (the facts row). Error keeps its own. */
+   *  `StepGlyph` (its own loop, the landing tick). Without it: the list
+   *  glyph and a still tick (the facts row). Error keeps its own. */
   glyph?: ReactNode;
   testID?: string;
 }
@@ -77,11 +78,12 @@ export const StatusIndicator: React.FC<StatusIndicatorProps> = ({
           glyphNode
         ) : status === 'pending' ? (
           // Not an element of its own: the state word is in the label beside it.
-          <ActivityIndicator
-            size="small"
+          <StateGlyph
+            kind="list"
+            size={16}
             color={colors.ink2}
-            accessible={false}
-            testID={testID && `${testID}-spinner`}
+            moving
+            testID={testID && `${testID}-glyph`}
           />
         ) : (
           <MaterialIcons

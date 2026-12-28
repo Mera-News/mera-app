@@ -89,7 +89,7 @@
     "lottie-react-native": "~7.5.0",
     "lucide-react-native": "^1.66.0",
     "mera-news-browser": "git+https://github.com/Mera-News/mera-news-browser.git#e59d7a90bdeda229064effcfd49e9a1c1f745a7d",
-    "mera-news-client": "github:Mera-News/mera-news-client#c9e3950d01d38310de9c16c61ed8360e5247fb41",
+    "mera-news-client": "github:Mera-News/mera-news-client#da0ad775176bef528096efc97c8c17120a88ad42",
     "nativewind": "4.2.7",
     "pako": "^3.0.3",
     "react": "19.3.0",

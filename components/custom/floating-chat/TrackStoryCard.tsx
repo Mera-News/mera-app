@@ -4,6 +4,7 @@
 // through track-card-actions; this file only draws and wires.
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
@@ -549,7 +550,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
           accessibilityState={{ busy: true }}
           style={[styles.frame, styles.moreRow]}
         >
-          <ActivityIndicator size="small" color={colors.ink2} />
+          <StateGlyph kind="list" size={16} color={colors.ink2} moving />
           <Text size="sm" style={styles.mutedText}>
             {t(loadingWeb ? 'trackedStories.regenerateLoading' : 'trackedStories.moreOptionsLoading')}
           </Text>

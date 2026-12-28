@@ -3,12 +3,12 @@
 // only a follow this sheet made: an 'already' answer (a race) is never deleted. Only Done keeps the story:
 // the scrim, Back and a swipe are Cancel too (dismissAppSheet), also while the save still runs, when the
 // late follow is undone as it lands. The first of Done and Cancel wins. Neither shows until the news
-// has come back (owner); the moving Mera mark fills the wait, and a swipe still cancels.
+// has come back (owner); the moving tray fills the wait, and a swipe still cancels.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import MeraLogo from '@/components/custom/MeraLogo';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { useContinue } from '@/components/custom/onboarding/flow/continue';
 import { followOnboardingStory, unfollowOnboardingStory } from '@/components/custom/onboarding/flow/deps';
 import logger from '@/lib/logger';
@@ -90,7 +90,7 @@ export default function FollowTrendingSheet({ label, search }: { label: string; 
     if (state === 'saving') {
         return (
             <View style={styles.saving} accessible accessibilityRole="progressbar" accessibilityLabel={t('onboarding.v2.news.fetching')} testID="sheet-follow-trending-saving">
-                <MeraLogo size={96} animated scrollCards />
+                <StateGlyph kind="tray" size={56} color={colors.ink2} moving />
                 <Text style={[styles.stage, { color: colors.ink2 }]}>{t('onboarding.v2.news.fetching')}</Text>
             </View>
         );

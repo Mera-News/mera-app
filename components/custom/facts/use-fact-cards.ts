@@ -1,17 +1,22 @@
 // What a fact card says, wired once for Profile and setup: both draw the same numbers.
 import { useReadHeld } from '@/components/custom/cards/use-read-held';
 import { limitUnlockTime } from '@/components/custom/cards/reset-time';
-import { useIsFeedProcessing } from '@/components/custom/FeedSyncIndicator';
 import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
+import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
+import { useForYouDeviceProcessing, useForYouRelevanceRun } from '@/lib/stores/selectors';
 
 import type { FactCardProps } from './FactCard';
 import { factProgress, type FactProgress } from './fact-progress';
 import { articleCount, factStats } from './fact-stats';
+import { factIds, factWork, neverBack } from './fact-work';
 import { useFactRows, type FactRows } from './use-fact-rows';
 import { useFeedRuns } from './use-feed-runs';
+
+// The furthest each fact's bar has been in the run it was in: a card that remounts does not go back.
+const furthest = new Map<string, { run: string; share: number }>();
 
 export interface FactCardState {
     /** Everything the card says. */
@@ -31,7 +36,10 @@ export function useFactCards(sessionKey: string, active: boolean): (fact: Fact) 
 export function useFactCardOf(numbers: FactRows | null, active: boolean): (fact: Fact) => FactCardState {
     const readHeld = useReadHeld();
     const online = useNetworkStore((s) => s.isConnected);
-    const running = useIsFeedProcessing();
+    const relevanceRun = useForYouRelevanceRun();
+    const writing = useForYouStore((s) => s.reasonsInFlightIds);
+    const { isDeviceProcessing } = useForYouDeviceProcessing();
+    const syncStartedAt = useSchedulerStore((s) => s.taskStartedAt['feed-sync'] ?? null);
     const syncing = useSchedulerStore((s) => s.taskCurrentStatus['feed-sync'] === 'running');
     const lastRun = useSchedulerStore((s) => s.taskLastRun['feed-sync'] ?? null);
     const runs = useFeedRuns();
@@ -56,11 +64,28 @@ export function useFactCardOf(numbers: FactRows | null, active: boolean): (fact:
             doneStart: runs.doneStart,
             missedStart: runs.missedStart,
         });
+        const work = neverBack(
+            furthest,
+            item.id,
+            relevanceRun?.runKey ?? '',
+            factWork({
+                progress,
+                ids: factIds(row),
+                run: relevanceRun,
+                writing,
+                syncStartedAt,
+                topicsAt: Date.parse((item.topicsStatus === 'done' ? item.topicsUpdatedAt : item.createdAt) ?? '') || 0,
+                onPhone: isDeviceProcessing,
+                held: readHeld.held,
+                online,
+                unscored: !!stats?.waiting,
+            }),
+        );
         return {
             props: {
                 fact: item,
                 stats,
-                reading: !!stats?.waiting && running && !readHeld.held && online,
+                work,
                 progress,
                 syncWaits: progress === 'fetching' && !syncing,
                 readsAt: stats?.waiting && readHeld.held ? limitUnlockTime(readHeld.resetAt) : null,

@@ -2,6 +2,7 @@ import ArticleCardBase from '@/components/custom/cards/ArticleCardBase';
 import CardActionBar from '@/components/custom/cards/CardActionBar';
 import type { CardFeedbackHandlers } from '@/components/custom/feed/use-feedback-sheet';
 import ReasonNote, { notePendingMode } from '@/components/custom/cards/ReasonNote';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { showsBelowGate, showsChipOnly } from '@/components/custom/cards/note-pending-mode';
 import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
 import { relevanceSpokenLabel } from '@/components/custom/relevance-spoken-label';
@@ -23,9 +24,12 @@ import { useShareArticle } from '@/lib/hooks/useShareArticle';
 import type { Verdict } from '@/lib/stores/feed-order-store';
 import { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useHardFilterLabel } from '@/lib/stores/hard-filter-label-store';
+import { useIsReasonBeingWritten, useIsRowReading } from '@/lib/stores/selectors';
+import { useColors } from '@/lib/theme/tokens';
 import { placeOf } from '@/components/custom/article-meta-strings';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 import { useSavedOverride, type SavedList } from '@/lib/saved-state';
 
 interface ArticleCardProps {
@@ -292,6 +296,12 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
   // Mera read it and scored it below its bar (Show: Discarded by Mera): the
   // chip and a caption saying so, relevance 0 included. No note is owed.
   const belowGate = showsBelowGate(suggestion);
+  const colors = useColors();
+  const rowReading = useIsRowReading(suggestion._id);
+  const writingNow = useIsReasonBeingWritten(suggestion._id);
+  // Said instead of the not-read line while Mera reads this very row.
+  const notRead = isNotRead(suggestion);
+  const readingWords = notRead && rowReading ? t('onboarding.v2.news.reading') : null;
   const reasonBoxEl = relevanceReady && (reason || pendingMode || chipOnly || belowGate) ? (
     <ReasonNote
       relevance={relevance}
@@ -304,12 +314,18 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
       pendingMode={pendingMode}
       heldLine={noteHeldLine}
       pendingSpokenByHost
+      writingNow={writingNow}
       topicIds={suggestion.userTopicIds}
       maxNoteLines={FEED_NOTE_LINES}
       reserveNoteLines={reserveNoteSpace && !chipOnly && !belowGate ? FEED_NOTE_LINES : undefined}
       belowGate={belowGate}
     />
-  ) : isNotRead(suggestion) ? (
+  ) : readingWords ? (
+    <View testID="card-not-read" style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+      <StateGlyph kind="sheet" size={16} color={colors.ink3} moving />
+      <Text size="sm" className="text-ink-3">{readingWords}</Text>
+    </View>
+  ) : notRead ? (
     <Text size="sm" className="text-ink-3" testID="card-not-read">
       {notReadLine ?? t('feed.notRead.line')}
     </Text>
@@ -320,7 +336,7 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
   const spokenPriority = reasonBoxEl ? relevanceSpokenLabel(t, relevance) : null;
   const spokenTail = [
     hardFilterLabelEl && hardFilterLabel ? t('notInterested.cardExemptLabel', { filter: hardFilterLabel }) : null,
-    isNotRead(suggestion) ? notReadLine ?? t('feed.notRead.a11y') : null,
+    notRead ? readingWords ?? notReadLine ?? t('feed.notRead.a11y') : null,
     belowGate ? t('feed.noteState.discarded') : null,
     reason ? t('aiDisclosure.short') : null,
     reason ? shownReason ?? reason : null,

@@ -1,3 +1,4 @@
+import type { GlyphKind } from '@/components/custom/state-glyph/StateGlyph';
 import type { ProcessingStageDef, ProcessingStageId } from './types';
 
 /**
@@ -17,39 +18,44 @@ export const PROCESSING_STAGES = [
     id: 'fetching',
     labelKey: 'feed.processing.stageLabels.fetching',
     headlinesKey: 'feed.processing.stages.fetching.headlines',
-    fallback: 'converge',
   },
   {
     id: 'downloading',
     labelKey: 'feed.processing.stageLabels.downloading',
     headlinesKey: 'feed.processing.stages.downloading.headlines',
-    fallback: 'descend',
   },
   {
     id: 'grouping',
     labelKey: 'feed.processing.stageLabels.grouping',
     headlinesKey: 'feed.processing.stages.grouping.headlines',
-    fallback: 'merge',
   },
   {
     id: 'analysing',
     labelKey: 'feed.processing.stageLabels.analysing',
     headlinesKey: null,
-    fallback: 'sweep',
   },
   {
     id: 'summarising',
     labelKey: 'feed.processing.stageLabels.summarising',
     headlinesKey: null,
-    fallback: 'write',
   },
   {
     id: 'preparing',
     labelKey: 'feed.processing.stageLabels.preparing',
     headlinesKey: 'feed.processing.stages.preparing.headlines',
-    fallback: 'stack',
   },
 ] as const satisfies readonly ProcessingStageDef[];
+
+/** The drawing for each stage, on the Feed bar and in the first run. Grouping and preparing both
+ *  put things in order, so they are the list. */
+export const STAGE_GLYPH: Record<ProcessingStageId, GlyphKind> = {
+  fetching: 'tray',
+  downloading: 'tray',
+  grouping: 'list',
+  analysing: 'sheet',
+  summarising: 'pen',
+  preparing: 'list',
+};
 
 /** The registry's own row type, keys and all, so `t(def.labelKey)` stays typed
  *  rather than falling back to `tAny`. */

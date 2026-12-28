@@ -7,7 +7,7 @@ import { sentenceCase } from '@/components/custom/facts/sentence-case';
 import { useFactCards } from '@/components/custom/facts/use-fact-cards';
 import ChatTopicsCard from '@/components/custom/floating-chat/ChatTopicsCard';
 import { FactChoiceCard, type FactChoiceResolution } from '@/components/custom/floating-chat/FactChoiceCard';
-import MeraLogo from '@/components/custom/MeraLogo';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import FactStarters, { useStarterStarts } from '@/components/custom/sheets/FactStarters';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { useHubFacts } from '@/components/custom/you/use-hub-data';
@@ -127,7 +127,7 @@ function Topics({ fact, skillId, onContinue }: { fact: Fact; skillId?: string; o
                     style={styles.thinking}
                     testID="onboarding-thinking"
                 >
-                    <MeraLogo size={96} animated scrollCards />
+                    <StateGlyph kind="list" size={56} color={colors.ink2} moving />
                     <Text {...scale} style={[styles.line, styles.centred, { color: colors.ink2 }]}>{t('onboarding.v2.topics.thinking')}</Text>
                 </View>
             ) : failed ? (
@@ -161,6 +161,7 @@ function Topics({ fact, skillId, onContinue }: { fact: Fact; skillId?: string; o
 }
 
 function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Saved, wasFirst: boolean) => void }) {
+    const colors = useColors();
     const { t } = useTranslation();
     const read = useReadFacts();
     const facts = read ?? [];
@@ -323,7 +324,7 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
                     style={styles.waiting}
                     testID="setup-facts-waiting"
                 >
-                    <MeraLogo size={56} animated scrollCards />
+                    <StateGlyph kind="sheet" size={56} color={colors.ink2} moving />
                 </View>
             ) : null}
             {box ? (

@@ -141,7 +141,7 @@ VISIBLE_OPACITY = 8.0
 # 8b is the narrower one. A family authored as a travelling beat - every member
 # on a `bell()`, 0 at both ends of its own window - is entirely dark at frame 0
 # while carrying the whole subject mid-composition, which is what
-# `processing-summarising`'s four `line-*` layers did: the static reader got a
+# a note piece's four `line-*` layers did: the static reader got a
 # lone note glyph with none of its lines, every time.
 #
 # The legitimate case is a TRANSIENT HIGHLIGHT drawn over a base that is itself
@@ -177,37 +177,6 @@ FRAME0_REST_EXCEPTIONS = {
         "the ring that expands out of a node as the read-head passes it. "
         "`node-*` draws the node itself at 80% at the same coordinates, and "
         "`rail-`/`tick-`/`card-*` hold the whole timeline"
-    ),
-    ("processing-analysing", "lit"): (
-        "the reading sweep's per-tile flash. `rest-{r}{c}` draws all sixteen "
-        "tiles at 16% at exactly these coordinates, so the still frame is the "
-        "field of articles with attention simply not moving over it"
-    ),
-    ("processing-downloading", "falling"): (
-        "cards in flight toward the shelf. `shelf-*` plus the two accent "
-        "`resident-*` rows draw a shelf that is already partly full, which the "
-        "generator's own note calls the point of the piece"
-    ),
-    ("processing-fetching", "signal"): (
-        "marks travelling in from the rim. `hub` and `hub-core` hold the "
-        "centre they arrive at, and the piece's own note says the boundary is "
-        "deliberately empty, so a rim crowded at rest would be the wrong still"
-    ),
-    ("processing-grouping", "mark"): (
-        "duplicates travelling toward a cluster. `core-*` draws all three "
-        "cluster rings at full opacity, so the still frame is the groups "
-        "themselves, which is what the stage is named for"
-    ),
-    ("processing-preparing", "card"): (
-        "cards arriving into the deck. `slot-*` draws all four slot outlines "
-        "at 18% at exactly these coordinates, so the still frame is the deck "
-        "arrangement with nothing currently in flight"
-    ),
-    ("processing-summarising", "head"): (
-        "the writing head is a travelling cursor, not geometry. It carries no "
-        "part of the note: it runs along `line-*`, which rests visible and dim "
-        "at frame 0, so the still frame is the whole composition with the "
-        "cursor simply not yet moving"
     ),
     ("sources-where-it-lives", "behind"): (
         "the light behind a door, and it MUST be dark at rest: `door-*` draws "

@@ -5,6 +5,7 @@ import React from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 
 import FactCard from '@/components/custom/facts/FactCard';
+import { NO_WORK } from '@/components/custom/facts/fact-work';
 import { useFactCards } from '@/components/custom/facts/use-fact-cards';
 import ProfileHub from '@/components/custom/you/ProfileHub';
 import database from '@/lib/database';
@@ -72,7 +73,7 @@ const stats = { high: 1, medium: 3, low: 5, unread: 9, waiting: false, newestMs:
 
 it('folded: the title on one line and the remove button, nothing else', async () => {
     const onRemove = jest.fn();
-    await render(<FactCard folded fact={fact} stats={stats} reading={false} progress="failed" onRetry={jest.fn()} onRemove={onRemove} />);
+    await render(<FactCard folded fact={fact} stats={stats} work={NO_WORK} progress="failed" onRetry={jest.fn()} onRemove={onRemove} />);
     expect(screen.getByText('Works as a software engineer').props.numberOfLines).toBe(1);
     expect(screen.getByTestId('fact-card-f1').props.accessibilityLabel).toBe('Works as a software engineer');
     expect(screen.queryByText('1 high')).toBeNull();
@@ -84,7 +85,7 @@ it('folded: the title on one line and the remove button, nothing else', async ()
 
 it('without a press: not a button, and remove and Try again are each reachable', async () => {
     const onRetry = jest.fn();
-    await render(<FactCard fact={fact} stats={null} reading={false} progress="failed" onRetry={onRetry} onRemove={jest.fn()} />);
+    await render(<FactCard fact={fact} stats={null} work={NO_WORK} progress="failed" onRetry={onRetry} onRemove={jest.fn()} />);
     const body = screen.getByTestId('fact-card-f1');
     expect(body.props.accessibilityRole).toBeUndefined();
     // A screen reader cannot step into an accessible view.
@@ -100,7 +101,7 @@ it('without a press: not a button, and remove and Try again are each reachable',
 });
 
 it('without a press and nothing to retry, the card still reads as one element', async () => {
-    await render(<FactCard fact={fact} stats={stats} reading={false} onRemove={jest.fn()} />);
+    await render(<FactCard fact={fact} stats={stats} work={NO_WORK} onRemove={jest.fn()} />);
     const body = screen.getByTestId('fact-card-f1');
     expect(body.props.accessible).toBe(true);
     expect(body.props.accessibilityLabel).toContain('9 unread');
@@ -108,7 +109,7 @@ it('without a press and nothing to retry, the card still reads as one element', 
 
 // Jest measures no layout, so these pin the two style rules the card's height rests on.
 it('without a press the body is laid out in a row, so its height is the card\'s height', async () => {
-    await render(<FactCard fact={fact} stats={null} reading={false} progress="failed" onRetry={jest.fn()} onRemove={jest.fn()} />);
+    await render(<FactCard fact={fact} stats={null} work={NO_WORK} progress="failed" onRetry={jest.fn()} onRemove={jest.fn()} />);
     // In a column its `flex: 1` is a height of nothing, and the body hangs out of the card.
     expect(StyleSheet.flatten(screen.getByTestId('fact-card-f1').props.style).flexDirection).toBe('row');
 });
@@ -119,7 +120,7 @@ it.each([
     [3.1, -5],
 ])('at text scale %s "Try again" takes the height of the line it replaces', async (fontScale, margin) => {
     const size = jest.spyOn(require('react-native/Libraries/Utilities/useWindowDimensions'), 'default').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
-    await render(<FactCard fact={fact} stats={null} reading={false} progress="failed" onRetry={jest.fn()} onRemove={jest.fn()} />);
+    await render(<FactCard fact={fact} stats={null} work={NO_WORK} progress="failed" onRetry={jest.fn()} onRemove={jest.fn()} />);
     expect(StyleSheet.flatten(screen.getByTestId('fact-card-retry-f1').props.style).marginVertical).toBe(margin);
     size.mockRestore();
 });

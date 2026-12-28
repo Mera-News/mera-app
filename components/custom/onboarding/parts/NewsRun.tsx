@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SheetBodyEnd } from '@/components/custom/sheets/TallSheet';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { APPEAR } from '@/components/ui/appear/tokens';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
@@ -187,6 +188,7 @@ export default function NewsRun({
                     testID="onboarding-news-loading"
                 >
                     <View style={[styles.pill, { backgroundColor: colors.surface, borderColor: colors.line }]}>
+                        <StateGlyph kind="tray" size={16} color={colors.ink2} moving={!problem} />
                         <Text style={[styles.stage, { color: colors.ink2 }, dir.text, styles.centred]}>
                             {problem ?? t(late ? 'onboarding.v2.news.stillLooking' : 'onboarding.v2.news.fetching')}
                         </Text>
@@ -208,7 +210,7 @@ const styles = StyleSheet.create({
     stripEmbedded: { left: 0, right: 0 },
     row: { height: ROW },
     foot: { position: 'absolute', left: 20, right: 20, alignItems: 'center' },
-    pill: { paddingVertical: 8, paddingHorizontal: 16, borderWidth: 1, borderRadius: 20 },
-    stage: { fontSize: 15, lineHeight: 22, fontWeight: '600' },
+    pill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, paddingHorizontal: 16, borderWidth: 1, borderRadius: 20 },
+    stage: { flexShrink: 1, fontSize: 15, lineHeight: 22, fontWeight: '600' },
     centred: { textAlign: 'center' },
 });

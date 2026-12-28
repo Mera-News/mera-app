@@ -2,6 +2,7 @@ import AiDisclosureCaption from '@/components/custom/AiDisclosureCaption';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { MaterialIcons } from '@expo/vector-icons';
 import RelevanceChip from '@/components/custom/RelevanceChip';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { useMatchedFacts } from '@/components/custom/cards/FactChips';
 import { factsLine } from '@/lib/algorithms/facts-line';
@@ -35,6 +36,8 @@ interface ReasonNoteProps {
     /** The pending state (see {@link notePendingMode}). Applies only while
      *  `reason` is empty. */
     pendingMode?: ReasonNotePendingMode;
+    /** Mera is writing this row's note right now: the pen beside "Writing the reason" moves. */
+    writingNow?: boolean;
     /** The `held` line (why and when Mera writes the note), resolved once
      *  by the host's list from its one `useReadHeld`. */
     heldLine?: string;
@@ -177,9 +180,9 @@ const NOTE_BODY_STYLE = { flexGrow: 1, justifyContent: 'center' } as const;
  * Reduce Motion, Lite, a translated app and scripts without spaces get the
  * whole note fading in instead.
  */
-/** The caption's glyph per state, beside its words like the AI caption's sparkle. Decorative. */
-const NOTE_STATE_GLYPH: Record<NoteBoxState, keyof typeof MaterialIcons.glyphMap> = {
-    writing: 'edit',
+/** The caption's icon per state, beside its words like the AI caption's sparkle. Decorative. Writing
+ *  draws the pen glyph instead. */
+const NOTE_STATE_GLYPH: Record<Exclude<NoteBoxState, 'writing'>, keyof typeof MaterialIcons.glyphMap> = {
     paused: 'pause-circle-outline',
     off: 'toggle-off',
     failed: 'error-outline',
@@ -200,7 +203,8 @@ const FactsNote: React.FC<{
     testID?: string;
     hideSlot: object | null;
     minHeight?: number;
-}> = ({ relevance, topicIds, state, heldLine, testID, hideSlot, minHeight }) => {
+    writingNow: boolean;
+}> = ({ relevance, topicIds, state, heldLine, testID, hideSlot, minHeight, writingNow }) => {
     const { t } = useTranslation();
     const note = useNotePanel(state === 'writing', relevance);
     const line = factsLine(useMatchedFacts(topicIds).map((f) => primaryStatement(f.statement)));
@@ -223,7 +227,11 @@ const FactsNote: React.FC<{
                         style={{ flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 4 }}
                         {...hideSlot}
                     >
-                        <MaterialIcons name={NOTE_STATE_GLYPH[state]} size={11} color={note.ai} {...DECORATIVE_ICON_A11Y} />
+                        {state === 'writing' ? (
+                            <StateGlyph kind="pen" size={12} color={note.ai} moving={writingNow} />
+                        ) : (
+                            <MaterialIcons name={NOTE_STATE_GLYPH[state]} size={11} color={note.ai} {...DECORATIVE_ICON_A11Y} />
+                        )}
                         <Text
                             size="2xs"
                             style={{ color: note.ai, textAlign: 'right', flexShrink: 1 }}
@@ -257,6 +265,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
     testID,
     onNoteDisplayChange,
     pendingMode,
+    writingNow = false,
     heldLine,
     pendingSpokenByHost = false,
     topicIds,
@@ -310,6 +319,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
                 testID={testID}
                 hideSlot={hideSlot}
                 minHeight={boxHeight}
+                writingNow={writingNow}
             />
         );
     }

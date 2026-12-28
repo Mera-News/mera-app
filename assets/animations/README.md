@@ -1,8 +1,7 @@
 # Animations
 
-The app's bodymovin files, in four families: tutorial heroes and gesture
-hints, feed processing stages, game pieces, and the chat secure-wait strips and
-step glyphs. They are agent-authored, written straight against the bodymovin
+The app's bodymovin files, in three families: tutorial heroes and gesture
+hints, game pieces, and the chat secure-wait strips and step glyphs. They are agent-authored, written straight against the bodymovin
 schema, and every one of them is gated by a script before it lands (see
 "Validating one", below).
 
@@ -25,7 +24,6 @@ runtime.
 | | |
 |---|---|
 | Filename, tutorials | `<chapter>-<slide>.json` — exactly `animationIdFor()` in `lib/algorithms/tutorial-keys.ts` |
-| Filename, processing | `processing-<stageId>.json` — the six ids in `components/custom/processing/types.ts` |
 | Filename, game | `game-<surface>-<moment>.json` — `components/custom/game-ui/animation-registry.ts` |
 | Filename, chat | `chat-strip-<state>.json` and `chat-step-<kind>.json` — `components/custom/chat/animation-registry.ts`. Match these exact prefixes, never `chat-`: `chat-where-mera-is.json` is a tutorial hero |
 | Format | bodymovin `.json`. **Not** `.lottie` — that needs a Metro `assetExts` change and a dotLottie runtime |
@@ -46,7 +44,7 @@ line is for, and it is the line a piece most often fails.
 **Occupancy is the line the validator cannot hold for you.** The middle-70%
 sweep only proves a subject is not too BIG; nothing proves it is not too small,
 and a piece authored for a small host renders as a speck when it is dropped into
-a large one. `game-hud-idle` was authored at 14% occupancy for a header band and
+a large one. An idle piece was once authored at 14% occupancy for a header band and
 had to be rescaled to 54% for a 96pt card scene, where 14% had put its ring
 stroke at 0.58 of a physical pixel — below the rendering floor, so the piece was
 invisible while passing every check. The pieces here sit between 42% and 68%;
@@ -129,7 +127,6 @@ The seam is already in place and nothing about it needs inventing.
 1. Drop `<id>.json` into this directory.
 2. Uncomment that id's line in the matching registry —
    `components/custom/tutorials/animation-registry.ts`,
-   `components/custom/processing/animation-registry.ts`,
    `components/custom/game-ui/animation-registry.ts` or
    `components/custom/chat/animation-registry.ts`. One family, one registry:
    a second `require()` site for the same file is two homes for one thing.
@@ -139,8 +136,7 @@ The seam is already in place and nothing about it needs inventing.
    guard can catch. That trap is the entire reason each registry is one file.
 
 Nothing else changes. A tutorial slide with no entry
-keeps its `ScenePlaceholder`; a processing stage with no entry keeps its
-Reanimated/SVG fallback. The two coexist indefinitely.
+keeps its `ScenePlaceholder`.
 
 Tutorial ids are derived, not declared: `SlideView` computes
 `animationIdFor(chapterId, slide.id)` and hands it to `SceneView`, so
@@ -167,15 +163,6 @@ or never.
 | 11 | chat | `chat-where-mera-is` | a speech bubble, thinking |
 | 12 | protocol | `protocol-one-screen` | three switches thrown and thrown back |
 
-| Processing stage | Reads as |
-|---|---|
-| `processing-fetching` | signals arriving from the rim toward one centre |
-| `processing-downloading` | articles landing on a shelf that is already partly full |
-| `processing-grouping` | many marks drifting inward and becoming fewer |
-| `processing-analysing` | a reading sweep crossing a still field, each mark lighting as it passes |
-| `processing-summarising` | four lines writing themselves inside a note |
-| `processing-preparing` | cards squaring up into a deck |
-
 ⚠️ Chapter `welcome` is the pre-auth chapter and **must never show the mera
 logo** (explicit user instruction, asserted in `chapters.test.ts`). The mera
 mark is a spotlight cone over a circle, so nothing cone-shaped appears in
@@ -190,4 +177,4 @@ mark is a spotlight cone over a circle, so nothing cone-shaped appears in
 | `chat-strip-retry` | once | the letter fades and travels again |
 | `chat-strip-return` | once, 0.5 s | the letter travels back to the phone (350 ms) and its lock opens |
 | `chat-strip-device` | loop | the phone alone; its screen fills while the model loads |
-| `chat-step-{think,skill,facts,place,write,remove,ask,web}` | loop | the step's own work: dots light, a page turns, a lens slides, a pin lifts, a line is written, a card slides out, a question mark bobs, a lens sweeps a globe |
+| `chat-step-{think,skill,facts,place,remove,ask,web}` | loop | the step's own work: dots light, a page turns, a lens slides, a pin lifts, a card slides out, a question mark bobs, a lens sweeps a globe |

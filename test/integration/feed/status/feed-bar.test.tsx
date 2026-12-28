@@ -35,7 +35,14 @@ jest.mock('react-native-reanimated', () => {
     cancelAnimation: () => {},
   };
 });
-jest.mock('@/components/custom/MeraLogo', () => () => null);
+jest.mock('@/components/custom/MeraLogo', () => {
+  const { View } = require('react-native');
+  return { __esModule: true, default: () => <View testID="still-logo" /> };
+});
+jest.mock('@/components/custom/state-glyph/StateGlyph', () => {
+  const { View } = require('react-native');
+  return { __esModule: true, default: ({ kind }: { kind: string }) => <View testID={`glyph-${kind}`} /> };
+});
 jest.mock('@/components/ui/shimmer', () => {
   const { Text } = require('react-native');
   return { ShimmerText: ({ children }: { children: React.ReactNode }) => <Text>{children}</Text> };
@@ -140,4 +147,14 @@ it('the normal line is one line too', async () => {
   await render(<DashboardStatsCard testID="feed-status-card" />);
   expect(screen.getByTestId('feed-status-lead', H)).toHaveProp('numberOfLines', 1);
   expect(screen.queryByTestId('feed-status-message', H)).toBeNull();
+});
+
+it('the mark draws the run while one is in flight, and is the still logo otherwise', async () => {
+  await render(<DashboardStatsCard testID="feed-status-card" />);
+  expect(screen.getByTestId('still-logo', H)).toBeTruthy();
+  await act(() => useSchedulerStore.setState({ taskCurrentStatus: { 'feed-sync': 'running' } }));
+  expect(screen.getByTestId('glyph-tray', H)).toBeTruthy();
+  expect(screen.queryByTestId('still-logo', H)).toBeNull();
+  await act(() => useSchedulerStore.setState({ taskCurrentStatus: { 'feed-sync': 'failed' } }));
+  expect(screen.getByTestId('still-logo', H)).toBeTruthy();
 });

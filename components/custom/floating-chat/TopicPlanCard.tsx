@@ -24,6 +24,7 @@
 // An UNRESOLVED card blocks the chat input and the onboarding Next button, so
 // its resolution has to survive a relaunch — see topic-plan-resolution.ts.
 
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
 import { hapticLight, hapticSuccess } from '@/lib/haptics';
@@ -41,7 +42,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { GlyphSafeButton } from './glyph-safe';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
@@ -318,7 +319,7 @@ const TopicPlanCard: React.FC<TopicPlanCardProps> = ({ factId, factStatement }) 
         </View>
       ) : showGenerating ? (
         <View style={styles.generatingRow}>
-          <ActivityIndicator size="small" color={colors.ink2} />
+          <StateGlyph kind="list" size={16} color={colors.ink2} moving={loaded} />
           <Text size="xs" style={styles.generatingText}>
             {loaded ? t('topicPlan.generating') : t('topicPlan.loading')}
           </Text>

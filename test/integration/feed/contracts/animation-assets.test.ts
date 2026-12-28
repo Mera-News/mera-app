@@ -17,18 +17,14 @@ import {
   CHAT_ANIMATIONS,
   CHAT_ONE_SHOT_IDS,
 } from '@/components/custom/chat/animation-registry';
-import { PROCESSING_ANIMATIONS } from '@/components/custom/processing/animation-registry';
 import {
   GAME_ANIMATIONS,
-  GAME_LOOP_IDS,
   GAME_REWARD_IDS,
 } from '@/components/custom/game-ui/animation-registry';
 import {
   EXPLICIT_ANIMATION_IDS,
   TUTORIAL_ANIMATIONS,
 } from '@/components/custom/tutorials/animation-registry';
-import { PROCESSING_STAGES } from '@/components/custom/processing/processing-stages';
-import { PROCESSING_STAGE_IDS } from '@/components/custom/processing/types';
 
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
 const ASSET_DIR = path.join(REPO_ROOT, 'assets/animations');
@@ -72,20 +68,6 @@ const read = (file: string): Bodymovin =>
   JSON.parse(fs.readFileSync(path.join(ASSET_DIR, file), 'utf8')) as Bodymovin;
 
 describe('animation assets — the registries point at real files', () => {
-  it('the registry covers every stage id', () => {
-    // `stageDef` throws on a miss and its comment calls that unreachable. This
-    // is what makes that true.
-    expect(PROCESSING_STAGES.map((s) => s.id)).toEqual([...PROCESSING_STAGE_IDS]);
-  });
-
-  it('has a processing animation for every stage id', () => {
-    expect(Object.keys(PROCESSING_ANIMATIONS).sort()).toEqual([...PROCESSING_STAGE_IDS].sort());
-  });
-
-  it.each([...PROCESSING_STAGE_IDS])('has processing-%s.json on disk', (stage) => {
-    expect(fs.existsSync(path.join(ASSET_DIR, `processing-${stage}.json`))).toBe(true);
-  });
-
   // The tutorials registry holds TWO families now: one derived hero per chapter
   // (`<chapter>-<slide>`), and the gesture hint loops, which are not slides and
   // so carry explicit ids. Counting the whole map would have to be edited every
@@ -138,26 +120,14 @@ describe('animation assets — the registries point at real files', () => {
     expect(onDisk.sort()).toEqual(Object.keys(CHAT_ANIMATIONS).sort());
   });
 
-  // The reward/loop split is by MEASURED duration, and the one-shot band was
-  // written for a different reason (the asset contract) yet agrees with it
-  // independently. That agreement is what makes the split worth asserting
-  // rather than commenting: a loop routed through a one-shot host plays once,
-  // wrong.
-  it('splits reward ids from loop ids by measured duration, with no overlap', () => {
-    const rewards = new Set<string>(GAME_REWARD_IDS);
-    for (const id of GAME_LOOP_IDS) {
-      expect(rewards.has(id)).toBe(false);
-      const doc = read(`${id}.json`);
-      expect(doc.op / doc.fr).toBeGreaterThan(ONE_SHOT_HI);
-    }
-    expect([...GAME_REWARD_IDS, ...GAME_LOOP_IDS].sort()).toEqual(
-      Object.keys(GAME_ANIMATIONS).sort(),
-    );
+  // A game piece is a one-shot; one with no reward id would be held to the loop
+  // band and could not play.
+  it('declares every game piece as a reward', () => {
+    expect([...GAME_REWARD_IDS].sort()).toEqual(Object.keys(GAME_ANIMATIONS).sort());
   });
 
   it('leaves no orphan in the directory that no registry claims', () => {
     const claimed = new Set([
-      ...PROCESSING_STAGE_IDS.map((s) => `processing-${s}.json`),
       ...Object.keys(TUTORIAL_ANIMATIONS).map((id) => `${id}.json`),
       ...Object.keys(GAME_ANIMATIONS).map((id) => `${id}.json`),
       ...Object.keys(CHAT_ANIMATIONS).map((id) => `${id}.json`),

@@ -1,11 +1,12 @@
-// The big Mera mark, centred over the page while Mera finds topics (boards 53, 57). MeraLogo holds it still under Lite and Reduce Motion. The step keeps it up for at
-// least THINKING_MIN_MS so it never flashes.
+// The list glyph, centred over the page while Mera finds topics. It holds still under Lite and Reduce
+// Motion. The step keeps it up for at least THINKING_MIN_MS so it never flashes.
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import MeraLogo from '@/components/custom/MeraLogo';
+import StateGlyph from '@/components/custom/state-glyph/StateGlyph';
+import { useColors } from '@/lib/theme/tokens';
 
 export const THINKING_MIN_MS = 800;
 
@@ -36,6 +37,7 @@ const TOP_BAR_AND_PADDING = 60;
 
 export default function ThinkingMark() {
     const { t } = useTranslation();
+    const colors = useColors();
     return (
         <View
             accessible
@@ -45,7 +47,7 @@ export default function ThinkingMark() {
             style={styles.root}
             testID="onboarding-thinking"
         >
-            <MeraLogo size={96} animated scrollCards />
+            <StateGlyph kind="list" size={56} color={colors.ink2} moving />
         </View>
     );
 }

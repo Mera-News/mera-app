@@ -5,7 +5,7 @@
 // carry the state there.
 
 import { systemReduceMotion } from '@/lib/motion-gate';
-import { SCAN_BLUE } from '@/components/custom/browser/PageScan';
+import { useColors } from '@/lib/theme/tokens';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, I18nManager, StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -21,6 +21,7 @@ const TranslatingSweep: React.FC<{ sharpening?: boolean }> = ({ sharpening = fal
   const [width, setWidth] = useState(0);
   const x = useRef(new Animated.Value(0)).current;
   const still = systemReduceMotion();
+  const blue = useColors().work;
 
   useEffect(() => {
     if (!width || still) return;
@@ -38,7 +39,7 @@ const TranslatingSweep: React.FC<{ sharpening?: boolean }> = ({ sharpening = fal
       testID="browser-translating-sweep"
       pointerEvents="none"
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      style={[StyleSheet.absoluteFill, { overflow: 'hidden' }, still ? { backgroundColor: SCAN_BLUE, opacity: sharpening ? 0.3 : 0.14 } : null]}
+      style={[StyleSheet.absoluteFill, { overflow: 'hidden' }, still ? { backgroundColor: blue, opacity: sharpening ? 0.3 : 0.14 } : null]}
     >
       {width > 0 && !still ? (
         <Animated.View
@@ -49,7 +50,7 @@ const TranslatingSweep: React.FC<{ sharpening?: boolean }> = ({ sharpening = fal
             <Defs>
               <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
                 {(sharpening ? WAVES : BAND_STOPS).map((s) => (
-                  <Stop key={s.at} offset={s.at} stopColor={SCAN_BLUE} stopOpacity={s.opacity} />
+                  <Stop key={s.at} offset={s.at} stopColor={blue} stopOpacity={s.opacity} />
                 ))}
               </LinearGradient>
             </Defs>

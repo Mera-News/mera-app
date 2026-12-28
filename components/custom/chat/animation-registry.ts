@@ -1,9 +1,8 @@
 /**
- * The FOURTH animation registry, and the only file in `components/custom/chat/`
+ * The only file in `components/custom/chat/`
  * that may hold an animation `require()`.
  *
- * Its twins are `components/custom/tutorials/animation-registry.ts`,
- * `components/custom/processing/animation-registry.ts` and
+ * Its twins are `components/custom/tutorials/animation-registry.ts` and
  * `components/custom/game-ui/animation-registry.ts`. They share one asset
  * directory and one contract (`assets/animations/README.md`) and are not merged:
  * one id family, one file.
@@ -33,7 +32,7 @@ export type ChatStripId =
   | 'chat-strip-return'
   | 'chat-strip-device';
 
-export type ChatStepKind = 'think' | 'skill' | 'facts' | 'place' | 'write' | 'remove' | 'ask' | 'web';
+export type ChatStepKind = 'think' | 'skill' | 'facts' | 'place' | 'remove' | 'ask' | 'web';
 
 type ChatAnimationId = ChatStripId | `chat-step-${ChatStepKind}`;
 
@@ -49,7 +48,6 @@ export const CHAT_ANIMATIONS: Record<ChatAnimationId, unknown> = {
   'chat-step-skill': require('@/assets/animations/chat-step-skill.json'),
   'chat-step-facts': require('@/assets/animations/chat-step-facts.json'),
   'chat-step-place': require('@/assets/animations/chat-step-place.json'),
-  'chat-step-write': require('@/assets/animations/chat-step-write.json'),
   'chat-step-remove': require('@/assets/animations/chat-step-remove.json'),
   'chat-step-ask': require('@/assets/animations/chat-step-ask.json'),
   'chat-step-web': require('@/assets/animations/chat-step-web.json'),

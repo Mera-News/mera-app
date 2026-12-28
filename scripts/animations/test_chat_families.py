@@ -43,7 +43,7 @@ def strip_doc(name="chat-strip-think", frames=120, op_keys=None):
     return comp(name, frames, [letter, cut, line, phone], fr=60, w=1360, h=160)
 
 
-def glyph_doc(name="chat-step-write", frames=156, end_keys=None):
+def glyph_doc(name="chat-step-ask", frames=156, end_keys=None):
     """A valid glyph: a card, and a line drawn on with a trim that closes."""
     card = layer(1, "ink", ks(stat([0, 0, 0]), stat(100)),
                  [rect(13 * S, 14 * S, 2 * S, (9.5 * S, 10 * S)), stroke(WHITE, 1.5 * S), tr()],
@@ -72,7 +72,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         # positive controls
         check(tmp, "valid strip", "chat-strip-think", strip_doc(), None, failures)
-        check(tmp, "valid glyph", "chat-step-write", glyph_doc(), None, failures)
+        check(tmp, "valid glyph", "chat-step-ask", glyph_doc(), None, failures)
 
         # canvas per family, exact id ahead of the prefix
         bad = strip_doc()
@@ -109,22 +109,22 @@ def main():
         # geometry ends at 19.5 of 20, inside, but its 1.6 stroke does not
         bad = glyph_doc()
         bad["layers"][0]["shapes"][0]["it"][-1]["p"] = stat([6.5 * S, 0])
-        check(tmp, "stroke past glyph edge", "chat-step-write", bad, "subject leaves the canvas", failures)
+        check(tmp, "stroke past glyph edge", "chat-step-ask", bad, "subject leaves the canvas", failures)
 
         # path extents count curve control points, not only vertices
         curve = glyph_doc()
         curve["layers"][0]["shapes"][0]["it"] = path("M3 10C3 -3 17 -3 17 10", S) + [
             stroke(WHITE, 1.5 * S), tr()]
-        check(tmp, "curve control point off canvas", "chat-step-write", curve,
+        check(tmp, "curve control point off canvas", "chat-step-ask", curve,
               "subject leaves the canvas", failures)
 
         # seam inside the shapes: a trim that does not close
         bad = glyph_doc(end_keys=keys([(0, [0]), (156, [100])]))
-        check(tmp, "trim seam", "chat-step-write", bad, "does not close its loop", failures)
+        check(tmp, "trim seam", "chat-step-ask", bad, "does not close its loop", failures)
 
         # keyframe times must strictly increase
         bad = glyph_doc(end_keys=keys([(0, [100]), (0, [100]), (156, [100])]))
-        check(tmp, "duplicate keyframe time", "chat-step-write", bad,
+        check(tmp, "duplicate keyframe time", "chat-step-ask", bad,
               "do not strictly increase", failures)
 
         # a chat-strip one-shot rests on its LAST frame

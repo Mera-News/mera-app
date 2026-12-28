@@ -3,6 +3,7 @@
 // app over the native view, never inside the page, and it takes no touches. The caller mounts it on
 // Lite phones too (owner), never under Reduce Motion.
 
+import { useColors } from '@/lib/theme/tokens';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -12,8 +13,6 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 const LINE = 4;
 const TRAIL = 68;
 const SCAN_MS = 700;
-/** The one translation blue: this line and the bar's sweep band (`TranslatingSweep`). */
-export const SCAN_BLUE = '#2F8BFF';
 const TRAIL_COLOR = 'rgb(76,158,255)';
 
 export type ScanDirection = 'down' | 'up';
@@ -22,6 +21,7 @@ const PageScan: React.FC<{ direction: ScanDirection; onDone: () => void }> = ({ 
   const [height, setHeight] = useState(0);
   const y = useSharedValue(0);
   const down = direction === 'down';
+  const blue = useColors().work;
   const span = LINE + TRAIL;
 
   useEffect(() => {
@@ -50,7 +50,7 @@ const PageScan: React.FC<{ direction: ScanDirection; onDone: () => void }> = ({ 
       <Rect width="100%" height={TRAIL} fill={`url(#${id})`} />
     </Svg>
   );
-  const line = <View style={{ height: LINE, backgroundColor: SCAN_BLUE }} />;
+  const line = <View style={{ height: LINE, backgroundColor: blue }} />;
 
   return (
     <View
