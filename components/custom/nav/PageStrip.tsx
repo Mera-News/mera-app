@@ -517,7 +517,7 @@ const PageStrip: React.FC<PageStripProps> = ({
 
   if (variant === 'title') {
     return (
-      <View style={styles.row} pointerEvents="box-none" testID="page-strip">
+      <View style={styles.titleRow} pointerEvents="box-none" testID="page-strip">
         <Text
           numberOfLines={1}
           maxFontSizeMultiplier={MAX_FONT_SCALE.chrome}
@@ -527,7 +527,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         >
           {title ?? tabLabel}
         </Text>
-        {/* Its basis is 0, so the heading keeps its word and this gives way first. */}
+        {/* Drops under the heading when both do not fit on one line. */}
         {trailing ? <View style={styles.titleEnd}>{trailing}</View> : null}
       </View>
     );
@@ -637,6 +637,15 @@ const styles = StyleSheet.create({
   // 1pt edge each side, in a frame 5pt taller each side. The row is that
   // whole frame: a horizontal scroller clips anything taller (it cut the ✎).
   pillRow: { height: PILL_HEIGHT + 2 * CHIP_EDGE_PX + 2 * PILL_FRAME_PAD },
+  // A one-page tab's row: grows by a line when `trailing` wraps, and the header measures it.
+  titleRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    alignContent: 'center',
+    justifyContent: 'space-between',
+    minHeight: HEADER_ROW_HEIGHT,
+  },
   // A one-page tab's heading: on the pages' side inset, set with its leading
   // (28/38, over the 1.35x floor), inside the fixed row.
   heading: {
@@ -647,7 +656,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   sideSlot: { width: SIDE_SLOT, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
-  titleEnd: { flex: 1, minWidth: 0, alignItems: 'flex-end', paddingStart: 8, marginEnd: ROW_START - HEADER_SIDE_PAD },
+  titleEnd: { flexShrink: 1, marginHorizontal: ROW_START - HEADER_SIDE_PAD },
   fullBleed: { marginHorizontal: -HEADER_SIDE_PAD },
   // 10pt from the field or switch to the chips; the header keeps its height.
   underTop: { marginTop: HEADER_BOTTOM_PAD, marginBottom: -HEADER_BOTTOM_PAD },

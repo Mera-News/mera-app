@@ -52,7 +52,7 @@ function FollowStoryButton() {
   const band = useReportSetupBand(focused && step === 'follow' && counts?.follows === 0);
   const label = t('meraHints.stories.follow');
   return (
-    <View {...band} collapsable={false} style={styles.follow}>
+    <View {...band} collapsable={false}>
       <TapPressable
         onPress={openFollowSheet}
         accessibilityRole="button"
@@ -62,14 +62,8 @@ function FollowStoryButton() {
       >
         <View style={[styles.pill, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}>
           <MaterialIcons name="add" size={18} color={c.ink} allowFontScaling={false} />
-          {/* locked (1.2x): the big heading keeps its word, so this is what gives way; it shrinks, then cuts. */}
-          <Text
-            scaleTier="locked"
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.8}
-            style={[styles.label, { color: c.ink }]}
-          >
+          {/* locked (1.2x): the longest of the 60 then fits a line of its own at 320 pt. Never cut. */}
+          <Text scaleTier="locked" style={[styles.label, { color: c.ink }]}>
             {label}
           </Text>
         </View>
@@ -79,7 +73,6 @@ function FollowStoryButton() {
 }
 
 const styles = StyleSheet.create({
-  follow: { maxWidth: '100%' },
   tap: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
   pill: {
     flexDirection: 'row',
