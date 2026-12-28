@@ -2,6 +2,7 @@
 
 import PressableCard from '@/components/custom/cards/PressableCard';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { GlowHere } from '@/components/custom/setup/SetupGlow';
 import { useSetupSpot } from '@/components/custom/setup/SetupSpot';
 import { useSetupStep } from '@/lib/setup/setup-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -84,6 +85,7 @@ const CardFrame: React.FC<CardFrameProps> = ({
                 style={styles.remove}
                 testID={removeTestID}
             >
+                {open ? <GlowHere level="quiet" r={11} style={styles.removeGlow} name="minus" /> : null}
                 <MaterialIcons name="remove-circle-outline" size={20} color={c.ink3} />
             </Pressable>
         </View>
@@ -126,6 +128,8 @@ const styles = StyleSheet.create({
     },
     flipped: { paddingLeft: 6, paddingRight: 16 },
     // A 44pt frame given back by negative margins, never hitSlop.
+    // Round the 20 pt sign.
+    removeGlow: { top: 11, bottom: 11, left: 11, right: 11 },
     remove: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });
 

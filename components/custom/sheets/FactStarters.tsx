@@ -12,6 +12,7 @@ import { useOnboardingDirection } from '@/components/custom/onboarding/flow/dire
 import { BLANK_TOKEN, SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { lineMotion } from '@/components/custom/floating-chat/ChatSample';
 import { STARTERS, SUBJECTS } from '@/components/custom/floating-chat/chat-samples';
+import { GlowHere } from '@/components/custom/setup/SetupGlow';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -120,6 +121,7 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
 
     return (
         <View testID="fact-starters">
+            <GlowHere level="next" r={16} style={styles.glow} name="rows" />
             <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.label, { color: colors.ink3 }, dir.text]}>
                 {t('chatSample.profileLabel')}
             </Text>
@@ -171,6 +173,8 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
 }
 
 const styles = StyleSheet.create({
+    // The rows have no side padding: the light keeps clear of the words.
+    glow: { left: -10, right: -10, top: -6 },
     label: { fontSize: 13, lineHeight: 19, fontWeight: '600', marginBottom: 4 },
     row: { minHeight: 44, justifyContent: 'center' },
     text: { fontSize: 18, lineHeight: 27, fontWeight: '500' },

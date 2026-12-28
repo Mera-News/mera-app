@@ -25,6 +25,8 @@ import { initI18nEn, mockGql, server } from '@/test/helpers';
 import { arrive, HIGH, resetFeedStores, seedComplete, hydrateSuggestions } from '@/test/integration/feed/feed-screen/support';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
 
+// The Feed's sort menu; the real spec does not load here.
+jest.mock('react-native/Libraries/Modal/Modal', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/components/custom/onboarding/mark/LoadingMark', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/components/custom/you/ProfileHub', () => {

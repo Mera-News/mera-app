@@ -2,10 +2,13 @@
 // layer over a screen and the setup store. The screens' own reports are tested with each screen.
 import { act, render, screen } from '@testing-library/react-native';
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
+import * as Reanimated from 'react-native-reanimated';
 
 let mockKeyboard = 0;
 jest.mock('@/components/custom/onboarding/flow/use-keyboard-up', () => ({ useKeyboardHeight: () => mockKeyboard }));
+let mockMotion = true;
+jest.mock('@/lib/motion-gate', () => ({ ...jest.requireActual('@/lib/motion-gate'), useMotionAllowed: () => mockMotion }));
 
 import SetupFocus, { coverPath } from '@/components/custom/setup/SetupFocus';
 import { reportTabBarTop } from '@/lib/navigation/tab-bar';
@@ -20,7 +23,7 @@ import {
     type SetupHole,
     type SetupStep,
 } from '@/lib/setup/setup-store';
-import { initI18nEn } from '@/test/helpers';
+import { initI18nEn, useFakeClock } from '@/test/helpers';
 
 const hidden = { includeHiddenElements: true };
 const hole = (at: Partial<SetupHole> = {}): SetupHole => ({ x: 14, y: 60, w: 374, h: 46, r: 23, level: 'next', ...at });
@@ -36,6 +39,7 @@ const begin = (step: SetupStep) => {
 beforeAll(initI18nEn);
 beforeEach(() => {
     mockKeyboard = 0;
+    mockMotion = true;
     reportTabBarTop(83, 1334);
     begin('live');
 });
@@ -148,5 +152,68 @@ describe('"are you sure"', () => {
         mockKeyboard = 300;
         await view.rerender(both({ sheet: true }));
         expect(seen.asked).toBe(false);
+    });
+});
+
+describe('the glows', () => {
+    const glows = () => screen.queryAllByTestId(/^setup-glow-/, hidden).map((n) => String(n.props.testID).slice('setup-glow-'.length)).sort();
+    const three = () => {
+        reportSetupHole('addTab', hole({ x: 340, w: 44, h: 44, r: 22 }));
+        reportSetupHole('check', hole({ level: 'marked' }));
+        reportSetupHole('page', hole({ level: null }));
+    };
+
+    it('lie on each lit thing in window points, and none at "are you sure" or under a sheet', async () => {
+        three();
+        const view = await render(focus());
+        expect(glows()).toEqual(['addTab-next', 'check-marked']);
+        expect(styleOf('setup-glow-addTab-next')).toMatchObject({ left: 340, top: 60, width: 44, height: 44, pointerEvents: 'none' });
+        await act(async () => setSetupAsked(true));
+        expect(glows()).toEqual([]);
+        await act(async () => setSetupAsked(false));
+        await view.rerender(focus({ sheet: true }));
+        expect(glows()).toEqual([]);
+    });
+
+    it('breathe from one clock with the bubble; with Reduce Motion or Lite nothing breathes', async () => {
+        const repeat = jest.spyOn(Reanimated, 'withRepeat');
+        three();
+        const view = await render(focus());
+        await view.rerender(focus({ added: 1 }));
+        expect(glows()).toEqual(['addTab-next', 'bubble-next', 'check-marked']);
+        expect(repeat).toHaveBeenCalled();
+        repeat.mockClear();
+        await view.unmount();
+        mockMotion = false;
+        await render(focus());
+        expect(glows()).toContain('addTab-next');
+        expect(repeat).not.toHaveBeenCalled();
+        repeat.mockRestore();
+    });
+});
+
+describe('the bubble’s time', () => {
+    const wait = (ms: number) => act(() => jest.advanceTimersByTimeAsync(ms));
+    const pick = async () => {
+        const view = await render(focus());
+        await view.rerender(focus({ added: 1 }));
+        expect(bubble()).toBeTruthy();
+    };
+
+    it('is 4 s', async () => {
+        useFakeClock('2026-12-28T12:00:00Z');
+        await pick();
+        await wait(3900);
+        expect(bubble()).toBeTruthy();
+        await wait(100);
+        expect(bubble()).toBeNull();
+    });
+
+    it('has no end with a screen reader on', async () => {
+        jest.spyOn(AccessibilityInfo, 'isScreenReaderEnabled').mockResolvedValue(true);
+        useFakeClock('2026-12-28T12:00:00Z');
+        await pick();
+        await wait(60_000);
+        expect(bubble()).toBeTruthy();
     });
 });

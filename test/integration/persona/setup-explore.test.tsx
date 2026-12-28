@@ -310,8 +310,11 @@ it('a tooltip comes once per side, and a tap on a tab or Continue takes it away'
     await waitFor(() => expect(field()).toBeTruthy());
     await pickCountry('belg', 'BE');
     await waitFor(() => expect(tip()).toBeTruthy());
+    const chipGlow = () => screen.queryByTestId('setup-glow-chip-world-quiet', hidden);
+    expect(chipGlow()).toBeNull();
     await press('page-pill-world');
     expect(tip()).toBeNull();
+    expect(chipGlow()).toBeTruthy();
     expect(lit()).toEqual({ addTab: 'quiet', page: null });
     // Taken back and added again: not a second time.
     await remove('country:BE');

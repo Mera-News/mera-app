@@ -142,6 +142,8 @@ const topicsLand = async (statement: string) => {
 };
 const starters = () => screen.queryAllByTestId(/^fact-starter-\d/).map((n) => n.props.accessibilityLabel as string);
 
+const glow = (name: string) => screen.queryByTestId(`setup-glow-${name}`, hidden);
+
 jest.setTimeout(60_000);
 beforeAll(initI18nEn);
 beforeEach(() => {
@@ -169,6 +171,11 @@ describe('the follow sheet', () => {
     it('has the card; a pick follows once and the sheet closes, with no "Following"', async () => {
         await openFollow();
         expect(await screen.findByText('Follow stories here', hidden)).toBeTruthy();
+        await find('onboarding-follow-hot-0');
+        // Its own window, its own light: the stories next, the field works too, and none at "are you sure".
+        expect([!!glow('rows-next'), !!glow('blank-marked')]).toEqual([true, true]);
+        await act(async () => setSetupAsked(true));
+        expect(glow('rows-next') ?? glow('blank-marked')).toBeNull();
         await press('onboarding-follow-hot-0');
         await closed();
         expect(mockFollow).toHaveBeenCalledTimes(1);
@@ -226,6 +233,8 @@ describe('the fact sheet', () => {
         reads('Zebra keeps bees');
         await openFact();
         expect(await screen.findByText('Tell Mera about yourself', hidden)).toBeTruthy();
+        await find('fact-starters');
+        expect([!!glow('rows-next'), !!glow('blank-marked')]).toEqual([true, true]);
         expect(StyleSheet.flatten((await find('setup-facts')).props.style).paddingTop).toBeUndefined();
         await handIn('zebra keeps bees');
         await topicsLand('Zebra keeps bees');
@@ -465,6 +474,7 @@ describe('the Profile page', () => {
         // The fact is open to read, and what works beside it is quiet.
         await waitFor(() => expect(Object.values(lit()).sort()).toEqual([null, 'quiet']));
         expect(lit()).toMatchObject({ addFact: 'quiet' });
+        expect(glow('minus-quiet')).toBeTruthy();
     });
 
     it('with no facts, the add row is the one next thing and no link leaves the page', async () => {

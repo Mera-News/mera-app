@@ -47,6 +47,7 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import { CHIP_GAP, CHIP_ROW_INSET, chipMaxWidth, chipOpacity, LONG_PRESS_MS, revealOffset, type ChipFrame } from './chip-row';
 import { headerSideSlots, SIDE_SLOT } from './header-slots';
 import { RingButton } from './HelpButton';
+import { GlowHere } from '@/components/custom/setup/SetupGlow';
 import { moveItem } from '@/lib/navigation/page-order';
 import { useColors } from '@/lib/theme/tokens';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
@@ -170,6 +171,8 @@ interface PillProps {
   readonly fixed: number;
   /** Set on a chip that can be dragged: one place earlier or later (VoiceOver). */
   readonly onMove?: (id: PageId, by: -1 | 1) => void;
+  /** A chip that works in setup: lit there. */
+  readonly lit: boolean;
   /** `gap`: held, so its place stays empty; `room`: another chip is; `held`: the copy under the finger. */
   readonly drag?: 'gap' | 'room' | 'held';
 }
@@ -211,6 +214,7 @@ const Pill: React.FC<PillProps> = ({
   crossInside = false,
   fixed,
   onMove,
+  lit,
   drag,
 }) => {
   const { t } = useTranslation();
@@ -237,6 +241,7 @@ const Pill: React.FC<PillProps> = ({
 
   const visual = (
     <View style={[chipLook, inlineX && styles.chipWithX]} testID={`page-pill-${tag}-chip`}>
+      {lit ? <GlowHere level="quiet" r={styles.chip.borderRadius} style={styles.chipGlow} name={`chip-${tag}`} /> : null}
       {removing && onMove ? (
         <View style={styles.grip} testID={`page-pill-${tag}-grip`}>
           <MaterialIcons name="drag-indicator" size={GRIP_SIZE} color={active ? ink : colors.ink3} />
@@ -498,6 +503,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         onLayout={drag === 'held' ? noLayout : onPillLayout}
         fade={drag === 'held' ? undefined : fade}
         chip={!segmented}
+        lit={!segmented && !dead}
         maxWidth={rowWidth ? chipMaxWidth(rowWidth) : undefined}
         onRemove={onRemovePill && removable?.(id) ? onRemovePill : undefined}
         removing={removing}
@@ -677,6 +683,8 @@ const styles = StyleSheet.create({
     borderWidth: CHIP_EDGE_PX,
     justifyContent: 'center',
   },
+  // Out to the chip's own border.
+  chipGlow: { top: -CHIP_EDGE_PX, bottom: -CHIP_EDGE_PX, left: -CHIP_EDGE_PX, right: -CHIP_EDGE_PX },
   grip: { position: 'absolute', start: -2, top: (PILL_HEIGHT - GRIP_SIZE) / 2 },
   gap: { opacity: 0 },
   held: { position: 'absolute', top: 0, start: 0 },

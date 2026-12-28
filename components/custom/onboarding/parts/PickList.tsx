@@ -5,6 +5,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { GlowHere } from '@/components/custom/setup/SetupGlow';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
@@ -42,6 +43,7 @@ export default function PickList({ rows, line, lineHidden = false, loading = fal
     const rowStyle = (i: number) => [styles.row, (i < total - 1 || loading) && { borderBottomWidth: 1, borderBottomColor: colors.line }];
     return (
         <View testID={testID}>
+            <GlowHere level={total ? 'next' : null} r={16} style={styles.glow} name="rows" />
             {line ? (
                 <Text
                     style={[styles.line, { color: colors.ink3 }, dir.text, lineHidden && styles.hidden]}
@@ -80,7 +82,8 @@ export default function PickList({ rows, line, lineHidden = false, loading = fal
 }
 
 const styles = StyleSheet.create({
-    flex: { flex: 1 },
+    // The rows have no side padding: the light keeps clear of the words.
+    glow: { left: -10, right: -10 },
     line: { fontSize: 14, lineHeight: 20 },
     hidden: { opacity: 0 },
     // One line and the hairline come to 52 with this padding, so a name of two lines has the same space around it.

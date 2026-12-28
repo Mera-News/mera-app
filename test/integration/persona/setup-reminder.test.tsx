@@ -298,6 +298,7 @@ it('opens the wheel and Save first, then each time and "+ Add", and measures aga
     await waitFor(() => expect(lit()).toEqual({ wheel: 'next', save: null }));
     await press('hour-picker-wheel-8');
     await waitFor(() => expect(lit()).toEqual({ wheel: null, save: 'next' }));
+    expect(within(screen.getByTestId('hour-picker-wheel-band', hidden)).getByTestId('setup-glow-row-marked', hidden)).toBeTruthy();
     await save();
     await waitFor(() => expect(lit()).toEqual({ 'hour:8': 'quiet', addHour: 'quiet' }));
     await press('hour-picker-8');

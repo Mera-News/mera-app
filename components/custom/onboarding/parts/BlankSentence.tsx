@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import { GlowHere } from '@/components/custom/setup/SetupGlow';
 import { useRestartHold } from '@/lib/app-restart';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { tint, useColors } from '@/lib/theme/tokens';
@@ -113,6 +114,7 @@ export default function BlankSentence({
                     style={[styles.blank, { flexDirection: dir.row, borderBottomColor: focused ? colors.ink : colors.ink3 }]}
                     testID={testID ? `${testID}-blank` : undefined}
                 >
+                    <GlowHere level="marked" r={12} style={styles.glow} name="blank" />
                     {lead}
                     {!focused && !value && editable && !hintNode ? <Caret /> : null}
                     {hintNode ? (
@@ -170,6 +172,7 @@ export default function BlankSentence({
                             style={[styles.circle, { borderColor: hands ? colors.ink : colors.ink3 }, hands && { backgroundColor: colors.ink }]}
                             testID={testID ? `${testID}-check-circle` : undefined}
                         >
+                            <GlowHere level={hands ? 'marked' : null} r={20} style={styles.circleGlow} name="blankCheck" />
                             <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={22} color={hands ? colors.base : colors.ink3} />
                         </View>
                     </Pressable>
@@ -220,6 +223,9 @@ const styles = StyleSheet.create({
     sub: { fontSize: 15, lineHeight: 22 },
     line: { alignItems: 'flex-end', gap: 12 },
     blank: { flex: 1, alignItems: 'center', borderBottomWidth: 2, gap: 6, flexWrap: 'wrap' },
+    // Round the words and their underline.
+    glow: { left: -6, right: -6, bottom: -2 },
+    circleGlow: { top: -1.5, bottom: -1.5, left: -1.5, right: -1.5 },
     input: { flex: 1, minWidth: 80, fontSize: FONT, lineHeight: LINE, fontWeight: '600', paddingVertical: 2, paddingHorizontal: 0 },
     check: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     circle: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },

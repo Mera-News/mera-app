@@ -1,19 +1,31 @@
-// Where the reader looks during a setup question: the dark cover with a hole round each thing that works, the
-// bubble at the button that adds more, and the tab bar's touches. The host draws it over the real screen.
+// Where the reader looks during a setup question: the dark cover with a hole round each thing that works, their
+// glows, the bubble at the button that adds more, and the tab bar's touches. The host draws it over the real screen.
 import React, { useEffect, useRef } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import { AccessibilityInfo, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { FadeIn, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { HEADER_HEIGHT } from '@/components/custom/nav/PageStrip';
 import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
 import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
-import { setSetupAsked, setSetupBubble, useSetupBubble, useSetupHoles, type SetupHole, type SetupStep } from '@/lib/setup/setup-store';
+import {
+    setSetupAsked,
+    setSetupBubble,
+    useSetupAsked,
+    useSetupBubble,
+    useSetupHoles,
+    useSetupNextLit,
+    type SetupHole,
+    type SetupStep,
+} from '@/lib/setup/setup-store';
 
 import SetupBubble, { hasBubble } from './SetupBubble';
+import SetupGlow, { useBreath } from './SetupGlow';
 
-export const FADE_MS = 200;
+const FADE_MS = 200;
+/** Then the bubble goes by itself, unless a screen reader is on. */
+const BUBBLE_MS = 4000;
 /** Between the follow button and its bubble. */
 const BUBBLE_GAP = 12;
 
@@ -39,6 +51,13 @@ function Cover() {
             </Svg>
         </Animated.View>
     );
+}
+
+/** Round each lit thing, in its place. */
+function Glows({ breath }: { readonly breath: SharedValue<number> }) {
+    return Object.entries(useSetupHoles()).map(([name, { x, y, w, h, r, level }]) => (
+        <SetupGlow key={name} level={level} r={r} breath={breath} style={{ left: x, top: y, width: w, height: h }} name={name} />
+    ));
 }
 
 interface SetupFocusProps {
@@ -75,10 +94,32 @@ export default function SetupFocus({ step, added, sheet }: SetupFocusProps) {
     }, [typing, sheet]);
 
     const top = bubble === 'follow' ? (follow ? follow.y + follow.h + BUBBLE_GAP : null) : insets.top + HEADER_HEIGHT;
+    const pointed = !sheet && top !== null && hasBubble(bubble) ? bubble : null;
+    const up = pointed !== null;
+    useEffect(() => {
+        if (!up) return undefined;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        let gone = false;
+        const go = (read: boolean) => {
+            if (!read && !gone) timer = setTimeout(() => setSetupBubble(null), BUBBLE_MS);
+        };
+        void AccessibilityInfo.isScreenReaderEnabled().then(go, () => go(false));
+        return () => {
+            gone = true;
+            clearTimeout(timer);
+        };
+    }, [up]);
+
+    // Nothing is lit at "are you sure", and a sheet lights its own.
+    const lights = !useSetupAsked() && !sheet;
+    const next = useSetupNextLit();
+    const breath = useBreath(lights && (next || up));
     return (
         <>
             <Cover key={step} />
-            {bubble && hasBubble(bubble) && !sheet && top !== null ? <SetupBubble step={bubble} top={top} /> : null}
+            {/* Window points: a right-to-left layout would turn `left` round. */}
+            <View style={[StyleSheet.absoluteFill, styles.window]}>{lights ? <Glows breath={breath} /> : null}</View>
+            {pointed && top !== null ? <SetupBubble step={pointed} top={top} breath={breath} /> : null}
             {/* The closed tabs answer nothing, and a tap on them must not reach the page under a floating bar. */}
             <View style={[styles.tabs, { height: barTop }]} onStartShouldSetResponder={() => true} testID="setup-tabs-off" />
         </>
@@ -86,5 +127,6 @@ export default function SetupFocus({ step, added, sheet }: SetupFocusProps) {
 }
 
 const styles = StyleSheet.create({
+    window: { direction: 'ltr', pointerEvents: 'none' },
     tabs: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 });

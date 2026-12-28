@@ -17,6 +17,7 @@ import {
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { GlowHere } from '@/components/custom/setup/SetupGlow';
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 
 const ROW = 44;
@@ -69,7 +70,7 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
         if (e.nativeEvent.actionName === 'increment') onChange(Math.min(23, from + 1));
         else if (e.nativeEvent.actionName === 'decrement') onChange(Math.max(0, from - 1));
       }}
-      style={[styles.wheel, { height: ROW * VISIBLE }]}
+      style={{ height: ROW * VISIBLE }}
       testID={testID}
     >
       {/* The band says "this one is chosen", so it waits for a choice. */}
@@ -81,7 +82,9 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
             { borderColor: colors.line, backgroundColor: colors.surfaceRaised, top: ROW * 2 },
           ]}
           testID={testID ? `${testID}-band` : undefined}
-        />
+        >
+          <GlowHere name="row" level="marked" r={12} />
+        </View>
       )}
       <ScrollView
         ref={ref}
@@ -129,7 +132,6 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
 }
 
 const styles = StyleSheet.create({
-  wheel: { overflow: 'hidden' },
   band: {
     position: 'absolute',
     start: 0,
