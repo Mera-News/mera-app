@@ -248,14 +248,15 @@ function Setup({ userId }: { userId: string }) {
         if (step !== 'facts') setFactsShown(false);
         else if (meraAi === 'on') setFactsShown(true);
     }, [step, meraAi]);
-    const unfit = step === 'facts' && !factsShown && (meraAi === 'off' || (meraAi === 'unknown' && late));
+    const unfit = step === 'facts' && !factsShown && !startedHere.current && (meraAi === 'off' || (meraAi === 'unknown' && late));
 
     const context = (): StepContext => {
         const plan = getMeraAi();
         const unread = (s: SetupStep) => plan === 'unknown' && !gaveUp.current.has(s);
         return {
             trial: !startedHere.current && (unread('trial') || plan === 'on' || (plan === 'off' && (offer === undefined || trialOnOffer(offer)))),
-            ai: plan === 'on' || unread('facts'),
+            // A trial started here leads to Profile, whatever the plan reads as for now.
+            ai: startedHere.current || plan === 'on' || unread('facts'),
         };
     };
 

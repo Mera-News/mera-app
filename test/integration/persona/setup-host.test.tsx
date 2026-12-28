@@ -34,13 +34,13 @@ jest.mock('@/components/custom/onboarding/mark/LoadingMark', () => {
     const { View } = jest.requireActual('react-native');
     return { __esModule: true, default: () => <View testID="setup-loading" /> };
 });
-type MockTrialProps = { offered: boolean; gone: boolean; onDone: () => void; onBack: () => void; tapped: () => boolean };
+type MockTrialProps = { offered: boolean; gone: boolean; onDone: () => void; onBack: () => void; onStarted: () => void; tapped: () => boolean };
 jest.mock('@/components/custom/onboarding/steps/TrialStep', () => {
     const R = jest.requireActual('react');
     const { Pressable, Text, View } = jest.requireActual('react-native');
     return {
         __esModule: true,
-        default: function TrialStep({ offered, gone, onDone, onBack, tapped }: MockTrialProps) {
+        default: function TrialStep({ offered, gone, onDone, onBack, onStarted, tapped }: MockTrialProps) {
             R.useEffect(() => {
                 if (gone) onDone();
             }, [gone, onDone]);
@@ -49,6 +49,13 @@ jest.mock('@/components/custom/onboarding/steps/TrialStep', () => {
                     <Text testID="fake-trial-offered">{String(offered)}</Text>
                     <Pressable testID="fake-trial-without" onPress={() => tapped() && onDone()} />
                     <Pressable testID="fake-trial-back" onPress={onBack} />
+                    <Pressable
+                        testID="fake-trial-try"
+                        onPress={() => {
+                            onStarted();
+                            onDone();
+                        }}
+                    />
                 </View>
             );
         },
@@ -280,6 +287,16 @@ it('goes on when a closing sheet never reports that it is gone', async () => {
     }
     await screen.findByTestId('fake-trial', {}, { timeout: 5000 });
     expect(sheet()).toBeNull();
+});
+
+it('an accepted Try leads to Profile even while the plan still reads Free', async () => {
+    plan('free');
+    await open('trial');
+    await screen.findByTestId('fake-trial');
+    await press('fake-trial-try');
+    await on('facts');
+    await settle();
+    expect(line()).toBe(words(ASK.facts));
 });
 
 it('Back on the trial page and an edge swipe go one question back', async () => {
