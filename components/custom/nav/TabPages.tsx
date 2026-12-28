@@ -335,7 +335,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         collapsable={false}
         testID={testID ? `${testID}-body` : undefined}
         {...(removing || adding || dead
-          ? { onStartShouldSetResponderCapture: () => true, onResponderRelease: endModes, onResponderTerminate: endModes }
+          ? { onStartShouldSetResponderCapture: () => true, onResponderRelease: endModes, onResponderTerminate: () => { endModes(); onPick?.(); } }
           : null)}
         {...(dead ? ({ accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const) : null)}
       >

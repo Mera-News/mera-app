@@ -278,6 +278,18 @@ it('a tooltip comes once per side, and a tap on a tab or Continue takes it away'
     expect(tip()).toBeNull();
 });
 
+it('a drag of the news takes the tooltip away, a tap on it does not', async () => {
+    await open();
+    await waitFor(() => expect(field()).toBeTruthy());
+    await pickCountry('belg', 'BE');
+    const news = screen.getByTestId('world-pages-body', hidden);
+    await fireEvent(news, 'responderRelease');
+    expect(tip()).toBeTruthy();
+    // The list takes the touch when it starts to scroll.
+    await fireEvent(news, 'responderTerminate');
+    expect(tip()).toBeNull();
+});
+
 it('after a restart there is no field for what was added, and no tooltip', async () => {
     await addBrowseCountry('BE');
     await open();

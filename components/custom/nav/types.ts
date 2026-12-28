@@ -67,7 +67,7 @@ export interface TabPagesProps {
   readonly group?: string;
   /** The pages are the real ones: the page on screen stays when they are put in another order. */
   readonly settled?: boolean;
-  /** The reader tapped or swiped to a page. */
+  /** The reader tapped or swiped to a page, or dragged the news while the page takes no touch itself. */
   readonly onPick?: () => void;
   /** Explore: the header's top row, over the chips. */
   readonly top?: React.ReactNode;

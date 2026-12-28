@@ -8,6 +8,7 @@ import { StyleSheet } from 'react-native';
 import StoriesPages from '@/components/custom/tracked-stories/StoriesPages';
 import { YouPages } from '@/components/custom/you/YouPages';
 import { resetPendingPage } from '@/components/custom/nav/navigate-to-page';
+import { beginSetup, endSetup, setSetupStep } from '@/lib/setup/setup-store';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
@@ -75,4 +76,14 @@ it('Stories carries the news search in its corner, Settings does not', async () 
   const { getByTestId } = await render(<StoriesPages />);
   await fireEvent.press(getByTestId('page-strip-search'));
   expect(mockPush).toHaveBeenCalledWith('/logged-in/search');
+});
+
+it('in setup the search is drawn only: it would lead out of the question', async () => {
+  beginSetup('u1');
+  setSetupStep('follow');
+  const { getByTestId, queryByTestId } = await render(<StoriesPages />);
+  expect(queryByTestId('page-strip-search')).toBeNull();
+  await fireEvent.press(getByTestId('page-strip-search', { includeHiddenElements: true }));
+  expect(mockPush).not.toHaveBeenCalled();
+  endSetup();
 });

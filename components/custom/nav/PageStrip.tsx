@@ -134,7 +134,7 @@ interface PageStripProps {
   readonly inlineRemove?: boolean;
   /** The top row is drawn only: not pressable, not read. */
   readonly picture?: boolean;
-  /** `segmented`, in setup: the track is drawn only. The side controls stay live. */
+  /** Setup: the segmented track and the title's side control are drawn only. The segmented side controls stay live. */
   readonly dead?: boolean;
 }
 
@@ -510,7 +510,11 @@ const PageStrip: React.FC<PageStripProps> = ({
         >
           {title ?? tabLabel}
         </Text>
-        {trailing ? <View style={[styles.sideSlot, styles.atEnd]}>{trailing}</View> : null}
+        {trailing ? (
+          <View style={[styles.sideSlot, styles.atEnd]} {...(dead ? ({ pointerEvents: 'none', ...GLYPH_HIDDEN } as const) : null)}>
+            {trailing}
+          </View>
+        ) : null}
       </View>
     );
   }
