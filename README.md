@@ -53,7 +53,7 @@ A build of your own needs its own sign-in server and API, because those are priv
 
 Bug reports and ideas are welcome. [Open an issue](https://github.com/Mera-News/mera-app/issues). The app takes no outside pull requests today; see [CONTRIBUTING.md](CONTRIBUTING.md). Its logic is in [mera-news-client](https://github.com/Mera-News/mera-news-client), which does take them.
 
-- Questions and discussion: [GitHub Discussions](https://github.com/orgs/Mera-News/discussions)
+- Questions and discussion: [GitHub Discussions](https://github.com/Mera-News/.github/discussions)
 - Readers: [r/MeraNews](https://www.reddit.com/r/MeraNews/)
 - Anything else: contact@mera.news
 
