@@ -35,6 +35,11 @@ Mera News 是一款免费的新闻应用。关注你在意的报道和话题，�
 
 梅拉帮助你发现新闻报道，而不是取代它。你在媒体自己的网站上阅读完整文章，其广告、注册、Cookie 和付费墙政策都会得到尊重。
 
+开源
+
+Mera News 应用以及为你挑选新闻的引擎，均采用 AGPL-3.0 许可证开源。你可以阅读代码，也可以在自己的电脑上运行引擎：
+https://github.com/Mera-News
+
 你是出版商吗？
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 服务条款
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. 保留所有权利。
+© 2026 Mera Labs B.V.

@@ -35,6 +35,11 @@ STØTTE TIL ORIGINAL JOURNALISTIK
 
 Mera hjælper dig med at finde journalistik i stedet for at erstatte den. Du læser hele artiklen på udgiverens eget website, hvor udgiverens regler for annoncer, registrering, cookies og betalingsmure respekteres.
 
+ÅBEN KILDEKODE
+
+Mera News-appen og softwaremotoren, der vælger dine nyheder, har åben kildekode under AGPL-3.0-licensen. Læs koden, eller kør motoren på din egen computer:
+https://github.com/Mera-News
+
 Er du udgiver?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Servicevilkår
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Alle rettigheder forbeholdes.
+© 2026 Mera Labs B.V.

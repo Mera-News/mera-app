@@ -35,6 +35,11 @@ PODRŠKA ORIGINALNOM NOVINARSTVU
 
 Mera ti pomaže pronaći novinarstvo, a ne zamijeniti ga. Cijeli članak čitaš na izdavačevoj web stranici, uz poštivanje njegovih pravila o oglašavanju, registraciji, kolačićima i plaćenom pristupu.
 
+OTVORENI KOD
+
+Aplikacija Mera News i softverski mehanizam koji bira tvoje vijesti otvorenog su koda pod licencom AGPL-3.0. Pročitaj kod ili pokreni mehanizam na svom računalu:
+https://github.com/Mera-News
+
 Ste li izdavač?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Uvjeti korištenja
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Sva prava pridržana.
+© 2026 Mera Labs B.V.

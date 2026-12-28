@@ -35,6 +35,11 @@ STÖD FÖR ORIGINALJOURNALISTIK
 
 Mera hjälper dig att hitta journalistik i stället för att ersätta den. Du läser hela artikeln på utgivarens egen webbplats, där utgivarens policyer för annonser, registrering, cookies och betalväggar respekteras.
 
+ÖPPEN KÄLLKOD
+
+Appen Mera News och programmotorn som väljer dina nyheter är öppen källkod under licensen AGPL-3.0. Läs koden eller kör motorn på din egen dator:
+https://github.com/Mera-News
+
 Är du utgivare?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Användarvillkor
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Alla rättigheter förbehållna.
+© 2026 Mera Labs B.V.

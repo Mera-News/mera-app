@@ -35,6 +35,11 @@ HỖ TRỢ BÁO CHÍ GỐC
 
 Mera giúp bạn tìm đến báo chí chứ không thay thế báo chí. Bạn đọc toàn bộ bài viết trên trang web của chính nhà xuất bản, với các chính sách quảng cáo, đăng ký, cookie và tường phí của họ được tôn trọng.
 
+MÃ NGUỒN MỞ
+
+Ứng dụng Mera News và bộ máy phần mềm chọn tin cho bạn đều là mã nguồn mở theo giấy phép AGPL-3.0. Bạn có thể đọc mã, hoặc tự chạy bộ máy trên máy tính của mình:
+https://github.com/Mera-News
+
 Bạn là nhà xuất bản?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Điều khoản dịch vụ
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Bảo lưu mọi quyền.
+© 2026 Mera Labs B.V.

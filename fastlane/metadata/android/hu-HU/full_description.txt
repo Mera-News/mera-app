@@ -35,6 +35,11 @@ AZ EREDETI ÚJSÁGÍRÁS TÁMOGATÁSA
 
 A Mera abban segít, hogy megtaláld az újságírói munkákat, nem pedig helyettesíti őket. A teljes cikket a kiadó saját webhelyén olvasod el, a hirdetésekre, regisztrációra, sütikre és fizetőfalra vonatkozó szabályzatait tiszteletben tartva.
 
+NYÍLT FORRÁSKÓD
+
+A Mera News alkalmazás és a híreidet kiválogató szoftvermotor nyílt forráskódú, AGPL-3.0 licenc alatt. Olvasd el a kódot, vagy futtasd a motort a saját számítógépeden:
+https://github.com/Mera-News
+
 Kiadó vagy?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Szolgáltatási feltételek
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Minden jog fenntartva.
+© 2026 Mera Labs B.V.

@@ -35,6 +35,11 @@ PARAMA ORIGINALIAI ŽURNALISTIKAI
 
 Mera padeda rasti žurnalistiką, o ne ją pakeisti. Visą straipsnį skaitai paties leidėjo svetainėje, kurioje paisoma jo reklamos, registracijos, slapukų ir mokamo turinio taisyklių.
 
+ATVIRASIS KODAS
+
+Mera News programa ir programinis variklis, kuris parenka tavo naujienas, yra atvirojo kodo pagal AGPL-3.0 licenciją. Skaityk kodą arba paleisk variklį savo kompiuteryje:
+https://github.com/Mera-News
+
 Ar esi leidėjas?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Paslaugų teikimo sąlygos
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Visos teisės saugomos.
+© 2026 Mera Labs B.V.

@@ -35,6 +35,11 @@ ALKUPERÄISEN JOURNALISMIN TUKEMINEN
 
 Mera auttaa sinua löytämään journalismia eikä korvaa sitä. Luet koko artikkelin julkaisijan omalla verkkosivustolla, jossa sen mainontaa, rekisteröitymistä, evästeitä ja maksumuuria koskevia käytäntöjä kunnioitetaan.
 
+AVOIN LÄHDEKOODI
+
+Mera News -sovellus ja sen takana oleva ohjelmistomoottori, joka valitsee uutisesi, ovat avointa lähdekoodia AGPL-3.0-lisenssillä. Lue koodi tai aja moottori omalla tietokoneellasi:
+https://github.com/Mera-News
+
 Oletko julkaisija?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Käyttöehdot
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Kaikki oikeudet pidätetään.
+© 2026 Mera Labs B.V.

@@ -35,6 +35,11 @@ PAGSUPORTA SA ORIHINAL NA PAMAMAHAYAG
 
 Tinutulungan ka ni Mera na mahanap ang pamamahayag sa halip na palitan ito. Binabasa mo ang buong artikulo sa sariling website ng publisher, nang iginagalang ang mga polisiya nito sa advertising, registration, cookie at paywall.
 
+OPEN SOURCE
+
+Open source ang Mera News app at ang engine na pumipili ng iyong balita, sa ilalim ng lisensyang AGPL-3.0. Basahin ang code, o patakbuhin ang engine sa sarili mong computer:
+https://github.com/Mera-News
+
 Publisher ka ba?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Terms of Service
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Nakalaan ang lahat ng karapatan.
+© 2026 Mera Labs B.V.

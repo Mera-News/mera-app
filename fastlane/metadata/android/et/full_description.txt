@@ -35,6 +35,11 @@ ORIGINAALAJAKIRJANDUSE TOETAMINE
 
 Mera aitab sul ajakirjandust leida, mitte seda asendada. Täisartiklit loed väljaandja enda veebisaidil ning väljaandja reklaami, registreerimise, küpsiste ja tasumüüri reegleid järgitakse.
 
+AVATUD LÄHTEKOOD
+
+Mera News rakendus ja tarkvaramootor, mis valib sinu uudised, on avatud lähtekoodiga litsentsi AGPL-3.0 all. Loe koodi või käivita mootor oma arvutis:
+https://github.com/Mera-News
+
 Oled sa kirjastaja?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Kasutustingimused
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Kõik õigused kaitstud.
+© 2026 Mera Labs B.V.

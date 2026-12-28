@@ -35,6 +35,11 @@ ATBALSTS ORIĢINĀLAJAI ŽURNĀLISTIKAI
 
 Mera palīdz atrast žurnālistiku, nevis to aizstāt. Pilnu rakstu tu lasi paša izdevēja vietnē, ievērojot tās reklāmas, reģistrācijas, sīkdatņu un maksas piekļuves politikas.
 
+ATVĒRTAIS KODS
+
+Mera News lietotne un dzinis, kas izvēlas tavas ziņas, ir atvērtā koda programmatūra AGPL-3.0 licences ietvaros. Lasi kodu vai palaid dzini savā datorā:
+https://github.com/Mera-News
+
 Vai esat izdevējs?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Pakalpojumu noteikumi
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Visas tiesības aizsargātas.
+© 2026 Mera Labs B.V.

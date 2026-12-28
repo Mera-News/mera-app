@@ -35,6 +35,11 @@ APOIO AO JORNALISMO ORIGINAL
 
 O Mera ajuda-te a encontrar jornalismo, em vez de o substituir. Lês o artigo completo no site do próprio meio, com respeito pelas suas políticas de publicidade, registo, cookies e paywall.
 
+CÓDIGO ABERTO
+
+A aplicação Mera News e o motor que escolhe as tuas notícias são de código aberto sob a licença AGPL-3.0. Lê o código ou executa o motor no teu próprio computador:
+https://github.com/Mera-News
+
 És um meio de comunicação?
 https://mera.news/pt/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/pt/privacy
 Termos de Serviço
 https://mera.news/pt/terms
 
-© 2026 Mera Labs B.V. Todos os direitos reservados.
+© 2026 Mera Labs B.V.

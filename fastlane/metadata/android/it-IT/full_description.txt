@@ -35,6 +35,11 @@ SOSTENERE IL GIORNALISMO ORIGINALE
 
 Mera ti aiuta a trovare il giornalismo, non a sostituirlo. Leggi l'articolo completo sul sito dell'editore, nel rispetto delle sue politiche su pubblicità, registrazione, cookie e paywall.
 
+OPEN SOURCE
+
+L'app Mera News e il motore che sceglie le tue notizie sono open source sotto licenza AGPL-3.0. Leggi il codice oppure esegui il motore sul tuo computer:
+https://github.com/Mera-News
+
 Sei un editore?
 https://mera.news/it/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/it/privacy
 Termini di servizio
 https://mera.news/it/terms
 
-© 2026 Mera Labs B.V. Tutti i diritti riservati.
+© 2026 Mera Labs B.V.

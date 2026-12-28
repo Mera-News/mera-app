@@ -35,6 +35,11 @@ Mera AIは支払い情報の登録なしで、30日間無料で試せます。�
 
 メラはジャーナリズムに取って代わるのではなく、その発見を助けます。記事の全文は媒体自身のウェブサイトで読むことになり、媒体の広告、登録、Cookie、ペイウォールのポリシーは尊重されます。
 
+オープンソース
+
+Mera Newsアプリと、その背後でニュースを選ぶエンジンはAGPL-3.0ライセンスのオープンソースです。コードを読むか、お使いのコンピューターでエンジンを動かしてみてください：
+https://github.com/Mera-News
+
 出版社ですか？
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 利用規約
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. 全著作権所有。
+© 2026 Mera Labs B.V.

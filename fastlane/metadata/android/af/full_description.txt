@@ -35,6 +35,11 @@ ONDERSTEUN OORSPRONKLIKE JOERNALISTIEK
 
 Mera help jou om joernalistiek te vind eerder as om dit te vervang. Jy lees die volledige artikel op die uitgewer se eie webwerf, met respek vir hul beleide oor advertensies, registrasie, koekies en betaalmure.
 
+OOPBRON
+
+Die Mera News-app en die enjin wat jou nuus kies, is oopbron onder die AGPL-3.0-lisensie. Lees die kode, of laat die enjin op jou eie rekenaar loop:
+https://github.com/Mera-News
+
 Is jy 'n uitgewer?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Diensvoorwaardes
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Alle regte voorbehou.
+© 2026 Mera Labs B.V.

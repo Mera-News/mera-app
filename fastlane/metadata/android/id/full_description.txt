@@ -35,6 +35,11 @@ MENDUKUNG JURNALISME ORISINAL
 
 Mera membantu Anda menemukan jurnalisme, bukan menggantikannya. Anda membaca artikel lengkap di situs web penerbit, dengan kebijakan iklan, pendaftaran, cookie, dan paywall mereka tetap dihormati.
 
+SUMBER TERBUKA
+
+Aplikasi Mera News dan mesin di baliknya yang memilih berita untuk Anda bersifat sumber terbuka di bawah lisensi AGPL-3.0. Baca kodenya, atau jalankan mesinnya di komputer Anda sendiri:
+https://github.com/Mera-News
+
 Apakah Anda penerbit?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Ketentuan Layanan
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Hak cipta dilindungi undang-undang.
+© 2026 Mera Labs B.V.

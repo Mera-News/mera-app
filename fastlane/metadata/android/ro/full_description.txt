@@ -35,6 +35,11 @@ SUSȚINEREA JURNALISMULUI ORIGINAL
 
 Mera te ajută să găsești jurnalismul, fără să îl înlocuiască. Citești articolul complet pe site-ul editorului, cu respectarea politicilor sale privind publicitatea, înregistrarea, cookie-urile și paywall-urile.
 
+COD SURSĂ DESCHIS
+
+Aplicația Mera News și motorul care alege știrile tale sunt open source sub licența AGPL-3.0. Citește codul sau rulează motorul pe propriul computer:
+https://github.com/Mera-News
+
 Ești editor?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Condiții de utilizare
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Toate drepturile rezervate.
+© 2026 Mera Labs B.V.

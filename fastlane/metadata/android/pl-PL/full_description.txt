@@ -35,6 +35,11 @@ WSPIERAMY ORYGINALNE DZIENNIKARSTWO
 
 Mera pomaga Ci odkrywać dziennikarstwo, zamiast je zastępować. Pełny artykuł czytasz na stronie wydawcy, z poszanowaniem jego zasad dotyczących reklam, rejestracji, plików cookie i paywalla.
 
+OTWARTE OPROGRAMOWANIE
+
+Aplikacja Mera News i silnik, który wybiera Twoje wiadomości, mają otwarty kod źródłowy na licencji AGPL-3.0. Przeczytaj kod albo uruchom silnik na własnym komputerze:
+https://github.com/Mera-News
+
 Jesteś wydawcą?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Warunki korzystania z usługi
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Wszelkie prawa zastrzeżone.
+© 2026 Mera Labs B.V.

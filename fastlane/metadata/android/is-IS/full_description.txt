@@ -35,6 +35,11 @@ STUÐNINGUR VIÐ FRUMUNNA BLAÐAMENNSKU
 
 Mera hjálpar þér að finna blaðamennsku en kemur ekki í staðinn fyrir hana. Þú lest alla greinina á vefsíðu útgefandans, þar sem stefna hans um auglýsingar, skráningu, vafrakökur og áskriftarveggi er virt.
 
+OPINN HUGBÚNAÐUR
+
+Forritið Mera News og hugbúnaðarvélin sem velur fréttirnar þínar eru opinn hugbúnaður undir AGPL-3.0 leyfinu. Lestu kóðann eða keyrðu vélina á þinni eigin tölvu:
+https://github.com/Mera-News
+
 Ert þú útgefandi?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Skilmálar þjónustu
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Allur réttur áskilinn.
+© 2026 Mera Labs B.V.

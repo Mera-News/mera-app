@@ -35,6 +35,11 @@ MERA AI：梅拉為你讀新聞
 
 梅拉幫助你發現新聞報導，而不是取代它。你會在媒體自己的網站上閱讀完整文章，媒體的廣告、註冊、Cookie 和付費牆政策都受到尊重。
 
+開放原始碼
+
+Mera News 應用程式以及為你挑選新聞的引擎，均採用 AGPL-3.0 授權條款開放原始碼。你可以閱讀程式碼，也可以在自己的電腦上執行這個引擎：
+https://github.com/Mera-News
+
 你是媒體經營者嗎？
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 服務條款
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. 保留所有權利。
+© 2026 Mera Labs B.V.

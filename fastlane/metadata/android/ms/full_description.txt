@@ -35,6 +35,11 @@ MENYOKONG KEWARTAWANAN ASAL
 
 Mera membantu anda menemui karya kewartawanan, bukan menggantikannya. Anda membaca artikel penuh di laman web penerbit sendiri, dengan dasar pengiklanan, pendaftaran, kuki dan dinding bayarannya dihormati.
 
+PERISIAN SUMBER TERBUKA
+
+Aplikasi Mera News dan enjin di sebaliknya yang memilih berita anda ialah perisian sumber terbuka di bawah lesen AGPL-3.0. Baca kodnya, atau jalankan enjin itu pada komputer anda sendiri:
+https://github.com/Mera-News
+
 Adakah anda penerbit?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Terma Perkhidmatan
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Hak cipta terpelihara.
+© 2026 Mera Labs B.V.

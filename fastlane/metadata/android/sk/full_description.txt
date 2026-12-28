@@ -35,6 +35,11 @@ PODPORA PÔVODNEJ ŽURNALISTIKY
 
 Mera vám pomáha žurnalistiku nájsť, nie ju nahradiť. Celý článok si prečítate na webe vydavateľa, pričom sa rešpektujú jeho pravidlá týkajúce sa reklamy, registrácie, súborov cookie a plateného obsahu.
 
+OTVORENÝ ZDROJOVÝ KÓD
+
+Aplikácia Mera News a softvérový engine, ktorý vyberá vaše správy, majú otvorený zdrojový kód pod licenciou AGPL-3.0. Prečítajte si kód alebo spustite engine na vlastnom počítači:
+https://github.com/Mera-News
+
 Ste vydavateľ?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Podmienky služby
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Všetky práva vyhradené.
+© 2026 Mera Labs B.V.
