@@ -54,7 +54,8 @@ function useFadedTabs(setup: boolean): { images: Partial<Record<Glyph, ImageSour
         const timer = setTimeout(() => setSettled(step), DIM_WAIT_MS);
         return () => clearTimeout(timer);
     }, [step, band]);
-    const undimmed = !band && step !== null && settled === step;
+    // The Feed question never dims.
+    const undimmed = !band && step !== null && (settled === step || step === 'feed');
     const [images, setImages] = useState<Partial<Record<Glyph, ImageSourcePropType>>>({});
     useEffect(() => {
         if (!setup || Platform.OS !== 'ios') return;

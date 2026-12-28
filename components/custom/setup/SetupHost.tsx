@@ -3,7 +3,7 @@
 //
 // The question lives in the `onboarding_step` row, written on every move; everything else is what the
 // answers already saved. The plan is read at each move, not from the render: Try turns Mera AI on between
-// the two. A plan still unread passes over nothing: the trial and facts questions give it 5 s each.
+// the two. A plan still unread passes over nothing: the questions that need it give it 5 s each.
 // Finish is local first: the done row, the step row cleared, then every server call in the background.
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Keyboard, Platform, StyleSheet, View } from 'react-native';
@@ -18,6 +18,7 @@ import {
     readOnboardingStep,
     startOnboardingBackgroundWork,
     useOnboardingCounts,
+    useReadFacts,
     warmOnboardingModels,
     writeOnboardingStep,
 } from '@/components/custom/onboarding/flow/deps';
@@ -98,6 +99,7 @@ function openScreen(step: SetupStep): void {
         router.navigate(tabRoute('world'));
     } else if (step === 'follow') navigateToPage('stories');
     else if (step === 'facts') navigateToPage('profile');
+    else if (step === 'feed') navigateToPage('feed');
     else if (step === 'notifications') navigateToTabScreen('you', 'notifications');
 }
 
@@ -128,6 +130,7 @@ function Setup({ userId }: { userId: string }) {
     const inApp = segments[1] === 'app_container';
     const tab = inApp ? (segments[2] as TabId | undefined) : undefined;
     const counts = useOnboardingCounts();
+    const facts = useReadFacts();
     const step = useSetupStep();
     const added = useSetupAdded(step);
     const asked = useSetupAsked();
@@ -191,7 +194,7 @@ function Setup({ userId }: { userId: string }) {
 
     // Resume once the row and the saved counts have been read (never on a false zero) and the card's
     // place above the tab bar is known.
-    const ready = directed && !!stored && !!counts;
+    const ready = directed && !!stored && !!counts && !!facts;
     const [barLate, setBarLate] = useState(false);
     useEffect(() => {
         if (!ready) return undefined;
@@ -235,10 +238,11 @@ function Setup({ userId }: { userId: string }) {
 
     // A plan still unread gets 5 s from when a question that needs it opens. One that ran out of them is
     // passed over until the plan is read, so Back does not bounce off it.
+    const needsAi = step === 'facts' || step === 'feed';
     const [waited, setWaited] = useState<SetupStep | null>(null);
     const gaveUp = useRef(new Set<SetupStep>());
     useEffect(() => {
-        if (step !== 'facts' && step !== 'trial') return undefined;
+        if (step !== 'trial' && !needsAi) return undefined;
         const timer = setTimeout(() => {
             if (getMeraAi() === 'unknown') gaveUp.current.add(step);
             setWaited(step);
@@ -247,16 +251,17 @@ function Setup({ userId }: { userId: string }) {
             clearTimeout(timer);
             setWaited(null);
         };
-    }, [step]);
+    }, [step, needsAi]);
     const late = waited === step;
 
-    // Once the Profile question is up, a plan that flickers off keeps the reader on it.
-    const [factsShown, setFactsShown] = useState(false);
+    // Once the Profile or Feed question is up, a plan that flickers off keeps the reader on it.
+    const [aiShown, setAiShown] = useState(false);
     useEffect(() => {
-        if (step !== 'facts') setFactsShown(false);
-        else if (meraAi === 'on') setFactsShown(true);
-    }, [step, meraAi]);
-    const unfit = step === 'facts' && !factsShown && !startedHere.current && (meraAi === 'off' || (meraAi === 'unknown' && late));
+        if (!needsAi) setAiShown(false);
+        else if (meraAi === 'on') setAiShown(true);
+    }, [needsAi, meraAi]);
+    const noAi = needsAi && !aiShown && !startedHere.current && (meraAi === 'off' || (meraAi === 'unknown' && late));
+    const unfit = noAi || (step === 'feed' && facts?.length === 0);
 
     const context = (): StepContext => {
         const plan = getMeraAi();
@@ -264,7 +269,8 @@ function Setup({ userId }: { userId: string }) {
         return {
             trial: !startedHere.current && (unread('trial') || plan === 'on' || (plan === 'off' && (offer === undefined || trialOnOffer(offer)))),
             // A trial started here leads to Profile, whatever the plan reads as for now.
-            ai: startedHere.current || plan === 'on' || unread('facts'),
+            ai: startedHere.current || plan === 'on' || (unread('facts') && unread('feed')),
+            fact: !!facts?.length,
         };
     };
 
@@ -364,10 +370,6 @@ function Setup({ userId }: { userId: string }) {
                 if (!tapped()) return;
                 if (step && ASKS.includes(step) && added === 0 && !asked) setSetupAsked(true);
                 else advance();
-            },
-            onAdvance: () => {
-                // The reminder's Save, which may answer after the reader has moved on.
-                if (step === 'notifications') advance();
             },
         });
     });

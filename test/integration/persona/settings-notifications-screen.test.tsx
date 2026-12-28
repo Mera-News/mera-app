@@ -51,6 +51,8 @@ function recordWindows(): number[][] {
 }
 
 const chips = () => screen.queryAllByTestId(/^hour-picker-\d+$/).map((c) => c.props.testID);
+const press = (id: string) => act(async () => void fireEvent.press(screen.getByTestId(id, { includeHiddenElements: true })));
+const saveOff = () => screen.getByTestId('hour-picker-save').props.accessibilityState?.disabled;
 
 describe('Settings > Notifications time picker', () => {
     beforeAll(initI18nEn);
@@ -67,7 +69,7 @@ describe('Settings > Notifications time picker', () => {
         await database.write(async () => {});
     });
 
-    it('shows the stored hours as chips over the hour wheel, and Save adds the wheel hour and saves it', async () => {
+    it('shows the stored hours as chips over the hour wheel, and Save adds the chosen hour and saves it', async () => {
         serverPersona([7, 20]);
         const sent = recordWindows();
         await render(<NotificationSettingsScreen onBack={() => {}} />);
@@ -76,13 +78,31 @@ describe('Settings > Notifications time picker', () => {
         expect(chips()).toEqual(['hour-picker-7', 'hour-picker-20']);
         expect(screen.queryByTestId('notifications-selected-count')).toBeNull();
 
-        // The wheel opens on 8; one step up is 9.
-        await fireEvent(screen.getByTestId('hour-picker-wheel'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
-        await act(async () => fireEvent.press(screen.getByTestId('hour-picker-save')));
+        // No hour is chosen until the reader chooses one.
+        expect(saveOff()).toBe(true);
+        await press('hour-picker-wheel-9');
+        expect(saveOff()).toBe(false);
+        await press('hour-picker-save');
+        expect(screen.queryByTestId('hour-picker-wheel')).toBeNull();
 
         expect(chips()).toEqual(['hour-picker-7', 'hour-picker-9', 'hour-picker-20']);
         await waitFor(() => expect(sent).toHaveLength(1));
         expect(sent[0]).toEqual([7, 9, 20].map(toUtc));
+    });
+
+    it('"+ Add" opens the wheel with nothing chosen, and a saved hour is not added twice', async () => {
+        serverPersona([7, 20]);
+        const sent = recordWindows();
+        await render(<NotificationSettingsScreen onBack={() => {}} />);
+
+        await screen.findByTestId('hour-picker-wheel');
+        await press('hour-picker-wheel-7');
+        await press('hour-picker-save');
+        expect(chips()).toEqual(['hour-picker-7', 'hour-picker-20']);
+        await press('hour-picker-add');
+        expect(saveOff()).toBe(true);
+        await act(() => new Promise<void>((r) => setTimeout(r, 1000)));
+        expect(sent).toEqual([]);
     });
 
     it('a chip tap offers Remove, which drops the hour and saves the rest', async () => {

@@ -256,7 +256,8 @@ export function useNotificationSettings({ inSetup, toast }: UseNotificationSetti
 
     const handleHoursChange = (hours: number[]) => {
         setSelectedHours(hours);
-        if (!notificationsEnabled) return;
+        // Setup's hours wait in their own row: the finish sends them.
+        if (!notificationsEnabled || inSetup) return;
         if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
         if (hours.length === 0) {
             // Nothing to save: an enabled notification needs at least one hour.

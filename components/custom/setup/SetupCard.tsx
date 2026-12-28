@@ -25,12 +25,13 @@ const WORDS = {
     follow: { ask: 'onboarding.v2.card.stories', skip: 'onboarding.v2.card.skipStories', added: 'onboarding.v2.card.storiesFollowed' },
     trial: { ask: 'onboarding.v2.trial.title', skip: null, added: null },
     facts: { ask: 'onboarding.v2.card.profile', skip: 'onboarding.v2.card.skipProfile', added: 'onboarding.v2.card.factsAdded' },
-    notifications: { ask: 'onboarding.v2.notify.sentence', skip: 'onboarding.v2.card.skipReminder', added: null },
+    feed: { ask: 'onboarding.v2.card.feed', skip: null, added: null },
+    notifications: { ask: 'onboarding.v2.notify.sentence', skip: 'onboarding.v2.card.skipReminder', added: 'onboarding.v2.card.timesAdded' },
     ending: { ask: 'onboarding.v2.ending.title', skip: null, added: null },
 } as const;
 
-/** The tab the card's arrow points at once something is added. */
-const TAB_OF: Partial<Record<SetupStep, TabId>> = { live: 'world', trust: 'world', follow: 'stories', facts: 'feed', notifications: 'you' };
+/** The tab the card's arrow points at once something is added; on the Feed question at once. */
+const TAB_OF: Partial<Record<SetupStep, TabId>> = { live: 'world', trust: 'world', follow: 'stories', facts: 'feed', feed: 'feed', notifications: 'you' };
 
 const GAP = 12;
 const SIDE = 14;
@@ -147,7 +148,7 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                     {t(step === 'ending' ? 'onboarding.v2.ending.start' : 'onboarding.v2.top.continue')}
                 </Text>
             </Pressable>
-            {added > 0 && !inSheet && tab ? (
+            {(added > 0 || step === 'feed') && !inSheet && tab ? (
                 <View style={[styles.arrow, { left: arrowLeft, backgroundColor: colors.surfaceRaised, borderColor: edge }]} testID="setup-card-arrow" />
             ) : null}
         </Appear>

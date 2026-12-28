@@ -1,8 +1,9 @@
 // A single hour wheel (decision 3: whole hours, no minutes). Five rows tall with the chosen hour in
-// the middle band; scroll or tap a row to choose. To a screen reader it is ONE adjustable control:
-// swipe up or down changes the hour. It is a plain ScrollView (not a FlatList) because the step
-// already scrolls, and 24 rows cost nothing.
-import React, { useEffect, useRef } from 'react';
+// the middle band; scroll or tap a row to choose. With no hour yet (`hour` null) it rests on the phone's
+// current hour and draws no row as chosen. To a screen reader it is ONE adjustable control: swipe up or
+// down changes the hour. It is a plain ScrollView (not a FlatList) because the step already scrolls, and
+// 24 rows cost nothing.
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -23,7 +24,8 @@ const VISIBLE = 5;
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 
 interface HourWheelProps {
-  hour: number;
+  /** Null until the reader has chosen. */
+  hour: number | null;
   onChange: (hour: number) => void;
   /** The hour as the phone shows it ("08:00", "8:00 AM"). */
   format: (hour: number) => string;
@@ -36,16 +38,20 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
   const colors = useColors();
   const dir = useOnboardingDirection();
   const ref = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const scrolledTo = useRef(hour);
+  const [rest] = useState(() => hour ?? new Date().getHours());
+  const scrolledTo = useRef(rest);
+  // Android reports a momentum end when it places the column itself: only a finger's scroll chooses.
+  const dragged = useRef(false);
 
   // A change from outside the scroll (a tap, a screen reader's swipe) moves the column.
   useEffect(() => {
-    if (scrolledTo.current === hour) return;
+    if (hour === null || scrolledTo.current === hour) return;
     scrolledTo.current = hour;
     ref.current?.scrollTo({ y: hour * ROW, animated: true });
   }, [hour]);
 
   const settle = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!dragged.current) return;
     const next = Math.min(23, Math.max(0, Math.round(e.nativeEvent.contentOffset.y / ROW)));
     scrolledTo.current = next;
     if (next !== hour) onChange(next);
@@ -56,22 +62,27 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={label}
-      accessibilityValue={{ text: format(hour) }}
+      accessibilityValue={hour === null ? undefined : { text: format(hour) }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => {
-        if (e.nativeEvent.actionName === 'increment') onChange(Math.min(23, hour + 1));
-        else if (e.nativeEvent.actionName === 'decrement') onChange(Math.max(0, hour - 1));
+        const from = hour ?? scrolledTo.current;
+        if (e.nativeEvent.actionName === 'increment') onChange(Math.min(23, from + 1));
+        else if (e.nativeEvent.actionName === 'decrement') onChange(Math.max(0, from - 1));
       }}
       style={[styles.wheel, { height: ROW * VISIBLE }]}
       testID={testID}
     >
-      <View
-        pointerEvents="none"
-        style={[
-          styles.band,
-          { borderColor: colors.line, backgroundColor: colors.surfaceRaised, top: ROW * 2 },
-        ]}
-      />
+      {/* The band says "this one is chosen", so it waits for a choice. */}
+      {hour === null ? null : (
+        <View
+          pointerEvents="none"
+          style={[
+            styles.band,
+            { borderColor: colors.line, backgroundColor: colors.surfaceRaised, top: ROW * 2 },
+          ]}
+          testID={testID ? `${testID}-band` : undefined}
+        />
+      )}
       <ScrollView
         ref={ref}
         testID={testID ? `${testID}-scroll` : undefined}
@@ -81,8 +92,9 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
         showsVerticalScrollIndicator={false}
         snapToInterval={ROW}
         decelerationRate="fast"
-        contentOffset={{ x: 0, y: hour * ROW }}
+        contentOffset={{ x: 0, y: rest * ROW }}
         contentContainerStyle={{ paddingVertical: ROW * 2 }}
+        onScrollBeginDrag={() => (dragged.current = true)}
         onMomentumScrollEnd={settle}
         onScrollEndDrag={settle}
         importantForAccessibility="no-hide-descendants"

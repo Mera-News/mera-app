@@ -405,8 +405,6 @@ export function useLoggedInGate() {
                     // it still signs in after every email is deleted. Never
                     // blocks and never signs anyone out; retries next launch.
                     void bindPhoneOnce(userId);
-                    // Hours chosen offline at the end of onboarding; never throws.
-                    void flushPendingNotificationHours(userId);
                     // The server's verdict, which outranks RevenueCat's mirror
                     // above. Forced: this is a fresh session, and the 60s
                     // debounce must not make a returning user wait a minute to
@@ -441,6 +439,9 @@ export function useLoggedInGate() {
 
                 if (cancelled) return;
                 if (done) {
+                    // Hours chosen in setup and not sent yet; never throws. Only once setup is done:
+                    // before that the row is the question's own answer.
+                    if (isConnectedNow) void flushPendingNotificationHours(userId);
                     // Still pays for none of the entitlement wait below — the
                     // startup-tab lookup is a plain local settings read, not a
                     // network round trip. Reads the setting directly rather

@@ -103,6 +103,7 @@ const ASK = {
     trust: 'onboarding.v2.sources.sentence',
     follow: 'onboarding.v2.card.stories',
     facts: 'onboarding.v2.card.profile',
+    feed: 'onboarding.v2.card.feed',
     notifications: 'onboarding.v2.notify.sentence',
 } as const;
 type Asked = keyof typeof ASK;
@@ -187,7 +188,7 @@ it('with Mera AI: each question in order, each opening its screen and sheet', as
     await open();
     await on('live');
     expect(tab()).toBe('world');
-    dots(1, 5);
+    dots(1, 6);
     await pass();
     await on('trust');
     expect(tab()).toBe('world');
@@ -201,11 +202,11 @@ it('with Mera AI: each question in order, each opening its screen and sheet', as
     await on('facts');
     await waitFor(() => expect(sheet()).toBe('fact'));
     expect(tab()).toBe('feed');
-    dots(4, 5);
+    dots(4, 6);
     await pass();
     await on('notifications');
     await waitFor(() => expect(tab()).toBe('you/notifications'));
-    dots(5, 5);
+    dots(6, 6);
     const pop = jest.spyOn(navigation, 'popTab');
     await pass();
     await screen.findByTestId('fake-ending');
@@ -449,6 +450,8 @@ it('over a whole walk, no logger call holds a typed place, story or fact', async
     await press('fake-trial-without');
     await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.factsAdded', { count: 1 })));
     await press();
+    await on('feed');
+    await press();
     await on('notifications');
     await pass();
     await press('fake-ending');
@@ -456,4 +459,12 @@ it('over a whole walk, no logger call holds a typed place, story or fact', async
     const said = JSON.stringify(spies.flatMap((s) => s.mock.calls), (_k, v) => (v instanceof Error ? `${v.message} ${v.stack}` : v));
     expect(said).not.toMatch(/marker/i);
     spies.forEach((s) => s.mockRestore());
+});
+
+it('with a time saved, Continue goes on without asking', async () => {
+    await savePendingNotificationHours([8]);
+    await open('notifications');
+    await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.timesAdded', { count: 1 })));
+    await press();
+    await waitFor(async () => expect(await getSetting('onboarding_step')).not.toBe('notifications'));
 });

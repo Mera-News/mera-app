@@ -1,17 +1,19 @@
-// The reminder question of setup is Settings > Notifications itself: the wheel stands with the switch off,
-// Save keeps the hour, asks the phone and goes on whatever it answers, and a turned wheel alone writes
-// nothing. Real screen, hook, notification service, Apollo over MSW and in-memory DB; expo-notifications
-// mocked by the setup.
+// The reminder question of setup is Settings > Notifications itself: the wheel stands with the switch off and
+// no hour chosen, each Save keeps an hour and stays, the first asks the phone, and only the card's Continue
+// goes on. Real screen, card, hook, notification service, Apollo over MSW and in-memory DB;
+// expo-notifications mocked by the setup.
 import React from 'react';
+import { View } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { act, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 
 import NotificationSettingsScreen from '@/components/custom/config-mera/NotificationSettingsScreen';
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { PENDING_HOURS_SETTING_KEY } from '@/components/custom/onboarding/pending-notification-hours';
+import SetupCard from '@/components/custom/setup/SetupCard';
 import database from '@/lib/database';
 import { deleteSetting, getSetting } from '@/lib/database/services/setting-service';
-import { beginSetup, endSetup, setSetupHandlers, setSetupStep } from '@/lib/setup/setup-store';
+import { beginSetup, endSetup, setSetupStep } from '@/lib/setup/setup-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { resetToastQueue, useToastQueue } from '@/lib/toast/toast-queue';
 import { FIXTURE_ACCOUNT, graphql, HttpResponse, initI18nEn, mockGql, mockGqlError, server, signInFixtureAccount } from '@/test/helpers';
@@ -23,8 +25,8 @@ configure({ asyncUtilTimeout: 20_000 });
 
 const ask = jest.mocked(Notifications.requestPermissionsAsync) as unknown as jest.Mock;
 const read = jest.mocked(Notifications.getPermissionsAsync) as unknown as jest.Mock;
-const onAdvance = jest.fn();
 let enabled: boolean[] = [];
+let windows: number[][] = [];
 
 const toUtc = (local: number) => {
     const d = new Date();
@@ -33,7 +35,7 @@ const toUtc = (local: number) => {
 };
 
 const persona = (notificationsEnabled: boolean) =>
-    // The server has a default window even while notifications are off.
+    // The hour an earlier setup, or the server, left there.
     personaFor(Date.now(), { userId: FIXTURE_ACCOUNT.userId, notificationsEnabled, preferredNotificationWindow: [toUtc(18)] });
 
 const pending = async () => JSON.parse((await getSetting(PENDING_HOURS_SETTING_KEY)) ?? 'null');
@@ -44,8 +46,31 @@ const open = async () => {
     await render(<NotificationSettingsScreen onBack={() => {}} />);
     await screen.findByTestId('notifications-push-switch', hidden);
 };
-const save = () => act(async () => void fireEvent.press(screen.getByTestId('hour-picker-save')));
-const turn = () => fireEvent(screen.getByTestId('hour-picker-wheel'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+const press = (id: string) => act(async () => void fireEvent.press(screen.getByTestId(id, hidden)));
+const save = () => press('hour-picker-save');
+/** Taps the wheel's row and saves it. */
+const add = async (hour: number) => {
+    await press(`hour-picker-wheel-${hour}`);
+    await save();
+};
+const chips = () => screen.queryAllByTestId(/^hour-picker-\d+$/).map((c) => c.props.testID);
+const wheel = () => screen.queryByTestId('hour-picker-wheel');
+const saveOff = () => screen.getByTestId('hour-picker-save').props.accessibilityState?.disabled;
+const line = () => screen.getByTestId('setup-card-line').props.children as string;
+const restingAt = () => screen.getByTestId('hour-picker-wheel-scroll', hidden).props.contentOffset.y / 44;
+const openWithCard = async () => {
+    const view = await render(
+        <>
+            <NotificationSettingsScreen onBack={() => {}} />
+            <SetupCard />
+        </>,
+    );
+    await screen.findByTestId('setup-card');
+    return view;
+};
+const ASK = 'When should Mera remind you to catch up?';
+const ONE = 'Time added. Add more, or continue.';
+const MANY = 'Times added. Add more, or continue.';
 
 beforeAll(initI18nEn);
 
@@ -55,24 +80,26 @@ beforeEach(async () => {
     let answer = 'undetermined';
     read.mockReset().mockImplementation(async () => ({ status: answer }));
     ask.mockReset().mockImplementation(async () => ({ status: (answer = 'granted') }));
-    onAdvance.mockReset();
     enabled = [];
+    windows = [];
     server.use(
         mockGql('GetUserPersona', () => ({ userPersonaByUserId: persona(false) })),
         graphql.mutation('UpdateNotificationsEnabled', ({ variables }) => {
             enabled.push((variables as { input: { enabled: boolean } }).input.enabled);
             return HttpResponse.json({ data: { updateNotificationsEnabled: persona(true) } });
         }),
+        graphql.mutation('UpdateNotificationWindow', ({ variables }) => {
+            windows.push((variables as { input: { preferredNotificationWindow: number[] } }).input.preferredNotificationWindow);
+            return HttpResponse.json({ data: { updateNotificationWindow: persona(true) } });
+        }),
     );
     await signInFixtureAccount();
     await deleteSetting(PENDING_HOURS_SETTING_KEY);
     beginSetup(FIXTURE_ACCOUNT.userId);
     setSetupStep('notifications');
-    setSetupHandlers({ onAdvance, onContinue: jest.fn() });
 });
 
 afterEach(async () => {
-    setSetupHandlers(null);
     endSetup();
     await new Promise((r) => setTimeout(r, 25));
     await database.write(async () => {});
@@ -121,46 +148,137 @@ it('shows the wheel at once, and says nothing when the server cannot be read', a
     expect(useToastQueue.getState().entries).toEqual([]);
 });
 
-it('Save keeps the hour, asks the phone, turns notifications on and goes on once', async () => {
+it('opens with no hour chosen, resting on the phone hour, and Save off until a row is tapped', async () => {
+    const before = new Date().getHours();
     await open();
-    await turn();
+    const rest = restingAt();
+    expect([before, new Date().getHours()]).toContain(rest);
+    expect(saveOff()).toBe(true);
+    expect(wheel()!.props.accessibilityValue?.text).toBeUndefined();
+    expect(screen.queryByTestId('hour-picker-wheel-band', hidden)).toBeNull();
     await save();
-    await waitFor(() => expect(onAdvance).toHaveBeenCalledTimes(1));
-    expect(await pending()).toEqual([toUtc(9)]);
-    expect(ask).toHaveBeenCalled();
+    expect(chips()).toEqual([]);
+    expect(ask).not.toHaveBeenCalled();
+    // The resting row counts once tapped.
+    await press(`hour-picker-wheel-${rest}`);
+    expect(saveOff()).toBe(false);
+    expect(wheel()!.props.accessibilityValue.text).toEqual(expect.any(String));
+    expect(screen.getByTestId('hour-picker-wheel-band', hidden)).toBeTruthy();
+});
+
+it('takes a screen reader swipe as a choice', async () => {
+    await open();
+    const rest = restingAt();
+    await fireEvent(wheel()!, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await save();
+    await waitFor(() => expect(chips()).toEqual([`hour-picker-${Math.min(23, rest + 1)}`]));
+});
+
+it('takes a turn of the wheel as a choice, but not its own settling', async () => {
+    await open();
+    const scroll = screen.getByTestId('hour-picker-wheel-scroll', hidden);
+    const at = (hour: number) => ({ nativeEvent: { contentOffset: { x: 0, y: hour * 44 } } });
+    // Android reports a momentum end of its own when it places the wheel.
+    await fireEvent(scroll, 'momentumScrollEnd', at(restingAt()));
+    expect(saveOff()).toBe(true);
+    await fireEvent(scroll, 'scrollBeginDrag', at(restingAt()));
+    await fireEvent(scroll, 'scrollEndDrag', at(5));
+    await save();
+    await waitFor(() => expect(chips()).toEqual(['hour-picker-5']));
+});
+
+it('keeps two times and stays on the question, asking the phone once', async () => {
+    await openWithCard();
+    expect(line()).toBe(ASK);
+    await add(9);
+    await waitFor(() => expect(chips()).toEqual(['hour-picker-9']));
+    expect(wheel()).toBeNull();
+    await waitFor(() => expect(line()).toBe(ONE));
     await waitFor(() => expect(enabled).toEqual([true]));
-    // Left open behind the next question, the page still shows the hour that was picked.
-    await act(async () => endSetup());
-    expect(screen.queryAllByTestId(/^hour-picker-\d+$/).map((c) => c.props.testID)).toEqual(['hour-picker-9']);
+
+    await press('hour-picker-add');
+    expect(saveOff()).toBe(true);
+    await add(20);
+    await waitFor(() => expect(chips()).toEqual(['hour-picker-9', 'hour-picker-20']));
+    await waitFor(() => expect(line()).toBe(MANY));
+    expect(await pending()).toEqual([9, 20].map(toUtc));
+    expect(ask).toHaveBeenCalledTimes(1);
+    // Past the autosave delay: the finish sends them, not the screen.
+    await act(() => new Promise<void>((r) => setTimeout(r, 1000)));
+    expect(windows).toEqual([]);
 });
 
 it.each([
     ['the phone refuses', () => ask.mockResolvedValue({ status: 'denied' })],
     ['the question fails', () => ask.mockRejectedValue(new Error('no'))],
-])('Save keeps the hour and goes on when %s', async (_what, arrange) => {
+])('keeps each hour when %s', async (_what, arrange) => {
     arrange();
     await open();
-    await save();
-    await waitFor(() => expect(onAdvance).toHaveBeenCalledTimes(1));
-    expect(await pending()).toEqual([toUtc(8)]);
+    await add(8);
+    await press('hour-picker-add');
+    await add(10);
+    await waitFor(async () => expect(await pending()).toEqual([8, 10].map(toUtc)));
+    expect(ask).toHaveBeenCalledTimes(1);
     expect(enabled).toEqual([]);
 });
 
-it('Save goes on when the server refuses', async () => {
+it('keeps the hour when the server refuses', async () => {
     server.use(mockGqlError('UpdateNotificationsEnabled', 'INTERNAL_SERVER_ERROR'));
     await open();
-    await save();
-    await waitFor(() => expect(onAdvance).toHaveBeenCalledTimes(1));
-    expect(await pending()).toEqual([toUtc(8)]);
+    await add(8);
+    await waitFor(async () => expect(await pending()).toEqual([toUtc(8)]));
 });
 
-it('a turned wheel alone writes nothing', async () => {
+it('neither shows, counts nor changes the hour an account already had', async () => {
+    server.use(mockGql('GetUserPersona', () => ({ userPersonaByUserId: persona(true) })));
+    read.mockResolvedValue({ status: 'granted' });
+    await openWithCard();
+    await waitFor(() => expect(switchOn()).toBe(true));
+    expect(chips()).toEqual([]);
+    expect(line()).toBe(ASK);
+    await add(9);
+    await waitFor(() => expect(chips()).toEqual(['hour-picker-9']));
+    await press('hour-picker-9');
+    await press('hour-picker-remove');
+    await waitFor(async () => expect(await pending()).toBeNull());
+    await act(() => new Promise<void>((r) => setTimeout(r, 1000)));
+    expect(windows).toEqual([]);
+    // Outside setup it is there again.
+    await act(async () => endSetup());
+    await screen.unmount();
     await open();
-    await turn();
-    expect(await pending()).toBeNull();
-    expect(ask).not.toHaveBeenCalled();
-    expect(onAdvance).not.toHaveBeenCalled();
-    expect(enabled).toEqual([]);
+    await waitFor(() => expect(chips()).toEqual(['hour-picker-18']));
+});
+
+it('shows this setup hours again after Back and forward, and counts them', async () => {
+    const view = await openWithCard();
+    await add(9);
+    await press('hour-picker-add');
+    await add(20);
+    await waitFor(async () => expect(await pending()).toHaveLength(2));
+    await view.unmount();
+    await openWithCard();
+    await waitFor(() => expect(chips()).toEqual(['hour-picker-9', 'hour-picker-20']));
+    await waitFor(() => expect(line()).toBe(MANY));
+});
+
+it('removing the last time clears the row, brings the question back and opens the wheel', async () => {
+    await openWithCard();
+    await add(9);
+    await waitFor(() => expect(line()).toBe(ONE));
+    await press('hour-picker-9');
+    await press('hour-picker-remove');
+    await waitFor(async () => expect(await pending()).toBeNull());
+    await waitFor(() => expect(line()).toBe(ASK));
+    expect(saveOff()).toBe(true);
+});
+
+it('measures the bright band again when the content changes height', async () => {
+    await open();
+    const measure = jest.mocked((View.prototype as unknown as { measureInWindow: () => void }).measureInWindow);
+    measure.mockClear();
+    await act(async () => screen.getByTestId('notifications-scroll').props.onContentSizeChange(390, 600));
+    expect(measure).toHaveBeenCalled();
 });
 
 it('outside setup the wheel is away while notifications are off', async () => {

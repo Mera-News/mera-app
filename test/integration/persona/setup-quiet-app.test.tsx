@@ -195,6 +195,10 @@ it('a closed tab is a symbol under the dim, and a grey image once a question sho
     await wait(1100);
     expect(icon('feed').sf).toBeUndefined();
 
+    // The Feed question never dims: the tabs stay grey as it opens.
+    await act(async () => setSetupStep('feed'));
+    expect(icon('feed').sf).toBeUndefined();
+
     await end();
     expect(icon('feed').sf).toBeDefined();
     image.mockRestore();

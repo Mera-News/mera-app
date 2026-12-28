@@ -29,7 +29,7 @@
 import StatusBarScrim from '@/components/custom/StatusBarScrim';
 import { hapticSelection } from '@/lib/haptics';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
-import { isSetupOn, useSetupOn } from '@/lib/setup/setup-store';
+import { isSetupOn, useSetupOn, useSetupStep } from '@/lib/setup/setup-store';
 import { useIsFocused, useNavigation, useRoute } from 'expo-router';
 import { scrollToTopWithRetry } from '@/components/custom/feed/scroll-to-top-with-retry';
 import {
@@ -118,7 +118,9 @@ const TabPages: React.FC<TabPagesProps> = ({
   lastIndexRef.current[group] = index;
   if (settled && activeId) keptRef.current[group] = activeId;
   const setupOn = useSetupOn();
-  const dead = setupOn && tab === 'world';
+  // Setup shows Explore, and the Feed on its own question, to scroll only.
+  const onFeed = useSetupStep() === 'feed';
+  const dead = setupOn && (tab === 'world' || (tab === 'feed' && onFeed));
   // Explore's remove mode: × on the removable chips.
   const [removing, setRemoving] = useState(false);
   const canRemove = Boolean(removablePage && onRemovePage);

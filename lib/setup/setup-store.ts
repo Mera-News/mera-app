@@ -2,9 +2,10 @@
 // the dimming need. Memory only; the host writes the question to the `onboarding_step` row.
 import { create } from 'zustand';
 
-export type SetupStep = 'live' | 'trust' | 'follow' | 'trial' | 'facts' | 'notifications' | 'ending';
+export type SetupStep = 'live' | 'trust' | 'follow' | 'trial' | 'facts' | 'feed' | 'notifications' | 'ending';
 export type SetupBand = { top: number; height: number };
-type SetupHandlers = { onContinue: () => void; onAdvance: () => void };
+// shortcut: `onAdvance` is never called; it stays only until setup-sheets.test.tsx stops passing it.
+type SetupHandlers = { onContinue: () => void; onAdvance?: () => void };
 
 interface SetupState {
     userId: string | null;
@@ -66,12 +67,7 @@ export function continueSetup(): void {
     handlers?.onContinue();
 }
 
-/** Goes on without asking (the reminder's Save). */
-export function advanceSetup(): void {
-    handlers?.onAdvance();
-}
-
-/** The host registers both; null when it unmounts. */
+/** The host registers it; null when it unmounts. */
 export function setSetupHandlers(next: SetupHandlers | null): void {
     handlers = next;
 }

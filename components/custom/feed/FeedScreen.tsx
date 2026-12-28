@@ -92,6 +92,7 @@ import { useLeaveFallback } from '@/components/custom/for-you/fact-list-rows';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { formatCount } from '@/lib/algorithms/format-count';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { PageTapsOffContext } from '@/components/custom/nav/page-active';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import FeedShortcuts from '@/components/custom/feed/FeedShortcuts';
 import { ArticleSuggestionCard } from '@/components/custom/cards/ArticleSuggestionCard';
@@ -117,7 +118,7 @@ import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import { MOTION } from '@/lib/motion';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, View, type LayoutChangeEvent } from 'react-native';
 import { useIsFocused } from 'expo-router';
@@ -271,6 +272,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   const { t } = useTranslation();
   const colors = useColors();
   const listEndClearance = useListEndClearance();
+  const tapsOff = useContext(PageTapsOffContext);
   // "Focused" for everything this screen used to gate on the tab: the visible
   // page of the focused tab. Leaving the page is a blur (skips flush, ingest
   // pauses), exactly as switching away from the old Feed tab was.
@@ -636,6 +638,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
           // Clear of the Mera button (derived; see tab-bar.ts).
           paddingBottom: listEndClearance,
           flexGrow: 1,
+          pointerEvents: tapsOff ? 'none' : 'auto',
         }}
         ListHeaderComponent={headerNode ?? undefined}
         ListEmptyComponent={renderEmpty() ?? undefined}

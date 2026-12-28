@@ -423,6 +423,22 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
         await waitFor(async () => expect(await getSetting(PENDING_HOURS_SETTING_KEY)).toBeNull());
     });
 
+    it("keeps this setup's notification hours on the phone while setup is not finished", async () => {
+        await signIn();
+        await setSetting('cached_user_id', ME);
+        await markOnboardingStarted();
+        await savePendingNotificationHours([8, 20]);
+        const update = track(jest.spyOn(AccountService, 'updateNotificationPreferences').mockResolvedValue(undefined as never));
+
+        await mountGate();
+        await waitForRoute();
+        await drain();
+
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+        expect(update).not.toHaveBeenCalled();
+        expect(await getSetting(PENDING_HOURS_SETTING_KEY)).not.toBeNull();
+    });
+
     it('no identity at all goes back to the launch gate, dismissing nothing when nothing is pushed', async () => {
         await mountGate();
         await waitForRoute();

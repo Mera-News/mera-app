@@ -1,8 +1,8 @@
 // When Mera may notify, in Settings > Notifications, which is also setup's reminder question. One
-// hour wheel with Save under it; Save works at once for the hour shown, adds it and closes the
-// wheel. Saved hours show as chips ending in "+ Add", which reopens the wheel on the next free hour; a
-// tapped chip offers Remove. It saves nothing itself: the host gets the new sorted list, and `onSave`
-// after each Save (setup asks for permission there).
+// hour wheel with Save under it; no hour is chosen until the reader turns it or taps a row, and Save is
+// off until then. Save adds the hour and closes the wheel. Saved hours show as chips ending in "+ Add",
+// which opens the wheel again, fresh; a tapped chip offers Remove. It saves nothing itself: the host gets
+// the new sorted list, and `onSave` after each Save (setup asks for permission there).
 // Times show in the phone's 12 or 24 hour setting and the language's digits.
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -17,8 +17,6 @@ import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSente
 import HourChips from './HourChips';
 import HourWheel from './HourWheel';
 
-const WHEEL_START = 8;
-
 const sorted = (hours: readonly number[]) => [...hours].sort((a, b) => a - b);
 
 interface HourPickerProps {
@@ -31,7 +29,7 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
   const { t } = useTranslation();
   const colors = useColors();
   const language = useAppLanguage();
-  const [wheelHour, setWheelHour] = useState(WHEEL_START);
+  const [wheelHour, setWheelHour] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   // Null until the reader saves or adds.
   const [asked, setWheelOpen] = useState<boolean | null>(null);
@@ -42,17 +40,15 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
     formatClockTime(new Date(2000, 0, 1, h).getTime(), language) ?? `${h}:00`;
 
   const save = () => {
+    if (wheelHour === null) return;
     if (!hours.includes(wheelHour)) onChange(sorted([...hours, wheelHour]));
+    setWheelHour(null);
     setWheelOpen(false);
     setSelected(null);
     onSave?.();
   };
 
-  // "+ Add" reopens the wheel on the wheel's hour, or the next free hour after it when that one is taken.
   const add = () => {
-    const free = Array.from({ length: 24 }, (_, i) => (wheelHour + i) % 24).find((h) => !hours.includes(h));
-    if (free === undefined) return;
-    setWheelHour(free);
     setWheelOpen(true);
     setSelected(null);
   };
@@ -86,11 +82,18 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
           />
           <Pressable
             onPress={save}
+            disabled={wheelHour === null}
             accessibilityRole="button"
-            style={[styles.button, { backgroundColor: colors.ink, borderColor: colors.ink }]}
+            accessibilityState={{ disabled: wheelHour === null }}
+            style={[
+              styles.button,
+              wheelHour === null
+                ? { backgroundColor: colors.surface, borderColor: colors.line }
+                : { backgroundColor: colors.ink, borderColor: colors.ink },
+            ]}
             testID="hour-picker-save"
           >
-            <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.buttonText, { color: colors.base }]}>{t('common.save')}</Text>
+            <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.buttonText, { color: wheelHour === null ? colors.ink3 : colors.base }]}>{t('common.save')}</Text>
           </Pressable>
         </>
       ) : null}
