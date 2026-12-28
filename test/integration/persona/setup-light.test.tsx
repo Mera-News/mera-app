@@ -62,6 +62,17 @@ describe.each(['dark', 'light'] as const)('the %s loop', (mode) => {
         }
     });
 
+    // iOS caps a fill's opacity at 100 before it multiplies the group's, and a part-lit shape shows the grey one
+    // under it or its own patch as a filled shape: so a shape and its patch are on or off, nothing between.
+    it('has no opacity over 100, and no part-lit shape', () => {
+        const opacities = walk(doc.layers).flatMap((n) => (n.o?.a === undefined ? [] : [n.o]));
+        for (const { a, k } of opacities) {
+            if (!a) expect(k).toBeLessThanOrEqual(100);
+            else expect(k.every((key: Node) => (key.s === 0 || key.s === 100) && key.h === 1)).toBe(true);
+        }
+        expect(opacities.filter((o) => o.a === 1).length).toBeGreaterThan(150);
+    });
+
     it('lights each shape as a whole, at the edge of the cone as it is drawn', () => {
         const layer = (nm: string) => doc.layers.find((l: Node) => l.nm === nm);
         // No matte: a matte lights the part of a shape that is inside, and cuts it in two.
@@ -73,7 +84,7 @@ describe.each(['dark', 'light'] as const)('the %s loop', (mode) => {
         };
         const cone = layer('cone').shapes[0].it[0].ks.k;
         const quarters = layer('lit').shapes.flatMap((row: Node) => row.it.filter((q: Node) => q.ty === 'gr'));
-        let ramps = 0;
+        let switches = 0;
         for (const quarter of quarters) {
             const moves = quarter.it[quarter.it.length - 1].p.k;
             for (const shape of quarter.it.filter((n: Node) => n.ty === 'gr')) {
@@ -82,22 +93,27 @@ describe.each(['dark', 'light'] as const)('the %s loop', (mode) => {
                 const points = shape.it.filter((n: Node) => n.ty === 'sh').flatMap((n: Node) => n.ks.k.v);
                 expect(walk(shape.it.slice(0, -1)).some((n) => n.ty === 'gr')).toBe(false);
                 const middle = (axis: number) => (Math.min(...points.map((p: number[]) => p[axis])) + Math.max(...points.map((p: number[]) => p[axis]))) / 2;
-                const n = keys.findIndex((key: Node, i: number) => i && keys[i - 1].s === 0 && key.s === 100);
-                if (n < 0) continue;
-                ramps++;
-                const frame = (keys[n - 1].t + keys[n].t) / 2; // half bright
-                const [a, b, f] = between(moves, frame);
-                const x = middle(0) + a.s[0] + (b.s[0] - a.s[0]) * f, y = middle(1);
-                const [c, d, g] = between(cone, frame);
-                const edge = (v: number) => {
-                    const top = c.s[0].v[v][0] + (d.s[0].v[v][0] - c.s[0].v[v][0]) * g;
-                    return 235 + ((top - 235) * (110 - y)) / 110;
+                // How far the centre is inside the edge at a frame; below nothing is outside.
+                const inside = (frame: number) => {
+                    const [a, b, f] = between(moves, frame);
+                    const x = middle(0) + a.s[0] + (b.s[0] - a.s[0]) * f, y = middle(1);
+                    const [c, d, g] = between(cone, frame);
+                    const edge = (v: number) => {
+                        const top = c.s[0].v[v][0] + (d.s[0].v[v][0] - c.s[0].v[v][0]) * g;
+                        return 235 + ((top - 235) * (110 - y)) / 110;
+                    };
+                    return Math.min(x - edge(1), edge(2) - x);
                 };
-                // The drawing: half lit with the centre 2.5 pt outside the edge.
-                expect(Math.abs(Math.min(x - edge(1), edge(2) - x) + 2.5)).toBeLessThan(1.5);
+                keys.forEach((key: Node, n: number) => {
+                    if (!n || n === keys.length - 1 || key.s !== 100 || keys[n - 1].s !== 0) return; // the last key closes the loop
+                    switches++;
+                    // The drawing: half lit with the centre 2.5 pt outside the edge. Lit from that frame on.
+                    expect(inside(key.t)).toBeGreaterThan(-3.1);
+                    expect(inside(key.t - 1)).toBeLessThan(-1.9);
+                });
             }
         }
-        expect(ramps).toBeGreaterThan(150);
+        expect(switches).toBeGreaterThan(150);
     });
 });
 

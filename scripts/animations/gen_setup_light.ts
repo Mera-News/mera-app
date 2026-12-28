@@ -1,9 +1,10 @@
 // Setup's loop of light (the Mera AI page), made from canvas `Style.dc.html`, column 2, and checked in.
 // Run after a change: npx tsx scripts/animations/gen_setup_light.ts
 // A grey row has one fill, so Android draws it as one path, and moves as four groups of eight. The lit shapes
-// are a second copy of the rows, each in its own group, whose opacity comes and goes as its centre crosses an
-// edge of the cone: a shape lights as a whole. Under it a solid patch in the cone's colour covers the grey
-// shape, so there is never one over the other.
+// are a second copy of the rows, each in its own group, which comes and goes in one frame as its centre
+// crosses an edge of the cone: a shape lights as a whole. Under it a solid patch in the cone's colour covers
+// the grey shape, so there is never one over the other.
+// No opacity part-way and none over 100: iOS caps a fill at 100 before it multiplies the group's.
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
@@ -21,7 +22,8 @@ const ROUNDS = [11, 11, 12, 14, 14, 13];
 const UNIT = 12.4; // a FIELD_SHAPES unit at size 1
 const KIND = [3, 0, 1, 2]; // the drawing's hexagon, dot, card, triangle
 const HALF = 0.42; // the cone's half width for every point up from the dot
-const SOFT = 5; // a shape's centre goes from grey to lit over 5 pt at the edge
+// The drawing fades a shape in over 5 pt at the edge, under a frame at these speeds: lit from half way.
+const REACH = 2.5;
 
 // Mirrors lib/theme/tokens (base, ink); the drawing's strengths over them, as solid colours.
 const THEMES = {
@@ -35,7 +37,7 @@ const rgb = (hex: string) => [1, 3, 5].map((i) => Math.round((parseInt(hex.slice
 const transform = (more?: Json): Json => ({ p: fixed([0, 0]), a: fixed([0, 0]), s: fixed([100, 100]), r: fixed(0), o: fixed(100), ...more });
 // A group's transform names only what is not the default: both phones' players fill in the rest.
 const group = (it: Json[], more?: Json): Json => ({ ty: 'gr', it: [...it, { ty: 'tr', ...more }] });
-const fill = (color: string, rule = 2, opacity = 100): Json => ({ ty: 'fl', c: fixed(rgb(color)), o: fixed(opacity), r: rule }); // 1 nonzero, 2 even-odd
+const fill = (color: string, rule = 2): Json => ({ ty: 'fl', c: fixed(rgb(color)), o: fixed(100), r: rule }); // 1 nonzero, 2 even-odd
 
 /** The keys that are not already within `slack` of the line between their neighbours. */
 function track(keys: Key[], slack: number, step: number): Json {
@@ -149,41 +151,25 @@ const leanAt = (frame: number) => {
     return LEANS[n] + (LEANS[n + 1] - LEANS[n]) * (frame / EVERY - n);
 };
 
-/** 0 to 1 by how far a shape's centre is inside the cone, over the loop: keys only where that changes. */
-function lighting(part: Quarter, back: number, y: number): Key[] {
+/** 100 while a shape's centre is in the cone, else 0, over the loop: held keys where that changes. */
+function lighting(part: Quarter, back: number, y: number): { t: number; s: number; h: 1 }[] {
     const up = APEX - y;
     const lit = (frame: number) => {
         const x = RIGHT - back - mod(part.start + (part.speed * frame) / FPS);
-        return Math.max(0, Math.min(1, (HALF * up - Math.abs(x - 201 - up * leanAt(frame))) / SOFT + 1));
+        return Math.abs(x - 201 - up * leanAt(frame)) <= HALF * up + REACH ? 100 : 0;
     };
-    const keys: Key[] = [[0, [Math.round(lit(0) * 100)]]];
-    const add = (frame: number, v: number) => {
-        if (frame > keys[keys.length - 1][0]) keys.push([frame, [Math.round(v * 100)]]);
-    };
-    let was = lit(0), peak = [0, 0];
-    for (let n = 1; n <= OP * 10; n++) {
-        const frame = n / 10, v = lit(frame), flat = v === 0 || v === 1, wasFlat = was === 0 || was === 1;
-        if (wasFlat && v !== was) { add((n - 1) / 10, was); peak = [0, 0]; }
-        if (!flat && v > peak[1]) peak = [frame, v];
-        if (flat && !wasFlat) {
-            // A shape the edge only grazes: it never gets all the way, and goes back.
-            if (keys[keys.length - 1][1][0] === v * 100 && peak[1] > 0) add(peak[0], peak[1]);
-            add(frame, v);
-        }
-        was = v;
-    }
-    add(OP, was);
+    const keys = [{ t: 0, s: lit(0), h: 1 as const }]; // a bare number: both players take it
+    for (let t = 1; t < OP; t++) if (lit(t) !== keys[keys.length - 1].s) keys.push({ t, s: lit(t), h: 1 });
+    keys.push({ t: OP, s: keys[0].s, h: 1 });
     return keys;
 }
 
 const litRow = (row: Row, color: string, cone: string): Json => group(quarters(row).map((part) => group(part.shapes.flatMap(({ at, back, kind }) => {
     const keys = lighting(part, back, row.y);
-    if (keys.every(([, [v]]) => v === 0)) return []; // never in the cone
-    // The patch's opacity is over 100 on purpose: the player caps the product, so the patch is solid from a
-    // quarter of the way and a part-lit shape is one shape, with no grey one showing inside it.
+    if (keys.every(({ s }) => s === 0)) return []; // never in the cone
     return [group(
-        [...paths(kind, at, row.y, UNIT * 1.1, true), fill(color), fill(cone, 1, 400)],
-        { o: { a: 1, k: keys.map(([t, [v]]) => ({ t, s: v })) } }, // a bare number: both players take it
+        [...paths(kind, at, row.y, UNIT * 1.1, true), fill(color), fill(cone, 1)],
+        { o: { a: 1, k: keys } },
     )];
 }), moved(part))));
 
