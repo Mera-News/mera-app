@@ -9,6 +9,7 @@ import { TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import { dotCount, dotNumber } from '@/components/custom/onboarding/flow/onboarding-step';
 import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { Appear } from '@/components/ui/appear';
 import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
 import { continueSetup, reportSetupCardHeight, useSetupAsked, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
@@ -72,6 +73,8 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                 : t(words.ask).replace('{blank}', '').trim();
     const shown = step !== null && added !== null && keyboard === 0;
     const tight = !TALL.test(line);
+    const scroller = useRef<React.ComponentRef<typeof ScrollView>>(null);
+    useEffect(() => scroller.current?.scrollTo({ y: 0, animated: false }), [line]);
 
     useEffect(() => {
         if (!inSheet && !shown) reportSetupCardHeight(0);
@@ -127,19 +130,20 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
             ) : null}
             {/* At large text the card grows upwards, then its words scroll. */}
             <ScrollView
+                ref={scroller}
                 style={[styles.scroll, { maxHeight: height * 0.3 }]}
                 contentContainerStyle={[styles.words, step === 'notifications' && styles.shorter]}
                 accessibilityLiveRegion="polite"
             >
-                <Text ref={said} style={[asked && !added ? styles.asked : [styles.line, tight && styles.lineTight], { color: colors.ink }, dir.text]} testID="setup-card-line">
+                <Text ref={said} maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[asked && !added ? styles.asked : [styles.line, tight && styles.lineTight], { color: colors.ink }, dir.text]} testID="setup-card-line">
                     {line}
                 </Text>
                 {step === 'facts' && !asked && !added ? (
-                    <Text style={[styles.more, tight && styles.moreTight, { color: colors.ink2 }, dir.text]}>{t('onboarding.v2.card.profileMore')}</Text>
+                    <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.more, tight && styles.moreTight, { color: colors.ink2 }, dir.text]}>{t('onboarding.v2.card.profileMore')}</Text>
                 ) : null}
             </ScrollView>
             <Pressable onPress={continueSetup} accessibilityRole="button" style={[styles.button, { backgroundColor: colors.accent }]} testID="setup-continue">
-                <Text style={[styles.label, { color: colors.onAccent }]}>
+                <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.label, { color: colors.onAccent }]}>
                     {t(step === 'ending' ? 'onboarding.v2.ending.start' : 'onboarding.v2.top.continue')}
                 </Text>
             </Pressable>

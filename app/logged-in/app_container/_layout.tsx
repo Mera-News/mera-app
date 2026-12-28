@@ -1,6 +1,6 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { MaterialIcons } from '@expo/vector-icons';
-import { type ImageSourcePropType, Platform, View } from 'react-native';
+import { I18nManager, type ImageSourcePropType, Platform, View } from 'react-native';
 
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
@@ -180,6 +180,8 @@ export default function AppLayout() {
                     visible caption. `hidden` on NativeTabsTriggerLabelProps is the
                     supported cross-platform mechanism (iOS + Android). */}
                 <NativeTabs
+                    // UIKit follows the phone's language, not the app's: the bar mirrors with our layout.
+                    unstable_nativeProps={{ direction: I18nManager.isRTL ? 'rtl' : 'ltr' }}
                     // Android Back between tabs is useOpeningTabBack's.
                     backBehavior="none"
                     // Outline glyphs in ink3, the picked one in ink (the boards'

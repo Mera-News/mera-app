@@ -44,6 +44,8 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
     const insets = useSafeAreaInsets();
     const endClearance = useListEndClearance();
     const inSetup = useSetupStep() === 'notifications';
+    // Setup dims all but the wheel and Save: what is dimmed takes no tap, so a screen reader skips it too.
+    const dimmed = { accessibilityElementsHidden: inSetup, importantForAccessibility: inSetup ? ('no-hide-descendants' as const) : ('auto' as const) };
     const {
         isLoading,
         saveState,
@@ -119,7 +121,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
     };
 
     const pushRow = () => (
-        <VStack className="mx-4 mb-5" space="md">
+        <VStack className="mx-4 mb-5" space="md" {...dimmed}>
             <HStack
                 className="items-center justify-between px-4 py-3"
                 style={{
@@ -183,6 +185,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
             onScroll={inSetup ? band.onLayout : undefined}
             scrollEventThrottle={16}
             testID="notifications-scroll"
+            scrollsToTop={!inSetup}
             className="flex-1"
             contentContainerStyle={{ paddingTop: SUBPAGE_TOP_GAP, paddingBottom: endClearance }}
             showsVerticalScrollIndicator={false}
@@ -217,7 +220,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
         <GluestackUIProvider>
             <Box className="flex-1" style={{ backgroundColor: colors.base }}>
 
-                <Box style={{ paddingTop: insets.top }}>
+                <Box style={{ paddingTop: insets.top }} {...dimmed}>
                     <DrillDownHeader title={t('notifications.title')} onBack={onBack} />
                 </Box>
 

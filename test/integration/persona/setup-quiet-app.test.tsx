@@ -1,7 +1,7 @@
 // While setup is on, the app around the question is quiet: other tabs off, nothing pops up, no restart,
 // Android Back is setup's. Each is back once setup ends. The real hosts; native edges are faked.
 import React from 'react';
-import { BackHandler } from 'react-native';
+import { BackHandler, I18nManager } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react-native';
 import { router, usePathname, useSegments } from 'expo-router';
@@ -33,7 +33,7 @@ import { initI18nEn } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
 
 const mockTriggers = new Map<string, Record<string, unknown> & { children?: React.ReactNode }>();
-const mockBar: { minimizeBehavior?: string } = {};
+const mockBar: { minimizeBehavior?: string; unstable_nativeProps?: unknown } = {};
 jest.mock('expo-router/native-tabs', () => {
     const Trigger = (props: { name: string }) => {
         mockTriggers.set(props.name, props);
@@ -51,8 +51,9 @@ jest.mock('expo-router/native-tabs', () => {
     Trigger.VectorIcon = function VectorIcon() {
         return null;
     };
-    const NativeTabs = ({ children, minimizeBehavior }: { children: React.ReactNode; minimizeBehavior: string }) => {
+    const NativeTabs = ({ children, minimizeBehavior, unstable_nativeProps }: { children: React.ReactNode; minimizeBehavior: string; unstable_nativeProps?: unknown }) => {
         mockBar.minimizeBehavior = minimizeBehavior;
+        mockBar.unstable_nativeProps = unstable_nativeProps;
         return children;
     };
     NativeTabs.Trigger = Trigger;
@@ -198,6 +199,14 @@ it('a closed tab is a symbol under the dim, and a grey image once a question sho
     await end();
     expect(icon('feed').sf).toBeDefined();
     image.mockRestore();
+});
+
+// UIKit follows the phone's language, not the app's: setup's arrow is placed by the app's layout.
+it('the native bar runs the way the app’s layout does', async () => {
+    const rtl = jest.replaceProperty(I18nManager, 'isRTL', true);
+    await render(<AppLayout />);
+    expect(mockBar.unstable_nativeProps).toEqual({ direction: 'rtl' });
+    rtl.restore();
 });
 
 it('the pushed Notifications screen has no swipe of its own', async () => {

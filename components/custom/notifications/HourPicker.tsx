@@ -12,6 +12,8 @@ import { formatClockTime } from '@/lib/subscription/clock-time';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
+
 import HourChips from './HourChips';
 import HourWheel from './HourWheel';
 
@@ -88,7 +90,7 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
             style={[styles.button, { backgroundColor: colors.ink, borderColor: colors.ink }]}
             testID="hour-picker-save"
           >
-            <Text style={[styles.buttonText, { color: colors.base }]}>{t('common.save')}</Text>
+            <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.buttonText, { color: colors.base }]}>{t('common.save')}</Text>
           </Pressable>
         </>
       ) : null}

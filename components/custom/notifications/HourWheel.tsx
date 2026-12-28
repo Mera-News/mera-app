@@ -16,6 +16,7 @@ import {
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 
 const ROW = 44;
 const VISIBLE = 5;
@@ -73,6 +74,9 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
       />
       <ScrollView
         ref={ref}
+        testID={testID ? `${testID}-scroll` : undefined}
+        // A tap on the status bar would send the picked hour to midnight.
+        scrollsToTop={false}
         nestedScrollEnabled
         showsVerticalScrollIndicator={false}
         snapToInterval={ROW}
@@ -92,6 +96,8 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
             testID={testID ? `${testID}-${h}` : undefined}
           >
             <Text
+              // The rows are 44 tall.
+              maxFontSizeMultiplier={SHEET_MAX_SCALE}
               style={[
                 styles.text,
                 {

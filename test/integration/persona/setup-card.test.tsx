@@ -3,11 +3,12 @@
 import { render, screen } from '@testing-library/react-native';
 import i18next from 'i18next';
 import React from 'react';
-import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
+import { AccessibilityInfo, Dimensions, ScrollView, StyleSheet } from 'react-native';
 
 let mockAdded = 0;
 jest.mock('@/components/custom/setup/use-setup-added', () => ({ useSetupAdded: () => mockAdded }));
 
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import SetupCard from '@/components/custom/setup/SetupCard';
 import { beginSetup, endSetup, setSetupStep } from '@/lib/setup/setup-store';
 import { initI18nEn } from '@/test/helpers';
@@ -77,6 +78,23 @@ it('sets the words 30 apart, and 33 apart in a script that needs the room', asyn
     i18next.addResource('en', 'translation', 'onboarding.v2.card.stories', 'कहानी');
     await render(<SetupCard />);
     expect(apart()).toBe(33);
+});
+
+it('grows its words and button no more than a sheet does', async () => {
+    setSetupStep('facts');
+    await render(<SetupCard />);
+    for (const text of [screen.getByTestId('setup-card-line'), screen.getByText(/finds and reads/), screen.getByText('Continue')]) {
+        expect(text.props.maxFontSizeMultiplier).toBe(SHEET_MAX_SCALE);
+    }
+});
+
+it('shows each new message from its top', async () => {
+    const { scrollTo } = ScrollView.prototype as unknown as { scrollTo: jest.Mock };
+    const view = await render(<SetupCard />);
+    scrollTo.mockClear();
+    mockAdded = 1;
+    await view.rerender(<SetupCard />);
+    expect(scrollTo).toHaveBeenCalledWith({ y: 0, animated: false });
 });
 
 it('takes a new question to the screen reader, and reads new words out on iPhone', async () => {

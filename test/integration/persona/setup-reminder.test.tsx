@@ -4,9 +4,10 @@
 // mocked by the setup.
 import React from 'react';
 import * as Notifications from 'expo-notifications';
-import { act, configure, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 
 import NotificationSettingsScreen from '@/components/custom/config-mera/NotificationSettingsScreen';
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { PENDING_HOURS_SETTING_KEY } from '@/components/custom/onboarding/pending-notification-hours';
 import database from '@/lib/database';
 import { deleteSetting, getSetting } from '@/lib/database/services/setting-service';
@@ -36,10 +37,12 @@ const persona = (notificationsEnabled: boolean) =>
     personaFor(Date.now(), { userId: FIXTURE_ACCOUNT.userId, notificationsEnabled, preferredNotificationWindow: [toUtc(18)] });
 
 const pending = async () => JSON.parse((await getSetting(PENDING_HOURS_SETTING_KEY)) ?? 'null');
-const switchOn = () => screen.getByTestId('notifications-push-switch').props.value;
+// Setup hides the dimmed switch from a screen reader.
+const hidden = { includeHiddenElements: true };
+const switchOn = () => screen.getByTestId('notifications-push-switch', hidden).props.value;
 const open = async () => {
     await render(<NotificationSettingsScreen onBack={() => {}} />);
-    await screen.findByTestId('notifications-push-switch');
+    await screen.findByTestId('notifications-push-switch', hidden);
 };
 const save = () => act(async () => void fireEvent.press(screen.getByTestId('hour-picker-save')));
 const turn = () => fireEvent(screen.getByTestId('hour-picker-wheel'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
@@ -82,6 +85,19 @@ it('shows the wheel with the switch off, and no chip for the server default', as
     expect(screen.queryAllByTestId(/^hour-picker-\d+$/)).toEqual([]);
     // Save stands 12pt inside the bright band.
     expect(screen.getByTestId('setup-reminder-band').props.style).toEqual({ paddingBottom: 12 });
+});
+
+it('reads out neither the dimmed switch nor Back, and no status bar tap moves the wheel', async () => {
+    await open();
+    expect(screen.queryByTestId('notifications-push-switch')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+    for (const id of ['notifications-scroll', 'hour-picker-wheel-scroll']) expect(screen.getByTestId(id, hidden).props.scrollsToTop).toBe(false);
+});
+
+it('grows the hours and Save no more than a sheet does, so the picked hour stays on a small phone', async () => {
+    await open();
+    const row = within(screen.getByTestId('hour-picker-wheel-8', hidden)).getByText(/8/, hidden);
+    for (const text of [screen.getByText('Save'), row]) expect(text.props.maxFontSizeMultiplier).toBe(SHEET_MAX_SCALE);
 });
 
 it('shows the wheel at once, and says nothing when the server cannot be read', async () => {
