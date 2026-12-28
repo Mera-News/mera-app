@@ -1388,7 +1388,7 @@
     "rowUnreadA11y": "{{title}}, nieprzeczytane, {{age}}",
     "whatsNew": {
       "feedSort": "Sortuj strumień według priorytetu lub od najnowszych",
-      "names": "Nazwy portali pojawiają się teraz w Twoim języku, a oryginalna nazwa jest o jedno dotknięcie dalej",
+      "names": "Nazwy portali pojawiają się teraz w Twoim języku",
       "searchScript": "Szukaj miejsc i portali w swoim własnym piśmie",
       "factSort": "Sortuj historie dotyczące faktu albo pokaż tylko to, co odrzuciła Mera",
       "storyLanguage": "Filtruj śledzoną historię według języka",

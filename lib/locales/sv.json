@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, oläst, {{age}}",
     "whatsNew": {
       "feedSort": "Sortera ditt Flöde efter prioritet eller nyast först",
-      "names": "Publikationsnamn visas nu på ditt språk, med originalnamnet ett tryck bort",
+      "names": "Publikationsnamn visas nu på ditt språk",
       "searchScript": "Sök efter platser och publikationer med ditt eget alfabet",
       "factSort": "Sortera berättelserna i ett faktum eller visa bara det Mera kasserade",
       "storyLanguage": "Filtrera en berättelse du följer efter språk",

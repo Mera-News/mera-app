@@ -736,7 +736,7 @@
     "rowUnreadA11y": "{{title}}, neizlasīts, {{age}}",
     "whatsNew": {
       "feedSort": "Kārtot plūsmu pēc prioritātes vai jaunākie vispirms",
-      "names": "Izdevumu nosaukumi tagad redzami tavā valodā, un oriģinālo nosaukumu var atvērt ar vienu pieskārienu",
+      "names": "Izdevumu nosaukumi tagad redzami tavā valodā",
       "searchScript": "Meklē vietas un izdevumus savā rakstībā",
       "factSort": "Kārtot fakta stāstus vai rādīt tikai to, ko Mera atmeta",
       "storyLanguage": "Filtrēt sekotu stāstu pēc valodas",

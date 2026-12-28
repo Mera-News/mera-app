@@ -1,6 +1,6 @@
 • Ứng dụng và bộ máy phía sau giờ là mã nguồn mở
 • Sắp xếp Bảng tin theo mức ưu tiên hoặc mới nhất trước
-• Tên báo giờ hiển thị bằng ngôn ngữ của bạn, tên gốc chỉ cách một chạm
+• Tên báo giờ hiển thị bằng ngôn ngữ của bạn
 • Tìm địa điểm và báo bằng hệ chữ viết của bạn
 • Sắp xếp các câu chuyện của một dữ kiện, hoặc chỉ hiển thị những gì Mera đã loại
 • Lọc câu chuyện bạn theo dõi theo ngôn ngữ

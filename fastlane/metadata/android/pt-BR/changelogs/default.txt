@@ -1,6 +1,6 @@
 • O app e o motor por trás dele agora são de código aberto
 • Ordene o Feed por prioridade ou mais recentes primeiro
-• Nomes das publicações agora no seu idioma, com o nome original a um toque de distância
+• Nomes das publicações agora no seu idioma
 • Pesquise lugares e publicações na sua própria escrita
 • Ordene as histórias de um fato, ou mostre só o que a Mera descartou
 • Filtre uma história que você acompanha por idioma

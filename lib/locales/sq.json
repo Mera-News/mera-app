@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, e palexuar, {{age}}",
     "whatsNew": {
       "feedSort": "Rendit Lajmet sipas prioritetit ose me më të rejat në fillim",
-      "names": "Emrat e publikimeve tani shfaqen në gjuhën tënde, emri origjinal është një prekje larg",
+      "names": "Emrat e publikimeve tani shfaqen në gjuhën tënde",
       "searchScript": "Kërko vende dhe publikime me shkrimin tënd",
       "factSort": "Rendit historitë e faktit ose shfaq vetëm ato që Mera hodhi poshtë",
       "storyLanguage": "Filtro sipas gjuhës një histori që e ndjek",

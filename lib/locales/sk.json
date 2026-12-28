@@ -771,7 +771,7 @@
     "rowUnreadA11y": "{{title}}, neprečítané, {{age}}",
     "whatsNew": {
       "feedSort": "Zoradiť Kanál podľa priority alebo najnovšie ako prvé",
-      "names": "Názvy médií sa teraz zobrazujú vo vašom jazyku, pôvodný názov je na jedno klepnutie",
+      "names": "Názvy médií sa teraz zobrazujú vo vašom jazyku",
       "searchScript": "Hľadajte miesta a médiá vo vlastnom písme",
       "factSort": "Zoraďte príbehy faktu alebo zobrazte len to, čo Mera zahodila",
       "storyLanguage": "Filtrujte sledovaný príbeh podľa jazyka",

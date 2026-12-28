@@ -1,6 +1,6 @@
 • Aplikacja i silnik, który ją napędza, mają teraz otwarty kod źródłowy
 • Sortuj strumień według priorytetu lub od najnowszych
-• Nazwy portali pojawiają się teraz w Twoim języku, a oryginalna nazwa jest o jedno dotknięcie dalej
+• Nazwy portali pojawiają się teraz w Twoim języku
 • Szukaj miejsc i portali w swoim własnym piśmie
 • Sortuj historie dotyczące faktu albo pokaż tylko to, co odrzuciła Mera
 • Filtruj śledzoną historię według języka

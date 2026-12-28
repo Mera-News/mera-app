@@ -1334,7 +1334,7 @@
     "rowUnreadA11y": "{{title}}, sin leer, {{age}}",
     "whatsNew": {
       "feedSort": "Ordena tus Noticias por prioridad o por lo más reciente primero",
-      "names": "Los nombres de las publicaciones ahora aparecen en tu idioma, con el nombre original a un toque",
+      "names": "Los nombres de las publicaciones ahora aparecen en tu idioma",
       "searchScript": "Busca lugares y publicaciones con tu propio alfabeto",
       "factSort": "Ordena las historias de un hecho, o muestra solo lo que Mera descartó",
       "storyLanguage": "Filtra una historia que sigues por idioma",

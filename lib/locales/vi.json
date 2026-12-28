@@ -1274,7 +1274,7 @@
     "rowUnreadA11y": "{{title}}, chưa đọc, {{age}}",
     "whatsNew": {
       "feedSort": "Sắp xếp Bảng tin theo mức ưu tiên hoặc mới nhất trước",
-      "names": "Tên báo giờ hiển thị bằng ngôn ngữ của bạn, tên gốc chỉ cách một chạm",
+      "names": "Tên báo giờ hiển thị bằng ngôn ngữ của bạn",
       "searchScript": "Tìm địa điểm và báo bằng hệ chữ viết của bạn",
       "factSort": "Sắp xếp các câu chuyện của một dữ kiện, hoặc chỉ hiển thị những gì Mera đã loại",
       "storyLanguage": "Lọc câu chuyện bạn theo dõi theo ngôn ngữ",

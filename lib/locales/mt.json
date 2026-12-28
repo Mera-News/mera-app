@@ -802,7 +802,7 @@
     "rowUnreadA11y": "{{title}}, ma nqrax, {{age}}",
     "whatsNew": {
       "feedSort": "Ordna l-Feed tiegħek skont il-prijorità jew l-aktar ġdid l-ewwel",
-      "names": "L-ismijiet tal-pubblikazzjonijiet issa jidhru bil-lingwa tiegħek, u l-isem oriġinali jidher b'tektika waħda",
+      "names": "L-ismijiet tal-pubblikazzjonijiet issa jidhru bil-lingwa tiegħek",
       "searchScript": "Fittex postijiet u pubblikazzjonijiet fl-alfabett tiegħek stess",
       "factSort": "Ordna l-istejjer ta' fatt, jew uri biss dawk li Mera ċaħdet",
       "storyLanguage": "Iffiltra storja li qed issegwi skont il-lingwa",

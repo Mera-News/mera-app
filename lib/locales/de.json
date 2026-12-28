@@ -1296,7 +1296,7 @@
     "rowUnreadA11y": "{{title}}, ungelesen, {{age}}",
     "whatsNew": {
       "feedSort": "Sortiere deine Nachrichten nach Priorität oder mit den neuesten zuerst",
-      "names": "Publikationsnamen erscheinen jetzt in deiner Sprache, der Originalname ist einen Tipp entfernt",
+      "names": "Publikationsnamen erscheinen jetzt in deiner Sprache",
       "searchScript": "Suche nach Orten und Publikationen in deiner eigenen Schrift",
       "factSort": "Sortiere die Geschichten eines Fakts oder zeige nur, was Mera aussortiert hat",
       "storyLanguage": "Filtere eine Geschichte, der du folgst, nach Sprache",

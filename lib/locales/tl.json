@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, hindi pa nababasa, {{age}}",
     "whatsNew": {
       "feedSort": "Ayusin ang iyong Feed ayon sa prayoridad o pinakabago muna",
-      "names": "Lalabas na ngayon sa iyong wika ang mga pangalan ng publikasyon, at isang tap lang ang layo ang orihinal na pangalan",
+      "names": "Lalabas na ngayon sa iyong wika ang mga pangalan ng publikasyon",
       "searchScript": "Maghanap ng mga lugar at publikasyon gamit ang sarili mong alpabeto",
       "factSort": "Ayusin ang mga kuwento ng isang katotohanan, o ipakita lang ang tinanggal ni Mera",
       "storyLanguage": "I-filter ayon sa wika ang kuwentong sinusundan mo",

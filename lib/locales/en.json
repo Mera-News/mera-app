@@ -698,7 +698,7 @@
     "ageHours": "{{n}}h",
     "ageDays": "{{n}}d",
     "whatsNew": {
-      "names": "Publication names now appear in your language, with the original name one tap away",
+      "names": "Publication names now appear in your language",
       "searchScript": "Search for places and publications in your own script",
       "feedSort": "Sort your Feed by priority or newest first",
       "factSort": "Sort the stories of a fact, or show only what Mera discarded",

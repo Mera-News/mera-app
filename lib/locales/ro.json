@@ -740,7 +740,7 @@
     "rowUnreadA11y": "{{title}}, necitit, {{age}}",
     "whatsNew": {
       "feedSort": "Sortează fluxul după prioritate sau cele mai noi primele",
-      "names": "Numele publicațiilor apar acum în limba ta, iar numele original este la o atingere distanță",
+      "names": "Numele publicațiilor apar acum în limba ta",
       "searchScript": "Caută locuri și publicații în propria ta scriere",
       "factSort": "Sortează poveștile unui fapt sau arată doar ce a eliminat Mera",
       "storyLanguage": "Filtrează o poveste pe care o urmărești după limbă",

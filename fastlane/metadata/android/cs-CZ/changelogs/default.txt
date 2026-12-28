@@ -1,6 +1,6 @@
 • Aplikace Mera News a jádro za ní nyní mají otevřený zdrojový kód
 • Řaďte Kanál podle priority nebo od nejnovějších
-• Názvy zdrojů se nyní zobrazují ve vašem jazyce, původní název je o jedno klepnutí dál
+• Názvy zdrojů se nyní zobrazují ve vašem jazyce
 • Hledejte místa a zdroje ve svém vlastním písmu
 • Seřaďte příběhy k faktu, nebo zobrazte jen to, co Mera vyřadila
 • Filtrujte sledovaný příběh podle jazyka

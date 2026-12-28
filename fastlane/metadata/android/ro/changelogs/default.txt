@@ -1,6 +1,6 @@
 • Aplicația și motorul din spatele ei sunt acum open source
 • Sortează fluxul după prioritate sau cele mai noi primele
-• Numele publicațiilor apar acum în limba ta, iar numele original este la o atingere distanță
+• Numele publicațiilor apar acum în limba ta
 • Caută locuri și publicații în propria ta scriere
 • Sortează poveștile unui fapt sau arată doar ce a eliminat Mera
 • Filtrează o poveste pe care o urmărești după limbă

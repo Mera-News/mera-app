@@ -829,7 +829,7 @@
     "rowUnreadA11y": "{{title}}, heb ei ddarllen, {{age}}",
     "whatsNew": {
       "feedSort": "Didolwch eich Ffrwd yn ôl blaenoriaeth neu'r diweddaraf yn gyntaf",
-      "names": "Mae enwau cyhoeddiadau bellach yn ymddangos yn eich iaith, gyda'r enw gwreiddiol un tap i ffwrdd",
+      "names": "Mae enwau cyhoeddiadau bellach yn ymddangos yn eich iaith",
       "searchScript": "Chwiliwch am leoedd a chyhoeddiadau yn eich gwyddor eich hun",
       "factSort": "Didolwch straeon am ffaith, neu dangoswch yr hyn y mae Mera wedi ei daflu yn unig",
       "storyLanguage": "Hidlwch stori rydych yn ei dilyn yn ôl iaith",

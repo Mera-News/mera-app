@@ -1,6 +1,6 @@
 • Sovellus ja sen moottori ovat nyt avointa lähdekoodia
 • Lajittele syötteesi tärkeyden mukaan tai uusimmat ensin
-• Julkaisujen nimet näkyvät nyt omalla kielelläsi, ja alkuperäinen nimi on yhden napautuksen päässä
+• Julkaisujen nimet näkyvät nyt omalla kielelläsi
 • Hae paikkoja ja julkaisuja omalla kirjoitusjärjestelmälläsi
 • Lajittele faktan jutut tai näytä vain ne, jotka Mera hylkäsi
 • Suodata seuraamasi juttu kielen mukaan

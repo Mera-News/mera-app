@@ -1,6 +1,6 @@
 • Aplikacija in mehanizem za njo sta zdaj odprtokodna
 • Razvrstite Vir po prednosti ali najprej najnovejše
-• Imena medijev so zdaj v vašem jeziku, izvirno ime pa je en dotik stran
+• Imena medijev so zdaj v vašem jeziku
 • Iščite kraje in medije v svoji pisavi
 • Razvrstite zgodbe o dejstvu ali pokažite samo tisto, kar je Mera zavrgla
 • Filtrirajte zgodbo, ki jo spremljate, po jeziku

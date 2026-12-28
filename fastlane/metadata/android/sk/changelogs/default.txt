@@ -1,6 +1,6 @@
 • Aplikácia a engine za ňou majú teraz otvorený zdrojový kód
 • Zoraďte Kanál podľa priority alebo od najnovšieho
-• Názvy médií sa teraz zobrazujú vo vašom jazyku, pôvodný názov je na jedno klepnutie
+• Názvy médií sa teraz zobrazujú vo vašom jazyku
 • Hľadajte miesta a médiá vo vlastnom písme
 • Zoraďte príbehy faktu alebo zobrazte len to, čo Mera zahodila
 • Filtrujte sledovaný príbeh podľa jazyka

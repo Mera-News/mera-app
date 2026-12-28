@@ -1,6 +1,6 @@
 • Die Mera News App und die Engine dahinter sind jetzt Open Source
 • Sortiere Nachrichten nach Priorität oder neueste zuerst
-• Publikationsnamen erscheinen jetzt in deiner Sprache, der Originalname ist einen Tipp entfernt
+• Publikationsnamen erscheinen jetzt in deiner Sprache
 • Suche nach Orten und Publikationen in deiner Schrift
 • Sortiere Geschichten eines Fakts oder zeige nur, was Mera aussortiert hat
 • Filtere eine Geschichte, der du folgst, nach Sprache

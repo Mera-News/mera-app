@@ -771,7 +771,7 @@
     "rowUnreadA11y": "{{title}}, neprebrano, {{age}}",
     "whatsNew": {
       "feedSort": "Razvrstite Vir po prednosti ali najprej najnovejše",
-      "names": "Imena medijev so zdaj v vašem jeziku, izvirno ime pa je en dotik stran",
+      "names": "Imena medijev so zdaj v vašem jeziku",
       "searchScript": "Iščite kraje in medije v svoji pisavi",
       "factSort": "Razvrstite zgodbe o dejstvu ali pokažite samo tisto, kar je Mera zavrgla",
       "storyLanguage": "Filtrirajte zgodbo, ki jo spremljate, po jeziku",

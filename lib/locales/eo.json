@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, nelegita, {{age}}",
     "whatsNew": {
       "feedSort": "Ordigu vian Fluon laŭ prioritato aŭ plej novaj unue",
-      "names": "Nomoj de gazetoj nun aperas en via lingvo, kun la originala nomo unu tuŝo for",
+      "names": "Nomoj de gazetoj nun aperas en via lingvo",
       "searchScript": "Serĉu lokojn kaj gazetojn en via propra skribsistemo",
       "factSort": "Ordigu la rakontojn de fakto, aŭ montru nur tion, kion Mera forigis",
       "storyLanguage": "Filtru rakonton, kiun vi sekvas, laŭ lingvo",

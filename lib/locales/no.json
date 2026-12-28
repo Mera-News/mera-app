@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, ulest, {{age}}",
     "whatsNew": {
       "feedSort": "Sorter feeden etter prioritet eller nyeste først",
-      "names": "Navn på publikasjoner vises nå på ditt språk, med det originale navnet ett trykk unna",
+      "names": "Navn på publikasjoner vises nå på ditt språk",
       "searchScript": "Søk etter steder og publikasjoner i din egen skrift",
       "factSort": "Sorter sakene til et faktum, eller vis bare det Mera har forkastet",
       "storyLanguage": "Filtrer en sak du følger etter språk",

@@ -1296,7 +1296,7 @@
     "rowUnreadA11y": "{{title}}, okunmamış, {{age}}",
     "whatsNew": {
       "feedSort": "Akışını önceliğe göre ya da en yeniler önce sırala",
-      "names": "Yayın adları artık kendi dilinde görünüyor, özgün ad ise tek dokunuş uzakta",
+      "names": "Yayın adları artık kendi dilinde görünüyor",
       "searchScript": "Yerleri ve yayınları kendi alfabenle ara",
       "factSort": "Bir bilginin haberlerini sırala ya da yalnızca Mera'nın elediklerini gör",
       "storyLanguage": "Takip ettiğin bir haberi dile göre filtrele",

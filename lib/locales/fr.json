@@ -1334,7 +1334,7 @@
     "rowUnreadA11y": "{{title}}, non lu, {{age}}",
     "whatsNew": {
       "feedSort": "Triez votre fil d'actu par priorité ou par les plus récents",
-      "names": "Les noms des publications apparaissent maintenant dans votre langue, et le nom d'origine est à un toucher",
+      "names": "Les noms des publications apparaissent maintenant dans votre langue",
       "searchScript": "Cherchez des lieux et des publications dans votre propre écriture",
       "factSort": "Triez les actualités d'un fait, ou affichez seulement celles écartées par Mera",
       "storyLanguage": "Filtrez une actualité que vous suivez par langue",

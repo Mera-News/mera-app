@@ -1,6 +1,6 @@
 • Forritið Mera News og vélin á bak við það eru nú opinn hugbúnaður
 • Raðaðu straumnum eftir forgangi eða nýjustu fyrst
-• Heiti miðla birtast nú á þínu tungumáli, með upprunalega heitinu einum smelli frá
+• Heiti miðla birtast nú á þínu tungumáli
 • Leitaðu að stöðum og miðlum með þínu eigin letri
 • Raðaðu sögum um staðreynd, eða sýndu aðeins þær sem Mera hefur hent
 • Síaðu sögu sem þú fylgist með eftir tungumáli

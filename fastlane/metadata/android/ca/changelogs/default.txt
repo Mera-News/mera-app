@@ -1,6 +1,6 @@
 • L'app Mera News i el motor que hi ha darrere són ara de codi obert
 • Ordena el teu Fil per prioritat o per més recents primer
-• Els noms de les publicacions ara apareixen en la teva llengua, amb el nom original a un toc
+• Els noms de les publicacions ara apareixen en la teva llengua
 • Cerca llocs i publicacions en la teva pròpia escriptura
 • Ordena les històries d'un fet, o mostra només el que Mera ha descartat
 • Filtra una història que segueixes per idioma

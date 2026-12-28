@@ -1,6 +1,6 @@
 • Mera News-appen og motoren bag den har nu åben kildekode
 • Sortér dit Feed efter prioritet eller nyeste først
-• Mediernavne vises nu på dit sprog, og det originale navn er ét tryk væk
+• Mediernavne vises nu på dit sprog
 • Søg efter steder og medier med dit eget alfabet
 • Sortér historierne til et faktum, eller vis kun det, Mera har kasseret
 • Filtrér en historie, du følger, efter sprog

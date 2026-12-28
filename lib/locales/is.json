@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, ólesið, {{age}}",
     "whatsNew": {
       "feedSort": "Raðaðu straumnum eftir forgangi eða nýjustu fyrst",
-      "names": "Heiti miðla birtast nú á þínu tungumáli, með upprunalega heitinu einum smelli frá",
+      "names": "Heiti miðla birtast nú á þínu tungumáli",
       "searchScript": "Leitaðu að stöðum og miðlum með þínu eigin letri",
       "factSort": "Raðaðu sögum um staðreynd, eða sýndu aðeins þær sem Mera hefur hent",
       "storyLanguage": "Síaðu sögu sem þú fylgist með eftir tungumáli",

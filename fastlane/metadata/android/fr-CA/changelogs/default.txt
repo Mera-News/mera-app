@@ -1,6 +1,6 @@
 • L'application et son moteur sont désormais open source
 • Triez votre fil d'actu par priorité ou par les plus récents
-• Les noms des publications s'affichent dans votre langue, l'original à un toucher
+• Les noms des publications s'affichent dans votre langue
 • Cherchez des lieux et des publications dans votre propre écriture
 • Triez les actualités d'un fait, ou affichez seulement celles écartées par Mera
 • Filtrez une actualité que vous suivez par langue

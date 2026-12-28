@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, lugemata, {{age}}",
     "whatsNew": {
       "feedSort": "Sorteeri voog prioriteedi järgi või uuemad enne",
-      "names": "Väljaannete nimed kuvatakse nüüd sinu keeles, algne nimi on ühe puudutusega kättesaadav",
+      "names": "Väljaannete nimed kuvatakse nüüd sinu keeles",
       "searchScript": "Otsi kohti ja väljaandeid oma kirjasüsteemis",
       "factSort": "Sorteeri faktiga seotud lugusid või näita ainult seda, mille Mera kõrvale jättis",
       "storyLanguage": "Filtreeri jälgitud lugu keele järgi",

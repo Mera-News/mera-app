@@ -771,7 +771,7 @@
     "rowUnreadA11y": "{{title}}, neperskaityta, {{age}}",
     "whatsNew": {
       "feedSort": "Rikiuokite srautą pagal prioritetą arba naujausius pirmiausia",
-      "names": "Leidinių pavadinimai dabar rodomi jūsų kalba, o originalų galite pamatyti vienu palietimu",
+      "names": "Leidinių pavadinimai dabar rodomi jūsų kalba",
       "searchScript": "Ieškokite vietų ir leidinių savo rašmenimis",
       "factSort": "Rikiuokite faktų istorijas arba rodykite tik tai, ką atmetė Mera",
       "storyLanguage": "Filtruokite sekamą istoriją pagal kalbą",

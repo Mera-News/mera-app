@@ -1,6 +1,6 @@
 • Aplikasi Mera News dan mesin di baliknya kini bersifat sumber terbuka
 • Urutkan Umpan Anda berdasarkan prioritas atau terbaru dulu
-• Nama media tampil dalam bahasa Anda, dengan nama asli satu ketukan jauhnya
+• Nama media tampil dalam bahasa Anda
 • Cari tempat dan media dalam aksara Anda sendiri
 • Urutkan cerita dari sebuah fakta, atau tampilkan hanya yang dibuang Mera
 • Saring cerita yang Anda ikuti berdasarkan bahasa

@@ -740,7 +740,7 @@
     "rowUnreadA11y": "{{title}}, nepročitano, {{age}}",
     "whatsNew": {
       "feedSort": "Poredaj svoj Feed po prioritetu ili prvo najnovije",
-      "names": "Nazivi izvora sada se prikazuju na tvom jeziku, a izvorni naziv je jedan dodir daleko",
+      "names": "Nazivi izvora sada se prikazuju na tvom jeziku",
       "searchScript": "Traži mjesta i izvore u svom pismu",
       "factSort": "Poredaj priče o činjenici ili prikaži samo one koje je Mera odbacila",
       "storyLanguage": "Filtriraj priču koju pratiš po jeziku",

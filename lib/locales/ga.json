@@ -802,7 +802,7 @@
     "rowUnreadA11y": "{{title}}, neamhléite, {{age}}",
     "whatsNew": {
       "feedSort": "Sórtáil do Shruth de réir tosaíochta nó is nua ar dtús",
-      "names": "Feictear ainmneacha na bhfoilseachán i do theanga anois, agus an t-ainm bunaidh ar fáil le tapáil amháin",
+      "names": "Feictear ainmneacha na bhfoilseachán i do theanga anois",
       "searchScript": "Cuardaigh áiteanna agus foilseacháin i do chóras scríbhneoireachta féin",
       "factSort": "Sórtáil scéalta fíric, nó taispeáin ach an méid atá scriosta ag Mera",
       "storyLanguage": "Scag scéal a leanann tú de réir teanga",

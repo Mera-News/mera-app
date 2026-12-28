@@ -1,6 +1,6 @@
 • Aplikacioni dhe motori pas tij janë tani me burim të hapur
 • Rendit Lajmet sipas prioritetit ose me më të rejat në fillim
-• Emrat e publikimeve tani shfaqen në gjuhën tënde, emri origjinal është një prekje larg
+• Emrat e publikimeve tani shfaqen në gjuhën tënde
 • Kërko vende dhe publikime me shkrimin tënd
 • Rendit historitë e faktit ose shfaq vetëm ato që Mera hodhi poshtë
 • Filtro sipas gjuhës një histori që e ndjek

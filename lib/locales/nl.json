@@ -1296,7 +1296,7 @@
     "rowUnreadA11y": "{{title}}, ongelezen, {{age}}",
     "whatsNew": {
       "feedSort": "Sorteer je feed op prioriteit of nieuwste eerst",
-      "names": "Namen van media verschijnen nu in jouw taal, met de oorspronkelijke naam één tik verder",
+      "names": "Namen van media verschijnen nu in jouw taal",
       "searchScript": "Zoek plaatsen en media in je eigen schrift",
       "factSort": "Sorteer de verhalen van een feit, of toon alleen wat Mera heeft afgewezen",
       "storyLanguage": "Filter een verhaal dat je volgt op taal",

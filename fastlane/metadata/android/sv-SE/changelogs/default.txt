@@ -1,6 +1,6 @@
 • Appen och motorn bakom den är nu öppen källkod
 • Sortera ditt Flöde efter prioritet eller nyast först
-• Publikationsnamn visas nu på ditt språk, med originalnamnet ett tryck bort
+• Publikationsnamn visas nu på ditt språk
 • Sök efter platser och publikationer med ditt eget alfabet
 • Sortera berättelserna i ett faktum eller visa bara det Mera kasserade
 • Filtrera en berättelse du följer efter språk

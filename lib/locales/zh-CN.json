@@ -1271,7 +1271,7 @@
     "rowUnreadA11y": "{{title}}，未读，{{age}}",
     "whatsNew": {
       "feedSort": "按优先级或最新优先排列你的信息流",
-      "names": "媒体名称现在以你的语言显示，轻点一下即可查看原始名称",
+      "names": "媒体名称现在以你的语言显示",
       "searchScript": "用你自己的文字搜索地点和媒体",
       "factSort": "排列事实的报道，或仅显示梅拉已排除的内容",
       "storyLanguage": "按语言筛选你关注的报道",

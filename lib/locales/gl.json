@@ -735,7 +735,7 @@
     "rowUnreadA11y": "{{title}}, sen ler, {{age}}",
     "whatsNew": {
       "feedSort": "Ordena o teu Feed por prioridade ou primeiro os máis recentes",
-      "names": "Os nomes das publicacións aparecen agora no teu idioma, co nome orixinal a un toque de distancia",
+      "names": "Os nomes das publicacións aparecen agora no teu idioma",
       "searchScript": "Busca lugares e publicacións no teu propio sistema de escritura",
       "factSort": "Ordena as historias dun dato, ou mostra só as que descartou Mera",
       "storyLanguage": "Filtra unha historia que segues por idioma",

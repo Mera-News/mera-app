@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, olvasatlan, {{age}}",
     "whatsNew": {
       "feedSort": "Rendezd a hírfolyamot prioritás szerint vagy a legújabbakkal elöl",
-      "names": "A kiadványok nevei mostantól a te nyelveden jelennek meg, az eredeti név pedig egy koppintásra van",
+      "names": "A kiadványok nevei mostantól a te nyelveden jelennek meg",
       "searchScript": "Helyeket és kiadványokat a saját írásoddal keress",
       "factSort": "Rendezd a tény történeteit, vagy mutasd csak azokat, amelyeket Mera elvetett",
       "storyLanguage": "Szűrd a követett történetet nyelv szerint",

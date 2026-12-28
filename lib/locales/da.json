@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, ulæst, {{age}}",
     "whatsNew": {
       "feedSort": "Sortér dit Feed efter prioritet eller nyeste først",
-      "names": "Mediernavne vises nu på dit sprog, og det originale navn er ét tryk væk",
+      "names": "Mediernavne vises nu på dit sprog",
       "searchScript": "Søg efter steder og medier med dit eget alfabet",
       "factSort": "Sortér historierne til et faktum, eller vis kun det, Mera har kasseret",
       "storyLanguage": "Filtrér en historie, du følger, efter sprog",

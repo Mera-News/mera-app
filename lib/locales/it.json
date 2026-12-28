@@ -1334,7 +1334,7 @@
     "rowUnreadA11y": "{{title}}, non letto, {{age}}",
     "whatsNew": {
       "feedSort": "Ordina le notizie per priorità o dalle più recenti",
-      "names": "I nomi delle testate ora appaiono nella tua lingua, con il nome originale a un tocco di distanza",
+      "names": "I nomi delle testate ora appaiono nella tua lingua",
       "searchScript": "Cerca luoghi e testate nella tua scrittura",
       "factSort": "Ordina le storie di un fatto, o mostra solo quelle scartate da Mera",
       "storyLanguage": "Filtra una storia che segui per lingua",

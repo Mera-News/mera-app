@@ -1,6 +1,6 @@
 • Mera News rakendus ja selle taga olev mootor on nüüd avatud lähtekoodiga
 • Sorteeri voog prioriteedi järgi või uuemad enne
-• Väljaannete nimed kuvatakse nüüd sinu keeles, algne nimi on ühe puudutusega kättesaadav
+• Väljaannete nimed kuvatakse nüüd sinu keeles
 • Otsi kohti ja väljaandeid oma kirjasüsteemis
 • Sorteeri faktiga seotud lugusid või näita ainult seda, mille Mera kõrvale jättis
 • Filtreeri jälgitud lugu keele järgi

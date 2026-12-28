@@ -709,7 +709,7 @@
     "rowUnreadA11y": "{{title}}, lukematon, {{age}}",
     "whatsNew": {
       "feedSort": "Lajittele syötteesi tärkeyden mukaan tai uusimmat ensin",
-      "names": "Julkaisujen nimet näkyvät nyt omalla kielelläsi, ja alkuperäinen nimi on yhden napautuksen päässä",
+      "names": "Julkaisujen nimet näkyvät nyt omalla kielelläsi",
       "searchScript": "Hae paikkoja ja julkaisuja omalla kirjoitusjärjestelmälläsi",
       "factSort": "Lajittele faktan jutut tai näytä vain ne, jotka Mera hylkäsi",
       "storyLanguage": "Suodata seuraamasi juttu kielen mukaan",

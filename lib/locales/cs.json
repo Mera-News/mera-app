@@ -771,7 +771,7 @@
     "rowUnreadA11y": "{{title}}, nepřečteno, {{age}}",
     "whatsNew": {
       "feedSort": "Řaďte Kanál podle priority nebo od nejnovějších",
-      "names": "Názvy zdrojů se nyní zobrazují ve vašem jazyce, původní název je o jedno klepnutí dál",
+      "names": "Názvy zdrojů se nyní zobrazují ve vašem jazyce",
       "searchScript": "Hledejte místa a zdroje ve svém vlastním písmu",
       "factSort": "Seřaďte příběhy k faktu, nebo zobrazte jen to, co Mera vyřadila",
       "storyLanguage": "Filtrujte sledovaný příběh podle jazyka",
