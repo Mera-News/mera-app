@@ -126,6 +126,10 @@
     "billedElsewhere": "Your plan is billed through the store where you bought it. You can change or cancel it there."
   },
   "feed": {
+    "noProfile": {
+      "line": "You won't get news here until you create your profile.",
+      "button": "Create your profile"
+    },
     "allCaughtUp": "You're all caught up with what impacts you.",
     "pullDownToRetry": "Pull down to retry",
     "sortMera": "Picked by Mera",
@@ -221,7 +225,6 @@
     "processingOffline": "You're offline. Your stories arrive once you're back online.",
     "forYouTitle": "For you",
     "newStoriesBelowA11y": "New stories below",
-    "noFactsBody": "Tap the Mera button and tell it about your life. It finds the news that affects you.",
     "noteWait": "Please wait while Mera writes the reason.",
     "opened": "Opened",
     "statsZeroFetched": "Mera couldn't fetch any articles yet. It will keep trying. If this keeps happening, contact support.",
@@ -304,7 +307,6 @@
     },
     "moreReports_one": "{{count}} more report",
     "moreReports_other": "{{count}} more reports",
-    "homeChipHint": "Tell Mera where you live to start your feed.",
     "newStoriesPill_one": "{{count}} new story",
     "newStoriesPill_other": "{{count}} new stories",
     "newStoriesPillA11y_one": "Show {{count}} new story",
@@ -725,8 +727,6 @@
   "onboarding": {
     "stepOf": "Step {{current}} of {{total}}",
     "sourcesFind": "Find a publication",
-    "homeChip": "I live in {{country}}",
-    "homeChipThe": "I live in the {{country}}",
     "v2": {
       "top": {
         "back": "Back",
@@ -2946,7 +2946,6 @@
     "tutorials1": "See how Mera works in a few short slides"
   },
   "interests": {
-    "emptyTitle": "Mera doesn't know about you yet",
     "learnAbout": "Learn what goes in your profile",
     "findingStories": "Mera is finding stories for this fact. The first ones appear here in a few seconds."
   },
@@ -3220,7 +3219,6 @@
     "moveBottomLeft": "Move to bottom left",
     "moveBottomRight": "Move to bottom right",
     "answerReady": "Mera, an answer is ready",
-    "tooltipNew": "Tell Mera about you",
     "working": "Mera is working on your request",
     "tooltipStories": "Tap me to follow a story"
   },

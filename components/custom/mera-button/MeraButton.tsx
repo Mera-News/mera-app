@@ -3,11 +3,9 @@
 // page. The cone sweeps at rest; Mera reading the news changes nothing here
 // (the Feed's status icon shows that).
 //
-// THE HINT (FinalMeraChat #1): while the person has told Mera no fact at
-// all, a tooltip "Tell Mera about you" points at the button, on the Feed only. It is DERIVED
-// from the facts table (no timer, no rotation, no stored "dismissed" flag) and
-// goes for good with the first fact. On the Stories page with nothing followed
-// it says "Tap me to follow a story" instead (owner): a story is added through this button.
+// THE HINT: on the Stories page with nothing followed, a tooltip says "Tap me to follow a story" (owner:
+// a story is added through this button). It is derived from the followed stories, never stored. The empty
+// Feed has none: its own button says what to do.
 //
 // Accessibility: the label says what the button does or what it is showing
 // (working, an answer ready); the tooltip is hidden from screen readers and
@@ -60,29 +58,9 @@ async function factStatement(factId: string): Promise<string | undefined> {
 }
 
 /**
- * True while the facts table is empty. Starts false, so a returning person
- * never sees the tooltip flash before the first read lands. The live query is
- * required lazily (fact-service reaches WatermelonDB) and observed rather than
- * read once: onboarding, a restore and chat all add facts, and not every path
- * bumps a mutation counter.
+ * True while no story is followed. Starts false, so a returning person never sees the tooltip flash before
+ * the first read lands. Required lazily (the service reaches WatermelonDB) and observed, not read once.
  */
-function useHasNoFacts(): boolean {
-  const [none, setNone] = useState(false);
-  useEffect(() => {
-    let sub: { unsubscribe: () => void } | undefined;
-    try {
-      const { observeFacts } =
-        require('@/lib/database/services/fact-service') as typeof import('@/lib/database/services/fact-service');
-      sub = observeFacts().subscribe((facts) => setNone(facts.length === 0));
-    } catch {
-      setNone(false);
-    }
-    return () => sub?.unsubscribe();
-  }, []);
-  return none;
-}
-
-/** True while no story is followed. Same shape and reasons as `useHasNoFacts`. */
 function useHasNoStories(): boolean {
   const [none, setNone] = useState(false);
   useEffect(() => {
@@ -141,16 +119,8 @@ const MeraButton: React.FC<MeraButtonProps> = ({
   const theme = useThemeMode();
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
-  const noFacts = useHasNoFacts();
   const noStories = useHasNoStories();
-  // "Tell Mera" shows on the Feed only: elsewhere the bubble lies over that page's rows.
-  const tooltipKey = switchingTab
-    ? null
-    : page === 'stories' && noStories
-      ? 'meraButton.tooltipStories'
-      : surface === 'feed' && noFacts
-        ? 'meraButton.tooltipNew'
-        : null;
+  const tooltipKey = !switchingTab && page === 'stories' && noStories ? 'meraButton.tooltipStories' : null;
   const tooltipOn = tooltipKey !== null && !working && !unread;
 
   // ── working: the logo grows on the UI thread ─────────────────────────────
