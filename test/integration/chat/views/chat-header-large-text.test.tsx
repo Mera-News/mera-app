@@ -16,7 +16,7 @@ import { resetChatModules, setProcessingMode } from '@/test/integration/chat/_he
 jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
 // Reduce Motion: the panel opens without a timed morph, as the bottom-sheet suite does.
 jest.mock('react-native-reanimated', () => {
-  const actual = jest.requireActual('react-native-reanimated/mock');
+  const actual = jest.requireMock('react-native-reanimated/mock');
   return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true, makeMutable: (v: unknown) => ({ value: v }) };
 });
 // The About Mera sheet is a native Modal the jest preset cannot load; it is not under test here.

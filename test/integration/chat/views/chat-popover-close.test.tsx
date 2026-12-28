@@ -13,7 +13,7 @@ import { resetChatModules, setProcessingMode } from '@/test/integration/chat/_he
 
 jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
 jest.mock('react-native-reanimated', () => {
-  const actual = jest.requireActual('react-native-reanimated/mock');
+  const actual = jest.requireMock('react-native-reanimated/mock');
   return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true, withTiming: (v: unknown) => v, makeMutable: (v: unknown) => ({ value: v }) };
 });
 jest.mock('@/components/custom/floating-chat/AboutMeraModal', () => ({ __esModule: true, default: () => null }));

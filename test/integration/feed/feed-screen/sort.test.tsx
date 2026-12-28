@@ -18,7 +18,7 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 jest.mock('@/components/custom/MeraLogo', () => () => null);
 // The scroll handlers run and a shared value outlives its render, as in the app.
 jest.mock('react-native-reanimated', () => {
-  const mock = jest.requireActual('react-native-reanimated/mock');
+  const mock = jest.requireMock('react-native-reanimated/mock');
   return {
     ...mock,
     useSharedValue: (init: unknown) => jest.requireActual('react').useState(() => mock.useSharedValue(init))[0],

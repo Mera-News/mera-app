@@ -17,7 +17,7 @@ import { resetChatModules } from '@/test/integration/chat/_helpers';
 jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
 // The morph never advances: the panel stays at its first frame.
 jest.mock('react-native-reanimated', () => {
-  const actual = jest.requireActual('react-native-reanimated/mock');
+  const actual = jest.requireMock('react-native-reanimated/mock');
   return {
     ...actual, __esModule: true, default: actual.default ?? actual,
     useReducedMotion: () => false, useAnimatedStyle: (f: () => unknown) => f(),

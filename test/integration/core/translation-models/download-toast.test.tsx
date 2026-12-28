@@ -11,7 +11,7 @@ import { initI18nEn, setAppState } from '@/test/helpers';
 import { Dimensions } from 'react-native';
 
 jest.mock('react-native-reanimated', () => {
-  const actual = jest.requireActual('react-native-reanimated/mock');
+  const actual = jest.requireMock('react-native-reanimated/mock');
   return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true };
 });
 jest.mock('@/lib/logger', () => ({

@@ -22,7 +22,7 @@ jest.mock('expo-router', () => ({ useSegments: () => ['logged-in', 'app_containe
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
 jest.mock('react-native-reanimated', () => ({
-  ...jest.requireActual('react-native-reanimated/mock'),
+  ...jest.requireMock('react-native-reanimated/mock'),
   __esModule: true,
   useAnimatedScrollHandler: (h: unknown) => h,
   withSpring: jest.fn((v: number) => v),

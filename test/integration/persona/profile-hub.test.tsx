@@ -182,7 +182,7 @@ it('counts again when the reader comes back after hiding a publication', async (
     await waitFor(() => screen.getByText(/1 unread/));
 });
 
-it('says Mera is reading only while a run is under way', async () => {
+it('says Mera is reading only while a run reads one of its articles', async () => {
     const fact = await addFact('I row on the Amstel');
     const [topic] = await createTopics([{ factId: fact.id, text: 'rowing', weight: 1 }]);
     const waiting = { ...story('w', topic.id, 'Paper A', 'Regatta moves to the autumn'), status: 'unscored', relevance: 0 };
@@ -191,10 +191,10 @@ it('says Mera is reading only while a run is under way', async () => {
     await waitFor(() => screen.getByText(/1 unread/));
     expect(screen.queryByText(/Mera is reading/)).toBeNull();
     await act(async () =>
-        useForYouStore.setState({ syncStatusMessage: { state: 'fetching', headlineKey: '', isRecoverable: true } as never }),
+        useForYouStore.setState({ relevanceRun: { runKey: 'r1', total: new Set([waiting._id]), known: new Set(), reading: new Set([waiting._id]) } }),
     );
     expect(screen.getAllByText('Mera is reading').length).toBeGreaterThan(0);
-    await act(async () => useForYouStore.setState({ syncStatusMessage: null }));
+    await act(async () => useForYouStore.setState({ relevanceRun: null }));
 });
 
 /** Adds facts oldest first, apart in time so the order is fixed. */

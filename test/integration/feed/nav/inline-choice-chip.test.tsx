@@ -29,7 +29,7 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 type End = (finished: boolean) => void;
 let mockHeld: { to: number; end?: End }[] | null = null;
 jest.mock('react-native-reanimated', () => {
-    const actual = jest.requireActual('react-native-reanimated/mock');
+    const actual = jest.requireMock('react-native-reanimated/mock');
     const R = jest.requireActual('react');
     return {
         ...actual,

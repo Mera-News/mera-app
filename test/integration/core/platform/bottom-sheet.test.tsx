@@ -23,7 +23,7 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
     };
 });
 jest.mock('react-native-reanimated', () => {
-    const actual = jest.requireActual('react-native-reanimated/mock');
+    const actual = jest.requireMock('react-native-reanimated/mock');
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true,
         withTiming: (to: unknown, config: { duration?: number; easing?: unknown }, end?: (done: boolean) => void) => {
             mockTimings.push(config);

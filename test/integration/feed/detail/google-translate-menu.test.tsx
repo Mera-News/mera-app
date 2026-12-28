@@ -19,7 +19,7 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
     };
 });
 jest.mock('react-native-reanimated', () => {
-    const actual = jest.requireActual('react-native-reanimated/mock');
+    const actual = jest.requireMock('react-native-reanimated/mock');
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true };
 });
 jest.mock('react-native-safe-area-context', () => ({

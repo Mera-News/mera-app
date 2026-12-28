@@ -24,7 +24,7 @@ import {
 // The scroll handlers run and a shared value outlives its render, as in the app: a scroll moves the
 // offset the hook reads.
 jest.mock('react-native-reanimated', () => ({
-  ...jest.requireActual('react-native-reanimated/mock'),
+  ...jest.requireMock('react-native-reanimated/mock'),
   useSharedValue: (init: unknown) => jest.requireActual('react').useState(() => ({ value: init }))[0],
   useAnimatedScrollHandler: (handlers: unknown) => handlers,
   useComposedEventHandler: (all: ({ onScroll?: (e: object) => void } | null)[]) => (e: object) =>
