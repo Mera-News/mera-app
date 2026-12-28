@@ -16,6 +16,7 @@ Closes #
 
 ## Checklist
 
+- [ ] I agree to the contribution terms in CONTRIBUTING.md.
 - [ ] `npm run lint` passes with no new warnings
 - [ ] `npm test` passes
 - [ ] `npx tsc --noEmit` passes

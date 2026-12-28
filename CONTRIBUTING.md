@@ -6,12 +6,12 @@ Thank you for your interest in contributing to Mera.
 
 This project is open source under the GNU Affero General Public License v3.0 (AGPL-3.0-only). See
 [LICENSE](LICENSE) and the [additional permissions](LICENSE-EXCEPTIONS.md). You may fork it under
-that licence, under your own name (see [TRADEMARK.md](TRADEMARK.md)).
+that licence. A published fork or modified build needs its own name (see [TRADEMARK.md](TRADEMARK.md)).
 
 **The app takes no outside pull requests.** To report a bug or ask for a feature,
 [open an issue](https://github.com/Mera-News/mera-app/issues). Contributions are accepted only from
-people authorized in writing by Mera Labs B.V. (KVK 42077437), and every contribution is assigned to
-Mera Labs B.V. (see "License of Contributions" below). The rest of this file is for those authorized
+people authorized in writing by Mera Labs B.V. (KVK 42077437), under the
+[contribution terms](#contribution-terms) below. The rest of this file is for those authorized
 contributors.
 
 `"private": true` in `package.json` is intentional: it prevents accidental `npm publish`.
@@ -80,24 +80,20 @@ Before submitting a PR, confirm:
 - [ ] If a GraphQL query or mutation was added or changed: `npm run codegen` was re-run and `lib/generated/graphql-types.ts` is updated
 - [ ] If the WatermelonDB schema was changed: a new migration was added to `lib/database/migrations.ts`
 
-## License of Contributions
+## Contribution terms
 
-> **Read this before you send anything.** A contribution is assigned to Mera Labs B.V. Mera Labs can then publish it under the AGPL and also sell it under a commercial licence.
+By opening a pull request you confirm that:
 
-By submitting any contribution to this repository (the "Software") or to Mera Labs B.V. ("Mera Labs"), whether by pull request, patch, commit, issue attachment, or any other means (a "Contribution"), you agree that:
+1. You wrote the contribution yourself, or you have the right to submit it.
+2. If your employer has rights in what you write, you have its permission to contribute.
+3. You keep the copyright in your contribution.
+4. You grant Mera Labs B.V. a perpetual, worldwide, non-exclusive, royalty-free, irrevocable
+   licence to use, copy, modify, publish, distribute and sublicense your contribution, including
+   under any patent claims of yours that it would otherwise infringe. Mera Labs B.V. may do so as
+   part of this project or of any other Mera Labs product, under this repository's licence or under
+   any other licence terms, commercial ones included.
 
-1. **Assignment.** You irrevocably assign to Mera Labs all right, title, and interest worldwide, including all intellectual property rights, in and to your Contribution, to the maximum extent permitted by applicable law.
-2. **Fallback license.** To the extent any rights cannot be assigned by law, you grant Mera Labs a perpetual, worldwide, irrevocable, exclusive, royalty-free, fully sublicensable and transferable license to use, reproduce, modify, adapt, publish, distribute, sublicense, sell, and create derivative works from your Contribution, in any form and for any purpose, including commercial use.
-3. **Moral rights.** To the extent permitted by law, you waive, and agree not to assert, any moral rights in your Contribution against Mera Labs or its successors, licensees, and customers.
-4. **Representations.** You represent that each Contribution is your original work or that you have all rights necessary to submit it, that you are entitled to grant the rights above, and that it infringes no third party rights. If your employer has rights to work you create, you represent that you have permission to submit the Contribution or that your employer has waived those rights.
-5. **No obligation, no compensation.** Mera Labs is under no obligation to use any Contribution, and Contributions are made without expectation of payment.
-6. **Outbound terms.** Once incorporated, your Contribution becomes part of the Software and is licensed on the terms Mera Labs offers for the Software: the AGPL-3.0-only in [LICENSE](LICENSE), or a commercial licence.
-
-A contribution gives you no rights to the Mera trademarks.
-
-The admin may ask you to sign a Contributor License Agreement (CLA) form confirming the above before your PR can be merged.
-
-**If you do not agree to these terms, do not send a contribution.** Instead, [open an issue](https://github.com/Mera-News/mera-app/issues) describing your request or idea, and our team will take it from there.
+Tick the box in the pull request to say you agree. A pull request without it is not merged.
 
 ## Contact
 

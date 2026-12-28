@@ -15,6 +15,12 @@ fact check and its two speeds 2026-08 · identity and attestation 2026-08 · tie
 
 ---
 
+## 2026-12
+
+**Licence:** relicensed to AGPL-3.0-only, which closes the 2026-05 licence item.
+
+---
+
 ## 2026-09
 
 **Theme:** everything built to mark the free tier gets deleted.
