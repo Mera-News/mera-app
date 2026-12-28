@@ -80,6 +80,8 @@ it('shows the wheel with the switch off, and no chip for the server default', as
     expect(switchOn()).toBe(false);
     expect(screen.getByTestId('hour-picker-wheel')).toBeTruthy();
     expect(screen.queryAllByTestId(/^hour-picker-\d+$/)).toEqual([]);
+    // Save stands 12pt inside the bright band.
+    expect(screen.getByTestId('setup-reminder-band').props.style).toEqual({ paddingBottom: 12 });
 });
 
 it('shows the wheel at once, and says nothing when the server cannot be read', async () => {

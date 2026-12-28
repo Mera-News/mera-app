@@ -193,8 +193,14 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
                     <Text className="font-semibold" size="md" style={{ color: colors.ink }} accessibilityRole="header">
                         {t('you.notifications.when')}
                     </Text>
-                    {/* The setup card's bright thing. */}
-                    <View ref={band.ref} onLayout={band.onLayout} collapsable={false}>
+                    {/* The setup card's bright thing, with room under Save. */}
+                    <View
+                        testID="setup-reminder-band"
+                        ref={band.ref}
+                        onLayout={band.onLayout}
+                        collapsable={false}
+                        style={inSetup ? { paddingBottom: 12 } : undefined}
+                    >
                         <HourPicker
                             hours={hours}
                             onChange={inSetup ? changeSetupHours : handleHoursChange}
