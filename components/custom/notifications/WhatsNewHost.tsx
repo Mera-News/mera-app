@@ -10,12 +10,22 @@ import { activeHolds } from '@/lib/app-restart';
 import { authClient } from '@/lib/auth-client';
 import { getSetting } from '@/lib/database/services/setting-service';
 import { getCurrentPathname } from '@/lib/nav-state';
-import { markWhatsNewSeen, useOpenUpdateNotes, WHATS_NEW_KEY, WHATS_NEW_RELEASE } from '@/lib/ota-notice';
+import {
+    markWhatsNewSeen,
+    useOpenUpdateNotes,
+    WHATS_NEW_KEY,
+    WHATS_NEW_RELEASE,
+    WHATS_NEW_RELEASED_AT,
+} from '@/lib/ota-notice';
 import { isSetupOn } from '@/lib/setup/setup-store';
 import { usePinStore } from '@/lib/stores/pin-store';
 import { isStartupGatePassed } from '@/lib/stores/pending-notification-route';
 
 export const WHATS_NEW_TICK_MS = 1000;
+/** A "new terms" answer asks the server, so it is not asked again at once. */
+const CONSENT_RETRY_MS = 30_000;
+/** Marked but not yet opened. Outlives the host, which the PIN lock unmounts. */
+let owed = false;
 /** A tab's own screen: a pushed article, the paywall or the sign-in is never one. */
 const TAB_ROOT = /^\/logged-in\/app_container\/[^/]+$/;
 /** Holds of work nobody sees. Every other hold is something on screen, or typed text. */
@@ -31,9 +41,9 @@ const clearScreen = (): boolean =>
 
 export default function WhatsNewHost(): null {
     const { data: session } = authClient.useSession();
-    const user = useRef<(ConsentSessionUser & { id: string }) | undefined>(undefined);
+    const user = useRef<(ConsentSessionUser & { id: string; createdAt: Date | string }) | undefined>(undefined);
     useEffect(() => {
-        user.current = session?.user as (ConsentSessionUser & { id: string }) | undefined;
+        user.current = session?.user as typeof user.current;
     }, [session?.user]);
 
     useEffect(() => {
@@ -41,24 +51,41 @@ export default function WhatsNewHost(): null {
         let busy = false;
         // Two clear looks in a row: a notification tap opens its screen just after the gate passes.
         let clear = 0;
+        let askAt = 0;
         const look = async () => {
             if (busy) return;
             clear = clearScreen() ? clear + 1 : 0;
-            if (clear < 2) return;
+            const u = user.current;
+            if (clear < 2 || !u || Date.now() < askAt) return;
             busy = true;
             try {
+                // Set up on the store build after the release: no mark, but nothing here is news.
+                if (new Date(u.createdAt).getTime() > WHATS_NEW_RELEASED_AT) {
+                    clearInterval(timer);
+                    await markWhatsNewSeen();
+                    return;
+                }
                 // ConsentGate is drawn in place, and the card would cover it.
-                const u = user.current;
-                const consent = u ? await consentBlocksFeedbackRequest(u.id, u) : false;
+                const consent = await consentBlocksFeedbackRequest(u.id, u);
+                if (consent) askAt = Date.now() + CONSENT_RETRY_MS;
                 // Read now, not at mount: setup marks it while this is mounted.
-                const seen = await getSetting(WHATS_NEW_KEY);
+                if (!owed && (await getSetting(WHATS_NEW_KEY)) === WHATS_NEW_RELEASE) {
+                    clearInterval(timer);
+                    return;
+                }
                 if (cancelled || consent || !clearScreen()) {
                     clear = 0;
                     return;
                 }
-                clearInterval(timer);
-                if (seen === WHATS_NEW_RELEASE) return;
                 await markWhatsNewSeen();
+                owed = true;
+                // A popup or the paywall may have opened during the write.
+                if (cancelled || !clearScreen()) {
+                    clear = 0;
+                    return;
+                }
+                owed = false;
+                clearInterval(timer);
                 useOpenUpdateNotes.setState({ open: true, notes: null });
             } catch {
                 // Not marked, so the next launch tries again.
@@ -71,6 +98,8 @@ export default function WhatsNewHost(): null {
         return () => {
             cancelled = true;
             clearInterval(timer);
+            // The store outlives the PIN lock, which would bring the card back over it.
+            useOpenUpdateNotes.setState({ open: false });
         };
     }, []);
 

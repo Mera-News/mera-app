@@ -35,6 +35,7 @@ import type { BackupProviderId } from '@/lib/backup/backup-settings';
 import { isGoogleDriveConfigured } from '@/lib/backup/providers/google-drive';
 import { isICloudSupported } from '@/lib/backup/providers/icloud';
 import logger from '@/lib/logger';
+import { markWhatsNewSeen } from '@/lib/ota-notice';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -99,7 +100,11 @@ export default function WelcomeBackScreen({ plan, backup = null }: { plan: Retur
     fail,
     trustStoredKey: true,
     confirm: false,
-    beforeRestart: markOnboardingDone,
+    // The log out wiped the What's new mark, and nothing in it is news to a returning reader.
+    beforeRestart: async () => {
+      await markOnboardingDone();
+      await markWhatsNewSeen();
+    },
     // No restart in this build: the gate reads onboarding_done and opens the app.
     onNoRestart: () => router.replace('/logged-in'),
   });

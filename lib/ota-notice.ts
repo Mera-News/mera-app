@@ -29,6 +29,8 @@ export const OTA_LAST_RUNNING_KEY = 'ota_last_running_update';
 export const WHATS_NEW_KEY = 'whats_new_seen';
 /** Bump with a new feature list (NotificationSheetHost). */
 export const WHATS_NEW_RELEASE = '1.5.2';
+/** An account made after this is new to the app: its features are not news. */
+export const WHATS_NEW_RELEASED_AT = Date.parse('2026-12-28T15:40:00Z');
 export const markWhatsNewSeen = (): Promise<void> => setSetting(WHATS_NEW_KEY, WHATS_NEW_RELEASE);
 
 /** The open "What's new" card: a row's release notes, or (null) the feature list. `open` false keeps them for the card's exit. */

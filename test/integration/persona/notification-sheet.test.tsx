@@ -12,8 +12,11 @@ import { t } from 'i18next';
 import NotificationSheetHost from '@/components/custom/notifications/NotificationSheetHost';
 import { tapNotification, useNotificationSheet } from '@/components/custom/notifications/notification-actions';
 import WhatsNewHost from '@/components/custom/notifications/WhatsNewHost';
+import * as consent from '@/components/custom/feedback-request/feedback-request-consent';
+import * as settings from '@/lib/database/services/setting-service';
 import { __resetAppRestartForTests, holdAutoRestart, holdRestart } from '@/lib/app-restart';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { authClient } from '@/lib/auth-client';
 import { setCurrentPathname } from '@/lib/nav-state';
 import { beginSetup, endSetup } from '@/lib/setup/setup-store';
 import { __resetPendingNotificationRouteForTests, markStartupGatePassed } from '@/lib/stores/pending-notification-route';
@@ -22,7 +25,7 @@ import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { getAll, notify } from '@/lib/database/services/notification-service';
 import { useOpenUpdateNotes } from '@/lib/ota-notice';
 import { COLORS } from '@/lib/theme/tokens';
-import { initI18nEn, setAppState, useFakeClock } from '@/test/helpers';
+import { initI18nEn, setAppState, signInFixtureAccount, useFakeClock } from '@/test/helpers';
 import i18n, { ensureLocale } from '@/lib/i18n';
 
 jest.mock('@/components/custom/notifications/ota-notes.json', () => ({
@@ -125,7 +128,8 @@ describe("What's new, by itself once per release", () => {
     const FEED = '/logged-in/app_container/feed';
     const FREE_LINES = ['town', 'sides', 'preferredFirst', 'storyFilter', 'coverage', 'moveTab', 'exportHistory'] as const;
     const wait = (ms = 3000) => act(() => jest.advanceTimersByTimeAsync(ms));
-    const app = async () => {
+    const app = async (signedIn = true) => {
+        if (signedIn) await signInFixtureAccount();
         const view = await render(
             <>
                 <NotificationSheetHost />
@@ -138,6 +142,7 @@ describe("What's new, by itself once per release", () => {
     const card = () => screen.queryByTestId('update-notes-done');
 
     beforeEach(() => {
+        consent.__resetFeedbackRequestConsentForTests();
         useFakeClock(Date.UTC(2026, 11, 28, 9), { advanceTimers: true });
         __resetAppRestartForTests();
         __resetPendingNotificationRouteForTests();
@@ -148,6 +153,7 @@ describe("What's new, by itself once per release", () => {
         useSubscriptionStore.setState({ tier: null, serverTier: 'none', lastKnownTier: 'none', serverPaid: false });
     });
     afterEach(async () => {
+        jest.restoreAllMocks();
         endSetup();
         setCurrentPathname('');
         await wait(200);
@@ -174,6 +180,57 @@ describe("What's new, by itself once per release", () => {
         useSubscriptionStore.setState({ serverTier: 'individual' });
         await app();
         expect(screen.getByTestId('whats-new-tripStart')).toBeTruthy();
+    });
+
+    it('an account made after the release (setup on the store build) is marked and never shown it', async () => {
+        jest.setSystemTime(Date.UTC(2026, 11, 28, 16));
+        await app();
+        expect(card()).toBeNull();
+        await expect(getSetting('whats_new_seen')).resolves.toBe('1.5.2');
+    });
+
+    it('with no session yet it waits, writing nothing', async () => {
+        // The auth client keeps the last test's session in memory.
+        await act(async () => void (await authClient.signOut()));
+        await app(false);
+        expect(card()).toBeNull();
+        await expect(getSetting('whats_new_seen')).resolves.toBeNull();
+        await act(() => signInFixtureAccount());
+        await wait();
+        expect(card()).toBeTruthy();
+    });
+
+    it('a paywall that opens while the mark is written is not covered; the card comes after it', async () => {
+        const real = settings.setSetting;
+        let opened = false;
+        jest.spyOn(settings, 'setSetting').mockImplementation(async (key, value) => {
+            await real(key, value);
+            if (key !== 'whats_new_seen' || opened) return;
+            opened = true;
+            setCurrentPathname('/logged-in/preferences/manage-subscription');
+        });
+        await app();
+        expect(card()).toBeNull();
+        await act(async () => setCurrentPathname(FEED));
+        await wait();
+        expect(card()).toBeTruthy();
+    });
+
+    it('the PIN lock taking the logged-in screens closes it', async () => {
+        const view = await app();
+        expect(card()).toBeTruthy();
+        await view.unmount();
+        expect(useOpenUpdateNotes.getState().open).toBe(false);
+    });
+
+    it('while new terms wait for an answer it asks again only every 30 seconds', async () => {
+        const asked = jest.spyOn(consent, 'consentBlocksFeedbackRequest').mockResolvedValue(true);
+        await app();
+        await wait(20_000);
+        expect(asked).toHaveBeenCalledTimes(1);
+        await wait(15_000);
+        expect(asked).toHaveBeenCalledTimes(2);
+        expect(card()).toBeNull();
     });
 
     it('a reader already marked (new setup, or seen) gets nothing', async () => {
