@@ -379,7 +379,7 @@ function Setup({ userId }: { userId: string }) {
     const [covered, setCovered] = useState(false);
     if (lastStep !== step) {
         setLastStep(step);
-        setCovered(lastStep === 'trial');
+        setCovered(lastStep === 'trial' && !!step && step in TAB_UNDER);
     }
     const sheetDue = added === 0 && (step === 'follow' || (step === 'facts' && meraAi === 'on'));
     const arrived =

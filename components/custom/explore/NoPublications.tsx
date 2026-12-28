@@ -41,5 +41,5 @@ export default function NoPublications({ active, headerHeight, bottomClearance, 
 
 const styles = StyleSheet.create({
     page: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
-    words: { fontSize: 20, lineHeight: 28, fontWeight: '600', textAlign: 'center', marginTop: 34 },
+    words: { fontSize: 20, lineHeight: 28, fontWeight: '700', textAlign: 'center', marginTop: 34 },
 });
