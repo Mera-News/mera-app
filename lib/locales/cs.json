@@ -750,14 +750,11 @@
       "top": {
         "back": "Zpět",
         "step": "Krok {{current}} z {{total}}",
-        "skip": "Přeskočit",
         "hideKeyboard": "Skrýt klávesnici",
         "continue": "Pokračovat"
       },
       "country": {
         "sentence": "Kde bydlím: {blank}",
-        "saveFailed": "Nepodařilo se uložit tvou zemi. Zkus to znovu.",
-        "townField": "Město nebo země",
         "townNoMatch": "Nenalezeno žádné město ani země",
         "newsSentence": "Ukažte mi zprávy z místa: {blank}"
       },
@@ -765,8 +762,7 @@
         "sentence": "Chci sledovat {blank}",
         "field": "Příběh ke sledování",
         "pickOne": "Vyber ten, který myslíš.",
-        "saveFailed": "Nepodařilo se to sledovat. Zkus jiný.",
-        "another": "Chci sledovat další {blank}"
+        "saveFailed": "Nepodařilo se to sledovat. Zkus jiný."
       },
       "facts": {
         "suggestedByMera": "Navrhla Mera",
@@ -782,7 +778,6 @@
       },
       "sources": {
         "sentence": "Zdroje, které čtu: {blank}",
-        "field": "Zdroj, který čteš",
         "pickA11y": "Přidat {{name}} mezi své zdroje",
         "unpickA11y": "Odebrat {{name}} ze svých zdrojů"
       },
@@ -792,7 +787,6 @@
         "addA11y": "Přidat čas",
         "remove": "Odebrat {{time}}",
         "hour": "Hodina",
-        "denied": "Oznámení pro Mera News jsou v nastavení telefonu vypnutá.",
         "chipA11y": "{{time}}, upravit",
         "chipEditingA11y": "{{time}}, upravuje se"
       },
@@ -815,15 +809,8 @@
         "line": "Mera pro vás bude sledovat tato témata",
         "thinking": "Mera hledá témata"
       },
-      "explorePage": {
-        "line": "Stránku „Prozkoumat“ najdeš tady."
-      },
-      "storiesPage": {
-        "line": "Sledované Příběhy najdeš tady"
-      },
       "trial": {
         "title": "Ušetři ještě víc času",
-        "optional": "Volitelné",
         "publishedNoCount": "Články publikované dnes na celém světě",
         "never": "Nikdy nepřečteš všechno",
         "withNews": "Mera News, zdarma",
@@ -837,18 +824,9 @@
         "published_many": "článků publikováno dnes na celém světě",
         "published_other": "článků publikováno dnes na celém světě"
       },
-      "profilePage": {
-        "line": "Tvůj profil najdeš tady"
-      },
       "ending": {
         "title": "Vše je nastaveno",
-        "start": "Začít číst",
-        "ask": "Zeptej se Mery na libovolný článek",
-        "follow": "Řekni Mera, co sledovat",
-        "addFacts": "O sobě můžeš kdykoli přidat víc",
-        "search": "Hledat ve zprávách",
-        "save": "Ulož si články na později",
-        "browse": "Čti zprávy z libovolné země nebo od libovolného zdroje"
+        "start": "Začít číst"
       }
     }
   },

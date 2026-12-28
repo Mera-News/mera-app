@@ -316,14 +316,11 @@
       "top": {
         "back": "戻る",
         "step": "ステップ {{current}} / {{total}}",
-        "skip": "スキップ",
         "hideKeyboard": "キーボードを閉じる",
         "continue": "続ける"
       },
       "country": {
         "sentence": "私は{blank}に住んでいます",
-        "saveFailed": "国を保存できませんでした。もう一度お試しください。",
-        "townField": "街または国",
         "townNoMatch": "街または国が見つかりません",
         "newsSentence": "{blank}のニュースを見せて"
       },
@@ -331,8 +328,7 @@
         "sentence": "{blank}をフォローしたいです",
         "field": "フォローするストーリー",
         "pickOne": "入力した内容に一番近いものを選んでください。",
-        "saveFailed": "フォローできませんでした。別のものをお試しください。",
-        "another": "ほかのストーリーもフォロー {blank}"
+        "saveFailed": "フォローできませんでした。別のものをお試しください。"
       },
       "facts": {
         "suggestedByMera": "メラのおすすめ",
@@ -348,7 +344,6 @@
       },
       "sources": {
         "sentence": "私がよく読むメディアは{blank}",
-        "field": "読んでいる出版社",
         "pickA11y": "{{name}}をソースに追加",
         "unpickA11y": "{{name}}をソースから削除"
       },
@@ -358,7 +353,6 @@
         "addA11y": "時刻を追加",
         "remove": "{{time}}を削除",
         "hour": "時",
-        "denied": "メラニュースの通知は、スマートフォンの設定でオフになっています。",
         "chipA11y": "{{time}}、編集",
         "chipEditingA11y": "{{time}}、編集中"
       },
@@ -381,15 +375,8 @@
         "line": "メラがこれらを追跡します",
         "thinking": "メラがトピックを探しています"
       },
-      "explorePage": {
-        "line": "「探索」はここにあります"
-      },
-      "storiesPage": {
-        "line": "フォローしたストーリーはここにあります"
-      },
       "trial": {
         "title": "もっと時間を節約しましょう",
-        "optional": "任意",
         "publishedNoCount": "本日世界中で公開された記事",
         "never": "すべてを読むのは誰にとっても無理です",
         "withNews": "メラニュース、無料",
@@ -400,18 +387,9 @@
         "noCard": "お支払い用のカードは必要ありません。",
         "published_other": "件の記事が本日、世界中で公開されました"
       },
-      "profilePage": {
-        "line": "プロフィールはここにあります"
-      },
       "ending": {
         "title": "準備ができました",
-        "start": "読みはじめる",
-        "ask": "記事のことをメラに聞く",
-        "follow": "追いかけたいニュースをメラに伝える",
-        "addFacts": "自分の情報は、いつでも追加できます",
-        "search": "ニュースを検索する",
-        "save": "記事を後で読むために保存する",
-        "browse": "好きな国やニュースサイトの記事を読めます"
+        "start": "読みはじめる"
       }
     }
   },

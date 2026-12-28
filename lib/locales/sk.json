@@ -750,14 +750,11 @@
       "top": {
         "back": "Späť",
         "step": "Krok {{current}} z {{total}}",
-        "skip": "Preskočiť",
         "hideKeyboard": "Skryť klávesnicu",
         "continue": "Pokračovať"
       },
       "country": {
         "sentence": "Kde bývam: {blank}",
-        "saveFailed": "Vašu krajinu sa nepodarilo uložiť. Skúste to znova.",
-        "townField": "Mesto alebo krajina",
         "townNoMatch": "Nenašlo sa žiadne mesto ani krajina",
         "newsSentence": "Ukážte mi správy z miesta: {blank}"
       },
@@ -765,8 +762,7 @@
         "sentence": "Chcem sledovať {blank}",
         "field": "Príbeh na sledovanie",
         "pickOne": "Vyberte ten, ktorý myslíte.",
-        "saveFailed": "Tento sa nepodarilo sledovať. Skúste iný.",
-        "another": "Chcem sledovať ďalší príbeh {blank}"
+        "saveFailed": "Tento sa nepodarilo sledovať. Skúste iný."
       },
       "facts": {
         "suggestedByMera": "Navrhla Mera",
@@ -782,7 +778,6 @@
       },
       "sources": {
         "sentence": "Médiá, ktoré čítam: {blank}",
-        "field": "Médium, ktoré čítate",
         "pickA11y": "Pridať {{name}} do vašich zdrojov",
         "unpickA11y": "Odstrániť {{name}} zo zdrojov"
       },
@@ -792,7 +787,6 @@
         "addA11y": "Pridať čas",
         "remove": "Odstrániť {{time}}",
         "hour": "Hodina",
-        "denied": "Upozornenia pre Mera News sú vypnuté v nastaveniach telefónu.",
         "chipA11y": "{{time}}, upraviť",
         "chipEditingA11y": "{{time}}, upravuje sa"
       },
@@ -815,15 +809,8 @@
         "line": "Mera bude tieto témy sledovať za vás",
         "thinking": "Mera hľadá témy"
       },
-      "explorePage": {
-        "line": "Tu nájdete stránku „Objavovať“."
-      },
-      "storiesPage": {
-        "line": "Vaše sledované príbehy nájdete tu"
-      },
       "trial": {
         "title": "Ušetrite ešte viac času",
-        "optional": "Voliteľné",
         "publishedNoCount": "Články publikované dnes na celom svete",
         "never": "Nikdy neprečítate všetky tieto správy",
         "withNews": "Mera News, zadarmo",
@@ -837,18 +824,9 @@
         "published_many": "článkov publikovaných dnes na celom svete",
         "published_other": "článkov publikovaných dnes na celom svete"
       },
-      "profilePage": {
-        "line": "Váš profil nájdete tu"
-      },
       "ending": {
         "title": "Všetko je pripravené",
-        "start": "Začať čítať",
-        "ask": "Pýtajte sa asistenta Mera na ľubovoľný článok",
-        "follow": "Povedzte asistentovi Mera o príbehu na sledovanie",
-        "addFacts": "Kedykoľvek pridajte viac o sebe",
-        "search": "Hľadajte v správach",
-        "save": "Ukladajte články na neskôr",
-        "browse": "Čítajte správy z ľubovoľnej krajiny alebo zdroja"
+        "start": "Začať čítať"
       }
     }
   },

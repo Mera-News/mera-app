@@ -353,19 +353,6 @@ describe('useOnboardingGate', () => {
         expect(first).not.toHaveBeenCalled();
         expect(second).toHaveBeenCalledTimes(1);
     });
-
-    it('finishing the wizard swaps it for the loading mark and completes', async () => {
-        await setSetting('cached_user_id', ME);
-        const { result, onComplete } = await mountGate();
-        await waitFor(() => expect(result.current.showOnboarding).toBe(true), { timeout: 8000 });
-
-        await act(() => result.current.handleOnboardingComplete());
-
-        expect(result.current.showOnboarding).toBe(false);
-        // Neither flag set drew an empty screen until the Feed had mounted.
-        expect(result.current.isCheckingOnboarding).toBe(true);
-        expect(onComplete).toHaveBeenCalledTimes(1);
-    });
 });
 
 // The row behind the gate. A new device is not done; a finished wizard is done even with zero facts;

@@ -316,14 +316,11 @@
       "top": {
         "back": "뒤로",
         "step": "{{total}}단계 중 {{current}}단계",
-        "skip": "건너뛰기",
         "hideKeyboard": "키보드 숨기기",
         "continue": "계속"
       },
       "country": {
         "sentence": "{blank}에 살아요",
-        "saveFailed": "국가를 저장하지 못했어요. 다시 시도해 주세요.",
-        "townField": "도시 또는 국가",
         "townNoMatch": "일치하는 도시나 국가가 없어요",
         "newsSentence": "{blank} 뉴스 보여 주세요"
       },
@@ -331,8 +328,7 @@
         "sentence": "{blank} 팔로우하고 싶어요",
         "field": "팔로우할 스토리",
         "pickOne": "원하시는 것을 골라 주세요.",
-        "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요.",
-        "another": "다른 스토리 팔로우하기: {blank}"
+        "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요."
       },
       "facts": {
         "suggestedByMera": "메라 추천",
@@ -348,7 +344,6 @@
       },
       "sources": {
         "sentence": "제가 읽는 매체 {blank}",
-        "field": "읽는 매체",
         "pickA11y": "{{name}}을(를) 소스에 추가",
         "unpickA11y": "{{name}}을(를) 소스에서 삭제"
       },
@@ -358,7 +353,6 @@
         "addA11y": "시간 추가",
         "remove": "{{time}} 삭제",
         "hour": "시간",
-        "denied": "메라 뉴스의 알림이 휴대폰 설정에서 꺼져 있어요.",
         "chipA11y": "{{time}}, 편집",
         "chipEditingA11y": "{{time}}, 편집 중"
       },
@@ -381,15 +375,8 @@
         "line": "메라가 회원님을 위해 이 토픽을 추적합니다",
         "thinking": "메라가 토픽을 찾는 중"
       },
-      "explorePage": {
-        "line": "여기서 “탐색” 페이지를 찾을 수 있어요."
-      },
-      "storiesPage": {
-        "line": "팔로우한 스토리는 여기에 있어요"
-      },
       "trial": {
         "title": "시간을 훨씬 더 아껴 보세요",
-        "optional": "선택 사항",
         "publishedNoCount": "오늘 전 세계에서 발행된 기사",
         "never": "이 많은 뉴스를 다 읽을 수는 없어요",
         "withNews": "메라 뉴스, 무료",
@@ -400,18 +387,9 @@
         "noCard": "체험에는 카드가 필요 없어요.",
         "published_other": "오늘 전 세계에서 발행된 기사"
       },
-      "profilePage": {
-        "line": "프로필은 여기에 있어요"
-      },
       "ending": {
         "title": "준비가 끝났어요",
-        "start": "읽기 시작하기",
-        "ask": "아무 기사든 메라에게 물어보기",
-        "follow": "메라에게 팔로우할 주제 알려주기",
-        "addFacts": "내 정보는 언제든 더 추가할 수 있어요",
-        "search": "뉴스 검색하기",
-        "save": "기사를 나중에 읽도록 저장하기",
-        "browse": "어느 나라나 언론사 뉴스든 둘러보기"
+        "start": "읽기 시작하기"
       }
     }
   },

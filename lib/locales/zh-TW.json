@@ -316,14 +316,11 @@
       "top": {
         "back": "返回",
         "step": "第 {{current}} 步，共 {{total}} 步",
-        "skip": "略過",
         "hideKeyboard": "隱藏鍵盤",
         "continue": "繼續"
       },
       "country": {
         "sentence": "我住在{blank}",
-        "saveFailed": "無法儲存你的國家。請再試一次。",
-        "townField": "城鎮或國家",
         "townNoMatch": "找不到城鎮或國家",
         "newsSentence": "顯示{blank}的新聞"
       },
@@ -331,8 +328,7 @@
         "sentence": "我想追蹤{blank}",
         "field": "要追蹤的報導",
         "pickOne": "請選出你要的那一個。",
-        "saveFailed": "無法追蹤這則報導。請試試另一則。",
-        "another": "我還想追蹤{blank}"
+        "saveFailed": "無法追蹤這則報導。請試試另一則。"
       },
       "facts": {
         "suggestedByMera": "梅拉建議",
@@ -348,7 +344,6 @@
       },
       "sources": {
         "sentence": "我常看的媒體{blank}",
-        "field": "你讀的一家媒體",
         "pickA11y": "將 {{name}} 加入你的來源",
         "unpickA11y": "將 {{name}} 從你的來源移除"
       },
@@ -358,7 +353,6 @@
         "addA11y": "新增時間",
         "remove": "移除{{time}}",
         "hour": "小時",
-        "denied": "梅拉新聞 的通知在你的手機設定中已關閉。",
         "chipA11y": "{{time}}，編輯",
         "chipEditingA11y": "{{time}}，正在編輯"
       },
@@ -381,15 +375,8 @@
         "line": "梅拉會為你追蹤這些主題",
         "thinking": "梅拉正在找主題"
       },
-      "explorePage": {
-        "line": "你可以在這裡找到「探索」頁面"
-      },
-      "storiesPage": {
-        "line": "你追蹤的報導都在這裡"
-      },
       "trial": {
         "title": "讓你省下更多時間",
-        "optional": "選用",
         "publishedNoCount": "今天在全球發布的文章",
         "never": "你永遠讀不完這些新聞",
         "withNews": "梅拉新聞，免費",
@@ -400,18 +387,9 @@
         "noCard": "試用不需要信用卡。",
         "published_other": "篇文章今天在全球發布"
       },
-      "profilePage": {
-        "line": "你的個人檔案在這裡"
-      },
       "ending": {
         "title": "都準備好了",
-        "start": "開始閱讀",
-        "ask": "問梅拉關於任何文章的問題",
-        "follow": "告訴梅拉要追蹤的報導",
-        "addFacts": "隨時告訴梅拉更多關於你的事",
-        "search": "搜尋新聞",
-        "save": "儲存文章以便稍後閱讀",
-        "browse": "閱讀任何國家或媒體的新聞"
+        "start": "開始閱讀"
       }
     }
   },

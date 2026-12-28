@@ -667,14 +667,11 @@
       "top": {
         "back": "Kembali",
         "step": "Langkah {{current}} daripada {{total}}",
-        "skip": "Langkau",
         "hideKeyboard": "Sembunyikan papan kekunci",
         "continue": "Teruskan"
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",
-        "saveFailed": "Tidak dapat menyimpan negara anda. Cuba lagi.",
-        "townField": "Bandar atau negara",
         "townNoMatch": "Tiada bandar atau negara ditemui",
         "newsSentence": "Tunjukkan berita dari {blank}"
       },
@@ -682,8 +679,7 @@
         "sentence": "Saya mahu mengikuti {blank}",
         "field": "Cerita untuk diikuti",
         "pickOne": "Pilih yang anda maksudkan.",
-        "saveFailed": "Tidak dapat mengikuti itu. Cuba yang lain.",
-        "another": "Ikuti cerita lain {blank}"
+        "saveFailed": "Tidak dapat mengikuti itu. Cuba yang lain."
       },
       "facts": {
         "suggestedByMera": "Dicadangkan oleh Mera",
@@ -699,7 +695,6 @@
       },
       "sources": {
         "sentence": "Penerbitan yang saya baca {blank}",
-        "field": "Penerbitan yang anda baca",
         "pickA11y": "Tambah {{name}} ke sumber anda",
         "unpickA11y": "Buang {{name}} daripada sumber anda"
       },
@@ -709,7 +704,6 @@
         "addA11y": "Tambah masa",
         "remove": "Buang {{time}}",
         "hour": "Jam",
-        "denied": "Pemberitahuan dimatikan untuk Mera News dalam tetapan telefon anda.",
         "chipA11y": "{{time}}, sunting",
         "chipEditingA11y": "{{time}}, menyunting"
       },
@@ -732,15 +726,8 @@
         "line": "Mera akan menjejaki ini untuk anda",
         "thinking": "Mera sedang mencari topik"
       },
-      "explorePage": {
-        "line": "Anda akan jumpa halaman \"Teroka\" di sini."
-      },
-      "storiesPage": {
-        "line": "Cerita yang anda ikuti ada di sini"
-      },
       "trial": {
         "title": "Jimat lebih banyak masa lagi",
-        "optional": "Tidak wajib",
         "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
         "never": "Anda tidak mungkin membaca semua ini",
         "withNews": "Mera News, percuma",
@@ -751,18 +738,9 @@
         "noCard": "Kad tidak diperlukan untuk percubaan.",
         "published_other": "artikel diterbitkan di seluruh dunia hari ini"
       },
-      "profilePage": {
-        "line": "Profil anda ada di sini"
-      },
       "ending": {
         "title": "Anda sudah sedia",
-        "start": "Mula membaca",
-        "ask": "Tanya Mera tentang mana-mana artikel",
-        "follow": "Beritahu Mera cerita yang anda mahu ikuti",
-        "addFacts": "Tambah lagi tentang diri anda bila-bila masa",
-        "search": "Cari berita",
-        "save": "Simpan artikel untuk dibaca kemudian",
-        "browse": "Baca berita mana-mana negara atau penerbitan"
+        "start": "Mula membaca"
       }
     }
   },

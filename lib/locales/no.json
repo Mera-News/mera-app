@@ -692,14 +692,11 @@
       "top": {
         "back": "Tilbake",
         "step": "Steg {{current}} av {{total}}",
-        "skip": "Hopp over",
         "hideKeyboard": "Skjul tastatur",
         "continue": "Fortsett"
       },
       "country": {
         "sentence": "Jeg bor i {blank}",
-        "saveFailed": "Kunne ikke lagre landet ditt. Prøv igjen.",
-        "townField": "By eller land",
         "townNoMatch": "Fant ikke noen by eller noe land",
         "newsSentence": "Vis meg nyheter fra {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Jeg vil følge {blank}",
         "field": "En sak å følge",
         "pickOne": "Velg den du mener.",
-        "saveFailed": "Kunne ikke følge den. Prøv en annen.",
-        "another": "Følg en annen sak {blank}"
+        "saveFailed": "Kunne ikke følge den. Prøv en annen."
       },
       "facts": {
         "suggestedByMera": "Foreslått av Mera",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Utgivelser jeg leser {blank}",
-        "field": "En utgivelse du leser",
         "pickA11y": "Legg {{name}} til i kildene dine",
         "unpickA11y": "Fjern {{name}} fra kildene dine"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Legg til et tidspunkt",
         "remove": "Fjern {{time}}",
         "hour": "Time",
-        "denied": "Varsler er av for Mera News i telefoninnstillingene dine.",
         "chipA11y": "{{time}}, rediger",
         "chipEditingA11y": "{{time}}, redigerer"
       },
@@ -757,15 +751,8 @@
         "line": "Mera vil følge disse for deg",
         "thinking": "Mera finner emner"
       },
-      "explorePage": {
-        "line": "Her finner du siden «Utforsk»"
-      },
-      "storiesPage": {
-        "line": "Sakene du følger ligger her"
-      },
       "trial": {
         "title": "Spar enda mer tid",
-        "optional": "Valgfritt",
         "publishedNoCount": "Artikler publisert over hele verden i dag",
         "never": "Du kommer aldri til å lese alt dette",
         "withNews": "Mera News, gratis",
@@ -777,18 +764,9 @@
         "published_one": "artikkel publisert over hele verden i dag",
         "published_other": "artikler publisert over hele verden i dag"
       },
-      "profilePage": {
-        "line": "Profilen din ligger her"
-      },
       "ending": {
         "title": "Du er klar",
-        "start": "Begynn å lese",
-        "ask": "Spør Mera om en artikkel",
-        "follow": "Fortell Mera om en sak du vil følge",
-        "addFacts": "Legg til mer om deg når som helst",
-        "search": "Søk i nyhetene",
-        "save": "Lagre artikler til senere",
-        "browse": "Les fra alle land og medier"
+        "start": "Begynn å lese"
       }
     }
   },

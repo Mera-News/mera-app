@@ -6,8 +6,11 @@ import path from 'node:path';
 
 const ROOT = path.resolve(__dirname, '../../..');
 const DIRS = ['components/custom/onboarding', 'components/custom/auth/first-launch', 'components/custom/sheets', 'components/custom/setup'];
-// The hour picker moved out of onboarding (Settings shares it) but still renders there.
-const FILES = ['HourChips', 'HourPicker', 'HourWheel'].map((f) => path.join(ROOT, 'components/custom/notifications', `${f}.tsx`));
+// The hour picker moved out of onboarding (Settings shares it) but still renders there; so do the
+// words setup adds to Explore.
+const FILES = [...['HourChips', 'HourPicker', 'HourWheel'].map((f) => `notifications/${f}`), 'explore/ExploreTip', 'explore/NoPublications'].map(
+    (f) => path.join(ROOT, 'components/custom', `${f}.tsx`),
+);
 
 function files(dir: string): string[] {
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

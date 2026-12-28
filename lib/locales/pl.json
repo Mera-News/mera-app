@@ -379,14 +379,11 @@
       "top": {
         "back": "Wstecz",
         "step": "Krok {{current}} z {{total}}",
-        "skip": "Pomiń",
         "hideKeyboard": "Ukryj klawiaturę",
         "continue": "Kontynuuj"
       },
       "country": {
         "sentence": "Miejsce zamieszkania: {blank}",
-        "saveFailed": "Nie udało się zapisać Twojego kraju. Spróbuj ponownie.",
-        "townField": "Miasto lub kraj",
         "townNoMatch": "Nie znaleziono miasta ani kraju",
         "newsSentence": "Pokaż wiadomości z miejsca: {blank}"
       },
@@ -394,8 +391,7 @@
         "sentence": "Chcę śledzić {blank}",
         "field": "Historia do śledzenia",
         "pickOne": "Wybierz tę, którą masz na myśli.",
-        "saveFailed": "Nie udało się tego śledzić. Spróbuj inną.",
-        "another": "Chcę śledzić kolejną historię {blank}"
+        "saveFailed": "Nie udało się tego śledzić. Spróbuj inną."
       },
       "facts": {
         "suggestedByMera": "Podpowiedź Mery",
@@ -411,7 +407,6 @@
       },
       "sources": {
         "sentence": "Portale, które czytam: {blank}",
-        "field": "Wydawca, którego czytasz",
         "pickA11y": "Dodaj {{name}} do swoich źródeł",
         "unpickA11y": "Usuń {{name}} ze swoich źródeł"
       },
@@ -421,7 +416,6 @@
         "addA11y": "Dodaj godzinę",
         "remove": "Usuń {{time}}",
         "hour": "Godzina",
-        "denied": "Powiadomienia są wyłączone dla Mera News w ustawieniach telefonu.",
         "chipA11y": "{{time}}, edytuj",
         "chipEditingA11y": "{{time}}, edytowanie"
       },
@@ -444,15 +438,8 @@
         "line": "Mera będzie śledzić te tematy dla Ciebie",
         "thinking": "Mera szuka tematów"
       },
-      "explorePage": {
-        "line": "Tutaj znajdziesz stronę „Odkrywaj”."
-      },
-      "storiesPage": {
-        "line": "Śledzone historie znajdziesz tutaj"
-      },
       "trial": {
         "title": "Oszczędzaj jeszcze więcej czasu",
-        "optional": "Opcjonalnie",
         "publishedNoCount": "Artykuły opublikowane dziś na całym świecie",
         "never": "Nigdy nie przeczytasz wszystkiego",
         "withNews": "Mera News, za darmo",
@@ -466,18 +453,9 @@
         "published_many": "artykułów opublikowanych dziś na całym świecie",
         "published_other": "artykułów opublikowanych dziś na całym świecie"
       },
-      "profilePage": {
-        "line": "Twój profil znajdziesz tutaj"
-      },
       "ending": {
         "title": "Wszystko gotowe",
-        "start": "Zacznij czytać",
-        "ask": "Zapytaj Mera o dowolny artykuł",
-        "follow": "Powiedz Mera, jaką historię śledzić",
-        "addFacts": "Dodaj więcej o sobie w dowolnym momencie",
-        "search": "Szukaj wiadomości",
-        "save": "Zapisuj artykuły na później",
-        "browse": "Czytaj wiadomości z dowolnego kraju lub wydawcy"
+        "start": "Zacznij czytać"
       }
     }
   },

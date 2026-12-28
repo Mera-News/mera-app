@@ -718,14 +718,11 @@
       "top": {
         "back": "Atrás",
         "step": "Paso {{current}} de {{total}}",
-        "skip": "Saltar",
         "hideKeyboard": "Ocultar teclado",
         "continue": "Seguir"
       },
       "country": {
         "sentence": "Vivo en {blank}",
-        "saveFailed": "Non se puido gardar o teu país. Tenta de novo.",
-        "townField": "Localidade ou país",
         "townNoMatch": "Non se atopou ningunha localidade nin ningún país",
         "newsSentence": "Móstrame noticias deste lugar: {blank}"
       },
@@ -733,8 +730,7 @@
         "sentence": "Quero seguir {blank}",
         "field": "Unha historia para seguir",
         "pickOne": "Escolle a que queres dicir.",
-        "saveFailed": "Non se puido seguir esa. Proba con outra.",
-        "another": "Quero seguir outra historia {blank}"
+        "saveFailed": "Non se puido seguir esa. Proba con outra."
       },
       "facts": {
         "suggestedByMera": "Suxerido por Mera",
@@ -750,7 +746,6 @@
       },
       "sources": {
         "sentence": "Publicacións que leo: {blank}",
-        "field": "Unha publicación que lees",
         "pickA11y": "Engadir {{name}} ás túas fontes",
         "unpickA11y": "Quitar {{name}} das túas fontes"
       },
@@ -760,7 +755,6 @@
         "addA11y": "Engadir unha hora",
         "remove": "Quitar {{time}}",
         "hour": "Hora",
-        "denied": "As notificacións están desactivadas para Mera News nos axustes do teu teléfono.",
         "chipA11y": "{{time}}, editar",
         "chipEditingA11y": "{{time}}, editando"
       },
@@ -783,15 +777,8 @@
         "line": "Mera vai seguir estes temas por ti",
         "thinking": "Mera está atopando temas"
       },
-      "explorePage": {
-        "line": "Aquí atoparás a páxina «Explorar»."
-      },
-      "storiesPage": {
-        "line": "Aquí están as túas Historias seguidas"
-      },
       "trial": {
         "title": "Aforra aínda máis tempo",
-        "optional": "Opcional",
         "publishedNoCount": "Artigos publicados hoxe en todo o mundo",
         "never": "Nunca vas ler todo isto",
         "withNews": "Mera News, gratis",
@@ -803,18 +790,9 @@
         "published_one": "artigo publicado hoxe en todo o mundo",
         "published_other": "artigos publicados hoxe en todo o mundo"
       },
-      "profilePage": {
-        "line": "O teu perfil está aquí"
-      },
       "ending": {
         "title": "Xa está todo listo",
-        "start": "Comezar a ler",
-        "ask": "Pregunta a Mera sobre calquera artigo",
-        "follow": "Cóntalle a Mera unha historia para seguir",
-        "addFacts": "Engade máis sobre ti cando queiras",
-        "search": "Buscar noticias",
-        "save": "Garda artigos para ler máis tarde",
-        "browse": "Le noticias de calquera país ou medio"
+        "start": "Comezar a ler"
       }
     }
   },

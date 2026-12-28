@@ -804,14 +804,11 @@
       "top": {
         "back": "Yn ôl",
         "step": "Cam {{current}} o {{total}}",
-        "skip": "Hepgor",
         "hideKeyboard": "Cuddio'r bysellfwrdd",
         "continue": "Parhau"
       },
       "country": {
         "sentence": "Rwy'n byw yn y wlad hon: {blank}",
-        "saveFailed": "Methu cadw eich gwlad. Rhowch gynnig arall arni.",
-        "townField": "Dinas, tref neu wlad",
         "townNoMatch": "Ni chafwyd hyd i ddinas, dref na gwlad",
         "newsSentence": "Dangoswch newyddion o'r lle hwn i mi: {blank}"
       },
@@ -819,8 +816,7 @@
         "sentence": "Rwyf eisiau dilyn {blank}",
         "field": "Stori i'w dilyn",
         "pickOne": "Dewiswch yr un rydych yn ei olygu.",
-        "saveFailed": "Methu dilyn hynny. Rhowch gynnig ar un arall.",
-        "another": "Dilyn stori arall {blank}"
+        "saveFailed": "Methu dilyn hynny. Rhowch gynnig ar un arall."
       },
       "facts": {
         "suggestedByMera": "Awgrymwyd gan Mera",
@@ -836,7 +832,6 @@
       },
       "sources": {
         "sentence": "Cyhoeddiadau rwy'n eu darllen {blank}",
-        "field": "Cyhoeddiad rydych yn ei ddarllen",
         "pickA11y": "Ychwanegu {{name}} at eich ffynonellau",
         "unpickA11y": "Tynnu {{name}} o'ch ffynonellau"
       },
@@ -846,7 +841,6 @@
         "addA11y": "Ychwanegu amser",
         "remove": "Tynnu {{time}}",
         "hour": "Awr",
-        "denied": "Mae hysbysiadau wedi'u diffodd ar gyfer Mera News yng ngosodiadau eich ffôn.",
         "chipA11y": "{{time}}, golygu",
         "chipEditingA11y": "{{time}}, yn golygu"
       },
@@ -869,15 +863,8 @@
         "line": "Bydd Mera yn olrhain y rhain i chi",
         "thinking": "Mae Mera yn dod o hyd i bynciau"
       },
-      "explorePage": {
-        "line": "Fe welwch y dudalen “Archwilio” yma"
-      },
-      "storiesPage": {
-        "line": "Mae'r straeon rydych chi'n eu dilyn yma"
-      },
       "trial": {
         "title": "Arbedwch hyd yn oed fwy o amser",
-        "optional": "Dewisol",
         "publishedNoCount": "Erthyglau a gyhoeddwyd ledled y byd heddiw",
         "never": "Fyddwch chi byth yn darllen hyn i gyd",
         "withNews": "Mera News, am ddim",
@@ -893,18 +880,9 @@
         "published_many": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_other": "erthygl a gyhoeddwyd ledled y byd heddiw"
       },
-      "profilePage": {
-        "line": "Mae eich proffil yma"
-      },
       "ending": {
         "title": "Rydych chi'n barod",
-        "start": "Dechrau darllen",
-        "ask": "Holwch Mera am unrhyw erthygl",
-        "follow": "Dywedwch wrth Mera am stori i'w dilyn",
-        "addFacts": "Ychwanegwch fwy amdanoch chi unrhyw bryd",
-        "search": "Chwilio'r newyddion",
-        "save": "Cadw erthyglau i'w darllen nes ymlaen",
-        "browse": "Darllenwch newyddion o unrhyw wlad neu gyhoeddiad"
+        "start": "Dechrau darllen"
       }
     }
   },

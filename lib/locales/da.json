@@ -692,14 +692,11 @@
       "top": {
         "back": "Tilbage",
         "step": "Trin {{current}} af {{total}}",
-        "skip": "Spring over",
         "hideKeyboard": "Skjul tastatur",
         "continue": "Fortsæt"
       },
       "country": {
         "sentence": "Jeg bor i {blank}",
-        "saveFailed": "Kunne ikke gemme dit land. Prøv igen.",
-        "townField": "By eller land",
         "townNoMatch": "Ingen byer eller lande fundet",
         "newsSentence": "Vis mig nyheder fra {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Jeg vil følge {blank}",
         "field": "En historie at følge",
         "pickOne": "Vælg den, du mener.",
-        "saveFailed": "Kunne ikke følge den. Prøv en anden.",
-        "another": "Jeg vil følge endnu en {blank}"
+        "saveFailed": "Kunne ikke følge den. Prøv en anden."
       },
       "facts": {
         "suggestedByMera": "Foreslået af Mera",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Publikationer jeg læser: {blank}",
-        "field": "En publikation du læser",
         "pickA11y": "Tilføj {{name}} til dine kilder",
         "unpickA11y": "Fjern {{name}} fra dine kilder"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Tilføj et tidspunkt",
         "remove": "Fjern {{time}}",
         "hour": "Time",
-        "denied": "Notifikationer er slået fra for Mera News i dine telefonindstillinger.",
         "chipA11y": "{{time}}, rediger",
         "chipEditingA11y": "{{time}}, redigerer"
       },
@@ -757,15 +751,8 @@
         "line": "Mera vil holde øje med disse for dig",
         "thinking": "Mera finder emner"
       },
-      "explorePage": {
-        "line": "Du finder »Udforsk« her"
-      },
-      "storiesPage": {
-        "line": "Dine fulgte historier findes her"
-      },
       "trial": {
         "title": "Spar endnu mere tid",
-        "optional": "Valgfrit",
         "publishedNoCount": "Artikler udgivet i hele verden i dag",
         "never": "Du når aldrig at læse det hele",
         "withNews": "Mera News, gratis",
@@ -777,18 +764,9 @@
         "published_one": "artikel udgivet i hele verden i dag",
         "published_other": "artikler udgivet i hele verden i dag"
       },
-      "profilePage": {
-        "line": "Din profil finder du her"
-      },
       "ending": {
         "title": "Alt er klar",
-        "start": "Begynd at læse",
-        "ask": "Spørg Mera om en artikel",
-        "follow": "Fortæl Mera om en historie at følge",
-        "addFacts": "Tilføj mere om dig selv når som helst",
-        "search": "Søg i nyhederne",
-        "save": "Gem artikler til senere",
-        "browse": "Læs fra ethvert land eller medie"
+        "start": "Begynd at læse"
       }
     }
   },

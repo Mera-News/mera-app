@@ -327,14 +327,11 @@
       "top": {
         "back": "Zurück",
         "step": "Schritt {{current}} von {{total}}",
-        "skip": "Überspringen",
         "hideKeyboard": "Tastatur ausblenden",
         "continue": "Weiter"
       },
       "country": {
         "sentence": "Wo ich wohne: {blank}",
-        "saveFailed": "Dein Land konnte nicht gespeichert werden. Versuch es noch einmal.",
-        "townField": "Ort oder Land",
         "townNoMatch": "Kein Ort oder Land gefunden",
         "newsSentence": "Zeig mir Nachrichten aus: {blank}"
       },
@@ -342,8 +339,7 @@
         "sentence": "Ich möchte {blank} folgen",
         "field": "Eine Geschichte zum Folgen",
         "pickOne": "Wähle die Option, die du meinst.",
-        "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte.",
-        "another": "Folge einer weiteren Geschichte {blank}"
+        "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte."
       },
       "facts": {
         "suggestedByMera": "Von Mera vorgeschlagen",
@@ -359,7 +355,6 @@
       },
       "sources": {
         "sentence": "Publikationen, die ich lese: {blank}",
-        "field": "Eine Publikation, die du liest",
         "pickA11y": "{{name}} zu deinen Quellen hinzufügen",
         "unpickA11y": "{{name}} aus deinen Quellen entfernen"
       },
@@ -369,7 +364,6 @@
         "addA11y": "Uhrzeit hinzufügen",
         "remove": "{{time}} entfernen",
         "hour": "Stunde",
-        "denied": "Benachrichtigungen für Mera News sind in den Einstellungen deines Telefons ausgeschaltet.",
         "chipA11y": "{{time}}, bearbeiten",
         "chipEditingA11y": "{{time}}, wird bearbeitet"
       },
@@ -392,15 +386,8 @@
         "line": "Mera wird diese Themen für dich verfolgen",
         "thinking": "Mera findet gerade Themen"
       },
-      "explorePage": {
-        "line": "Hier findest du „Entdecken“."
-      },
-      "storiesPage": {
-        "line": "Geschichten, denen du folgst, findest du hier"
-      },
       "trial": {
         "title": "Spare noch mehr Zeit",
-        "optional": "Optional",
         "publishedNoCount": "Artikel heute weltweit veröffentlicht",
         "never": "Du wirst nie alles davon lesen können",
         "withNews": "Mera News, kostenlos",
@@ -412,18 +399,9 @@
         "published_one": "Artikel heute weltweit veröffentlicht",
         "published_other": "Artikel heute weltweit veröffentlicht"
       },
-      "profilePage": {
-        "line": "Dein Profil findest du hier"
-      },
       "ending": {
         "title": "Du bist startklar",
-        "start": "Los geht's",
-        "ask": "Frag Mera nach jedem Artikel",
-        "follow": "Sag Mera, welcher Geschichte du folgen willst",
-        "addFacts": "Füge jederzeit mehr über dich hinzu",
-        "search": "News durchsuchen",
-        "save": "Artikel für später speichern",
-        "browse": "Lies Nachrichten aus jedem Land oder Medium"
+        "start": "Los geht's"
       }
     }
   },

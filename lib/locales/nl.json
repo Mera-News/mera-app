@@ -327,14 +327,11 @@
       "top": {
         "back": "Terug",
         "step": "Stap {{current}} van {{total}}",
-        "skip": "Overslaan",
         "hideKeyboard": "Toetsenbord verbergen",
         "continue": "Doorgaan"
       },
       "country": {
         "sentence": "Ik woon in {blank}",
-        "saveFailed": "Je land kon niet worden opgeslagen. Probeer het opnieuw.",
-        "townField": "Plaats of land",
         "townNoMatch": "Geen plaats of land gevonden",
         "newsSentence": "Laat me nieuws zien uit {blank}"
       },
@@ -342,8 +339,7 @@
         "sentence": "Ik wil {blank} volgen",
         "field": "Een verhaal om te volgen",
         "pickOne": "Kies degene die je bedoelt.",
-        "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal.",
-        "another": "Volg nog een verhaal {blank}"
+        "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal."
       },
       "facts": {
         "suggestedByMera": "Voorgesteld door Mera",
@@ -359,7 +355,6 @@
       },
       "sources": {
         "sentence": "Media die ik lees: {blank}",
-        "field": "Een publicatie die je leest",
         "pickA11y": "{{name}} toevoegen aan je bronnen",
         "unpickA11y": "{{name}} verwijderen uit je bronnen"
       },
@@ -369,7 +364,6 @@
         "addA11y": "Een tijd toevoegen",
         "remove": "{{time}} verwijderen",
         "hour": "Uur",
-        "denied": "Meldingen staan uit voor Mera News in de instellingen van je telefoon.",
         "chipA11y": "{{time}}, bewerken",
         "chipEditingA11y": "{{time}}, bezig met bewerken"
       },
@@ -392,15 +386,8 @@
         "line": "Mera houdt deze voor je in de gaten",
         "thinking": "Mera zoekt onderwerpen"
       },
-      "explorePage": {
-        "line": "Je vindt hier de pagina „Verkennen”"
-      },
-      "storiesPage": {
-        "line": "Je gevolgde verhalen staan hier"
-      },
       "trial": {
         "title": "Bespaar nog meer tijd",
-        "optional": "Optioneel",
         "publishedNoCount": "Artikelen wereldwijd vandaag gepubliceerd",
         "never": "Je zult nooit alles lezen",
         "withNews": "Mera News, gratis",
@@ -412,18 +399,9 @@
         "published_one": "artikel wereldwijd vandaag gepubliceerd",
         "published_other": "artikelen wereldwijd vandaag gepubliceerd"
       },
-      "profilePage": {
-        "line": "Je profiel vind je hier"
-      },
       "ending": {
         "title": "Je bent helemaal klaar",
-        "start": "Begin met lezen",
-        "ask": "Vraag Mera iets over elk artikel",
-        "follow": "Vertel Mera over een verhaal dat je wilt volgen",
-        "addFacts": "Voeg op elk moment meer over jezelf toe",
-        "search": "Zoek in het nieuws",
-        "save": "Bewaar artikelen om later te lezen",
-        "browse": "Lees nieuws uit elk land of van elke site"
+        "start": "Begin met lezen"
       }
     }
   },

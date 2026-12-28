@@ -721,14 +721,11 @@
       "top": {
         "back": "Enrere",
         "step": "Pas {{current}} de {{total}}",
-        "skip": "Omet",
         "hideKeyboard": "Amaga el teclat",
         "continue": "Continua"
       },
       "country": {
         "sentence": "Lloc de residència: {blank}",
-        "saveFailed": "No s'ha pogut desar el teu país. Torna-ho a provar.",
-        "townField": "Població o país",
         "townNoMatch": "No s'ha trobat cap població ni país",
         "newsSentence": "Mostra'm notícies d'aquest lloc: {blank}"
       },
@@ -736,8 +733,7 @@
         "sentence": "Vull seguir {blank}",
         "field": "Una notícia per seguir",
         "pickOne": "Tria la que vols dir.",
-        "saveFailed": "No s'ha pogut seguir. Prova-ho amb una altra.",
-        "another": "Segueix una altra història {blank}"
+        "saveFailed": "No s'ha pogut seguir. Prova-ho amb una altra."
       },
       "facts": {
         "suggestedByMera": "Suggerit per Mera",
@@ -753,7 +749,6 @@
       },
       "sources": {
         "sentence": "Publicacions que llegeixo: {blank}",
-        "field": "Una publicació que llegeixes",
         "pickA11y": "Afegeix {{name}} a les teves fonts",
         "unpickA11y": "Treu {{name}} de les teves fonts"
       },
@@ -763,7 +758,6 @@
         "addA11y": "Afegeix una hora",
         "remove": "Treu {{time}}",
         "hour": "Hora",
-        "denied": "Les notificacions de Mera News estan desactivades a la configuració del telèfon.",
         "chipA11y": "{{time}}, edita",
         "chipEditingA11y": "{{time}}, editant"
       },
@@ -786,15 +780,8 @@
         "line": "Mera ho seguirà per a tu",
         "thinking": "Mera està trobant temes"
       },
-      "explorePage": {
-        "line": "Aquí hi trobaràs la pàgina «Explora»."
-      },
-      "storiesPage": {
-        "line": "Aquí hi ha les teves Històries seguides"
-      },
       "trial": {
         "title": "Estalvia encara més temps",
-        "optional": "Opcional",
         "publishedNoCount": "Articles publicats arreu del món avui",
         "never": "Mai no podràs llegir-ho tot",
         "withNews": "Mera News, gratis",
@@ -807,18 +794,9 @@
         "published_many": "d'articles publicats arreu del món avui",
         "published_other": "articles publicats arreu del món avui"
       },
-      "profilePage": {
-        "line": "Aquí hi ha el teu perfil"
-      },
       "ending": {
         "title": "Ja ho tens tot a punt",
-        "start": "Comença a llegir",
-        "ask": "Pregunta a Mera sobre qualsevol article",
-        "follow": "Digues a Mera quina història vols seguir",
-        "addFacts": "Afegeix més coses sobre tu quan vulguis",
-        "search": "Cerca notícies",
-        "save": "Guarda articles per llegir més tard",
-        "browse": "Llegeix de qualsevol país o publicació"
+        "start": "Comença a llegir"
       }
     }
   },

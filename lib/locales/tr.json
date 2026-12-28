@@ -327,14 +327,11 @@
       "top": {
         "back": "Geri",
         "step": "Adım {{current}} / {{total}}",
-        "skip": "Atla",
         "hideKeyboard": "Klavyeyi gizle",
         "continue": "Devam et"
       },
       "country": {
         "sentence": "Yaşadığım yer: {blank}",
-        "saveFailed": "Ülkeni kaydedemedik. Tekrar dene.",
-        "townField": "Şehir veya ülke",
         "townNoMatch": "Şehir veya ülke bulunamadı",
         "newsSentence": "Haberlerini görmek istediğim yer: {blank}"
       },
@@ -342,8 +339,7 @@
         "sentence": "Ben {blank} takip etmek istiyorum",
         "field": "Takip edilecek bir haber",
         "pickOne": "Kastettiğini seç.",
-        "saveFailed": "Bunu takip edemedik. Başka bir haberi dene.",
-        "another": "Başka bir haberi takip etmek istiyorum {blank}"
+        "saveFailed": "Bunu takip edemedik. Başka bir haberi dene."
       },
       "facts": {
         "suggestedByMera": "Mera'nın önerisi",
@@ -359,7 +355,6 @@
       },
       "sources": {
         "sentence": "Okuduğum yayınlar {blank}",
-        "field": "Okuduğun bir yayın",
         "pickA11y": "{{name}} kaynaklarına ekle",
         "unpickA11y": "{{name}} kaynaklarından çıkar"
       },
@@ -369,7 +364,6 @@
         "addA11y": "Saat ekle",
         "remove": "{{time}} saatini kaldır",
         "hour": "Saat",
-        "denied": "Mera News için bildirimler telefon ayarlarında kapalı.",
         "chipA11y": "{{time}}, düzenle",
         "chipEditingA11y": "{{time}}, düzenleniyor"
       },
@@ -392,15 +386,8 @@
         "line": "Mera bunları senin için takip edecek",
         "thinking": "Mera konuları buluyor"
       },
-      "explorePage": {
-        "line": "“Keşfet” sayfasını burada bulacaksın."
-      },
-      "storiesPage": {
-        "line": "Takip ettiğiniz haberler burada yer alır"
-      },
       "trial": {
         "title": "Daha da fazla zaman kazan",
-        "optional": "İsteğe bağlı",
         "publishedNoCount": "Dünya genelinde bugün yayımlanan makaleler",
         "never": "Bunların hepsini hiçbir zaman okuyamazsın",
         "withNews": "Mera News, ücretsiz",
@@ -412,18 +399,9 @@
         "published_one": "makale dünya genelinde bugün yayımlandı",
         "published_other": "makale dünya genelinde bugün yayımlandı"
       },
-      "profilePage": {
-        "line": "Profilin burada yer alır"
-      },
       "ending": {
         "title": "Her şey hazır",
-        "start": "Okumaya başla",
-        "ask": "Mera'ya herhangi bir makale hakkında sor",
-        "follow": "Mera'ya takip etmek istediğin haberi anlat",
-        "addFacts": "İstediğin zaman daha fazla bilgi ekle",
-        "search": "Haberlerde ara",
-        "save": "Makaleleri sonra okumak için kaydet",
-        "browse": "Herhangi bir ülkenin ya da yayının haberlerine göz at"
+        "start": "Okumaya başla"
       }
     }
   },

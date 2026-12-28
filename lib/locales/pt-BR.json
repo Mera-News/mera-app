@@ -345,14 +345,11 @@
       "top": {
         "back": "Voltar",
         "step": "Passo {{current}} de {{total}}",
-        "skip": "Pular",
         "hideKeyboard": "Ocultar teclado",
         "continue": "Continuar"
       },
       "country": {
         "sentence": "Onde eu moro: {blank}",
-        "saveFailed": "Não foi possível salvar seu país. Tente novamente.",
-        "townField": "Cidade ou país",
         "townNoMatch": "Não encontramos nenhuma cidade ou país",
         "newsSentence": "Notícias de: {blank}"
       },
@@ -360,8 +357,7 @@
         "sentence": "Quero seguir {blank}",
         "field": "Uma história para seguir",
         "pickOne": "Escolha a que você quis dizer.",
-        "saveFailed": "Não foi possível seguir isso. Tente outra.",
-        "another": "Seguir outra história sobre {blank}"
+        "saveFailed": "Não foi possível seguir isso. Tente outra."
       },
       "facts": {
         "suggestedByMera": "Sugerido pela Mera",
@@ -377,7 +373,6 @@
       },
       "sources": {
         "sentence": "Publicações que eu leio: {blank}",
-        "field": "Um veículo que você lê",
         "pickA11y": "Adicionar {{name}} às suas fontes",
         "unpickA11y": "Remover {{name}} das suas fontes"
       },
@@ -387,7 +382,6 @@
         "addA11y": "Adicionar um horário",
         "remove": "Remover {{time}}",
         "hour": "Hora",
-        "denied": "As notificações estão desativadas para o Mera News nos ajustes do seu celular.",
         "chipA11y": "{{time}}, editar",
         "chipEditingA11y": "{{time}}, editando"
       },
@@ -410,15 +404,8 @@
         "line": "A Mera vai acompanhar estes temas para você",
         "thinking": "A Mera está encontrando temas"
       },
-      "explorePage": {
-        "line": "Aqui você encontra a aba “Explorar”"
-      },
-      "storiesPage": {
-        "line": "Suas histórias seguidas ficam aqui"
-      },
       "trial": {
         "title": "Economize ainda mais tempo",
-        "optional": "Opcional",
         "publishedNoCount": "Artigos publicados em todo o mundo hoje",
         "never": "Você nunca vai conseguir ler tudo isso",
         "withNews": "Mera News, grátis",
@@ -431,18 +418,9 @@
         "published_many": "de artigos publicados em todo o mundo hoje",
         "published_other": "artigos publicados em todo o mundo hoje"
       },
-      "profilePage": {
-        "line": "Seu perfil fica aqui"
-      },
       "ending": {
         "title": "Tudo pronto!",
-        "start": "Começar a ler",
-        "ask": "Pergunte à Mera sobre qualquer artigo",
-        "follow": "Peça à Mera para acompanhar uma história",
-        "addFacts": "Adicione mais sobre você quando quiser",
-        "search": "Pesquisar notícias",
-        "save": "Salvar artigos para depois",
-        "browse": "Ler notícias de qualquer país ou veículo"
+        "start": "Começar a ler"
       }
     }
   },

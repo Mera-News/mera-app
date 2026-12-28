@@ -15,8 +15,3 @@ export interface StepProps {
     /** The hottest stories to follow, asked once the country's headlines are in (follow pages read it). */
     hotTopics?: HotTopics;
 }
-
-export interface NotificationsStepProps extends StepProps {
-    /** Ends onboarding with the chosen local hours (0 to 23). */
-    onFinish: (hours: number[]) => void;
-}

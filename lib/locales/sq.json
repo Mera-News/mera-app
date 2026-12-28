@@ -692,14 +692,11 @@
       "top": {
         "back": "Mbrapa",
         "step": "Hapi {{current}} nga {{total}}",
-        "skip": "Kalo",
         "hideKeyboard": "Fshih tastierën",
         "continue": "Vazhdo"
       },
       "country": {
         "sentence": "Jetoj në {blank}",
-        "saveFailed": "Nuk mundëm ta ruajmë vendin tënd. Provo përsëri.",
-        "townField": "Qyteti ose vendi",
         "townNoMatch": "Nuk u gjet asnjë qytet ose vend",
         "newsSentence": "Më trego lajme nga {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Dua të ndjek {blank}",
         "field": "Një histori për të ndjekur",
         "pickOne": "Zgjidh atë që ke parasysh.",
-        "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër.",
-        "another": "Ndiq një histori tjetër {blank}"
+        "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër."
       },
       "facts": {
         "suggestedByMera": "Sugjeruar nga Mera",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Publikimet që lexoj {blank}",
-        "field": "Një publikim që lexon",
         "pickA11y": "Shto {{name}} te burimet e tua",
         "unpickA11y": "Hiq {{name}} nga burimet e tua"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Shto një orë",
         "remove": "Hiq {{time}}",
         "hour": "Ora",
-        "denied": "Njoftimet janë të fikura për Mera News te cilësimet e telefonit.",
         "chipA11y": "{{time}}, ndrysho",
         "chipEditingA11y": "{{time}}, duke ndryshuar"
       },
@@ -757,15 +751,8 @@
         "line": "Mera do t'i ndjekë këto për ty",
         "thinking": "Mera po gjen tema"
       },
-      "explorePage": {
-        "line": "Këtu e gjen faqen “Eksploro”."
-      },
-      "storiesPage": {
-        "line": "Historitë e ndjekura janë këtu"
-      },
       "trial": {
         "title": "Kurso edhe më shumë kohë",
-        "optional": "Opsionale",
         "publishedNoCount": "Artikuj të publikuar në mbarë botën sot",
         "never": "Nuk do t'i lexosh kurrë gjithçka",
         "withNews": "Mera News, falas",
@@ -777,18 +764,9 @@
         "published_one": "artikull i publikuar në mbarë botën sot",
         "published_other": "artikuj të publikuar në mbarë botën sot"
       },
-      "profilePage": {
-        "line": "Profili yt është këtu"
-      },
       "ending": {
         "title": "Je gati",
-        "start": "Fillo leximin",
-        "ask": "Pyet Mera për çdo artikull",
-        "follow": "Trego Mera një temë për ta ndjekur",
-        "addFacts": "Shto më shumë për veten kurdo",
-        "search": "Kërko lajme",
-        "save": "Ruaj artikujt për më vonë",
-        "browse": "Shfleto lajme nga çdo vend ose botues"
+        "start": "Fillo leximin"
       }
     }
   },

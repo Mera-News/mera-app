@@ -717,14 +717,11 @@
       "top": {
         "back": "Atpakaļ",
         "step": "{{current}}. solis no {{total}}",
-        "skip": "Izlaist",
         "hideKeyboard": "Paslēpt tastatūru",
         "continue": "Turpināt"
       },
       "country": {
         "sentence": "Kur es dzīvoju: {blank}",
-        "saveFailed": "Nevarēja saglabāt tavu valsti. Mēģini vēlreiz.",
-        "townField": "Pilsēta vai valsts",
         "townNoMatch": "Pilsēta vai valsts nav atrasta",
         "newsSentence": "Vieta, kuras ziņas man rādīt: {blank}"
       },
@@ -732,8 +729,7 @@
         "sentence": "Es gribu sekot {blank}",
         "field": "Stāsts, kam sekot",
         "pickOne": "Izvēlies to, ko domā.",
-        "saveFailed": "Nevarēja sekot. Izvēlies citu.",
-        "another": "Sekot vēl vienam {blank}"
+        "saveFailed": "Nevarēja sekot. Izvēlies citu."
       },
       "facts": {
         "suggestedByMera": "Mera ieteikta",
@@ -749,7 +745,6 @@
       },
       "sources": {
         "sentence": "Izdevumi, kurus lasu: {blank}",
-        "field": "Izdevums, ko lasi",
         "pickA11y": "Pievienot {{name}} tavos avotos",
         "unpickA11y": "Noņemt {{name}} no tavajiem avotiem"
       },
@@ -759,7 +754,6 @@
         "addA11y": "Pievienot laiku",
         "remove": "Noņemt {{time}}",
         "hour": "Stunda",
-        "denied": "Paziņojumi Mera News lietotnei ir izslēgti tava tālruņa iestatījumos.",
         "chipA11y": "{{time}}, rediģēt",
         "chipEditingA11y": "{{time}}, rediģē"
       },
@@ -782,15 +776,8 @@
         "line": "Mera sekos šīm tēmām tavā vietā",
         "thinking": "Mera meklē tēmas"
       },
-      "explorePage": {
-        "line": "Šeit atradīsi lapu „Pārlūkot”"
-      },
-      "storiesPage": {
-        "line": "Tavi sekotie stāsti atrodas šeit"
-      },
       "trial": {
         "title": "Ietaupi vēl vairāk laika",
-        "optional": "Neobligāti",
         "publishedNoCount": "Raksti, kas šodien publicēti visā pasaulē",
         "never": "Visu to tu nekad neizlasīsi",
         "withNews": "Mera News, bez maksas",
@@ -803,18 +790,9 @@
         "published_one": "raksts šodien publicēts visā pasaulē",
         "published_other": "raksti šodien publicēti visā pasaulē"
       },
-      "profilePage": {
-        "line": "Tavs profils atrodas šeit"
-      },
       "ending": {
         "title": "Viss gatavs",
-        "start": "Sākt lasīt",
-        "ask": "Jautāt Mera par jebkuru rakstu",
-        "follow": "Pastāsti Mera, kuram stāstam sekot",
-        "addFacts": "Pievienot vairāk par sevi jebkurā laikā",
-        "search": "Meklēt ziņas",
-        "save": "Saglabāt rakstus vēlākai lasīšanai",
-        "browse": "Lasīt ziņas no jebkuras valsts vai izdevuma"
+        "start": "Sākt lasīt"
       }
     }
   },

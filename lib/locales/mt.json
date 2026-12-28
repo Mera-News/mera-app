@@ -779,14 +779,11 @@
       "top": {
         "back": "Lura",
         "step": "Pass {{current}} minn {{total}}",
-        "skip": "Aqbeż",
         "hideKeyboard": "Aħbi t-tastiera",
         "continue": "Kompli"
       },
       "country": {
         "sentence": "Fejn ngħix: {blank}",
-        "saveFailed": "Ma stajniex nisalvaw il-pajjiż tiegħek. Erġa' pprova.",
-        "townField": "Belt jew pajjiż",
         "townNoMatch": "Ma nstabet l-ebda belt jew pajjiż",
         "newsSentence": "Urini aħbarijiet minn: {blank}"
       },
@@ -794,8 +791,7 @@
         "sentence": "Nixtieq nissegwi {blank}",
         "field": "Storja biex tissegwi",
         "pickOne": "Agħżel dik li tfisser.",
-        "saveFailed": "Ma rnexxiex nissegwi dik. Ipprova oħra.",
-        "another": "Nixtieq nissegwi stejjer oħra {blank}"
+        "saveFailed": "Ma rnexxiex nissegwi dik. Ipprova oħra."
       },
       "facts": {
         "suggestedByMera": "Issuġġerit minn Mera",
@@ -811,7 +807,6 @@
       },
       "sources": {
         "sentence": "Pubblikazzjonijiet li naqra {blank}",
-        "field": "Pubblikazzjoni li taqra",
         "pickA11y": "Żid lil {{name}} fis-sorsi tiegħek",
         "unpickA11y": "Neħħi lil {{name}} mis-sorsi tiegħek"
       },
@@ -821,7 +816,6 @@
         "addA11y": "Żid ħin",
         "remove": "Neħħi {{time}}",
         "hour": "Siegħa",
-        "denied": "In-notifiki huma mitfija għal Mera News fl-impostazzjonijiet tat-telefon tiegħek.",
         "chipA11y": "{{time}}, editja",
         "chipEditingA11y": "{{time}}, qed teditja"
       },
@@ -844,15 +838,8 @@
         "line": "Mera se tkompli tara dawn għalik",
         "thinking": "Mera qed tfittex suġġetti"
       },
-      "explorePage": {
-        "line": "Hawnhekk issib il-paġna “Esplora”."
-      },
-      "storiesPage": {
-        "line": "Hawn jinsabu l-istejjer li qed tissegwi"
-      },
       "trial": {
         "title": "Iffranka anke aktar ħin",
-        "optional": "Fakultattiv",
         "publishedNoCount": "Artikli ppubblikati madwar id-dinja illum",
         "never": "Qatt ma tkun tista' taqra dan kollu",
         "withNews": "Mera News, b'xejn",
@@ -867,18 +854,9 @@
         "published_many": "artiklu ppubblikat madwar id-dinja illum",
         "published_other": "artiklu ppubblikat madwar id-dinja illum"
       },
-      "profilePage": {
-        "line": "Il-profil tiegħek jinsab hawn"
-      },
       "ending": {
         "title": "Kollox lest",
-        "start": "Ibda taqra",
-        "ask": "Staqsi lil Mera dwar kull artikolu",
-        "follow": "Għid lil Mera storja li trid tsegwi",
-        "addFacts": "Żid aktar dwarek meta trid",
-        "search": "Fittex fl-aħbarijiet",
-        "save": "Salva artikoli biex taqrahom aktar tard",
-        "browse": "Aqra minn kull pajjiż jew pubblikazzjoni"
+        "start": "Ibda taqra"
       }
     }
   },

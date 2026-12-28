@@ -545,7 +545,6 @@
       "places": "Places",
       "publications": "Publications"
     },
-    "allPublications": "All",
     "noPublications": "No publication selected",
     "findPublication": "Find a publication",
     "addPlace": "Add a place",
@@ -729,24 +728,19 @@
       "top": {
         "back": "Back",
         "step": "Step {{current}} of {{total}}",
-        "skip": "Skip",
         "hideKeyboard": "Hide keyboard",
         "continue": "Continue"
       },
       "country": {
         "sentence": "I live in {blank}",
-        "saveFailed": "Couldn't save your country. Try again.",
-        "townField": "City, town or village",
         "townNoMatch": "No place found",
-        "newsSentence": "Where do you want news from? {blank}",
-        "newsHint": "A city, town or village you live in or care about."
+        "newsSentence": "Where do you want news from? {blank}"
       },
       "follow": {
         "sentence": "Follow a story",
         "field": "A story to follow",
         "pickOne": "Pick the one you mean.",
-        "saveFailed": "Couldn't follow that. Try another.",
-        "another": "Follow another story {blank}"
+        "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
         "suggestedByMera": "Suggested by Mera",
@@ -762,7 +756,6 @@
       },
       "sources": {
         "sentence": "Which publications do you read?",
-        "field": "A publication you read",
         "pickA11y": "Add {{name}} to your sources",
         "unpickA11y": "Remove {{name}} from your sources"
       },
@@ -772,7 +765,6 @@
         "addA11y": "Add a time",
         "remove": "Remove {{time}}",
         "hour": "Hour",
-        "denied": "Notifications are off for Mera News in your phone settings.",
         "chipA11y": "{{time}}, edit",
         "chipEditingA11y": "{{time}}, editing"
       },
@@ -795,15 +787,8 @@
         "line": "Mera will track these for you",
         "thinking": "Mera is finding topics"
       },
-      "explorePage": {
-        "line": "You'll find your Explore here"
-      },
-      "storiesPage": {
-        "line": "Your followed stories live here"
-      },
       "trial": {
         "title": "Save even more time",
-        "optional": "Optional",
         "publishedNoCount": "Articles published worldwide today",
         "never": "You will never read all this",
         "withNews": "Mera News, free",
@@ -818,18 +803,9 @@
         "planButton": "Set up your profile",
         "titleMore": "with Mera's most powerful feature"
       },
-      "profilePage": {
-        "line": "Your profile lives here"
-      },
       "ending": {
         "title": "You're all set",
         "start": "Start reading",
-        "ask": "Ask Mera about any article",
-        "follow": "Tell Mera a story to follow",
-        "addFacts": "Add more about yourself anytime",
-        "search": "Search the news",
-        "save": "Save articles for later",
-        "browse": "Read any country or publication",
         "tryOnce": "Try these once in the app"
       },
       "card": {

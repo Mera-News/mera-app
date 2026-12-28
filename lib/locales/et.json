@@ -692,14 +692,11 @@
       "top": {
         "back": "Tagasi",
         "step": "Samm {{current}} / {{total}}",
-        "skip": "Jäta vahele",
         "hideKeyboard": "Peida klaviatuur",
         "continue": "Jätka"
       },
       "country": {
         "sentence": "Minu elukoht: {blank}",
-        "saveFailed": "Riigi salvestamine ei õnnestunud. Proovi uuesti.",
-        "townField": "Linn või riik",
         "townNoMatch": "Linna ega riiki ei leitud",
         "newsSentence": "Näita mulle uudiseid: {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Tahan jälgida {blank}",
         "field": "Lugu, mida jälgida",
         "pickOne": "Vali see, mida silmas pead.",
-        "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud.",
-        "another": "Tahan jälgida veel ühte lugu {blank}"
+        "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud."
       },
       "facts": {
         "suggestedByMera": "Mera soovitab",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Väljaanded, mida loen: {blank}",
-        "field": "Väljaanne, mida loed",
         "pickA11y": "Lisa {{name}} oma allikate hulka",
         "unpickA11y": "Eemalda {{name}} oma allikate hulgast"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Lisa aeg",
         "remove": "Eemalda {{time}}",
         "hour": "Tund",
-        "denied": "Teavitused on telefoni seadetes rakenduse Mera News jaoks välja lülitatud.",
         "chipA11y": "{{time}}, muuda",
         "chipEditingA11y": "{{time}}, muutmisel"
       },
@@ -757,15 +751,8 @@
         "line": "Mera jälgib neid sinu eest",
         "thinking": "Mera otsib teemasid"
       },
-      "explorePage": {
-        "line": "Leiad siit lehe „Avasta“."
-      },
-      "storiesPage": {
-        "line": "Sinu jälgitud lood on siin"
-      },
       "trial": {
         "title": "Säästa veelgi rohkem aega",
-        "optional": "Valikuline",
         "publishedNoCount": "Artikleid avaldati täna üle maailma",
         "never": "Sa ei jõua kunagi kõike seda lugeda",
         "withNews": "Mera News, tasuta",
@@ -777,18 +764,9 @@
         "published_one": "artikkel avaldati täna üle maailma",
         "published_other": "artiklit avaldati täna üle maailma"
       },
-      "profilePage": {
-        "line": "Sinu profiil on siin"
-      },
       "ending": {
         "title": "Kõik on valmis",
-        "start": "Alusta lugemist",
-        "ask": "Küsi Mera käest iga artikli kohta",
-        "follow": "Ütle Mera'le lugu, mida jälgida",
-        "addFacts": "Lisa enda kohta rohkem igal ajal",
-        "search": "Otsi uudiseid",
-        "save": "Salvesta artikleid hiljemaks",
-        "browse": "Loe mis tahes riigi või väljaande uudiseid"
+        "start": "Alusta lugemist"
       }
     }
   },

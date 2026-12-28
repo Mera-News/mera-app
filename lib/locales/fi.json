@@ -692,14 +692,11 @@
       "top": {
         "back": "Takaisin",
         "step": "Vaihe {{current}} / {{total}}",
-        "skip": "Ohita",
         "hideKeyboard": "Piilota näppäimistö",
         "continue": "Jatka"
       },
       "country": {
         "sentence": "Asuinpaikkani: {blank}",
-        "saveFailed": "Maata ei voitu tallentaa. Yritä uudelleen.",
-        "townField": "Kaupunki tai maa",
         "townNoMatch": "Kaupunkia tai maata ei löytynyt",
         "newsSentence": "Näytä uutisia alueelta: {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Haluan seurata {blank}",
         "field": "Juttu, jota seurata",
         "pickOne": "Valitse se, jonka tarkoitat.",
-        "saveFailed": "Seuraamista ei voitu tallentaa. Kokeile toista.",
-        "another": "Haluan seurata toista juttua {blank}"
+        "saveFailed": "Seuraamista ei voitu tallentaa. Kokeile toista."
       },
       "facts": {
         "suggestedByMera": "Meran ehdottama",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Julkaisut, joita luen: {blank}",
-        "field": "Julkaisu, jota luet",
         "pickA11y": "Lisää {{name}} lähteisiisi",
         "unpickA11y": "Poista {{name}} lähteistäsi"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Lisää aika",
         "remove": "Poista {{time}}",
         "hour": "Tunti",
-        "denied": "Ilmoitukset on poistettu käytöstä Mera Newsille puhelimen asetuksissa.",
         "chipA11y": "{{time}}, muokkaa",
         "chipEditingA11y": "{{time}}, muokataan"
       },
@@ -757,15 +751,8 @@
         "line": "Mera seuraa näitä puolestasi",
         "thinking": "Mera etsii aiheita"
       },
-      "explorePage": {
-        "line": "Löydät sivun ”Tutustu” täältä."
-      },
-      "storiesPage": {
-        "line": "Seuraamasi jutut löytyvät täältä"
-      },
       "trial": {
         "title": "Säästä vielä enemmän aikaa",
-        "optional": "Valinnainen",
         "publishedNoCount": "Artikkeleita julkaistu tänään ympäri maailmaa",
         "never": "Kaikkea tätä ei ehdi lukea kukaan",
         "withNews": "Mera News, ilmainen",
@@ -777,18 +764,9 @@
         "published_one": "artikkeli julkaistu tänään ympäri maailmaa",
         "published_other": "artikkelia julkaistu tänään ympäri maailmaa"
       },
-      "profilePage": {
-        "line": "Profiilisi löytyy täältä"
-      },
       "ending": {
         "title": "Kaikki on valmista",
-        "start": "Aloita lukeminen",
-        "ask": "Kysy Meralta mistä tahansa jutusta",
-        "follow": "Kerro Meralle, mitä aiheita seuraat",
-        "addFacts": "Lisää tietoja itsestäsi milloin tahansa",
-        "search": "Hae uutisia",
-        "save": "Tallenna juttuja myöhempää lukemista varten",
-        "browse": "Selaa minkä tahansa maan tai julkaisun uutisia"
+        "start": "Aloita lukeminen"
       }
     }
   },

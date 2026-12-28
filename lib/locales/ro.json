@@ -721,14 +721,11 @@
       "top": {
         "back": "Înapoi",
         "step": "Pasul {{current}} din {{total}}",
-        "skip": "Sari peste",
         "hideKeyboard": "Ascunde tastatura",
         "continue": "Continuă"
       },
       "country": {
         "sentence": "Locuiesc în {blank}",
-        "saveFailed": "Nu am putut salva țara. Încearcă din nou.",
-        "townField": "Oraș sau țară",
         "townNoMatch": "Nu am găsit niciun oraș sau nicio țară",
         "newsSentence": "Arată-mi știri din {blank}"
       },
@@ -736,8 +733,7 @@
         "sentence": "Vreau să urmăresc {blank}",
         "field": "O poveste de urmărit",
         "pickOne": "Alege-o pe cea la care te referi.",
-        "saveFailed": "Nu am putut urmări asta. Încearcă altceva.",
-        "another": "Urmărește încă o poveste {blank}"
+        "saveFailed": "Nu am putut urmări asta. Încearcă altceva."
       },
       "facts": {
         "suggestedByMera": "Sugerat de Mera",
@@ -753,7 +749,6 @@
       },
       "sources": {
         "sentence": "Publicații pe care le citesc: {blank}",
-        "field": "O publicație pe care o citești",
         "pickA11y": "Adaugă {{name}} la sursele tale",
         "unpickA11y": "Elimină {{name}} din sursele tale"
       },
@@ -763,7 +758,6 @@
         "addA11y": "Adaugă o oră",
         "remove": "Elimină {{time}}",
         "hour": "Oră",
-        "denied": "Notificările sunt dezactivate pentru Mera News în setările telefonului.",
         "chipA11y": "{{time}}, editează",
         "chipEditingA11y": "{{time}}, se editează"
       },
@@ -786,15 +780,8 @@
         "line": "Mera va urmări acestea pentru tine",
         "thinking": "Mera caută subiecte"
       },
-      "explorePage": {
-        "line": "Aici găsești pagina „Explorează”."
-      },
-      "storiesPage": {
-        "line": "Poveștile urmărite se află aici"
-      },
       "trial": {
         "title": "Economisește și mai mult timp",
-        "optional": "Opțional",
         "publishedNoCount": "Articole publicate azi în toată lumea",
         "never": "Nu vei citi niciodată tot ce apare",
         "withNews": "Mera News, gratuit",
@@ -807,18 +794,9 @@
         "published_few": "articole publicate azi în toată lumea",
         "published_other": "de articole publicate azi în toată lumea"
       },
-      "profilePage": {
-        "line": "Profilul tău se află aici"
-      },
       "ending": {
         "title": "Totul e gata",
-        "start": "Începe să citești",
-        "ask": "Întreabă Mera despre orice articol",
-        "follow": "Spune-i Merei o poveste de urmărit",
-        "addFacts": "Adaugă oricând mai multe despre tine",
-        "search": "Caută în știri",
-        "save": "Salvează articole pentru mai târziu",
-        "browse": "Citește știri din orice țară sau publicație"
+        "start": "Începe să citești"
       }
     }
   },

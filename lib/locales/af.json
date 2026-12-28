@@ -692,14 +692,11 @@
       "top": {
         "back": "Terug",
         "step": "Stap {{current}} van {{total}}",
-        "skip": "Slaan oor",
         "hideKeyboard": "Versteek sleutelbord",
         "continue": "Gaan voort"
       },
       "country": {
         "sentence": "Ek woon in {blank}",
-        "saveFailed": "Kon nie jou land stoor nie. Probeer weer.",
-        "townField": "Stad of land",
         "townNoMatch": "Geen stad of land gevind nie",
         "newsSentence": "Wys my nuus uit {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Ek wil {blank} volg",
         "field": "'n Storie om te volg",
         "pickOne": "Kies die een wat jy bedoel.",
-        "saveFailed": "Kon nie daardie volg nie. Probeer 'n ander een.",
-        "another": "Volg nog 'n verhaal {blank}"
+        "saveFailed": "Kon nie daardie volg nie. Probeer 'n ander een."
       },
       "facts": {
         "suggestedByMera": "Deur Mera voorgestel",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Publikasies wat ek lees {blank}",
-        "field": "'n Publikasie wat jy lees",
         "pickA11y": "Voeg {{name}} by jou bronne",
         "unpickA11y": "Verwyder {{name}} uit jou bronne"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Voeg 'n tyd by",
         "remove": "Verwyder {{time}}",
         "hour": "Uur",
-        "denied": "Kennisgewings is af vir Mera News in jou foon se instellings.",
         "chipA11y": "{{time}}, wysig",
         "chipEditingA11y": "{{time}}, wysig tans"
       },
@@ -757,15 +751,8 @@
         "line": "Mera sal hierdie vir jou dophou",
         "thinking": "Mera soek onderwerpe"
       },
-      "explorePage": {
-        "line": "Hier vind jy die bladsy “Verken”"
-      },
-      "storiesPage": {
-        "line": "Jou gevolgde verhale is hier"
-      },
       "trial": {
         "title": "Bespaar nog meer tyd",
-        "optional": "Opsioneel",
         "publishedNoCount": "Artikels wat vandag wêreldwyd gepubliseer is",
         "never": "Jy sal nooit al hierdie nuus lees nie",
         "withNews": "Mera News, gratis",
@@ -777,18 +764,9 @@
         "published_one": "artikel wat vandag wêreldwyd gepubliseer is",
         "published_other": "artikels wat vandag wêreldwyd gepubliseer is"
       },
-      "profilePage": {
-        "line": "Jou profiel is hier"
-      },
       "ending": {
         "title": "Alles is gereed",
-        "start": "Begin lees",
-        "ask": "Vra Mera oor enige artikel",
-        "follow": "Vertel Mera van 'n verhaal wat jy wil volg",
-        "addFacts": "Voeg enige tyd meer oor jouself by",
-        "search": "Soek die nuus",
-        "save": "Stoor artikels vir later",
-        "browse": "Volg enige land of publikasie"
+        "start": "Begin lees"
       }
     }
   },

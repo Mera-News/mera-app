@@ -692,14 +692,11 @@
       "top": {
         "back": "Til baka",
         "step": "Skref {{current}} af {{total}}",
-        "skip": "Sleppa",
         "hideKeyboard": "Fela lyklaborð",
         "continue": "Halda áfram"
       },
       "country": {
         "sentence": "Ég bý í: {blank}",
-        "saveFailed": "Tókst ekki að vista landið þitt. Reyndu aftur.",
-        "townField": "Bær eða land",
         "townNoMatch": "Hvorki bær né land fannst",
         "newsSentence": "Sýndu mér fréttir frá: {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Ég vil fylgjast með {blank}",
         "field": "Frétt til að fylgjast með",
         "pickOne": "Veldu þá sem þú átt við.",
-        "saveFailed": "Tókst ekki að fylgjast með því. Prófaðu annað.",
-        "another": "Ég vil líka fylgjast með {blank}"
+        "saveFailed": "Tókst ekki að fylgjast með því. Prófaðu annað."
       },
       "facts": {
         "suggestedByMera": "Stungið upp á af Mera",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Fjölmiðlar sem ég les: {blank}",
-        "field": "Miðill sem þú lest",
         "pickA11y": "Bæta {{name}} við heimildir þínar",
         "unpickA11y": "Fjarlægja {{name}} úr heimildum þínum"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Bæta við tíma",
         "remove": "Fjarlægja {{time}}",
         "hour": "Klukkustund",
-        "denied": "Tilkynningar eru slökktar fyrir Mera News í stillingum símans.",
         "chipA11y": "{{time}}, breyta",
         "chipEditingA11y": "{{time}}, er í breytingu"
       },
@@ -757,15 +751,8 @@
         "line": "Mera mun fylgjast með þessu fyrir þig",
         "thinking": "Mera er að finna efni"
       },
-      "explorePage": {
-        "line": "Þú finnur „Skoða“ hér."
-      },
-      "storiesPage": {
-        "line": "Sögurnar sem þú fylgist með eru hér"
-      },
       "trial": {
         "title": "Sparaðu enn meiri tíma",
-        "optional": "Valfrjálst",
         "publishedNoCount": "Greinar birtar um allan heim í dag",
         "never": "Þú nærð aldrei að lesa þetta allt",
         "withNews": "Mera News, ókeypis",
@@ -777,18 +764,9 @@
         "published_one": "grein birt um allan heim í dag",
         "published_other": "greinar birtar um allan heim í dag"
       },
-      "profilePage": {
-        "line": "Prófíllinn þinn er hér"
-      },
       "ending": {
         "title": "Allt klárt",
-        "start": "Byrja að lesa",
-        "ask": "Spyrja Mera um hvaða grein sem er",
-        "follow": "Segðu Mera frá frétt til að fylgjast með",
-        "addFacts": "Bættu við meira um þig hvenær sem er",
-        "search": "Leita í fréttum",
-        "save": "Vista greinar til að lesa seinna",
-        "browse": "Lesa fréttir frá hvaða landi eða miðli sem er"
+        "start": "Byrja að lesa"
       }
     }
   },

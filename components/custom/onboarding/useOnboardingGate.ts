@@ -255,14 +255,5 @@ export function useOnboardingGate({ userId, sessionUserId, onLoginRedirect, onCo
         // user explicitly asks for the failed wipe to be tried again.
     }, [userId, sessionUserId, retryNonce]);
 
-    const handleOnboardingComplete = () => {
-        setShowOnboarding(false);
-        // The loading mark until onComplete() replaces this route; neither flag draws an empty screen.
-        setIsCheckingOnboarding(true);
-        // Not via the ref: this is an event handler, not the long-lived effect,
-        // so the prop it closes over is by definition the current one.
-        onComplete();
-    };
-
-    return { showOnboarding, isCheckingOnboarding, wipeFailed, handleRetry, handleOnboardingComplete };
+    return { showOnboarding, isCheckingOnboarding, wipeFailed, handleRetry };
 }

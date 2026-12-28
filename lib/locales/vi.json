@@ -317,14 +317,11 @@
       "top": {
         "back": "Quay lại",
         "step": "Bước {{current}} trên {{total}}",
-        "skip": "Bỏ qua",
         "hideKeyboard": "Ẩn bàn phím",
         "continue": "Tiếp tục"
       },
       "country": {
         "sentence": "Tôi sống ở {blank}",
-        "saveFailed": "Ứng dụng chưa thể lưu quốc gia của bạn. Hãy thử lại.",
-        "townField": "Thành phố hoặc quốc gia",
         "townNoMatch": "Không tìm thấy thành phố hoặc quốc gia nào",
         "newsSentence": "Cho tôi xem tin tức từ {blank}"
       },
@@ -332,8 +329,7 @@
         "sentence": "Tôi muốn theo dõi {blank}",
         "field": "Một câu chuyện để theo dõi",
         "pickOne": "Hãy chọn mục bạn muốn.",
-        "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác.",
-        "another": "Theo dõi một câu chuyện khác {blank}"
+        "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác."
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
@@ -349,7 +345,6 @@
       },
       "sources": {
         "sentence": "Các báo tôi đọc {blank}",
-        "field": "Một báo bạn đọc",
         "pickA11y": "Thêm {{name}} vào nguồn của bạn",
         "unpickA11y": "Xóa {{name}} khỏi nguồn của bạn"
       },
@@ -359,7 +354,6 @@
         "addA11y": "Thêm một giờ",
         "remove": "Xóa {{time}}",
         "hour": "Giờ",
-        "denied": "Thông báo đang tắt cho Mera News trong cài đặt điện thoại của bạn.",
         "chipA11y": "{{time}}, chỉnh sửa",
         "chipEditingA11y": "{{time}}, đang chỉnh sửa"
       },
@@ -382,15 +376,8 @@
         "line": "Mera sẽ theo dõi những mục này cho bạn",
         "thinking": "Mera đang tìm chủ đề"
       },
-      "explorePage": {
-        "line": "Bạn sẽ tìm thấy trang “Khám phá” ở đây."
-      },
-      "storiesPage": {
-        "line": "Những câu chuyện bạn theo dõi nằm ở đây"
-      },
       "trial": {
         "title": "Tiết kiệm thời gian hơn nữa",
-        "optional": "Không bắt buộc",
         "publishedNoCount": "Bài báo được đăng trên toàn thế giới hôm nay",
         "never": "Bạn sẽ không bao giờ đọc hết tất cả những tin này",
         "withNews": "Mera News, miễn phí",
@@ -401,18 +388,9 @@
         "noCard": "Không cần thẻ thanh toán để dùng thử.",
         "published_other": "bài báo được đăng trên toàn thế giới hôm nay"
       },
-      "profilePage": {
-        "line": "Hồ sơ của bạn nằm ở đây"
-      },
       "ending": {
         "title": "Bạn đã sẵn sàng",
-        "start": "Bắt đầu đọc",
-        "ask": "Hỏi Mera về bất kỳ bài báo nào",
-        "follow": "Cho Mera biết một chủ đề bạn muốn theo dõi",
-        "addFacts": "Thêm thông tin về bạn bất cứ lúc nào",
-        "search": "Tìm kiếm tin tức",
-        "save": "Lưu bài báo để đọc sau",
-        "browse": "Đọc tin từ bất kỳ quốc gia hay tờ báo nào"
+        "start": "Bắt đầu đọc"
       }
     }
   },

@@ -750,14 +750,11 @@
       "top": {
         "back": "Atgal",
         "step": "{{current}} žingsnis iš {{total}}",
-        "skip": "Praleisti",
         "hideKeyboard": "Paslėpti klaviatūrą",
         "continue": "Tęsti"
       },
       "country": {
         "sentence": "Kur gyvenu: {blank}",
-        "saveFailed": "Nepavyko išsaugoti šalies. Bandykite dar kartą.",
-        "townField": "Miestas arba šalis",
         "townNoMatch": "Tokio miesto ar šalies nerasta",
         "newsSentence": "Rodyti naujienas: {blank}"
       },
@@ -765,8 +762,7 @@
         "sentence": "Noriu sekti {blank}",
         "field": "Istorija, kurią sekti",
         "pickOne": "Pasirinkite tą, kurį turite omenyje.",
-        "saveFailed": "Nepavyko to sekti. Bandykite kitą.",
-        "another": "Noriu sekti dar {blank}"
+        "saveFailed": "Nepavyko to sekti. Bandykite kitą."
       },
       "facts": {
         "suggestedByMera": "Mera siūlo",
@@ -782,7 +778,6 @@
       },
       "sources": {
         "sentence": "Leidiniai, kuriuos skaitau: {blank}",
-        "field": "Leidinys, kurį skaitai",
         "pickA11y": "Pridėti {{name}} prie šaltinių",
         "unpickA11y": "Pašalinti {{name}} iš šaltinių"
       },
@@ -792,7 +787,6 @@
         "addA11y": "Pridėti laiką",
         "remove": "Pašalinti {{time}}",
         "hour": "Valanda",
-        "denied": "Mera News pranešimai išjungti jūsų telefono nustatymuose.",
         "chipA11y": "{{time}}, redaguoti",
         "chipEditingA11y": "{{time}}, redaguojama"
       },
@@ -815,15 +809,8 @@
         "line": "Mera stebės šias temas jums",
         "thinking": "Mera ieško temų"
       },
-      "explorePage": {
-        "line": "Čia rasite skirtuką Naršyti"
-      },
-      "storiesPage": {
-        "line": "Jūsų sekamos istorijos yra čia"
-      },
       "trial": {
         "title": "Sutaupykite dar daugiau laiko",
-        "optional": "Neprivaloma",
         "publishedNoCount": "Straipsniai paskelbti visame pasaulyje šiandien",
         "never": "Visko niekada neperskaitysite",
         "withNews": "Mera News, nemokamai",
@@ -837,18 +824,9 @@
         "published_many": "straipsnių, paskelbtų visame pasaulyje šiandien",
         "published_other": "straipsnių, paskelbtų visame pasaulyje šiandien"
       },
-      "profilePage": {
-        "line": "Jūsų profilis yra čia"
-      },
       "ending": {
         "title": "Viskas paruošta",
-        "start": "Pradėti skaityti",
-        "ask": "Klauskite Mera apie bet kurį straipsnį",
-        "follow": "Pasakykite Mera, kurias temas sekti",
-        "addFacts": "Daugiau apie save galite pridėti bet kada",
-        "search": "Ieškoti naujienų",
-        "save": "Išsaugoti straipsnius vėliau skaityti",
-        "browse": "Skaityti bet kurios šalies ar leidinio naujienas"
+        "start": "Pradėti skaityti"
       }
     }
   },

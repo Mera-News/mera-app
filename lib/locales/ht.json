@@ -692,14 +692,11 @@
       "top": {
         "back": "Retounen",
         "step": "Etap {{current}} sou {{total}}",
-        "skip": "Sote",
         "hideKeyboard": "Kache klavye a",
         "continue": "Kontinye"
       },
       "country": {
         "sentence": "Mwen rete nan {blank}",
-        "saveFailed": "Pa t ka sove peyi ou an. Eseye ankò.",
-        "townField": "Vil oswa peyi",
         "townNoMatch": "Pa jwenn okenn vil oswa peyi",
         "newsSentence": "Montre m nouvèl ki soti nan {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Mwen vle swiv {blank}",
         "field": "Yon istwa pou swiv",
         "pickOne": "Chwazi sa ou vle di a.",
-        "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt.",
-        "another": "Swiv yon lòt istwa {blank}"
+        "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt."
       },
       "facts": {
         "suggestedByMera": "Mera sijere",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Piblikasyon mwen li {blank}",
-        "field": "Yon piblikasyon ou li",
         "pickA11y": "Ajoute {{name}} nan sous ou yo",
         "unpickA11y": "Retire {{name}} nan sous ou yo"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Ajoute yon lè",
         "remove": "Retire {{time}}",
         "hour": "Lè",
-        "denied": "Notifikasyon yo fèmen pou Mera News nan paramèt telefòn ou.",
         "chipA11y": "{{time}}, modifye",
         "chipEditingA11y": "{{time}}, ap modifye"
       },
@@ -757,15 +751,8 @@
         "line": "Mera ap swiv bagay sa yo pou ou",
         "thinking": "Mera ap chache sijè"
       },
-      "explorePage": {
-        "line": "Ou ap jwenn paj « Eksplore » la isit."
-      },
-      "storiesPage": {
-        "line": "Istwa ou swiv yo ap rete isit la"
-      },
       "trial": {
         "title": "Ekonomize menm plis tan",
-        "optional": "Opsyonèl",
         "publishedNoCount": "Atik ki pibliye atravè mond lan jodi a",
         "never": "Ou p ap janm ka li tout bagay sa a",
         "withNews": "Mera News, gratis",
@@ -777,18 +764,9 @@
         "published_one": "atik pibliye atravè mond lan jodi a",
         "published_other": "atik pibliye atravè mond lan jodi a"
       },
-      "profilePage": {
-        "line": "Ou jwenn pwofil ou isit la"
-      },
       "ending": {
         "title": "Ou fin pare!",
-        "start": "Kòmanse li",
-        "ask": "Mande Mera sou nenpòt atik",
-        "follow": "Di Mera yon istwa pou swiv",
-        "addFacts": "Ajoute plis sou tèt ou nenpòt lè",
-        "search": "Chache nouvèl",
-        "save": "Sove atik pou pita",
-        "browse": "Li nouvèl nenpòt peyi oswa jounal"
+        "start": "Kòmanse li"
       }
     }
   },

@@ -692,14 +692,11 @@
       "top": {
         "back": "Tillbaka",
         "step": "Steg {{current}} av {{total}}",
-        "skip": "Hoppa över",
         "hideKeyboard": "Dölj tangentbordet",
         "continue": "Fortsätt"
       },
       "country": {
         "sentence": "Jag bor i {blank}",
-        "saveFailed": "Kunde inte spara ditt land. Försök igen.",
-        "townField": "Stad eller land",
         "townNoMatch": "Hittade ingen stad eller något land",
         "newsSentence": "Visa mig nyheter från {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Jag vill följa {blank}",
         "field": "En berättelse att följa",
         "pickOne": "Välj den du menar.",
-        "saveFailed": "Kunde inte följa den. Prova en annan.",
-        "another": "Följ ytterligare en berättelse {blank}"
+        "saveFailed": "Kunde inte följa den. Prova en annan."
       },
       "facts": {
         "suggestedByMera": "Föreslagen av Mera",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Publikationer jag läser: {blank}",
-        "field": "En publikation du läser",
         "pickA11y": "Lägg till {{name}} i dina källor",
         "unpickA11y": "Ta bort {{name}} från dina källor"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Lägg till en tid",
         "remove": "Ta bort {{time}}",
         "hour": "Timme",
-        "denied": "Notiser är avstängda för Mera News i telefonens inställningar.",
         "chipA11y": "{{time}}, redigera",
         "chipEditingA11y": "{{time}}, redigerar"
       },
@@ -757,15 +751,8 @@
         "line": "Mera kommer att bevaka dessa åt dig",
         "thinking": "Mera letar efter ämnen"
       },
-      "explorePage": {
-        "line": "Här hittar du sidan ”Utforska”."
-      },
-      "storiesPage": {
-        "line": "Dina följda berättelser finns här"
-      },
       "trial": {
         "title": "Spara ännu mer tid",
-        "optional": "Valfritt",
         "publishedNoCount": "Artiklar publicerade över hela världen idag",
         "never": "Du hinner aldrig läsa allt det här",
         "withNews": "Mera News, gratis",
@@ -777,18 +764,9 @@
         "published_one": "artikel publicerad över hela världen idag",
         "published_other": "artiklar publicerade över hela världen idag"
       },
-      "profilePage": {
-        "line": "Din profil finns här"
-      },
       "ending": {
         "title": "Allt är klart",
-        "start": "Börja läsa",
-        "ask": "Fråga Mera om valfri artikel",
-        "follow": "Berätta för Mera om en historia att följa",
-        "addFacts": "Lägg till mer om dig när som helst",
-        "search": "Sök i nyheterna",
-        "save": "Spara artiklar till senare",
-        "browse": "Läs från valfritt land eller nyhetskälla"
+        "start": "Börja läsa"
       }
     }
   },

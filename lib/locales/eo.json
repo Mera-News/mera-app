@@ -692,14 +692,11 @@
       "top": {
         "back": "Reen",
         "step": "Paŝo {{current}} el {{total}}",
-        "skip": "Preterpasi",
         "hideKeyboard": "Kaŝi klavaron",
         "continue": "Daŭrigi"
       },
       "country": {
         "sentence": "Mi loĝas en {blank}",
-        "saveFailed": "Ne eblis konservi vian landon. Provu denove.",
-        "townField": "Urbo aŭ lando",
         "townNoMatch": "Neniu urbo aŭ lando trovita",
         "newsSentence": "Montru al mi novaĵojn el {blank}"
       },
@@ -707,8 +704,7 @@
         "sentence": "Mi volas sekvi {blank}",
         "field": "Temo por sekvi",
         "pickOne": "Elektu la unu, kiun vi celas.",
-        "saveFailed": "Ne eblis sekvi tion. Provu alian.",
-        "another": "Mi volas sekvi alian {blank}"
+        "saveFailed": "Ne eblis sekvi tion. Provu alian."
       },
       "facts": {
         "suggestedByMera": "Proponite de Mera",
@@ -724,7 +720,6 @@
       },
       "sources": {
         "sentence": "Gazetoj, kiujn mi legas {blank}",
-        "field": "Gazeto, kiun vi legas",
         "pickA11y": "Aldoni {{name}} al viaj fontoj",
         "unpickA11y": "Forigi {{name}} el viaj fontoj"
       },
@@ -734,7 +729,6 @@
         "addA11y": "Aldoni horon",
         "remove": "Forigi {{time}}",
         "hour": "Horo",
-        "denied": "Sciigoj estas malŝaltitaj por Mera News en la agordoj de via telefono.",
         "chipA11y": "{{time}}, redakti",
         "chipEditingA11y": "{{time}}, redaktante"
       },
@@ -757,15 +751,8 @@
         "line": "Mera spuros ĉi tiujn por vi",
         "thinking": "Mera serĉas temojn"
       },
-      "explorePage": {
-        "line": "Vi trovos la paĝon “Esplori” ĉi tie."
-      },
-      "storiesPage": {
-        "line": "Viaj sekvataj rakontoj troviĝas ĉi tie"
-      },
       "trial": {
         "title": "Ŝparu eĉ pli da tempo",
-        "optional": "Laŭvola",
         "publishedNoCount": "Artikoloj publikigitaj tutmonde hodiaŭ",
         "never": "Vi neniam legos ĉion ĉi",
         "withNews": "Mera News, senpaga",
@@ -777,18 +764,9 @@
         "published_one": "artikolo publikigita tutmonde hodiaŭ",
         "published_other": "artikoloj publikigitaj tutmonde hodiaŭ"
       },
-      "profilePage": {
-        "line": "Via profilo troviĝas ĉi tie"
-      },
       "ending": {
         "title": "Ĉio pretas",
-        "start": "Komenci legi",
-        "ask": "Demandi Mera pri ajna artikolo",
-        "follow": "Diru al Mera, kion vi volas sekvi",
-        "addFacts": "Aldoni pli pri vi iam ajn",
-        "search": "Serĉi en la novaĵoj",
-        "save": "Konservi artikolojn por poste",
-        "browse": "Legi novaĵojn el ajna lando aŭ gazeto"
+        "start": "Komenci legi"
       }
     }
   },

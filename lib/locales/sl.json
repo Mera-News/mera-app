@@ -750,14 +750,11 @@
       "top": {
         "back": "Nazaj",
         "step": "Korak {{current}} od {{total}}",
-        "skip": "Preskoči",
         "hideKeyboard": "Skrij tipkovnico",
         "continue": "Naprej"
       },
       "country": {
         "sentence": "Kje živim: {blank}",
-        "saveFailed": "Vaše države ni bilo mogoče shraniti. Poskusite znova.",
-        "townField": "Mesto ali država",
         "townNoMatch": "Mesta ali države ni mogoče najti",
         "newsSentence": "Pokaži mi novice iz: {blank}"
       },
@@ -765,8 +762,7 @@
         "sentence": "Želim spremljati {blank}",
         "field": "Zgodba za spremljanje",
         "pickOne": "Izberite tisto, ki jo mislite.",
-        "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo.",
-        "another": "Spremljajte še eno zgodbo {blank}"
+        "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo."
       },
       "facts": {
         "suggestedByMera": "Predlaga Mera",
@@ -782,7 +778,6 @@
       },
       "sources": {
         "sentence": "Mediji, ki jih berem: {blank}",
-        "field": "Medij, ki ga berete",
         "pickA11y": "Dodaj {{name}} med vire",
         "unpickA11y": "Odstrani {{name}} iz virov"
       },
@@ -792,7 +787,6 @@
         "addA11y": "Dodaj čas",
         "remove": "Odstrani {{time}}",
         "hour": "Ura",
-        "denied": "Obvestila za Mera News so v nastavitvah telefona izklopljena.",
         "chipA11y": "{{time}}, uredi",
         "chipEditingA11y": "{{time}}, urejanje"
       },
@@ -815,15 +809,8 @@
         "line": "Mera bo to namesto vas spremljala",
         "thinking": "Mera išče teme"
       },
-      "explorePage": {
-        "line": "Tukaj najdete stran „Raziskuj“."
-      },
-      "storiesPage": {
-        "line": "Zgodbe, ki jih spremljate, so tukaj"
-      },
       "trial": {
         "title": "Prihranite še več časa",
-        "optional": "Neobvezno",
         "publishedNoCount": "Članki, objavljeni po vsem svetu danes",
         "never": "Vsega tega ne boste nikoli prebrali",
         "withNews": "Mera News, brezplačno",
@@ -837,18 +824,9 @@
         "published_few": "članki, objavljeni po vsem svetu danes",
         "published_other": "člankov, objavljenih po vsem svetu danes"
       },
-      "profilePage": {
-        "line": "Tvoj profil je tukaj"
-      },
       "ending": {
         "title": "Vse je pripravljeno",
-        "start": "Začni brati",
-        "ask": "Vprašaj asistenta Mera o katerem koli članku",
-        "follow": "Povej asistentu Mera zgodbo za spremljanje",
-        "addFacts": "Dodaj več o sebi kadarkoli",
-        "search": "Išči novice",
-        "save": "Shrani članke za pozneje",
-        "browse": "Preberi novice iz katere koli države ali medija"
+        "start": "Začni brati"
       }
     }
   },

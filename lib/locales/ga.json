@@ -779,14 +779,11 @@
       "top": {
         "back": "Ar ais",
         "step": "Céim {{current}} de {{total}}",
-        "skip": "Scipeáil",
         "hideKeyboard": "Folaigh an méarchlár",
         "continue": "Lean ar aghaidh"
       },
       "country": {
         "sentence": "Áit a bhfuil mo chónaí: {blank}",
-        "saveFailed": "Níorbh fhéidir do thír a shábháil. Bain triail eile as.",
-        "townField": "Baile nó tír",
         "townNoMatch": "Níor aimsíodh baile ná tír",
         "newsSentence": "Taispeáin nuacht dom ón áit seo: {blank}"
       },
@@ -794,8 +791,7 @@
         "sentence": "Ba mhaith liom leanúint {blank}",
         "field": "Scéal le leanúint",
         "pickOne": "Roghnaigh an ceann atá i gceist agat.",
-        "saveFailed": "Níorbh fhéidir é sin a leanúint. Bain triail as ceann eile.",
-        "another": "Lean scéal eile {blank}"
+        "saveFailed": "Níorbh fhéidir é sin a leanúint. Bain triail as ceann eile."
       },
       "facts": {
         "suggestedByMera": "Molta ag Mera",
@@ -811,7 +807,6 @@
       },
       "sources": {
         "sentence": "Foilseacháin a léann mé: {blank}",
-        "field": "Foilseachán a léann tú",
         "pickA11y": "Cuir {{name}} le do fhoinsí",
         "unpickA11y": "Bain {{name}} de do fhoinsí"
       },
@@ -821,7 +816,6 @@
         "addA11y": "Cuir am leis",
         "remove": "Bain {{time}}",
         "hour": "Uair",
-        "denied": "Tá fógraí as le haghaidh Mera News i socruithe do fhóin.",
         "chipA11y": "{{time}}, cuir in eagar",
         "chipEditingA11y": "{{time}}, á chur in eagar"
       },
@@ -844,15 +838,8 @@
         "line": "Rianóidh Mera iad seo duit",
         "thinking": "Tá Mera ag aimsiú topaicí"
       },
-      "explorePage": {
-        "line": "Gheobhaidh tú an leathanach “Iniúch” anseo"
-      },
-      "storiesPage": {
-        "line": "Tá do scéalta leanta anseo"
-      },
       "trial": {
         "title": "Sábháil níos mó ama fós",
-        "optional": "Roghnach",
         "publishedNoCount": "Altanna foilsithe ar fud an domhain inniu",
         "never": "Ní léifidh tú an méid seo go léir choíche",
         "withNews": "Mera News, saor in aisce",
@@ -867,18 +854,9 @@
         "published_many": "n-alt foilsithe ar fud an domhain inniu",
         "published_other": "alt foilsithe ar fud an domhain inniu"
       },
-      "profilePage": {
-        "line": "Tá do phróifíl anseo"
-      },
       "ending": {
         "title": "Tá tú réidh",
-        "start": "Tosaigh ag léamh",
-        "ask": "Cuir ceist ar Mera faoi aon alt",
-        "follow": "Inis do Mera cad ba mhaith leat a leanúint",
-        "addFacts": "Inis tuilleadh fút féin am ar bith",
-        "search": "Cuardaigh an nuacht",
-        "save": "Sábháil altanna le léamh níos déanaí",
-        "browse": "Léigh nuacht ó aon tír nó foilseachán"
+        "start": "Tosaigh ag léamh"
       }
     }
   },

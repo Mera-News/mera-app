@@ -316,14 +316,11 @@
       "top": {
         "back": "Kembali",
         "step": "Langkah {{current}} dari {{total}}",
-        "skip": "Lewati",
         "hideKeyboard": "Sembunyikan keyboard",
         "continue": "Lanjutkan"
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",
-        "saveFailed": "Tidak dapat menyimpan negara Anda. Coba lagi.",
-        "townField": "Kota atau negara",
         "townNoMatch": "Kota atau negara tidak ditemukan",
         "newsSentence": "Tampilkan berita dari {blank}"
       },
@@ -331,8 +328,7 @@
         "sentence": "Saya ingin mengikuti {blank}",
         "field": "Cerita yang ingin diikuti",
         "pickOne": "Pilih yang Anda maksud.",
-        "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain.",
-        "another": "Ikuti cerita lain {blank}"
+        "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain."
       },
       "facts": {
         "suggestedByMera": "Disarankan oleh Mera",
@@ -348,7 +344,6 @@
       },
       "sources": {
         "sentence": "Media yang saya baca {blank}",
-        "field": "Publikasi yang Anda baca",
         "pickA11y": "Tambahkan {{name}} ke sumber Anda",
         "unpickA11y": "Hapus {{name}} dari sumber Anda"
       },
@@ -358,7 +353,6 @@
         "addA11y": "Tambahkan waktu",
         "remove": "Hapus {{time}}",
         "hour": "Jam",
-        "denied": "Notifikasi untuk Mera News dimatikan di pengaturan ponsel Anda.",
         "chipA11y": "{{time}}, ubah",
         "chipEditingA11y": "{{time}}, sedang diubah"
       },
@@ -381,15 +375,8 @@
         "line": "Mera akan memantau ini untuk Anda",
         "thinking": "Mera sedang mencari topik"
       },
-      "explorePage": {
-        "line": "Halaman “Jelajahi” ada di sini."
-      },
-      "storiesPage": {
-        "line": "Cerita yang Anda ikuti ada di sini"
-      },
       "trial": {
         "title": "Hemat waktu Anda lebih banyak lagi",
-        "optional": "Opsional",
         "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
         "never": "Anda tidak akan pernah sempat membaca semuanya",
         "withNews": "Mera News, gratis",
@@ -400,18 +387,9 @@
         "noCard": "Tidak perlu kartu pembayaran untuk uji coba.",
         "published_other": "artikel diterbitkan di seluruh dunia hari ini"
       },
-      "profilePage": {
-        "line": "Profil Anda ada di sini"
-      },
       "ending": {
         "title": "Semua sudah siap",
-        "start": "Mulai membaca",
-        "ask": "Tanyakan apa saja tentang artikel ke Mera",
-        "follow": "Beri tahu Mera cerita yang ingin Anda ikuti",
-        "addFacts": "Tambah info tentang diri Anda kapan saja",
-        "search": "Cari berita",
-        "save": "Simpan artikel untuk nanti",
-        "browse": "Baca berita dari negara atau media mana pun"
+        "start": "Mulai membaca"
       }
     }
   },
