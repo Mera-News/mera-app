@@ -67,7 +67,7 @@ function FeedSortChip() {
     const labelOf = useCallback((o: FeedSort) => t(SORT_LABEL[o]), [t]);
     return (
         <View style={styles.sort}>
-            <InlineChoiceChip options={SORTS} value={sort} labelOf={labelOf} a11yLabelOf={labelOf} onChange={setFeedSort} rowRole="radio" testID="feed-sort" />
+            <InlineChoiceChip options={SORTS} value={sort} labelOf={labelOf} a11yLabelOf={labelOf} onChange={setFeedSort} icon="sort" rowRole="radio" testID="feed-sort" />
         </View>
     );
 }

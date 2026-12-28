@@ -100,6 +100,9 @@ export interface InlineChoiceChipProps<T extends string | number> {
    *  round glass fill while pressed or open, and each menu row leads with its
    *  glyph. */
   readonly iconOf?: (option: T) => keyof typeof MaterialIcons.glyphMap;
+  /** One glyph for the closed chip whatever is chosen (a sort button, owner): it
+   *  shows only this and the ⌄, and the menu's rows are text alone. */
+  readonly icon?: keyof typeof MaterialIcons.glyphMap;
   /** A small muted title over the menu's rows. */
   readonly menuTitle?: string;
   /** Which chip edge stays put while the menu grows, and which side its rows
@@ -152,6 +155,7 @@ export default function InlineChoiceChip<T extends string | number>({
   disabled = false,
   testID,
   iconOf,
+  icon,
   menuTitle,
   menuAlign = 'trailing',
   rowRole = 'menuitem',
@@ -171,6 +175,8 @@ export default function InlineChoiceChip<T extends string | number>({
   const trailing = menuAlign === 'trailing';
   const fromLeft = trailing === rtl;
   const title = look === 'title';
+  const chipIcon = (option: T) => icon ?? iconOf?.(option);
+  const iconOnly = !!icon || !!iconOf;
 
   const chipRef = useRef<ViewInstance>(null);
   const toggleRef = useRef<ViewInstance>(null);
@@ -254,7 +260,7 @@ export default function InlineChoiceChip<T extends string | number>({
   }, [isOpen]);
 
   // Geometry. The menu reaches `outset` past the pill, so the value keeps its place and gains the row's padding.
-  const pillInset = trailing ? (iconOf ? ICON_END + ICON_CARET : PILL_END + TICK + GAP) : title ? 0 : PILL_START;
+  const pillInset = trailing ? (iconOnly ? ICON_END + ICON_CARET : PILL_END + TICK + GAP) : title ? 0 : PILL_START;
   const outset = (trailing ? ROW_PAD + TICK + GAP : ROW_PAD) - pillInset;
   const pill = menu?.pill ?? { x: 0, y: 0, width: 0, height: 0 };
   const placedRow = menu ? rowCenters[menu.from.value] : undefined;
@@ -408,7 +414,7 @@ export default function InlineChoiceChip<T extends string | number>({
               styles.valueText,
               { transformOrigin: fromLeft ? 'left center' : 'right center' },
               // An icon chip shows no label, only its glyph.
-              travels ? (iconOf ? fadeStyle : labelStyle) : null,
+              travels ? (iconOnly ? fadeStyle : labelStyle) : null,
             ]}
           >
             {text}
@@ -432,8 +438,8 @@ export default function InlineChoiceChip<T extends string | number>({
     </Animated.View>
   );
   const chipInk = inkOf?.(shown);
-  const caretSize = iconOf ? ICON_CARET : title ? 20 : TICK;
-  const caretEnd = iconOf ? ICON_END : title ? 0 : PILL_END;
+  const caretSize = iconOnly ? ICON_CARET : title ? 20 : TICK;
+  const caretEnd = iconOnly ? ICON_END : title ? 0 : PILL_END;
   const [pressed, setPressed] = useState(false);
 
   return (
@@ -442,7 +448,7 @@ export default function InlineChoiceChip<T extends string | number>({
       <View ref={chipRef} collapsable={false} pointerEvents="none" {...HIDDEN}>
         <Animated.View
           style={[
-            iconOf
+            iconOnly
               ? [
                   styles.iconPill,
                   // Surface fill only while pressed.
@@ -454,8 +460,8 @@ export default function InlineChoiceChip<T extends string | number>({
             chipStyle,
           ]}
         >
-          {iconOf ? (
-            <MaterialIcons name={iconOf(shown)} size={20} color={colors.ink} />
+          {iconOnly ? (
+            <MaterialIcons name={chipIcon(shown)} size={20} color={colors.ink} />
           ) : (
             <>
               {glyphOf?.(shown)}
@@ -505,7 +511,7 @@ export default function InlineChoiceChip<T extends string | number>({
               <Animated.View
                 style={[styles.panel, { backgroundColor: colors.modalBase, borderColor: colors.line }, panelStyle]}
               />
-              {iconOf || title ? null : (
+              {iconOnly || title ? null : (
                 <Animated.View
                   style={[styles.fill, { backgroundColor: colors.surface, borderColor: chipInk ?? colors.line }, pillStyle]}
                 />
@@ -551,12 +557,14 @@ export default function InlineChoiceChip<T extends string | number>({
               <Animated.View
                 pointerEvents="none"
                 style={[
-                  { position: 'absolute', top: (PILL - caretSize) / 2 },
+                  // The one glyph belongs to no row, so it leaves with the ⌄.
+                  { position: 'absolute', top: icon ? (PILL - 20) / 2 : (PILL - caretSize) / 2, flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center' },
                   rtl ? { left: caretEnd } : { right: caretEnd },
                   caretStyle,
                 ]}
                 {...HIDDEN}
               >
+                {icon ? <MaterialIcons name={icon} size={20} color={colors.ink} /> : null}
                 <MaterialIcons name="expand-more" size={caretSize} color={colors.muted} />
               </Animated.View>
             </Animated.View>

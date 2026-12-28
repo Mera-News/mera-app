@@ -50,7 +50,7 @@ const NAME = { a: 'Alpha', b: 'Beta', c: 'Gamma' };
 const log: string[] = [];
 const onChange = jest.fn((next: O) => void log.push(`change ${next}`));
 
-function Host() {
+function Host({ icon }: { icon?: 'sort' } = {}) {
     const [value, setValue] = useState<O>('b');
     return (
         <InlineChoiceChip
@@ -63,6 +63,7 @@ function Host() {
                 setValue(o);
             }}
             onClosed={() => void log.push('closed')}
+            icon={icon}
             rowRole="radio"
             testID="chip"
         />
@@ -98,6 +99,18 @@ it('the button says its label, its value and that it expands; the menu marks the
     expect(menu()).toBeTruthy();
     expect(screen.getByTestId('chip-b').props.accessibilityState).toMatchObject({ checked: true });
     expect(screen.getByTestId('chip-a').props.accessibilityState).toMatchObject({ checked: false });
+});
+
+it('with one icon the closed button shows no text but still says its value; the menu has every name', async () => {
+    await render(<Host icon="sort" />);
+    expect(screen.queryByText('Beta', { includeHiddenElements: true })).toBeNull();
+    expect(toggle().props.accessibilityLabel).toBe('Sort, Beta');
+    await openChoiceMenu('chip', OPTIONS);
+    for (const o of OPTIONS) expect(screen.getAllByText(NAME[o], { includeHiddenElements: true })).toHaveLength(1);
+    expect(screen.getByTestId('chip-b').props.accessibilityState).toMatchObject({ checked: true });
+    await tap('chip-c');
+    expect(onChange).toHaveBeenLastCalledWith('c');
+    expect(screen.queryByText('Gamma', { includeHiddenElements: true })).toBeNull();
 });
 
 it('a pick marks the row, shrinks back into the button, and only then reaches the host', async () => {
