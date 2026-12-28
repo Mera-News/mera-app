@@ -83,7 +83,7 @@ it('a story with no articles yet still shows the choice, on its stored setting',
   const story = await trackStory({ stableClusterId: null, articleId: '', title: 'Harbour bridge', originSurface: 'chat', topicText: 'harbour bridge repairs' });
   await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
   expect(await screen.findByTestId('story-timeline-keep-for')).toBeTruthy();
-  expect(screen.getByText('Keep articles for', { includeHiddenElements: true })).toBeTruthy();
+  expect(screen.getByText('Keep articles on your device for', { includeHiddenElements: true })).toBeTruthy();
   expect(screen.queryByTestId(/^story-timeline-card-/)).toBeNull();
   await openChoiceMenu('story-timeline-keep-for', STORY_KEEP_FOR_VALUES);
   const twoDays = screen.getByTestId('story-timeline-keep-for-2d');
@@ -148,7 +148,7 @@ it('the choice follows a new value from its host after a tap (a change made on t
   await openChoiceMenu('k', STORY_KEEP_FOR_VALUES);
   await fireEvent.press(await screen.findByTestId('k-1w'));
   await fireEvent.press(await screen.findByTestId('k-confirm-confirm'));
-  await waitFor(() => expect(screen.getByTestId('k-toggle').props.accessibilityLabel).toBe('Keep articles for, 1 week'));
+  await waitFor(() => expect(screen.getByTestId('k-toggle').props.accessibilityLabel).toBe('Keep articles on your device for, 1 week'));
   await view.rerender(<KeepArticlesChoice storyId={story.id} value="1w" testID="k" />);
 
   // the host reloaded after the setting went back to Always elsewhere

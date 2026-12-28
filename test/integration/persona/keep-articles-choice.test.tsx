@@ -46,9 +46,9 @@ async function openOn(value: '2d' | '1w' | '1m' | 'always') {
 
 it('the line ends in a chip that shows the current value, with the menu closed', async () => {
     await render(<KeepArticlesChoice storyId="story-1" value="1w" testID="k" />);
-    expect(screen.getByText('Keep articles for', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText('Keep articles on your device for', { includeHiddenElements: true })).toBeTruthy();
     expect(chip().props.accessibilityRole).toBe('button');
-    expect(chip().props.accessibilityLabel).toBe('Keep articles for, 1 week');
+    expect(chip().props.accessibilityLabel).toBe('Keep articles on your device for, 1 week');
     expect(chip().props.accessibilityState).toMatchObject({ expanded: false });
     expect(screen.getByText('1 week', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByTestId('k-options')).toBeNull();
@@ -71,7 +71,7 @@ it('a longer window applies at once, with no question, and closes the menu', asy
     expect(screen.queryByTestId('k-options')).toBeNull();
     expect(mockSetKeep).toHaveBeenCalledTimes(1);
     expect(mockSetKeep).toHaveBeenCalledWith('story-1', 'always');
-    await waitFor(() => expect(chip().props.accessibilityLabel).toBe('Keep articles for, Always'));
+    await waitFor(() => expect(chip().props.accessibilityLabel).toBe('Keep articles on your device for, Always'));
 });
 
 it('a shorter window asks before anything is deleted, once the menu is gone', async () => {
@@ -90,7 +90,7 @@ it('Cancel keeps the value and writes nothing', async () => {
     await press('k-confirm-cancel');
     await waitFor(() => expect(dialog()).toBeNull());
     expect(mockSetKeep).not.toHaveBeenCalled();
-    expect(chip().props.accessibilityLabel).toBe('Keep articles for, 1 month');
+    expect(chip().props.accessibilityLabel).toBe('Keep articles on your device for, 1 month');
 });
 
 it('Delete writes the shorter window once', async () => {
@@ -103,7 +103,7 @@ it('Delete writes the shorter window once', async () => {
     expect(mockSetKeep).toHaveBeenCalledTimes(1);
     expect(mockSetKeep).toHaveBeenCalledWith('story-1', '2d');
     expect(dialog()).toBeNull();
-    expect(chip().props.accessibilityLabel).toBe('Keep articles for, 2 days');
+    expect(chip().props.accessibilityLabel).toBe('Keep articles on your device for, 2 days');
 });
 
 it('a failed write puts the old value back', async () => {
@@ -113,7 +113,7 @@ it('a failed write puts the old value back', async () => {
     await press('k-1w');
     await press('k-confirm-confirm');
     await waitFor(() => expect(error).toHaveBeenCalledTimes(1));
-    expect(chip().props.accessibilityLabel).toBe('Keep articles for, Always');
+    expect(chip().props.accessibilityLabel).toBe('Keep articles on your device for, Always');
     error.mockRestore();
 });
 

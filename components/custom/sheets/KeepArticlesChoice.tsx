@@ -1,14 +1,16 @@
-// "Keep articles for" (owner): how long one followed story keeps its articles, 2 days, 1 week, 1 month or
+// "Keep articles on your device for" (owner): how long one followed story keeps its articles, 2 days, 1 week, 1 month or
 // Always. The follow sheets show it above Cancel and Done after a new follow; the story page shows it under
 // its header. The line ends in the chip every choice uses, which grows into its menu (owner). The same or a longer
 // window writes at once (setStoryKeepFor); a shorter one deletes the older articles, so it asks first and writes
 // only on Delete (owner). The story comes as an id or as the search text it was followed
 // with; with no `value` the stored setting is read. `onChange` runs after the write landed (the story page
 // reloads then).
+import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import {
     followedStoryId,
@@ -122,15 +124,17 @@ export default function KeepArticlesChoice({
     const label = t('trackedStories.keepFor.label');
     return (
         <View style={[styles.line, grouped && styles.lineGrouped]} testID={testID}>
-            <Text
-                maxFontSizeMultiplier={MAX_FONT_SCALE.content}
-                numberOfLines={grouped ? 2 : undefined}
-                style={[styles.label, grouped && styles.labelGrouped, { color: colors.ink2 }]}
-                importantForAccessibility="no"
-                accessibilityElementsHidden
-            >
-                {label}
-            </Text>
+            <View style={[styles.words, grouped && styles.wordsGrouped]}>
+                <MaterialIcons {...DECORATIVE_ICON_A11Y} name="smartphone" size={18} color={colors.ink2} />
+                <Text
+                    maxFontSizeMultiplier={MAX_FONT_SCALE.content}
+                    style={[styles.label, { color: colors.ink2 }]}
+                    importantForAccessibility="no"
+                    accessibilityElementsHidden
+                >
+                    {label}
+                </Text>
+            </View>
             <InlineChoiceChip<StoryKeepFor>
                 options={STORY_KEEP_FOR_VALUES}
                 value={shorter ?? shown}
@@ -162,7 +166,8 @@ export default function KeepArticlesChoice({
 const styles = StyleSheet.create({
     line: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
     lineGrouped: { flexShrink: 1, justifyContent: 'flex-start', gap: 8 },
+    words: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
     label: { flexShrink: 1, fontSize: 15, lineHeight: 21, fontWeight: '600' },
     // The words wrap long before the chip, which can shrink too, gives any width away.
-    labelGrouped: { flexShrink: 1000 },
+    wordsGrouped: { flexShrink: 1000 },
 });
