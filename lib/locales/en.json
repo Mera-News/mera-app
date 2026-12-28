@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professional reads {{count}} times more each day."
     },
     "show": {
-      "unread": "Not read by Mera",
       "emptyUnread": "Mera has read everything here."
     },
     "readHold": {
@@ -1852,9 +1851,8 @@
       "title": "Fact",
       "topicsTab": "Topics",
       "filterAll": "All",
-      "filterSuggested": "Suggested",
       "filterDiscarded": "Discarded",
-      "filterA11y": "Show {{filter}} stories",
+      "sortPriority": "By priority",
       "discardedEmpty": "Nothing left out of your feed for this fact yet.",
       "deleteTopicA11y": "Delete {{topic}}",
       "deleteTopicTitle": "Delete topic?",

@@ -1,6 +1,7 @@
 // The fact page's list and topic numbers, in STORIES (owner Y1). Pure selectors over the fact's row
 // of the Feed's own `buildFactRows`.
 
+import { compareStories, type StorySort } from '@/components/custom/feed/story-order';
 import type { FactListItem } from '@/components/custom/for-you/fact-list-rows';
 import { isMutedPublication, type RankingContext } from '@/lib/feed-ordering/publication-tags';
 import type { FactRowGroup } from '@/lib/stores/fact-rows-selector';
@@ -46,12 +47,17 @@ export function storiesPerTopic<T extends Story>(stories: readonly T[]): (topic:
     return (topic) => byKey.get(`id:${topic.id}`) ?? byKey.get(`text:${topic.text.trim().toLowerCase()}`) ?? [];
 }
 
-/** The Articles filter: what Mera suggests for this fact, what it has not read yet, or what it discarded. */
-export type StoryFilter = 'suggested' | 'unread' | 'discarded';
-
-/** One list for the filter, newest published first. A leaving story stays in the list it was in until it is gone. */
-export function listItems(filter: StoryFilter, items: readonly FactListItem[]): FactListItem[] {
-    return items
-        .filter((it) => (it.kind === 'discarded' ? 'discarded' : it.unread ? 'unread' : 'suggested') === filter)
-        .sort((a, b) => b.group.pubDateMs - a.group.pubDateMs || a.group.data._id.localeCompare(b.group.data._id));
+/**
+ * The page's list: the stories Mera suggests or has not read, in the chosen order, or the discarded ones
+ * alone, newest first. A leaving story keeps its place until it is gone.
+ */
+export function listItems(discardedOnly: boolean, sort: StorySort, items: readonly FactListItem[]): FactListItem[] {
+    const compare = compareStories(discardedOnly ? 'newest' : sort);
+    const of = (it: FactListItem) => ({
+        id: it.group.data._id,
+        relevance: it.group.data.relevance,
+        pubDateMs: it.group.pubDateMs,
+        unread: it.kind === 'group' && it.unread,
+    });
+    return items.filter((it) => (it.kind === 'discarded') === discardedOnly).sort((a, b) => compare(of(a), of(b)));
 }

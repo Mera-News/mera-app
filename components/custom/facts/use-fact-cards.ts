@@ -10,7 +10,7 @@ import { useNetworkStore } from '@/lib/stores/network-store';
 import type { FactCardProps } from './FactCard';
 import { factProgress, type FactProgress } from './fact-progress';
 import { articleCount, factStats } from './fact-stats';
-import { useFactRows } from './use-fact-rows';
+import { useFactRows, type FactRows } from './use-fact-rows';
 import { useFeedRuns } from './use-feed-runs';
 
 export interface FactCardState {
@@ -24,7 +24,11 @@ export interface FactCardState {
 
 /** A new `sessionKey` reads the snapshots and topics again. */
 export function useFactCards(sessionKey: string, active: boolean): (fact: Fact) => FactCardState {
-    const numbers = useFactRows(sessionKey, active);
+    return useFactCardOf(useFactRows(sessionKey, active), active);
+}
+
+/** For a page that already reads the rows. */
+export function useFactCardOf(numbers: FactRows | null, active: boolean): (fact: Fact) => FactCardState {
     const readHeld = useReadHeld();
     const online = useNetworkStore((s) => s.isConnected);
     const running = useIsFeedProcessing();

@@ -23,20 +23,29 @@ describe('fact page model', () => {
 });
 
 describe('listItems', () => {
-    const item = (kind: 'group' | 'discarded', id: string, ms: number) =>
-        ({ kind, key: id, unread: id.startsWith('u'), group: { data: { _id: id }, members: [], pubDateMs: ms } }) as never;
+    const item = (kind: 'group' | 'discarded', id: string, ms: number, relevance = 0.7) =>
+        ({ kind, key: id, unread: id.startsWith('u'), group: { data: { _id: id, relevance }, members: [], pubDateMs: ms } }) as never;
     const items = [
-        item('group', 'p-old', 10),
-        item('group', 'p-new', 30),
-        item('group', 'u', 25),
-        item('discarded', 'd-mid', 20),
+        item('group', 'low', 90, 0.45),
+        item('group', 'high-old', 10, 0.85),
+        item('group', 'med-b', 30),
+        item('group', 'u-new', 99, 0),
+        item('group', 'med-a', 30),
+        item('discarded', 'd-old', 5, 0.9),
+        item('discarded', 'd-new', 20, 0.1),
     ];
-    const keys = (filter: 'suggested' | 'unread' | 'discarded') => listItems(filter, items).map((x) => x.key);
+    const keys = (discardedOnly: boolean, sort: 'priority' | 'newest') => listItems(discardedOnly, sort, items).map((x) => x.key);
 
-    it('Suggested, not read and Discarded split the stories between them, newest published first', () => {
-        expect(keys('suggested')).toEqual(['p-new', 'p-old']);
-        expect(keys('unread')).toEqual(['u']);
-        expect(keys('discarded')).toEqual(['d-mid']);
+    it('by priority: the band, then newest, then id, and the unread last', () => {
+        expect(keys(false, 'priority')).toEqual(['high-old', 'med-a', 'med-b', 'low', 'u-new']);
+    });
+
+    it('newest first puts the unread by its date', () => {
+        expect(keys(false, 'newest')).toEqual(['u-new', 'low', 'med-a', 'med-b', 'high-old']);
+    });
+
+    it('the discarded ones alone, newest first whatever the sort', () => {
+        expect(keys(true, 'priority')).toEqual(['d-new', 'd-old']);
     });
 });
 

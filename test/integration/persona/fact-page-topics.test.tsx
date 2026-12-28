@@ -48,7 +48,7 @@ jest.mock('@/components/custom/feed/use-session-geo-context', () => ({
 }));
 jest.mock('@/lib/user-context/user-geo-language-context', () => ({ useUserGeoLanguageContext: () => ({}) }));
 jest.mock('@/lib/hooks/use-open-suggestion', () => ({ useOpenSuggestion: () => jest.fn(), useMarkSuggestionOpened: () => jest.fn() }));
-jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => [], useForYouLastProcessingRunFinishedAt: () => null }));
+jest.mock('@/lib/stores/selectors', () => ({ ...jest.requireActual('@/lib/stores/selectors'), useForYouSuggestions: () => [], useForYouLastProcessingRunFinishedAt: () => null }));
 jest.mock('@/components/custom/MeraLogo', () => () => null);
 // The preset cannot load RN's Modal.
 jest.mock('react-native/Libraries/Modal/Modal', () => {

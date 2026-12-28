@@ -83,7 +83,7 @@ jest.mock('@/lib/hooks/use-open-suggestion', () => ({
   useOpenSuggestion: () => mockImperative,
   useMarkSuggestionOpened: () => mockMark,
 }));
-jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => mockList(), useForYouLastProcessingRunFinishedAt: () => null }));
+jest.mock('@/lib/stores/selectors', () => ({ ...jest.requireActual('@/lib/stores/selectors'), useForYouSuggestions: () => mockList(), useForYouLastProcessingRunFinishedAt: () => null }));
 jest.mock('react-native/Libraries/Modal/Modal', () => {
   const { View } = require('react-native');
   return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };

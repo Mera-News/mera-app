@@ -21,13 +21,11 @@ import { Pressable } from '@/components/ui/pressable';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
-import { formatCount } from '@/lib/algorithms/format-count';
 import { formatTimeAgo } from '@/lib/algorithms/time-ago';
 import { useRestartHold } from '@/lib/app-restart';
 import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import { factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
 import { isFactTopicsAuto, setFactTopicsAuto, type FactFeedLevel } from '@/lib/database/services/fact-service';
-import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
@@ -43,17 +41,21 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, findNodeHandle, TextInput, View, type ViewInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { create } from 'zustand';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AddTopicModal from './AddTopicModal';
 import { dayLabel, FactEndRow } from './FactEndRow';
 import { FactPlacesRow } from './FactPlacesRow';
 import { FactStartRow } from './FactStartRow';
 import { factStats } from './fact-stats';
+import type { StorySort } from '@/components/custom/feed/story-order';
 import type { FactListItem } from '@/components/custom/for-you/fact-list-rows';
-import { listItems, storiesPerTopic, type StoryFilter } from './fact-page-model';
+import { listItems, storiesPerTopic } from './fact-page-model';
 import { sentenceCase } from './sentence-case';
 import { useFactPage, type TopicRow } from './useFactPage';
+import { useFactCardOf } from './use-fact-cards';
 import { useFactRows } from './use-fact-rows';
+import { useFactWork } from './use-fact-work';
 
 export interface FactPageProps {
     readonly factId: string;
@@ -72,11 +74,13 @@ const FEED_LEVEL_LABEL = {
     medium: 'facts.page.feedLevelMedium',
     high: 'facts.page.feedLevelHigh',
 } as const satisfies Record<FactFeedLevel, string>;
-const FILTER_LABEL = {
-    suggested: 'facts.page.filterSuggested',
-    unread: 'feed.show.unread',
-    discarded: 'facts.page.filterDiscarded',
-} as const satisfies Record<StoryFilter, string>;
+const SORTS: readonly StorySort[] = ['priority', 'newest'];
+const SORT_LABEL = {
+    priority: 'facts.page.sortPriority',
+    newest: 'relatedSort.newest',
+} as const satisfies Record<StorySort, string>;
+/** Held for the run, so the choice stays from one fact to the next; never stored. */
+export const useFactSort = create<{ sort: StorySort }>(() => ({ sort: 'priority' }));
 type Item = FactListItem | { kind: 'topic'; key: string; topic: TopicRow };
 
 const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFromNext = false }) => {
@@ -141,31 +145,41 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     const factRows = useFactRows(factId, active);
     const row = factRows?.rows.get(factId);
     const { groups, discarded, items, renderItem: renderStory, holdLine, holdReason } = useFactStories({ factId, row });
-    const [filter, setFilter] = useState<StoryFilter>('suggested');
+    const sort = useFactSort((st) => st.sort);
+    const [discardedOnly, setDiscardedOnly] = useState(false);
     const topicStories = useMemo(() => storiesPerTopic(groups), [groups]);
     const total = groups.length + discarded.length;
-    const unread = groups.filter((g) => isNotRead(g.data)).length;
-    const filterCount = (f: StoryFilter) => ({ suggested: groups.length - unread, unread, discarded: discarded.length })[f];
-    // Offered while there are some, and while it is the choice, so the reader can always change it back.
-    const filters: StoryFilter[] = unread > 0 || filter === 'unread' ? ['suggested', 'unread', 'discarded'] : ['suggested', 'discarded'];
-    const filterHoldLine = filter === 'unread' ? holdLine : filter === 'suggested' ? holdReason : null;
-    const filterLabel = (f: StoryFilter) => t(FILTER_LABEL[f]);
+    // The unread sit last by priority, so "below" is true there only.
+    const hold = discardedOnly ? null : sort === 'priority' ? holdLine : holdReason;
     const lastNewMs = factRows ? (factStats(row, factRows.read, factRows.topics.get(factId))?.lastNewMs ?? null) : null;
     const ago = lastNewMs === null ? null : formatTimeAgo(t, lastNewMs);
     // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
     const updated = ago && t('trackedStories.updatedAgo', { time: ago });
-    // The page's own count: what Mera suggests and what it has not read, never the discarded ones.
-    // No number until the rows are read, and no zero one after.
-    const counted = !!factRows && groups.length > 0;
+    // The count of the list on screen. No number until the rows are read, and no zero one after.
+    const listed = discardedOnly ? discarded.length : groups.length;
+    const counted = !!factRows && listed > 0;
     const statLine =
         startsAt && total === 0
             ? t('you.fact.starts.on', { date: dayLabel(startsAt, i18n.language) })
             : counted && [
-                  t('trackedStories.articlesCount', { count: groups.length }),
+                  t('trackedStories.articlesCount', { count: listed }),
                   !updated || updated.startsWith(ago) ? updated : t('trackedStories.updatedAgo', { time: ago.charAt(0).toLowerCase() + ago.slice(1) }),
               ]
                   .filter(Boolean)
                   .join(' · ');
+
+    // While this fact is being worked on the line says its card's words instead. 'empty' is settled: the
+    // list below says it.
+    const cardOf = useFactCardOf(factRows, active);
+    const work = useFactWork(fact ? cardOf(fact).props : null);
+    const doing = work.step === 'empty' ? null : work.words;
+    const heard = useRef<string | null>(null);
+    useEffect(() => {
+        if (!active || tab !== 'articles' || !doing || doing === heard.current) return;
+        heard.current = doing;
+        AccessibilityInfo.announceForAccessibilityWithOptions(doing, { queue: true });
+    }, [active, tab, doing]);
+    const line = doing ?? statLine;
 
     // A fact still waiting for its first stories says so for 15s, then the honest line.
     const waiting = row?.emptyReason === 'awaiting-first-run';
@@ -192,10 +206,10 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
 
     // ── List ───────────────────────────────────────────────────────────────
     const data: Item[] = useMemo(() => {
-        if (tab === 'articles') return listItems(filter, items);
+        if (tab === 'articles') return listItems(discardedOnly, sort, items);
         if (tab === 'topics') return topics.map((topic) => ({ kind: 'topic' as const, key: topic.id, topic }));
         return [];
-    }, [tab, filter, items, topics]);
+    }, [tab, discardedOnly, sort, items, topics]);
 
     const renderItem = useCallback(
         ({ item }: { item: Item }) => {
@@ -254,29 +268,54 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
             />
             {tab === 'articles' ? (
                 <>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    {/* The row keeps the toggle's height, so the list never jumps as its words change. */}
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}>
                         <View style={{ flex: 1 }}>
-                            {statLine ? (
-                                <Text testID="fact-reach" numberOfLines={1} style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
-                                    {statLine}
+                            {line ? (
+                                <Text testID="fact-reach" numberOfLines={2} style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
+                                    {line}
                                 </Text>
                             ) : null}
                         </View>
-                        {/* A filter other than the first stays reachable even when nothing is left. */}
-                        {factRows && (total > 0 || filter !== 'suggested') ? (
-                            <InlineChoiceChip<StoryFilter>
-                                testID="fact-filter"
-                                options={filters}
-                                value={filter}
-                                labelOf={(f) => `${filterLabel(f)} ${filterCount(f)}`}
-                                a11yLabelOf={(f) => (f === 'unread' ? filterLabel(f) : t('facts.page.filterA11y', { filter: filterLabel(f) }))}
-                                onChange={setFilter}
+                        {factRows && total > 0 && !discardedOnly ? (
+                            <InlineChoiceChip<StorySort>
+                                testID="fact-sort"
+                                rowRole="radio"
+                                options={SORTS}
+                                value={sort}
+                                labelOf={(o) => t(SORT_LABEL[o])}
+                                a11yLabelOf={(o) => t(SORT_LABEL[o])}
+                                onChange={(next) => useFactSort.setState({ sort: next })}
                             />
                         ) : null}
+                        {/* While on it stays, so it can always be turned off. */}
+                        {factRows && (total > 0 || discardedOnly) ? (
+                            <Pressable
+                                testID="fact-discarded"
+                                onPress={() => setDiscardedOnly((on) => !on)}
+                                accessibilityRole="button"
+                                accessibilityLabel={t('facts.page.filterDiscarded')}
+                                accessibilityState={{ selected: discardedOnly }}
+                                style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+                            >
+                                <View
+                                    style={{
+                                        width: 34,
+                                        height: 34,
+                                        borderRadius: 17,
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        backgroundColor: discardedOnly ? colors.accent : colors.surfaceRaised,
+                                    }}
+                                >
+                                    <MaterialIcons name="visibility-off" size={18} color={discardedOnly ? colors.onAccent : colors.ink2} />
+                                </View>
+                            </Pressable>
+                        ) : null}
                     </View>
-                    {filterHoldLine ? (
+                    {hold ? (
                         <Text size="sm" className="text-ink-2" testID="fact-feed-hold-line">
-                            {filterHoldLine}
+                            {hold}
                         </Text>
                     ) : null}
                 </>
@@ -426,22 +465,16 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     const articlesFooter = (
         <>
             {factRows && data.length === 0 ? (
-                waiting && total === 0 ? (
+                waiting && total === 0 && !discardedOnly ? (
                     <ForYouEmptyState
                         icon="hourglass-empty"
                         body={findingExpired ? t('forYou.emptySection.awaiting') : t('interests.findingStories')}
                         testID="fact-feed-empty-section"
                     />
                 ) : (
-                    <View style={{ paddingHorizontal: 18, paddingTop: 24 }} testID={`fact-${filter}-empty`}>
+                    <View style={{ paddingHorizontal: 18, paddingTop: 24 }} testID={discardedOnly ? 'fact-discarded-empty' : 'fact-stories-empty'}>
                         <Text style={{ color: colors.ink2, fontSize: 14, lineHeight: 20, textAlign: 'center' }}>
-                            {filter === 'discarded'
-                                ? t('facts.page.discardedEmpty')
-                                : filter === 'unread'
-                                  ? t('feed.show.emptyUnread')
-                                  : unread > 0
-                                    ? t('feed.notRead.upgradeTitle', { count: unread, formatted: formatCount(unread, i18n.language) })
-                                    : t('facts.page.impactfulEmpty')}
+                            {t(discardedOnly ? 'facts.page.discardedEmpty' : 'facts.page.impactfulEmpty')}
                         </Text>
                     </View>
                 )

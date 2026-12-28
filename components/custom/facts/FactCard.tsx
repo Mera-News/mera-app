@@ -3,7 +3,6 @@
 
 import CardFrame from '@/components/custom/cards/CardFrame';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
-import { useSyncBlocked } from '@/components/custom/FeedSyncIndicator';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
@@ -24,6 +23,7 @@ import { appearIn } from '@/components/ui/appear/presets';
 import type { FactProgress } from './fact-progress';
 import type { FactStats } from './fact-stats';
 import { sentenceCase } from './sentence-case';
+import { useFactWork } from './use-fact-work';
 
 export interface FactCardProps {
     readonly fact: Fact;
@@ -46,15 +46,6 @@ export interface FactCardProps {
     /** The card is on the visible page: a new step may be announced. */
     readonly announce?: boolean;
 }
-
-const WORDS = {
-    offline: 'sync.waitingForConnection',
-    finding: 'chatTopics.finding',
-    fetching: 'onboarding.v2.news.fetching',
-    failed: 'chatTopics.failed',
-    unloaded: 'publicationPage.newsLoadError',
-    empty: 'facts.page.impactfulEmpty',
-} as const satisfies Record<FactProgress, string>;
 
 /** The line height of the card's last line. */
 const LINE = 17;
@@ -85,13 +76,12 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = fals
         .map(({ n, text, dot }) => ({ words: t(text, { n }), dot }));
     const noneScored = reading && unread > 0 && chips.length === 0;
     const nothingNew = !!shown && unread === 0;
-    // A paused or signed-out scheduler skips the sync silently: say so instead of spinning.
-    const blocked = useSyncBlocked(!!syncWaits);
-    const step = startsAt ? null : blocked && progress === 'fetching' ? 'unloaded' : (progress ?? null);
+    const work = useFactWork({ fact, stats, reading, progress, syncWaits, readsAt });
+    const { step } = work;
     const busy = step === 'offline' || step === 'finding' || step === 'fetching';
-    const stepWords = step ? t(WORDS[step]) : null;
+    const stepWords = step ? work.words : null;
     // What a screen reader hears: once per step, and only on a card that was seen working.
-    const words = stepWords ?? (noneScored ? t('onboarding.v2.news.reading') : null);
+    const words = stepWords ?? (noneScored ? work.words : null);
     const worked = useRef(false);
     const heard = useRef<string | null>(null);
     useEffect(() => {
@@ -126,16 +116,14 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = fals
     } else if (startsAt) {
         parts = [t('you.fact.starts.on', { date: formatDayMonth(dayMs(startsAt), language) })];
     } else if (shown && readsAt && unread > 0) {
-        // The sentence has its own full stop; inside this line it has none.
-        const reads = t('feedStatus.readsAgain', { time: readsAt }).replace(/[.。।۔]\s*$/, '');
-        parts = [t('factCard.unread', { n: unread }), reads, ends];
+        parts = [t('factCard.unread', { n: unread }), work.words, ends];
     } else if (shown) {
         const fresh = nothingNew
             ? timed('factCard.lastNew', shown.lastNewMs)
             : noneScored
               ? null
               : reading
-                ? t('onboarding.v2.news.reading')
+                ? work.words
                 : endsAt
                   ? null
                   : timed('factCard.newest', shown.newestMs);
@@ -145,7 +133,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = fals
     const second = stepWords
         ? [stepWords]
         : noneScored
-        ? [t('onboarding.v2.news.reading')]
+        ? [work.words]
         : nothingNew
           ? [t('factCard.nothingNew')]
           : chips.map((chip) => chip.words);
@@ -198,7 +186,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = fals
                             animating={motion}
                             hidesWhenStopped={false}
                         />
-                        <Text style={[middle, dir.text]}>{t('onboarding.v2.news.reading')}</Text>
+                        <Text style={[middle, dir.text]}>{work.words}</Text>
                     </View>
                 ) : nothingNew ? (
                     <View testID={`fact-card-chips-${fact.id}`} style={[styles.row, { flexDirection: dir.row }]}>
