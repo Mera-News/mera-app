@@ -33,8 +33,9 @@ const STROKES = [
   { d: 'M15.88 17H19.12L19.87 19H15.12Z', at: 0.55, still: 0 },
 ];
 
-const ImprovingTranslationIcon: React.FC<{ working: boolean; size?: number }> = ({ working, size = 16 }) => {
-  const color = useColors().ink3;
+const ImprovingTranslationIcon: React.FC<{ working: boolean; size?: number; color?: string }> = ({ working, size = 16, color: own }) => {
+  const quiet = useColors().ink3;
+  const color = own ?? quiet;
   const runs = loopRuns(useAnimationsActive(), useMotionAllowed(), !working);
   const [worked, setWorked] = useState(working);
   if (working && !worked) setWorked(true);

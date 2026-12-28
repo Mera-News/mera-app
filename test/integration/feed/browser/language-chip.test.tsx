@@ -1,6 +1,6 @@
 // The language chip and the two expanding panels. Fakes sit at the module edge: the native
 // translator (expo-translate-text), the pack questions (lang-packs) and the browser view.
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
 import { renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
@@ -453,7 +453,8 @@ describe('the top bar while translating', () => {
     await act(async () => layOut());
     expect(screen.queryByTestId('browser-translating-band')).toBeNull();
     expect(StyleSheetFlat(screen.getByTestId('browser-sharpening-flow').props.style).width).toBe(780);
-    expect(screen.getByTestId('improving-translation', { includeHiddenElements: true })).toBeTruthy();
+    // The one translate glyph is the button that opens the info card.
+    expect(within(screen.getByTestId('browser-info')).getByTestId('improving-translation', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByTestId('browser-host')).toBeNull();
     // Late hydration flips back and forth: each state is announced once per page, never per batch.
     await state({ state: 'translating', source: 'fr', target: 'de' });
@@ -689,13 +690,13 @@ describe('the scanner line', () => {
   });
 });
 
-// Owner: an "i" beside the chip once the page is translated opens a card from behind the bar saying
+// Owner: the translate glyph beside the chip (no "i"), once the page is translated, opens a card from behind the bar saying
 // where the page was translated from and how. A tap on the card, its chevron or outside closes it.
 describe('the translation info card', () => {
   const { useDisplayPrefsStore } = require('@/lib/stores/display-prefs-store');
   const openInfo = async () => act(async () => fireEvent.press(screen.getByTestId('browser-info')));
 
-  it('shows the i only once the page is translating or translated, never on the original', async () => {
+  it('shows the translate button only once the page is translating or translated, never on the original', async () => {
     await mount();
     await waitFor(() => expect(view().props).not.toBeNull());
     expect(screen.queryByTestId('browser-info')).toBeNull();

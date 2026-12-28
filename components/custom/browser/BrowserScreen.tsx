@@ -28,8 +28,8 @@ const FRAME = 44;
 const EDGE_WIDTH = 24;
 const SWIPE_BACK_PX = 60;
 
-const IconButton: React.FC<{ testID: string; label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean }> = ({
-  testID, label, icon, onPress, disabled,
+const IconButton: React.FC<{ testID: string; label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean; children?: React.ReactNode }> = ({
+  testID, label, icon, onPress, disabled, children,
 }) => {
   const colors = useColors();
   return (
@@ -42,7 +42,7 @@ const IconButton: React.FC<{ testID: string; label: string; icon: keyof typeof M
       onPress={onPress}
       style={{ width: FRAME, height: FRAME, alignItems: 'center', justifyContent: 'center' }}
     >
-      <MaterialIcons name={icon} size={24} color={disabled ? colors.ink3 : colors.ink} />
+      {children ?? <MaterialIcons name={icon} size={24} color={disabled ? colors.ink3 : colors.ink} />}
     </Pressable>
   );
 };
@@ -104,7 +104,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
         }}
       >
         {/* The bar says when a page is being worked on (owner), with words in place of the host: a sweep behind
-            the icons while it translates, the whole bar flowing and the redrawn translate glyph while the cloud
+            the icons while it translates, the whole bar flowing and the info button's translate glyph redrawn while the cloud
             sharpens it. The key starts each from its own beginning. */}
         {b.working ? <TranslatingSweep key={b.working} sharpening={b.working === 'refining'} /> : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }}>
@@ -114,7 +114,6 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           accessible
           accessibilityLabel={b.working ? t(b.working === 'translating' ? 'browser.bar.translating' : 'browser.bar.sharpening') : b.secure ? `${b.host}, ${t('browser.secure')}` : b.host}
         >
-          {b.working === 'refining' ? <ImprovingTranslationIcon working /> : null}
           {b.working ? (
             // Two lines at 13/18 fit the 44pt row, so long translations (de, kn) wrap before they cut.
             <Text testID="browser-translating" numberOfLines={2} style={{ flexShrink: 1, color: colors.ink, fontSize: 13, lineHeight: 18 }}>
@@ -129,7 +128,11 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
             </>
           )}
         </View>
-        {b.chip?.mode === 'translated' ? <IconButton testID="browser-info" label={t('browser.info.a11y')} icon="info-outline" onPress={b.toggleInfo} /> : null}
+        {b.chip?.mode === 'translated' ? (
+          <IconButton testID="browser-info" label={t('browser.info.a11y')} icon="translate" onPress={b.toggleInfo}>
+            {b.working === 'refining' ? <ImprovingTranslationIcon working size={24} color={colors.ink} /> : undefined}
+          </IconButton>
+        ) : null}
         {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} pageName={b.chip.pageName} engine={b.chip.engine} expanded={b.panel === 'lang'} onPress={b.toggleLang} /> : null}
         <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.toggleMenu} />
         </View>

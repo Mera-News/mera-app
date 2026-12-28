@@ -1,4 +1,4 @@
-// The "i" card under the bar (owner): where the page was translated from, how, and that translations
+// The translation card under the bar, opened by its translate glyph (owner): where the page was translated from, how, and that translations
 // can be wrong. No buttons but the chevron; a tap anywhere on it closes it, as does a tap outside.
 
 import { Text } from '@/components/ui/text';
