@@ -1,4 +1,4 @@
-<!-- Thanks for contributing to Mera. Please read CONTRIBUTING.md first. -->
+<!-- Mera takes no outside pull requests. Only people authorized in writing by Mera Labs B.V. may send one. Read CONTRIBUTING.md first. -->
 
 ## Summary
 
@@ -16,6 +16,7 @@ Closes #
 
 ## Checklist
 
+- [ ] I agree to the contribution terms in CONTRIBUTING.md.
 - [ ] `npm run lint` passes with no new warnings
 - [ ] `npm test` passes
 - [ ] `npx tsc --noEmit` passes

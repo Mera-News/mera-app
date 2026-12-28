@@ -16,7 +16,7 @@ MERA AI: MERA LÄSER NYHETERNA ÅT DIG
 Tusentals nyheter publiceras varje timme. Berätta för Mera om ditt arbete, hem, familj och intressen, så hittar Mera nyheter från hela världen, läser dem och ger dig flödet För dig, sorterat efter hur mycket varje nyhet kan påverka dig.
 
 • Se varför en nyhet kan vara viktig och vilka av dina fakta den matchar, innan du öppnar den
-• Öppna Kasserad av Mera för att se de nyheter som Mera har läst och lagt åt sidan
+• Öppna Kasserade på ett faktums sida för att se de nyheter som Mera har läst och lagt åt sidan
 • Ange prioritet för varje faktum och ämne, välj de källor du föredrar och uteslut ämnen du inte vill ha
 • Chatta med Mera för att förstå en nyhet, söka efter mer bakgrund på webben eller uppdatera din profil
 • Mera AI körs krypterat i Privat moln, byggt så att Mera Labs inte kan läsa det, och din plan avgör hur mycket Mera läser varje dag
@@ -35,6 +35,11 @@ STÖD FÖR ORIGINALJOURNALISTIK
 
 Mera hjälper dig att hitta journalistik i stället för att ersätta den. Du läser hela artikeln på utgivarens egen webbplats, där utgivarens policyer för annonser, registrering, cookies och betalväggar respekteras.
 
+ÖPPEN KÄLLKOD
+
+Appen Mera News och programmotorn som väljer dina nyheter är öppen källkod under licensen AGPL-3.0. Läs koden eller kör motorn på din egen dator:
+https://github.com/Mera-News
+
 Är du utgivare?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Användarvillkor
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Alla rättigheter förbehållna.
+© 2026 Mera Labs B.V.

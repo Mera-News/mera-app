@@ -16,7 +16,7 @@ MERA DI: MERA SKAITO NAUJIENAS UŽ TAVE
 Kas valandą pasirodo tūkstančiai naujienų. Papasakok Mera apie savo darbą, namus, šeimą ir pomėgius, o ji suras naujienas iš viso pasaulio, jas perskaitys ir pateiks tau srautą „Jums“, surikiuotą pagal tai, kiek kiekviena naujiena gali tave paveikti.
 
 • Prieš atidarydamas naujieną, pamatyk, kodėl ji gali būti svarbi ir kuriuos tavo faktus ji atitinka
-• Atidaryk „Mera atmetė“ ir pamatyk naujienas, kurias Mera perskaitė ir atidėjo į šalį
+• Atidaryk fakto puslapyje „Atmestos“ ir pamatyk naujienas, kurias Mera perskaitė ir atidėjo į šalį
 • Nustatyk kiekvieno fakto ir temos prioritetą, pasirink norimus šaltinius ir pašalink nepageidaujamas temas
 • Kalbėkis su Mera, kad suprastum naujieną, rastum konteksto žiniatinklyje ar atnaujintum profilį
 • Mera DI veikia šifruotai aplinkoje „Privatus debesis“, sukurtoje taip, kad Mera Labs negalėtų to skaityti, o tavo planas nustato, kiek Mera perskaito kasdien
@@ -35,6 +35,11 @@ PARAMA ORIGINALIAI ŽURNALISTIKAI
 
 Mera padeda rasti žurnalistiką, o ne ją pakeisti. Visą straipsnį skaitai paties leidėjo svetainėje, kurioje paisoma jo reklamos, registracijos, slapukų ir mokamo turinio taisyklių.
 
+ATVIRASIS KODAS
+
+Mera News programa ir programinis variklis, kuris parenka tavo naujienas, yra atvirojo kodo pagal AGPL-3.0 licenciją. Skaityk kodą arba paleisk variklį savo kompiuteryje:
+https://github.com/Mera-News
+
 Ar esi leidėjas?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Paslaugų teikimo sąlygos
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Visos teisės saugomos.
+© 2026 Mera Labs B.V.

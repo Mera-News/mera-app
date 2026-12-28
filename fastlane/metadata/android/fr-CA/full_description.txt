@@ -16,7 +16,7 @@ MERA AI : MERA LIT L'ACTUALITÉ POUR VOUS
 Des milliers de nouvelles paraissent chaque heure. Parlez à Mera de votre travail, de votre chez-vous, de votre famille et de vos intérêts : il trouve des actualités du monde entier, les lit et vous propose un fil Pour vous trié selon l'effet que chaque nouvelle pourrait avoir sur vous.
 
 • Voyez pourquoi une nouvelle peut compter et à quels faits de votre profil elle correspond, avant de l'ouvrir
-• Ouvrez Écarté par Mera pour voir les nouvelles que Mera a lues et mises de côté
+• Ouvrez Écartées sur la page d'un fait pour voir les nouvelles que Mera a lues et mises de côté
 • Réglez la priorité de chaque fait et sujet, choisissez vos sources préférées et excluez les sujets dont vous ne voulez pas
 • Clavardez avec Mera pour comprendre une nouvelle, chercher du contexte sur le Web ou mettre à jour votre profil
 • Mera AI fonctionne de façon chiffrée dans le Cloud privé, conçu pour que Mera Labs ne puisse pas le lire, et votre forfait détermine la quantité que Mera lit chaque jour
@@ -35,6 +35,11 @@ SOUTENIR LE JOURNALISME ORIGINAL
 
 Mera vous aide à trouver le journalisme sans le remplacer. Vous lisez l'article complet sur le site de l'éditeur, dans le respect de ses règles en matière de publicité, d'inscription, de témoins et d'accès payant.
 
+OPEN SOURCE
+
+L'application Mera News et le moteur qui choisit vos nouvelles sont open source sous licence AGPL-3.0. Lisez le code ou faites fonctionner le moteur sur votre propre ordinateur :
+https://github.com/Mera-News
+
 Vous êtes éditeur ?
 https://mera.news/fr/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/fr/privacy
 Conditions d'utilisation
 https://mera.news/fr/terms
 
-© 2026 Mera Labs B.V. Tous droits réservés.
+© 2026 Mera Labs B.V.

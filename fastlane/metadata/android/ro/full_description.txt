@@ -16,7 +16,7 @@ MERA AI: MERA CITEȘTE ȘTIRILE PENTRU TINE
 Mii de povești apar în fiecare oră. Spune-i lui Mera despre munca, locuința, familia și interesele tale, iar Mera găsește știri din întreaga lume, le citește și îți oferă un flux Pentru tine, ordonat după cât de mult te-ar putea afecta fiecare poveste.
 
 • Vezi de ce o poveste ar putea conta și cu ce informații despre tine se potrivește, înainte să o deschizi
-• Deschide Eliminate de Mera ca să vezi poveștile pe care Mera le-a citit și le-a lăsat deoparte
+• Deschide Eliminate de pe pagina unui fapt ca să vezi poveștile pe care Mera le-a citit și le-a lăsat deoparte
 • Stabilește prioritatea fiecărei informații și a fiecărui subiect, alege sursele preferate și exclude subiectele nedorite
 • Discută cu Mera ca să înțelegi o poveste, să cauți context pe web sau să îți actualizezi profilul
 • Mera AI rulează criptat în Cloud privat, creat astfel încât Mera Labs să nu îl poată citi, iar abonamentul tău stabilește cât citește Mera în fiecare zi
@@ -35,6 +35,11 @@ SUSȚINEREA JURNALISMULUI ORIGINAL
 
 Mera te ajută să găsești jurnalismul, fără să îl înlocuiască. Citești articolul complet pe site-ul editorului, cu respectarea politicilor sale privind publicitatea, înregistrarea, cookie-urile și paywall-urile.
 
+COD SURSĂ DESCHIS
+
+Aplicația Mera News și motorul care alege știrile tale sunt open source sub licența AGPL-3.0. Citește codul sau rulează motorul pe propriul computer:
+https://github.com/Mera-News
+
 Ești editor?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Condiții de utilizare
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Toate drepturile rezervate.
+© 2026 Mera Labs B.V.

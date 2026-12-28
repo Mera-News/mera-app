@@ -16,7 +16,7 @@ MERA AI: MERA BACA BERITA UNTUK ANDA
 Beribu-ribu berita muncul setiap jam. Beritahu Mera tentang kerja, rumah, keluarga dan minat anda, dan Mera akan mencari berita dari seluruh dunia, membacanya serta memberi anda suapan Untuk anda yang disusun mengikut sejauh mana setiap berita mungkin memberi kesan kepada anda.
 
 • Lihat sebab sesuatu berita mungkin penting dan fakta anda yang sepadan, sebelum anda membukanya
-• Buka Dibuang oleh Mera untuk melihat berita yang Mera baca dan ketepikan
+• Buka Dibuang pada halaman fakta untuk melihat berita yang Mera baca dan ketepikan
 • Tetapkan keutamaan setiap fakta dan topik, pilih sumber yang anda gemari dan kecualikan topik yang anda tidak mahu
 • Bersembang dengan Mera untuk memahami sesuatu berita, mencari konteks di web atau mengemas kini profil anda
 • Mera AI berjalan secara disulitkan dalam Awan persendirian, dibina supaya Mera Labs tidak boleh membacanya, dan pelan anda menetapkan jumlah yang Mera baca setiap hari
@@ -35,6 +35,11 @@ MENYOKONG KEWARTAWANAN ASAL
 
 Mera membantu anda menemui karya kewartawanan, bukan menggantikannya. Anda membaca artikel penuh di laman web penerbit sendiri, dengan dasar pengiklanan, pendaftaran, kuki dan dinding bayarannya dihormati.
 
+PERISIAN SUMBER TERBUKA
+
+Aplikasi Mera News dan enjin di sebaliknya yang memilih berita anda ialah perisian sumber terbuka di bawah lesen AGPL-3.0. Baca kodnya, atau jalankan enjin itu pada komputer anda sendiri:
+https://github.com/Mera-News
+
 Adakah anda penerbit?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Terma Perkhidmatan
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Hak cipta terpelihara.
+© 2026 Mera Labs B.V.

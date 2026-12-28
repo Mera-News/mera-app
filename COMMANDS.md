@@ -197,7 +197,7 @@ npm run update:production -- --message "Faster feed loading"   # same for develo
 node scripts/ota-publish.js --scan dist        # the leak gate alone
 ```
 
-Requires `SENTRY_ORG`, `SENTRY_PROJECT`, and `SENTRY_AUTH_TOKEN` to be set (see README's Backend Requirements table).
+Requires `SENTRY_ORG`, `SENTRY_PROJECT`, and `SENTRY_AUTH_TOKEN` to be set.
 
 ## 9. Version Bump Checklist (new store release)
 

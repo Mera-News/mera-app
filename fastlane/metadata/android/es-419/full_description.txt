@@ -16,7 +16,7 @@ MERA AI: MERA LEE LAS NOTICIAS POR TI
 Cada hora aparecen miles de historias. Cuéntale a Mera sobre tu trabajo, casa, familia e intereses, y encontrará noticias de todo el mundo, las leerá y te dará un feed Para ti ordenado según cuánto puede afectarte cada historia.
 
 • Mira por qué una historia puede importarte y con qué datos tuyos coincide, antes de abrirla
-• Abre Descartados por Mera para ver las historias que Mera leyó y dejó a un lado
+• Abre Descartadas en la página de un Hecho para ver las historias que Mera leyó y dejó a un lado
 • Define la prioridad de cada dato y tema, elige las fuentes que prefieres y excluye los temas que no quieres
 • Chatea con Mera para entender una historia, buscar contexto en la web o actualizar tu perfil
 • Mera AI se ejecuta cifrado en Nube privada, diseñado para que Mera Labs no pueda leerlo, y tu plan determina cuánto lee Mera cada día
@@ -35,6 +35,11 @@ APOYO AL PERIODISMO ORIGINAL
 
 Mera te ayuda a encontrar periodismo, no a reemplazarlo. Lees el artículo completo en el sitio web del medio, respetando sus políticas de publicidad, registro, cookies y muros de pago.
 
+CÓDIGO ABIERTO
+
+La app Mera News y el motor que elige tus noticias son de código abierto con licencia AGPL-3.0. Lee el código o ejecuta el motor en tu propia computadora:
+https://github.com/Mera-News
+
 ¿Eres editor de un medio?
 https://mera.news/es/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/es/privacy
 Condiciones del servicio
 https://mera.news/es/terms
 
-© 2026 Mera Labs B.V. Todos los derechos reservados.
+© 2026 Mera Labs B.V.

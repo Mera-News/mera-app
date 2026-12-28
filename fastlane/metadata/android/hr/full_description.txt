@@ -16,7 +16,7 @@ MERA AI: MERA ČITA VIJESTI ZA TEBE
 Svakog sata pojavljuju se tisuće priča. Reci Meri nešto o svom poslu, domu, obitelji i interesima, a ona pronalazi vijesti iz cijelog svijeta, čita ih i daje ti feed Za tebe, poredan prema tome koliko bi svaka priča mogla utjecati na tebe.
 
 • Vidi zašto priča može biti važna i s kojim se tvojim podacima podudara, prije nego što je otvoriš
-• Otvori Odbacila Mera i vidi priče koje je Mera pročitala i stavila na stranu
+• Otvori Odbačeno na stranici činjenice i vidi priče koje je Mera pročitala i stavila na stranu
 • Postavi prioritet svake činjenice i teme, odaberi izvore koje preferiraš i isključi teme koje ne želiš
 • Razgovaraj s Merom kako bi razumio priču, pretražio web za kontekst ili ažurirao svoj profil
 • Mera AI radi šifrirano u Privatnom oblaku, izgrađenom tako da ga Mera Labs ne može čitati, a tvoj plan određuje koliko Mera čita svaki dan
@@ -35,6 +35,11 @@ PODRŠKA ORIGINALNOM NOVINARSTVU
 
 Mera ti pomaže pronaći novinarstvo, a ne zamijeniti ga. Cijeli članak čitaš na izdavačevoj web stranici, uz poštivanje njegovih pravila o oglašavanju, registraciji, kolačićima i plaćenom pristupu.
 
+OTVORENI KOD
+
+Aplikacija Mera News i softverski mehanizam koji bira tvoje vijesti otvorenog su koda pod licencom AGPL-3.0. Pročitaj kod ili pokreni mehanizam na svom računalu:
+https://github.com/Mera-News
+
 Ste li izdavač?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Uvjeti korištenja
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Sva prava pridržana.
+© 2026 Mera Labs B.V.

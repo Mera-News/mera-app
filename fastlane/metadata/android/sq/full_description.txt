@@ -16,7 +16,7 @@ MERA AI: MERA I LEXON LAJMET PËR JU
 Mijëra histori shfaqen çdo orë. Tregojini Mera-s për punën, shtëpinë, familjen dhe interesat tuaja, dhe ajo gjen lajme nga e gjithë bota, i lexon dhe ju jep një feed "Për ty" të renditur sipas asaj se sa mund t'ju prekë çdo histori.
 
 • Shihni pse një histori mund të ketë rëndësi dhe me cilat nga faktet tuaja përputhet, para se ta hapni
-• Hapni "Hedhur poshtë nga Mera" për të parë historitë që Mera i lexoi dhe i la mënjanë
+• Hapni "Të hedhura" në faqen e një fakti për të parë historitë që Mera i lexoi dhe i la mënjanë
 • Caktoni prioritetin e çdo fakti dhe teme, zgjidhni burimet që preferoni dhe përjashtoni temat që nuk doni
 • Bisedoni me Mera-n për të kuptuar një histori, për të kërkuar kontekst në internet ose për të përditësuar profilin tuaj
 • Mera AI funksionon i enkriptuar në Cloud privat, i ndërtuar që Mera Labs të mos mund ta lexojë, dhe plani juaj përcakton sa lexon Mera çdo ditë
@@ -35,6 +35,11 @@ MBËSHTETJE PËR GAZETARINË ORIGJINALE
 
 Mera ju ndihmon të gjeni gazetarinë, në vend që ta zëvendësojë. Artikullin e plotë e lexoni në faqen e vetë botuesit, duke respektuar politikat e tij për reklamat, regjistrimin, cookie-t dhe paywall-in.
 
+BURIM I HAPUR
+
+Aplikacioni Mera News dhe motori që zgjedh lajmet tuaja janë me burim të hapur sipas licencës AGPL-3.0. Lexoni kodin ose ekzekutoni motorin në kompjuterin tuaj:
+https://github.com/Mera-News
+
 A jeni botues?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Kushtet e shërbimit
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Të gjitha të drejtat e rezervuara.
+© 2026 Mera Labs B.V.

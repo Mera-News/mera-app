@@ -16,7 +16,7 @@ MERA GERVIGREIND: MERA LES FRÉTTIRNAR FYRIR ÞIG
 Þúsundir frétta birtast á hverri klukkustund. Segðu Mera frá vinnunni, heimilinu, fjölskyldunni og áhugamálunum og Mera finnur fréttir alls staðar að úr heiminum, les þær og býr til strauminn Fyrir þig, raðaðan eftir því hversu mikil áhrif hver frétt gæti haft á þig.
 
 • Sjáðu hvers vegna frétt gæti skipt máli og hvaða staðreyndum um þig hún tengist, áður en þú opnar hana
-• Opnaðu Hent af Mera til að sjá fréttirnar sem Mera las og lagði til hliðar
+• Opnaðu Sleppt á síðu staðreyndar til að sjá fréttirnar sem Mera las og lagði til hliðar
 • Stilltu forgang hverrar staðreyndar og hvers efnis, veldu heimildirnar sem þú vilt helst og útilokaðu efni sem þú vilt ekki sjá
 • Spjallaðu við Mera til að skilja frétt, leita að samhengi á vefnum eða uppfæra prófílinn þinn
 • Mera gervigreind keyrir dulkóðuð í Einkaskýi, sem er byggt þannig að Mera Labs geti ekki lesið það sem þar er unnið, og áskriftarleiðin þín ræður því hve mikið Mera les á hverjum degi
@@ -35,6 +35,11 @@ STUÐNINGUR VIÐ FRUMUNNA BLAÐAMENNSKU
 
 Mera hjálpar þér að finna blaðamennsku en kemur ekki í staðinn fyrir hana. Þú lest alla greinina á vefsíðu útgefandans, þar sem stefna hans um auglýsingar, skráningu, vafrakökur og áskriftarveggi er virt.
 
+OPINN HUGBÚNAÐUR
+
+Forritið Mera News og hugbúnaðarvélin sem velur fréttirnar þínar eru opinn hugbúnaður undir AGPL-3.0 leyfinu. Lestu kóðann eða keyrðu vélina á þinni eigin tölvu:
+https://github.com/Mera-News
+
 Ert þú útgefandi?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Skilmálar þjónustu
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Allur réttur áskilinn.
+© 2026 Mera Labs B.V.

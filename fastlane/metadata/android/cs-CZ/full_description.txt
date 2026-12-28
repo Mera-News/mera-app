@@ -16,7 +16,7 @@ MERA AI: MERA ČTE ZPRÁVY ZA VÁS
 Každou hodinu se objeví tisíce příběhů. Řekněte Meře o své práci, domově, rodině a zájmech. Mera najde zprávy z celého světa, přečte je a sestaví vám feed Pro vás seřazený podle toho, jak moc se vás může každý příběh dotknout.
 
 • Ještě před otevřením příběhu zjistíte, proč může být důležitý a kterým údajům o vás odpovídá
-• V části Mera vyřadila najdete příběhy, které Mera přečetla a odložila stranou
+• Na stránce faktu otevřete Vyřazené a uvidíte příběhy, které Mera přečetla a odložila stranou
 • Nastavte prioritu každého údaje a tématu, vyberte preferované zdroje a vylučte témata, která nechcete
 • Povídejte si s Merou, abyste porozuměli příběhu, vyhledali na webu souvislosti nebo aktualizovali svůj profil
 • Mera AI běží šifrovaně v Soukromém cloudu, navržená tak, aby ji Mera Labs nemohla číst, a váš tarif určuje, kolik toho Mera každý den přečte
@@ -35,6 +35,11 @@ PODPORA PŮVODNÍ ŽURNALISTIKY
 
 Mera vám pomáhá žurnalistiku najít, ne ji nahradit. Celý článek si přečtete na webu vydavatele, přičemž jsou respektována jeho pravidla pro reklamu, registraci, soubory cookie a placený obsah.
 
+OTEVŘENÝ ZDROJOVÝ KÓD
+
+Aplikace Mera News a softwarové jádro, které vybírá vaše zprávy, mají otevřený zdrojový kód pod licencí AGPL-3.0. Přečtěte si kód nebo spusťte jádro na svém počítači:
+https://github.com/Mera-News
+
 Jste vydavatel?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Podmínky služby
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Všechna práva vyhrazena.
+© 2026 Mera Labs B.V.

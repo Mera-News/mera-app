@@ -16,7 +16,7 @@ MERA AI: MERA HABERLERİ SENİN İÇİN OKUR
 Her saat binlerce haber çıkıyor. Mera'ya işini, evini, aileni ve ilgi alanlarını anlat; Mera dünyanın dört bir yanından haberleri bulsun, okusun ve sana her haberin seni ne kadar etkileyebileceğine göre sıralanmış bir “Sizin için” akışı sunsun.
 
 • Bir haberi açmadan önce neden önemli olabileceğini ve hangi bilgilerinle eşleştiğini gör
-• Mera'nın okuyup kenara ayırdığı haberleri görmek için “Mera tarafından elendi” bölümünü aç
+• Mera'nın okuyup kenara ayırdığı haberleri görmek için bir Bilgi'nin sayfasında “Dışarıda bırakılan” seçeneğini aç
 • Her bilgi ve konunun önceliğini ayarla, tercih ettiğin kaynakları seç ve istemediğin konuları dışarıda bırak
 • Bir haberi anlamak, bağlam için web'de arama yapmak ya da profilini güncellemek için Mera ile sohbet et
 • Mera AI, Özel bulut'ta şifreli olarak, Mera Labs'ın okuyamayacağı şekilde çalışır ve Mera'nın her gün ne kadar okuyacağını planın belirler
@@ -35,6 +35,11 @@ GİZLİLİK VE GÜVENLİK
 
 Mera gazeteciliğin yerini almaz, onu bulmana yardımcı olur. Makalenin tamamını yayıncının kendi web sitesinde okursun; yayıncının reklam, kayıt, çerez ve ödeme duvarı politikalarına uyulur.
 
+AÇIK KAYNAK
+
+Mera News uygulaması ve haberlerini seçen motor, AGPL-3.0 lisansı altında açık kaynaktır. Kodu oku ya da motoru kendi bilgisayarında çalıştır:
+https://github.com/Mera-News
+
 Yayıncı mısınız?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Kullanım Koşulları
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Tüm hakları saklıdır.
+© 2026 Mera Labs B.V.

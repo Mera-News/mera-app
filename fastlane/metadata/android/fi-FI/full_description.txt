@@ -16,7 +16,7 @@ MERA AI: MERA LUKEE UUTISET PUOLESTASI
 Joka tunti ilmestyy tuhansia juttuja. Kerro Meralle työstäsi, kodistasi, perheestäsi ja kiinnostuksistasi, niin se etsii uutisia eri puolilta maailmaa, lukee ne ja tarjoaa sinulle Sinulle-syötteen, joka on järjestetty sen mukaan, kuinka paljon kukin juttu voi vaikuttaa sinuun.
 
 • Näe ennen avaamista, miksi juttu voi olla tärkeä ja mitä tietojasi se vastaa
-• Avaa Meran hylkäämät ja katso jutut, jotka Mera luki ja jätti syrjään
+• Avaa faktan sivulta Hylätyt ja katso jutut, jotka Mera luki ja jätti syrjään
 • Aseta jokaisen tiedon ja aiheen tärkeys, valitse suosimasi lähteet ja sulje pois aiheet, joita et halua
 • Keskustele Meran kanssa ymmärtääksesi juttua, hae verkosta taustatietoa tai päivitä profiiliasi
 • Mera AI toimii Yksityisessä pilvessä salattuna, rakennettuna niin, ettei Mera Labs voi lukea sitä, ja tilauksesi määrää, kuinka paljon Mera lukee päivässä
@@ -35,6 +35,11 @@ ALKUPERÄISEN JOURNALISMIN TUKEMINEN
 
 Mera auttaa sinua löytämään journalismia eikä korvaa sitä. Luet koko artikkelin julkaisijan omalla verkkosivustolla, jossa sen mainontaa, rekisteröitymistä, evästeitä ja maksumuuria koskevia käytäntöjä kunnioitetaan.
 
+AVOIN LÄHDEKOODI
+
+Mera News -sovellus ja sen takana oleva ohjelmistomoottori, joka valitsee uutisesi, ovat avointa lähdekoodia AGPL-3.0-lisenssillä. Lue koodi tai aja moottori omalla tietokoneellasi:
+https://github.com/Mera-News
+
 Oletko julkaisija?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Käyttöehdot
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Kaikki oikeudet pidätetään.
+© 2026 Mera Labs B.V.

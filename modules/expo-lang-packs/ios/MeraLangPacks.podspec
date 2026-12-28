@@ -3,7 +3,7 @@ Pod::Spec.new do |s|
   s.version        = '1.0.0'
   s.summary        = 'On-device language pack status and language detection'
   s.description    = 'Local Expo module: Translation framework pack status and NLLanguageRecognizer detection.'
-  s.license        = { :type => 'PROPRIETARY' }
+  s.license        = { :type => 'AGPL-3.0-only' }
   s.author         = 'Mera Labs B.V.'
   s.homepage       = 'https://mera.news'
   s.platforms      = { :ios => '15.5' }

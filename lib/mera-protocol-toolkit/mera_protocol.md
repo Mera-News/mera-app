@@ -570,8 +570,8 @@ Current toolkit version: **2.0.0**
 
 ## License
 
-The Mera Protocol specification and the compliance toolkit are source-available, not open
-source: the source is published so anyone can read and verify it, but it is not released
-under an open-source license.
+The Mera Protocol specification and the compliance toolkit are open source under the GNU
+Affero General Public License v3.0 (AGPL-3.0-only).
 
-See the repository root `LICENSE.md` for details.
+See the repository root `LICENSE` file for details. "Mera Protocol" is a trademark, and the
+licence does not cover it.

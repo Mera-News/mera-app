@@ -16,7 +16,7 @@ MERA AI: BINABASA NI MERA ANG BALITA PARA SA IYO
 Libu-libong kuwento ang lumalabas kada oras. Sabihin kay Mera ang tungkol sa trabaho, tahanan, pamilya at mga interes mo, at maghahanap ito ng balita mula sa buong mundo, babasahin ito, at bibigyan ka ng feed na Para sa iyo na nakaayos ayon sa kung gaano ka maaaring maapektuhan ng bawat kuwento.
 
 • Tingnan kung bakit maaaring mahalaga ang isang kuwento at aling impormasyon tungkol sa iyo ang tugma rito, bago mo ito buksan
-• Buksan ang Itinapon ni Mera para makita ang mga kuwentong binasa at isinantabi ni Mera
+• Buksan ang Itinapon sa pahina ng isang Katotohanan para makita ang mga kuwentong binasa at isinantabi ni Mera
 • Itakda ang priyoridad ng bawat impormasyon at paksa, piliin ang mga pinagmumulan na gusto mo at i-exclude ang mga paksang ayaw mo
 • Makipag-chat kay Mera para maunawaan ang isang kuwento, maghanap sa web ng konteksto o i-update ang profile mo
 • Tumatakbo ang Mera AI nang naka-encrypt sa Pribadong cloud, na binuo para hindi ito mabasa ng Mera Labs, at ang plan mo ang nagtatakda kung gaano karami ang binabasa ni Mera bawat araw
@@ -35,6 +35,11 @@ PAGSUPORTA SA ORIHINAL NA PAMAMAHAYAG
 
 Tinutulungan ka ni Mera na mahanap ang pamamahayag sa halip na palitan ito. Binabasa mo ang buong artikulo sa sariling website ng publisher, nang iginagalang ang mga polisiya nito sa advertising, registration, cookie at paywall.
 
+OPEN SOURCE
+
+Open source ang Mera News app at ang engine na pumipili ng iyong balita, sa ilalim ng lisensyang AGPL-3.0. Basahin ang code, o patakbuhin ang engine sa sarili mong computer:
+https://github.com/Mera-News
+
 Publisher ka ba?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Terms of Service
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Nakalaan ang lahat ng karapatan.
+© 2026 Mera Labs B.V.

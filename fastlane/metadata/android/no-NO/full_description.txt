@@ -16,7 +16,7 @@ MERA AI: MERA LESER NYHETENE FOR DEG
 Tusenvis av saker dukker opp hver time. Fortell Mera om jobben, hjemmet, familien og interessene dine, så finner den nyheter fra hele verden, leser dem og gir deg en «For deg»-strøm sortert etter hvor mye hver sak kan påvirke deg.
 
 • Se hvorfor en sak kan være viktig for deg og hvilke av opplysningene dine den samsvarer med, før du åpner den
-• Åpne «Forkastet av Mera» for å se sakene Mera leste og la til side
+• Åpne «Forkastet» på siden til et faktum for å se sakene Mera leste og la til side
 • Angi prioriteten til hver opplysning og hvert tema, velg kildene du foretrekker, og utelat temaer du ikke vil ha
 • Chat med Mera for å forstå en sak, søke på nettet etter kontekst eller oppdatere profilen din
 • Mera AI kjører kryptert i Privat sky, bygget slik at Mera Labs ikke kan lese det, og abonnementet ditt bestemmer hvor mye Mera leser hver dag
@@ -35,6 +35,11 @@ STØTTE TIL ORIGINAL JOURNALISTIKK
 
 Mera hjelper deg å finne journalistikk, ikke erstatte den. Du leser hele artikkelen på utgiverens eget nettsted, der utgiverens regler for annonsering, registrering, informasjonskapsler og betalingsmur respekteres.
 
+ÅPEN KILDEKODE
+
+Mera News-appen og programvaremotoren som velger nyhetene dine, er åpen kildekode under AGPL-3.0-lisensen. Les koden, eller kjør motoren selv på din egen datamaskin:
+https://github.com/Mera-News
+
 Er du utgiver?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Vilkår for bruk
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Alle rettigheter forbeholdt.
+© 2026 Mera Labs B.V.

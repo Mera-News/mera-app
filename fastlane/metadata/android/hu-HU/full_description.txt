@@ -16,7 +16,7 @@ MERA MI: A MERA HELYETTED OLVASSA A HÍREKET
 Óránként ezrével jelennek meg a hírek. Mesélj a Merának a munkádról, az otthonodról, a családodról és az érdeklődési köreidről, ő pedig híreket keres a világ minden tájáról, elolvassa őket, és összeállít neked egy „Neked” hírfolyamot aszerint rendezve, hogy az egyes történetek mennyire érinthetnek téged.
 
 • Még megnyitás előtt láthatod, miért lehet fontos egy történet, és mely tényeiddel egyezik
-• Nyisd meg a „Mera által elvetve” részt, és nézd meg, mely történeteket olvasta el és tette félre a Mera
+• Nyisd meg egy Tény oldalán az Elvetett részt, és nézd meg, mely történeteket olvasta el és tette félre a Mera
 • Állítsd be minden tény és téma prioritását, válaszd ki a kedvelt forrásaidat, és zárd ki a nem kívánt témákat
 • Cseveghetsz a Merával, hogy megérts egy történetet, a weben háttérinformációt keress, vagy frissítsd a profilodat
 • A Mera MI titkosítva fut a Privát felhőben, úgy kialakítva, hogy a Mera Labs ne tudja elolvasni, és a csomagod határozza meg, mennyit olvas a Mera naponta
@@ -35,6 +35,11 @@ AZ EREDETI ÚJSÁGÍRÁS TÁMOGATÁSA
 
 A Mera abban segít, hogy megtaláld az újságírói munkákat, nem pedig helyettesíti őket. A teljes cikket a kiadó saját webhelyén olvasod el, a hirdetésekre, regisztrációra, sütikre és fizetőfalra vonatkozó szabályzatait tiszteletben tartva.
 
+NYÍLT FORRÁSKÓD
+
+A Mera News alkalmazás és a híreidet kiválogató szoftvermotor nyílt forráskódú, AGPL-3.0 licenc alatt. Olvasd el a kódot, vagy futtasd a motort a saját számítógépeden:
+https://github.com/Mera-News
+
 Kiadó vagy?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Szolgáltatási feltételek
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Minden jog fenntartva.
+© 2026 Mera Labs B.V.

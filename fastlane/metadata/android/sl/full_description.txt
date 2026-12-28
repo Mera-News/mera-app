@@ -16,7 +16,7 @@ MERA AI: MERA BERE NOVICE ZA VAS
 Vsako uro se pojavi na tisoče zgodb. Povejte Meri o svojem delu, domu, družini in zanimanjih, pa bo poiskala novice z vsega sveta, jih prebrala in vam pripravila vir Zate, razvrščen glede na to, koliko bi lahko posamezna zgodba vplivala na vas.
 
 • Še preden zgodbo odprete, preverite, zakaj je morda pomembna in s katerimi vašimi podatki se ujema
-• Odprite razdelek Mera je zavrgla in si oglejte zgodbe, ki jih je Mera prebrala in dala na stran
+• Na strani dejstva odprite Zavrženo in si oglejte zgodbe, ki jih je Mera prebrala in dala na stran
 • Določite prednost vsakega podatka in teme, izberite želene vire in izključite neželene teme
 • Klepetajte z Mero, da bolje razumete zgodbo, poiščete ozadje na spletu ali posodobite svoj profil
 • Mera AI v Zasebnem oblaku deluje šifrirano in je zasnovan tako, da Mera Labs vsebine ne more brati, vaš paket pa določa, koliko Mera prebere vsak dan
@@ -35,6 +35,11 @@ PODPORA IZVIRNEMU NOVINARSTVU
 
 Mera vam pomaga najti novinarske vsebine, namesto da bi jih nadomestila. Celoten članek preberete na spletnem mestu medija, pri čemer se spoštujejo njegova pravila glede oglasov, registracije, piškotkov in plačljivih vsebin.
 
+ODPRTA KODA
+
+Aplikacija Mera News in programski mehanizem, ki izbira vaše novice, sta odprtokodna pod licenco AGPL-3.0. Preberite kodo ali zaženite mehanizem na svojem računalniku:
+https://github.com/Mera-News
+
 Ste založnik?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Pogoji storitve
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Vse pravice pridržane.
+© 2026 Mera Labs B.V.

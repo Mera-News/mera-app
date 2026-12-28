@@ -1,7 +1,6 @@
 // Copy rules for every value in every dictionary (owner rules):
 //   - no em dash or en dash, in ANY locale (CJK, ru and uk included);
 //   - no ';' and no '›': write two sentences, or "Open Settings, then …";
-//   - never "open source" (the app is source-available, not open source);
 //   - in the non-Latin locales the brand is written phonetically (ar ميرا,
 //     hi मेरा, ja メラ, ko 메라, ru/uk Мера, th เมร่า, zh 梅拉). Latin "Mera"
 //     survives only in the legal name "Mera Labs B.V.", a URL or an email.
@@ -44,11 +43,6 @@ describe('locale copy rules', () => {
 
   it.each(dictionaries)('%s has no em dash, en dash, semicolon, › or →', (locale) => {
     const offenders = values(locale).filter(([, v]) => /[—–;›→]/.test(v)).map(([k]) => k);
-    expect(offenders).toEqual([]);
-  });
-
-  it.each(dictionaries)('%s never says "open source"', (locale) => {
-    const offenders = values(locale).filter(([, v]) => /open[ -]source/i.test(v)).map(([k]) => k);
     expect(offenders).toEqual([]);
   });
 

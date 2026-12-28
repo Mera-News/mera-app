@@ -1,8 +1,8 @@
 {
   "name": "mera-app",
   "main": "index.js",
-  "version": "1.5.2",
-  "license": "SEE LICENSE IN LICENSE.md",
+  "version": "1.5.3",
+  "license": "AGPL-3.0-only",
   "scripts": {
     "start": "expo start",
     "android": "expo run:android",
@@ -88,7 +88,7 @@
     "llama.rn": "0.13.0-rc.9",
     "lottie-react-native": "~7.5.0",
     "lucide-react-native": "^1.66.0",
-    "mera-news-browser": "git+https://github.com/Mera-News/mera-news-browser.git#e59d7a90bdeda229064effcfd49e9a1c1f745a7d",
+    "mera-news-browser": "git+https://github.com/Mera-News/mera-news-browser.git#177631bc6bd4118536c9154a4374bec886a6114b",
     "mera-news-client": "github:Mera-News/mera-news-client#da0ad775176bef528096efc97c8c17120a88ad42",
     "nativewind": "4.2.7",
     "pako": "^3.0.3",

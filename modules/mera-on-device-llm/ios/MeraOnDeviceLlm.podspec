@@ -3,7 +3,7 @@ Pod::Spec.new do |s|
   s.version        = '1.0.0'
   s.summary        = 'Apple Foundation Models bindings for Mera on-device text generation'
   s.description    = 'Local Expo module wrapping the FoundationModels framework (the on-device Apple Intelligence model).'
-  s.license        = { :type => 'PROPRIETARY' }
+  s.license        = { :type => 'AGPL-3.0-only' }
   s.author         = 'Mera Labs B.V.'
   s.homepage       = 'https://mera.news'
   s.platforms      = { :ios => '15.1' }

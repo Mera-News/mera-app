@@ -16,7 +16,7 @@ MERA AI: MERA LOEB UUDISEID SINU EEST
 Iga tund ilmub tuhandeid lugusid. Räägi Merale oma tööst, kodust, perest ja huvidest ning see leiab uudiseid üle maailma, loeb need läbi ja annab sulle voo „Sinu jaoks“, mis on järjestatud selle järgi, kui palju võib iga lugu sind mõjutada.
 
 • Vaata enne avamist, miks lugu võib olla oluline ja millise sinu kohta käiva faktiga see seostub
-• Ava „Mera eemaldatud“, et näha lugusid, mille Mera luges ja kõrvale jättis
+• Ava fakti lehel „Kõrvale jäetud“, et näha lugusid, mis Mera luges ja kõrvale jättis
 • Määra iga fakti ja teema prioriteet, vali eelistatud allikad ja välista teemad, mida sa ei soovi
 • Vestle Meraga, et lugu mõista, otsida veebist tausta või uuendada oma profiili
 • Mera AI töötab krüpteeritult Privaatses pilves, mis on loodud nii, et Mera Labs ei saa seda lugeda, ning sinu pakett määrab, kui palju Mera iga päev loeb
@@ -35,6 +35,11 @@ ORIGINAALAJAKIRJANDUSE TOETAMINE
 
 Mera aitab sul ajakirjandust leida, mitte seda asendada. Täisartiklit loed väljaandja enda veebisaidil ning väljaandja reklaami, registreerimise, küpsiste ja tasumüüri reegleid järgitakse.
 
+AVATUD LÄHTEKOOD
+
+Mera News rakendus ja tarkvaramootor, mis valib sinu uudised, on avatud lähtekoodiga litsentsi AGPL-3.0 all. Loe koodi või käivita mootor oma arvutis:
+https://github.com/Mera-News
+
 Oled sa kirjastaja?
 https://mera.news/en/for-publishers
 
@@ -47,4 +52,4 @@ https://mera.news/en/privacy
 Kasutustingimused
 https://mera.news/en/terms
 
-© 2026 Mera Labs B.V. Kõik õigused kaitstud.
+© 2026 Mera Labs B.V.
