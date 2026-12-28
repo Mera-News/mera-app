@@ -51,7 +51,7 @@ the app version set to 1.3.8 for that build only, so its bundles differ from the
 
 ## Store builds
 
-### 1.5.3 (iOS build 127, Android versionCode 76)
+### 1.5.3 (iOS build 128, Android versionCode 77)
 
 Built from the `v153` branch. Changes since the 1.5.2 builds:
 
