@@ -348,8 +348,8 @@ it.each([
 it('two adds in a row are both kept', async () => {
     rows = [row('Deventer', 'Overijssel', 'NL'), row('Almelo', 'Overijssel', 'NL')];
     await render(<WorldPages />);
-    await openAdd();
     for (const i of [0, 1]) {
+        await openAdd();
         await type('Overijssel');
         await fireEvent.press(await screen.findByTestId(`explore-add-town-${i}`));
     }

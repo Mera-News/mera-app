@@ -1,13 +1,12 @@
-// The Publications side before it has a tab.
-import { MaterialIcons } from '@expo/vector-icons';
+// The Publications side before it has a tab: the empty frame and its words. The add button is in the header.
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
-import { Button, ButtonText } from '@/components/ui/button';
+import EmptyMark from '@/components/custom/explore/EmptyMark';
 import { Text } from '@/components/ui/text';
-import { VStack } from '@/components/ui/vstack';
+import { useTabBarClearance } from '@/lib/navigation/tab-bar';
+import { useSetupCardRoom } from '@/lib/setup/setup-store';
 import { useColors } from '@/lib/theme/tokens';
 
 interface Props {
@@ -15,26 +14,26 @@ interface Props {
     readonly headerHeight: number;
     readonly bottomClearance: number;
     readonly onActive: () => void;
-    readonly onFind: () => void;
 }
 
-export default function NoPublications({ active, headerHeight, bottomClearance, onActive, onFind }: Props) {
+export default function NoPublications({ active, headerHeight, bottomClearance, onActive }: Props) {
     const { t } = useTranslation();
     const colors = useColors();
+    // In setup the card lies over the page's lower part.
+    const cardRoom = useSetupCardRoom();
+    const bar = useTabBarClearance();
     useEffect(() => {
         if (active) onActive();
     }, [active, onActive]);
     return (
-        <VStack space="lg" style={[styles.page, { paddingTop: headerHeight, paddingBottom: bottomClearance }]} testID="explore-no-publications">
-            <MaterialIcons name="newspaper" size={48} color={colors.ink3} {...DECORATIVE_ICON_A11Y} />
-            <Text size="md" className="text-ink-2 text-center">
-                {t('explore.noPublications')}
-            </Text>
-            <Button onPress={onFind} testID="explore-find-publication">
-                <ButtonText>{t('explore.findPublication')}</ButtonText>
-            </Button>
-        </VStack>
+        <View style={[styles.page, { paddingTop: headerHeight, paddingBottom: cardRoom ? bar + cardRoom : bottomClearance }]} testID="explore-no-publications">
+            <EmptyMark active={active} />
+            <Text style={[styles.words, { color: colors.ink }]}>{t('explore.noPublications')}</Text>
+        </View>
     );
 }
 
-const styles = StyleSheet.create({ page: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 } });
+const styles = StyleSheet.create({
+    page: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+    words: { fontSize: 20, lineHeight: 28, fontWeight: '600', textAlign: 'center', marginTop: 34 },
+});

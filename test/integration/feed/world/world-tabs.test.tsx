@@ -42,7 +42,6 @@ jest.mock('@/components/custom/explore/PublicationArticleList', () => ({
     CountryLatestList: () => null,
 }));
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
-jest.mock('@/components/custom/explore/AllPublicationsList', () => () => null);
 jest.mock('@/components/custom/explore/ExploreSides', () => ({ onSelect, onAdd }: any) => {
     const R = jest.requireActual('react');
     const { Pressable } = jest.requireActual('react-native');

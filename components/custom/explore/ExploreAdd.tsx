@@ -1,22 +1,26 @@
 // Explore's way to add a tab: a field that takes the switch's place in the header, and its matches under the tabs.
 // Setup's search and rows (use-place-matches, use-publication-matches, MatchLists). A tap makes the tab, opens it
-// and leaves the field ready for the next one. Tabs only: a star is never touched here. What is typed is never
-// stored or logged.
+// and closes the field. It writes the tab only, except while setup is on (setup-answers, and a publication's star).
+// What is typed is never stored or logged.
+import { MaterialIcons } from '@expo/vector-icons';
 import { getLocales } from 'expo-localization';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, Keyboard, Platform, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { BackHandler, Keyboard, Platform, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { create } from 'zustand';
 
 import { CHIP_ROW_INSET } from '@/components/custom/nav/chip-row';
 import { consumePendingPage, peekPendingPage, setPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { HEADER_SIDE_PAD } from '@/components/custom/nav/PageStrip';
 import { countryPageId, publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
+import { saveSetupPlace } from '@/components/custom/onboarding/flow/setup-answers';
 import { usePlaceMatches } from '@/components/custom/onboarding/flow/use-place-matches';
 import { usePublicationMatches } from '@/components/custom/onboarding/flow/use-publication-matches';
 import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
 import type { Outlet } from '@/components/custom/onboarding/flow/use-outlets';
 import { PlaceMatchList, PublicationMatchList } from '@/components/custom/onboarding/parts/MatchLists';
+import { followWithTab } from '@/components/custom/publication-preferences/follow-publication';
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { Appear } from '@/components/ui/appear';
 import { Pressable } from '@/components/ui/pressable';
 import { HEADER_TRACK_HEIGHT } from '@/components/ui/segmented-control';
@@ -30,6 +34,7 @@ import { addPublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry } from '@/lib/explore/world-pages';
 import { placeTab, type ExploreSide } from '@/lib/navigation/page-order';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
+import { isSetupOn } from '@/lib/setup/setup-store';
 import { tint, useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -37,52 +42,67 @@ const LIST_PAD = 8;
 
 /** The words, and a Return waiting for its answer. Its own store: the field and the list are far apart in the tree,
  *  and a keystroke must not draw Explore's pages again. */
-const EMPTY = {
-    typed: '',
-    held: false,
-    /** Just added: Publications' own list stays away until the reader types or taps the field, so the new tab shows. */
-    quiet: false,
-    /** For `REST_MS` after an add. */
-    resting: false,
-};
-/** A double tap's second tap: it must not reach what came under the finger. */
-const REST_MS = 500;
+const EMPTY = { typed: '', held: false };
 const useWords = create<typeof EMPTY>()(() => EMPTY);
 
-export function AddField({ side, onClose }: { readonly side: ExploreSide; readonly onClose: () => void }) {
+/** Whether anything is typed: it changes only between empty and not. */
+export const useHasWords = (): boolean => useWords((s) => s.typed.trim() !== '');
+
+let writes: Promise<unknown> = Promise.resolve();
+/** One write at a time, picks and ×: the stored rows are read, changed and written back. `failed` gets no error:
+ *  its text could name a place. */
+export function queueWrite(write: () => Promise<unknown>, failed: () => void): void {
+    writes = writes.then(write).catch(failed);
+}
+
+interface AddFieldProps {
+    readonly side: ExploreSide;
+    /** False when setup opens it: the keyboard stays down. */
+    readonly autoFocus: boolean;
+    /** This side has something added. */
+    readonly added: boolean;
+    /** False: the field stays. `by` names what asked, when it was not the check or Return. */
+    readonly onClose: (by?: 'back' | 'keyboard') => boolean;
+}
+
+export function AddField({ side, autoFocus, added, onClose }: AddFieldProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const keyboard = useThemeMode();
     const typed = useWords((s) => s.typed);
+    // The check stands while the field has the keyboard.
+    const [focused, setFocused] = useState(autoFocus);
     // A reload would drop the words.
     useRestartHold(true, 'explore-add', 'auto');
     useEffect(() => () => useWords.setState(EMPTY), []);
     useEffect(() => {
-        const back = BackHandler.addEventListener('hardwareBackPress', () => {
-            onClose();
-            return true;
-        });
+        const back = BackHandler.addEventListener('hardwareBackPress', () => onClose('back'));
         // Android's Back goes to the keyboard first: it closes the field with it, so it never costs a second tap.
-        const hide = Platform.OS === 'android' ? Keyboard.addListener('keyboardDidHide', onClose) : null;
+        const hide = Platform.OS === 'android' ? Keyboard.addListener('keyboardDidHide', () => onClose('keyboard')) : null;
         return () => {
             back.remove();
             hide?.remove();
         };
     }, [onClose]);
     const label = t(side === 'places' ? 'explore.setup.field' : 'explore.findPublication');
+    const filled = added || !!typed.trim();
+    const enter = () => (typed.trim() ? useWords.setState({ held: true }) : void onClose());
     return (
         <Appear style={styles.row}>
-            <View style={[styles.blank, { borderBottomColor: colors.ink }]}>
+            <View style={[styles.box, { borderColor: focused ? colors.ink : colors.ink3 }]}>
+                <MaterialIcons name={side === 'places' ? 'place' : 'newspaper'} size={20} color={colors.ink3} {...DECORATIVE_ICON_A11Y} />
                 <TextInput
-                    autoFocus
+                    autoFocus={autoFocus}
                     value={typed}
-                    onChangeText={(text) => useWords.setState({ ...EMPTY, typed: text })}
-                    onPressIn={() => useWords.setState({ quiet: false })}
-                    onSubmitEditing={() => (typed.trim() ? useWords.setState({ held: true }) : onClose())}
+                    onChangeText={(text) => useWords.setState({ typed: text, held: false })}
+                    onFocus={() => setFocused(true)}
+                    onBlur={() => setFocused(false)}
+                    onSubmitEditing={enter}
                     submitBehavior="submit"
                     returnKeyType="done"
                     autoCapitalize="words"
                     autoCorrect={false}
+                    spellCheck={false}
                     keyboardAppearance={keyboard}
                     placeholder={label}
                     placeholderTextColor={colors.ink3}
@@ -93,12 +113,25 @@ export function AddField({ side, onClose }: { readonly side: ExploreSide; readon
                     style={[styles.input, { color: colors.ink }]}
                     testID="explore-add-field"
                 />
+                {typed ? (
+                    <Pressable
+                        onPress={() => useWords.setState(EMPTY)}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('trackedStories.filter.clear')}
+                        style={styles.clear}
+                        testID="explore-add-clear"
+                    >
+                        <MaterialIcons name="cancel" size={18} color={colors.ink3} {...DECORATIVE_ICON_A11Y} />
+                    </Pressable>
+                ) : null}
             </View>
-            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('common.done')} style={styles.done} testID="explore-add-done">
-                <Text maxFontSizeMultiplier={MAX_FONT_SCALE.chrome} style={[styles.doneText, { color: colors.ink }]}>
-                    {t('common.done')}
-                </Text>
-            </Pressable>
+            {focused ? (
+                <Pressable onPress={enter} accessibilityRole="button" accessibilityLabel={t('common.done')} style={styles.done} testID="explore-add-done">
+                    <View style={[styles.check, filled ? { backgroundColor: colors.accent, borderColor: colors.accent } : { borderColor: colors.ink3 }]}>
+                        <MaterialIcons name="check" size={22} color={filled ? colors.onAccent : colors.ink3} {...DECORATIVE_ICON_A11Y} />
+                    </View>
+                </Pressable>
+            ) : null}
         </Appear>
     );
 }
@@ -113,39 +146,27 @@ interface AddListProps {
     readonly muted: ReadonlySet<string>;
     readonly saveOrder: (ids: readonly string[]) => void;
     readonly headerHeight: number;
+    /** A row was taken: the field closes. */
+    readonly onPicked: () => void;
 }
 
 export function AddList({ side, ...props }: AddListProps) {
-    const resting = useWords((s) => s.resting);
-    useEffect(() => {
-        if (!resting) return undefined;
-        const timer = setTimeout(() => useWords.setState({ resting: false }), REST_MS);
-        return () => clearTimeout(timer);
-    }, [resting]);
-    return (
-        <>
-            {side === 'places' ? <AddPlaces {...props} /> : <AddPublications {...props} />}
-            {resting ? <View style={StyleSheet.absoluteFill} onStartShouldSetResponder={() => true} testID="explore-add-rest" /> : null}
-        </>
-    );
+    return side === 'places' ? <AddPlaces {...props} /> : <AddPublications {...props} />;
 }
 
 type SideProps = Omit<AddListProps, 'side'>;
 
 /** Makes the tabs `added` in the order given and opens the last; one already there only opens. */
-function useAdd({ ids, saveOrder }: SideProps) {
+function useAdd({ ids, saveOrder, onPicked }: SideProps) {
     const { t } = useTranslation();
-    // One write at a time: the stored rows are read, changed and written back.
-    const tail = useRef<Promise<unknown>>(Promise.resolve());
     return (added: readonly PageId[], write: () => Promise<unknown>) => {
         const last = added[added.length - 1];
-        useWords.setState({ ...EMPTY, quiet: true, resting: true });
         // Taken by the pages once the tab is there.
         setPendingPage(last);
+        onPicked();
         if (ids.includes(last)) return;
         saveOrder(added.reduce<string[]>(placeTab, [...ids]));
-        tail.current = tail.current.then(write).catch(() => {
-            // No error text: it could name a place.
+        queueWrite(write, () => {
             if (peekPendingPage('world') === last) consumePendingPage('world');
             toastManager.showInfo(t('you.sources.saveError'));
         });
@@ -174,7 +195,11 @@ function AddPlaces(props: SideProps) {
     const { query, countries, towns, searching, failed, noMatch, retry, named } = usePlaceMatches(typed, PLACE_TABS_ENABLED);
     const add = useAdd(props);
     const room = useRoom(headerHeight);
-    const addCountry = (alpha2: string) => add([countryPageId(alpha2)], () => addWorldCountry(alpha2));
+    const addCountry = (alpha2: string) =>
+        add([countryPageId(alpha2)], async () => {
+            await addWorldCountry(alpha2);
+            if (isSetupOn()) await saveSetupPlace(alpha2);
+        });
     const addTown = (town: ExplorePlace) => {
         const country = countryPageId(town.countryCode);
         const region = regionTab(town);
@@ -182,6 +207,7 @@ function AddPlaces(props: SideProps) {
         add([country, ...places.map((p) => explorePlaceId(p) as PageId)], async () => {
             if (!ids.includes(country)) await addWorldCountry(town.countryCode);
             for (const place of places) await addPlacePage(place);
+            if (isSetupOn()) await saveSetupPlace(town.countryCode, town);
         });
     };
     useReturn(searching, () => {
@@ -214,7 +240,6 @@ function AddPublications(props: SideProps) {
     const { ids, countries, muted, headerHeight } = props;
     const { t } = useTranslation();
     const typed = useWords((s) => s.typed);
-    const quiet = useWords((s) => s.quiet);
     const has = (o: Outlet) => ids.includes(publicationPageId(o.id));
     const isMuted = (o: Outlet) => muted.has(o.id) || muted.has(normalizePrefName(o.name));
     const { query, rows, waiting, failed, none, retry } = usePublicationMatches(
@@ -225,7 +250,10 @@ function AddPublications(props: SideProps) {
     const add = useAdd(props);
     const room = useRoom(headerHeight);
     const pick = (o: Outlet) =>
-        add([publicationPageId(o.id)], () => addPublicationTab({ publisherId: o.id, rawName: o.name, countryCode: o.countryCode }));
+        add([publicationPageId(o.id)], () => {
+            const pub = { publisherId: o.id, rawName: o.name, countryCode: o.countryCode };
+            return isSetupOn() ? followWithTab(pub) : addPublicationTab(pub);
+        });
     // Only one named in full, once every match is in: never a row the reader has not seen.
     useReturn(waiting, () => {
         const named = waiting ? [] : rows.filter((o) => normalizePrefName(o.name) === normalizePrefName(query));
@@ -233,7 +261,6 @@ function AddPublications(props: SideProps) {
         pick(named[0]);
         return true;
     });
-    if (quiet) return null;
     if (!rows.length && !waiting && !failed && !none) return null;
     return (
         <PublicationMatchList
@@ -253,12 +280,13 @@ function AddPublications(props: SideProps) {
 }
 
 const styles = StyleSheet.create({
-    // The switch's row, so nothing under it moves; the words start where the tabs do.
-    row: { flexDirection: 'row', alignItems: 'center', height: HEADER_TRACK_HEIGHT, marginStart: CHIP_ROW_INSET - HEADER_SIDE_PAD },
-    blank: { flex: 1, height: 40, borderBottomWidth: 2, justifyContent: 'center' },
+    // The switch's row, so nothing under it moves; the box lines up with the tabs.
+    row: { flexDirection: 'row', alignItems: 'center', height: HEADER_TRACK_HEIGHT, marginHorizontal: CHIP_ROW_INSET - HEADER_SIDE_PAD },
+    box: { flex: 1, height: 46, borderRadius: 23, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingStart: 16, paddingEnd: 4 },
     // Always a lineHeight: iOS reuses text fields, and one that sets none draws its placeholder at the last
-    // field's (setup's 45), so it sat on the underline.
+    // field's (setup's 45).
     input: { flex: 1, fontSize: 17, lineHeight: 24, fontWeight: '600', paddingVertical: 0, paddingHorizontal: 0 },
-    done: { minWidth: 44, height: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: CHIP_ROW_INSET - HEADER_SIDE_PAD, marginStart: 4 },
-    doneText: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
+    clear: { width: 36, height: 44, alignItems: 'center', justifyContent: 'center' },
+    done: { width: 44, height: 44, alignItems: 'flex-end', justifyContent: 'center', marginStart: 14 },
+    check: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });

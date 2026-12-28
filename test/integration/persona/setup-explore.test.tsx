@@ -1,0 +1,506 @@
+// Setup's two Explore questions (Places, Publications) through the real WorldPages, TabPages, add field, place and
+// publication search and stored rows. Faked at the edges: the news lists, the requests (MSW), the feed sync a
+// saved country starts, and Reanimated (shared values kept across renders).
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import React from 'react';
+import { BackHandler, Keyboard, Platform } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+import { consumePendingPage } from '@/components/custom/nav/navigate-to-page';
+import type { ExplorePage } from '@/components/custom/explore/use-explore-pages';
+import type { PageId } from '@/components/custom/nav/page-registry';
+import { removeSetupPlace, saveSetupPlace } from '@/components/custom/onboarding/flow/setup-answers';
+import { getAll as getAllLocations } from '@/lib/database/services/location-service';
+import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
+import { addBrowseCountry } from '@/lib/explore/browse-countries';
+import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { addPlacePage } from '@/lib/explore/place-pages';
+import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
+import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
+import logger from '@/lib/logger';
+import { resetPageOrders } from '@/lib/navigation/page-order';
+import { beginSetup, endSetup, reportSetupCardHeight, setSetupStep, useSetupBand, type SetupBand } from '@/lib/setup/setup-store';
+import { useNetworkStore } from '@/lib/stores/network-store';
+import { readHomeTown } from '@/lib/subscription/ensure-country-fact';
+import { toastManager } from '@/lib/toast-manager';
+import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
+import { settleWrites } from '@/test/integration/data/services/persona/support';
+
+jest.mock('react-native-reanimated', () => {
+    const R = require('react');
+    const shared = (value: unknown) => {
+        const sv = { value, get: () => sv.value, set: (v: unknown) => void (sv.value = v) };
+        return sv;
+    };
+    return {
+        __esModule: true,
+        ...require('react-native-reanimated/mock'),
+        useComposedEventHandler: () => () => {},
+        useSharedValue: (v: unknown) => R.useRef(shared(v)).current,
+        makeMutable: shared,
+    };
+});
+jest.mock('expo-router', () => ({
+    ...jest.requireActual('expo-router/react-navigation'),
+    router: { push: jest.fn() },
+    useFocusEffect: (cb: () => void) => jest.requireActual('react').useEffect(cb, [cb]),
+    useIsFocused: () => true,
+    useNavigation: () => ({ getParent: () => undefined, isFocused: () => true }),
+    useRoute: () => ({ key: 'index' }),
+}));
+jest.mock('@/lib/hooks/use-collapsible-header', () => {
+    const header = {
+        scrollHandler: () => {},
+        headerStyle: {},
+        onHeaderLayout: () => {},
+        headerHeight: 150,
+        reveal: () => {},
+        resetScrollOrigin: () => {},
+        hidden: { value: 0 },
+    };
+    return { useCollapsibleHeader: () => header };
+});
+jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn() }));
+jest.mock('@/lib/onboarding-data/background', () => ({ kickOnboardingFeedSync: jest.fn(), startOnboardingBackgroundWork: jest.fn() }));
+jest.mock('@/components/custom/explore/ScopeArticleList', () => () => null);
+jest.mock('@/components/custom/explore/PublicationArticleList', () => ({ __esModule: true, default: () => null, CountryLatestList: () => null }));
+jest.mock('@/components/custom/explore/PlaceArticleList', () => ({ PlaceArticleList: () => null }));
+jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
+jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
+
+import { WorldPages } from '@/components/custom/world/WorldPages';
+
+const town = (city: string, region: string | null, countryCode: string) => ({
+    __typename: 'Place',
+    _id: `${countryCode}-${city}`,
+    city,
+    region,
+    countryCode,
+    displayName: city,
+    normalized: city.toLowerCase(),
+    population: 1,
+    search_keys: [city.toLowerCase()],
+});
+const TOWNS = [town('Zzmarkerton', 'Overijssel', 'NL'), town('Wwburg', 'Bavaria', 'DE')];
+const publisher = (id: string, name: string) => ({
+    __typename: 'NewsPublisher',
+    _id: id,
+    name,
+    country_code: 'NLD',
+    country_name: 'Netherlands',
+    website_url: null,
+    subscription_uri: null,
+    // A star is written under every source name, so the list names them.
+    publicationSources: [
+        { __typename: 'PublicationSource', _id: `s-${id}`, publication_name: name, category: 'news', publication_type: null, categories: [], feed_language_code: 'en', detected_language_code: 'en' },
+    ],
+    matchingSources: [],
+});
+const PUBLISHERS = [publisher('a', 'Alpha'), publisher('b', 'Bravo')];
+const pageInfo = { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 20 };
+
+const hidden = { includeHiddenElements: true } as const;
+const chips = () =>
+    screen
+        .queryAllByTestId(/^page-pill-.*-frame$/, hidden)
+        .map((el) => String(el.props.testID).slice('page-pill-'.length, -'-frame'.length))
+        .filter((id) => id !== 'held');
+const press = (id: string) => act(async () => void fireEvent.press(screen.getByTestId(id, hidden)));
+const field = () => screen.queryByTestId('explore-add-field');
+const type = (text: string) => act(async () => void fireEvent.changeText(field()!, text));
+const submit = () => act(async () => void fireEvent(field()!, 'submitEditing'));
+const focus = () => act(async () => void fireEvent(field()!, 'focus'));
+const done = () => screen.queryByTestId('explore-add-done');
+const tip = () => screen.queryByTestId('explore-tip');
+const body = () => screen.getByTestId('world-pages-body', hidden).props;
+const step = (to: Parameters<typeof setSetupStep>[0]) => act(async () => setSetupStep(to));
+const wait = (ms: number) => act(() => new Promise<void>((r) => setTimeout(r, ms)));
+/** Every testID on screen. */
+const testIds = () => JSON.stringify(screen.toJSON()).match(/"testID":"[^"]*"/g)?.join() ?? '';
+
+let band: SetupBand | null = null;
+function Band() {
+    const lit = useSetupBand();
+    React.useLayoutEffect(() => {
+        band = lit;
+    });
+    return null;
+}
+const open = async () => {
+    const view = await render(
+        <GestureHandlerRootView>
+            <WorldPages />
+            <Band />
+        </GestureHandlerRootView>,
+    );
+    await fireEvent(screen.getByTestId('world-pages-pager', hidden), 'layout', { nativeEvent: { layout: { width: 390 } } });
+    return view;
+};
+
+/** A pick, from the field as it stands or after a tap on the add button. */
+async function pickTown(words: string) {
+    if (!field()) await press('explore-add');
+    await type(words);
+    await screen.findByTestId('explore-add-town-0');
+    await press('explore-add-town-0');
+    await settleWrites();
+}
+async function pickCountry(words: string, code: string) {
+    if (!field()) await press('explore-add');
+    await type(words);
+    await press(`explore-add-${code}`);
+    await settleWrites();
+}
+/** × on a tab, with the field open. */
+async function remove(position: string) {
+    if (!field()) await press('explore-add');
+    await press(`page-pill-${position}-remove`);
+    await settleWrites();
+}
+const newsRows = async () => (await getAllLocations()).map((r) => r.countryCode).sort();
+const homeTown = async () => (await readHomeTown())?.city ?? null;
+
+let failSearch = false;
+let regions: unknown[] = [];
+jest.setTimeout(30_000);
+beforeAll(initI18nEn);
+beforeEach(() => {
+    band = null;
+    failSearch = false;
+    regions = [];
+    resetPageOrders();
+    consumePendingPage('world');
+    useNetworkStore.setState({ isConnected: true, serverReachable: true } as never);
+    endSetup();
+    beginSetup('u1');
+    setSetupStep('live');
+    reportSetupCardHeight(180);
+    server.use(
+        graphql.operation(({ operationName, variables }) => {
+            const q = String(variables.query ?? '').toLowerCase();
+            if (operationName === 'PlaceSearch') {
+                return HttpResponse.json({ data: { placeSearch: TOWNS.filter((p) => p.normalized.startsWith(q)) } });
+            }
+            if (operationName === 'GetNewsPublishers') {
+                regions.push(variables);
+                return HttpResponse.json({
+                    data: { newsPublishers: { __typename: 'NewsPublishersResponse', newsPublishers: PUBLISHERS, publishers: PUBLISHERS, pageInfo, itemCursors: [] } },
+                });
+            }
+            if (operationName === 'SearchPublishers') {
+                if (failSearch) return HttpResponse.error();
+                return HttpResponse.json({
+                    data: { searchPublishers: { __typename: 'PublisherSearchResponse', publishers: PUBLISHERS.filter((p) => p.name.toLowerCase().includes(q)), pageInfo } },
+                });
+            }
+            return undefined;
+        }),
+    );
+});
+afterEach(async () => {
+    await settleWrites();
+    jest.restoreAllMocks();
+});
+afterAll(endSetup);
+
+it('Places opens on its field with the keyboard down, only that row bright, and nothing else live', async () => {
+    await open();
+    await waitFor(() => expect(field()).toBeTruthy());
+    expect(field()!.props).toMatchObject({ autoFocus: false, autoCorrect: false, spellCheck: false });
+    expect(done()).toBeNull();
+    expect(chips()).toEqual(['world']);
+    await waitFor(() => expect(band).toMatchObject({ height: 56 }));
+    // A tap on an article opens nothing.
+    expect(body().onStartShouldSetResponderCapture()).toBe(true);
+    expect(body().accessibilityElementsHidden).toBe(true);
+    expect(body().importantForAccessibility).toBe('no-hide-descendants');
+    await fireEvent(screen.getByTestId('world-pages-body', hidden), 'responderRelease');
+    expect(field()).toBeTruthy();
+    // Keyboard up: the check. Words: no dimming, and an x that empties them.
+    await focus();
+    expect(done()).toBeTruthy();
+    await type('zzm');
+    expect(band).toBeNull();
+    await press('explore-add-clear');
+    expect(field()!.props.value).toBe('');
+    await waitFor(() => expect(band).toMatchObject({ height: 56 }));
+});
+
+it('the first place writes the news country and town, and a second does not change them', async () => {
+    await open();
+    await waitFor(() => expect(field()).toBeTruthy());
+    await pickTown('zzm');
+    await waitFor(() => expect(chips()).toEqual(['world', 'country:NL', 'place-3', 'place-4']));
+    expect(field()).toBeNull();
+    // Each side has its own question: the switch does nothing.
+    await press('page-pill-publications');
+    expect(screen.getByTestId('explore-add').props.accessibilityLabel).toBe('Add a place');
+    expect(band).toBeNull();
+    await waitFor(async () => expect(await homeTown()).toBe('Zzmarkerton'));
+    expect(await newsRows()).toEqual(['NL']);
+    expect(screen.getByText('Tap here to add more places')).toBeTruthy();
+    expect(screen.getByTestId('explore-add-rest')).toBeTruthy();
+    // A tap on the news still opens nothing.
+    expect(body().onStartShouldSetResponderCapture()).toBe(true);
+    await wait(600);
+    expect(screen.queryByTestId('explore-add-rest')).toBeNull();
+
+    await press('explore-add');
+    expect(tip()).toBeNull();
+    expect(field()!.props.autoFocus).toBe(true);
+    await type('belgium');
+    await submit();
+    await settleWrites();
+    await waitFor(() => expect(chips()).toContain('country:BE'));
+    expect(await newsRows()).toEqual(['NL']);
+    expect(await homeTown()).toBe('Zzmarkerton');
+    expect(tip()).toBeNull();
+});
+
+it('a tooltip comes once per side, and a tap on a tab or Continue takes it away', async () => {
+    await open();
+    await waitFor(() => expect(field()).toBeTruthy());
+    await pickCountry('belg', 'BE');
+    expect(tip()).toBeTruthy();
+    await press('page-pill-world');
+    expect(tip()).toBeNull();
+    // Taken back and added again: not a second time.
+    await remove('country:BE');
+    await waitFor(() => expect(chips()).toEqual(['world']));
+    await pickCountry('belg', 'BE');
+    expect(tip()).toBeNull();
+
+    await step('trust');
+    await screen.findByText('Alpha');
+    await press('explore-add-0');
+    await waitFor(() => expect(screen.getByText('Tap here to add more publications')).toBeTruthy());
+    await step('follow');
+    expect(tip()).toBeNull();
+});
+
+it('after a restart there is no field for what was added, and no tooltip', async () => {
+    await addBrowseCountry('BE');
+    await open();
+    await waitFor(() => expect(chips()).toEqual(['world', 'country:BE']));
+    expect(field()).toBeNull();
+    expect(band).toBeNull();
+    await pickCountry('germ', 'DE');
+    expect(tip()).toBeNull();
+});
+
+it('× on the only place leaves nothing behind, with no Undo', async () => {
+    const undo = jest.spyOn(toastManager, 'showUndoToast');
+    await open();
+    await waitFor(() => expect(field()).toBeTruthy());
+    await pickCountry('belg', 'BE');
+    await waitFor(async () => expect(await newsRows()).toEqual(['BE']));
+    await remove('country:BE');
+    await waitFor(() => expect(chips()).toEqual(['world']));
+    await waitFor(async () => expect(await newsRows()).toEqual([]));
+    expect(await homeTown()).toBeNull();
+    expect(await getSuppressedScopeIds()).toEqual([]);
+    expect(undo).not.toHaveBeenCalled();
+    // The field stays, and only its row is bright again.
+    expect(field()).toBeTruthy();
+    await waitFor(() => expect(band).toMatchObject({ height: 56 }));
+});
+
+it('× on the answered place hands the answer to the next one', async () => {
+    await open();
+    await waitFor(() => expect(field()).toBeTruthy());
+    await pickCountry('belg', 'BE');
+    await pickTown('wwb');
+    await waitFor(() => expect(chips()).toHaveLength(5));
+    await remove('country:BE');
+    await waitFor(async () => expect(await newsRows()).toEqual(['DE']));
+    expect(await homeTown()).toBe('Wwburg');
+});
+
+const place = (city: string, region: string, countryCode: string) =>
+    ({ city, region, countryCode, normalized: city.toLowerCase(), displayName: city }) as unknown as ExplorePlace;
+const countryPage = (code: string) => ({ kind: 'country', id: `country:${code}` }) as unknown as ExplorePage;
+const placePage = (p: ExplorePlace) => ({ kind: 'place', id: explorePlaceId(p), place: p }) as unknown as ExplorePage;
+
+describe('the answer behind a place', () => {
+    it('a country hidden by its × is not left hidden', async () => {
+        await addWorldCountry('BE');
+        await saveSetupPlace('BE');
+        await removeWorldCountry('BE');
+        await removeSetupPlace('country:BE' as PageId, []);
+        expect(await newsRows()).toEqual([]);
+        expect(await getSuppressedScopeIds()).toEqual([]);
+    });
+
+    it('nor when the country tab went first and the town second', async () => {
+        const berlin = place('Berlin', 'Berlin', 'DE');
+        await addWorldCountry('DE');
+        await addPlacePage(berlin);
+        await saveSetupPlace('DE', berlin);
+        await removeWorldCountry('DE');
+        await removeSetupPlace('country:DE' as PageId, [placePage(berlin)]);
+        await removeSetupPlace(explorePlaceId(berlin) as PageId, []);
+        expect(await newsRows()).toEqual([]);
+        expect(await getSuppressedScopeIds()).toEqual([]);
+    });
+
+    it('the next country keeps its town, though the country tab comes first', async () => {
+        const berlin = place('Berlin', 'Berlin', 'DE');
+        await saveSetupPlace('BE');
+        await removeSetupPlace('country:BE' as PageId, [countryPage('DE'), placePage(berlin)]);
+        expect(await newsRows()).toEqual(['DE']);
+        expect(await homeTown()).toBe('Berlin');
+    });
+
+    it('a region alone is no home town', async () => {
+        await saveSetupPlace('BE');
+        await removeSetupPlace('country:BE' as PageId, [placePage(place('', 'Bavaria', 'DE'))]);
+        expect(await newsRows()).toEqual(['DE']);
+        expect(await readHomeTown()).toBeNull();
+    });
+});
+
+it('Publications opens with its list and no keyboard; a pick stars, and × takes the star too', async () => {
+    await step('trust');
+    await open();
+    await screen.findByText('Alpha');
+    expect(field()!.props.autoFocus).toBe(false);
+    expect(done()).toBeNull();
+    // No country yet: the phone's region.
+    expect(JSON.stringify(regions)).toContain('US');
+    // Field and list are bright, down to just inside the card.
+    await waitFor(() => expect(band).not.toBeNull());
+    expect(band!.height).toBeGreaterThan(200);
+
+    await press('explore-add-1');
+    await settleWrites();
+    await waitFor(() => expect(chips()).toEqual(['pub:b']));
+    await waitFor(async () => expect(await getPreferenceKind('Bravo')).toBe('boost'));
+    expect(field()).toBeNull();
+    expect(band).toBeNull();
+
+    await remove('pub:b');
+    await waitFor(() => expect(chips()).toEqual([]));
+    await waitFor(async () => expect(await getPreferenceKind('Bravo')).toBe('none'));
+});
+
+it('the check with nothing added: Places keeps its field, Publications closes to "No publication selected"', async () => {
+    let back: (() => boolean | null | undefined) | undefined;
+    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
+        back = handler as () => boolean;
+        return { remove: () => {} };
+    });
+    const dismiss = jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => {});
+    await open();
+    await waitFor(() => expect(field()).toBeTruthy());
+    await focus();
+    await press('explore-add-done');
+    expect(dismiss).toHaveBeenCalled();
+    expect(field()).toBeTruthy();
+    // Nothing here to close: Back goes to setup.
+    expect(back!()).toBe(false);
+    expect(field()).toBeTruthy();
+
+    await step('trust');
+    await screen.findByText('Alpha');
+    await focus();
+    await submit();
+    expect(field()).toBeNull();
+    expect(await getPreferenceKind('Alpha')).toBe('none');
+    expect(screen.getByText('No publication selected', hidden)).toBeTruthy();
+    expect(screen.getByTestId('explore-empty-mark', hidden)).toBeTruthy();
+    expect(screen.queryByTestId('explore-find-publication')).toBeNull();
+    await waitFor(() => expect(band).toMatchObject({ top: 0 }));
+});
+
+it("Android: the keyboard going away never takes the field while nothing is added", async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const hides = new Set<() => void>();
+    jest.spyOn(Keyboard, 'addListener').mockImplementation((event, handler) => {
+        if (event === 'keyboardDidHide') hides.add(handler as () => void);
+        return { remove: () => hides.delete(handler as () => void) } as never;
+    });
+    jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => {});
+    const hide = () => act(async () => hides.forEach((h) => h()));
+    await step('trust');
+    await open();
+    await screen.findByText('Alpha');
+    await hide();
+    expect(field()).toBeTruthy();
+    // With something added it closes the field, as outside setup.
+    await press('explore-add-0');
+    await settleWrites();
+    await press('explore-add');
+    await hide();
+    expect(field()).toBeNull();
+});
+
+it('a failed search offers Try again, and what was typed is never logged or an id', async () => {
+    const logs = (['warn', 'error', 'info', 'debug', 'captureException', 'addBreadcrumb'] as const)
+        .filter((m) => typeof (logger as unknown as Record<string, unknown>)[m] === 'function')
+        .map((m) => jest.spyOn(logger, m as 'warn').mockImplementation(() => undefined));
+    await step('trust');
+    await open();
+    await screen.findByText('Alpha');
+    failSearch = true;
+    await type('Qqmarker');
+    await screen.findByText('Search is unavailable right now', undefined, { timeout: 5000 });
+    failSearch = false;
+    await press('explore-add-retry');
+    await screen.findByText("We don't have this publisher yet", undefined, { timeout: 5000 });
+    expect(JSON.stringify(logs.flatMap((l) => l.mock.calls))).not.toContain('Qqmarker');
+    expect(testIds()).not.toContain('Qqmarker');
+});
+
+it('offline, then online: the names still come', async () => {
+    useNetworkStore.setState({ isConnected: false } as never);
+    let offline = true;
+    server.use(graphql.query('GetNewsPublishers', () => (offline ? HttpResponse.error() : undefined)));
+    await step('trust');
+    await open();
+    await screen.findByTestId('explore-add-retry', undefined, { timeout: 5000 });
+    offline = false;
+    await act(async () => useNetworkStore.setState({ isConnected: true } as never));
+    await screen.findByText('Alpha', undefined, { timeout: 5000 });
+});
+
+it('a late answer to older words is ignored', async () => {
+    let release = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    let asked = false;
+    server.use(
+        graphql.query('SearchPublishers', async ({ variables }) => {
+            if (variables.query !== 'qq') return undefined;
+            asked = true;
+            await gate;
+            return undefined;
+        }),
+    );
+    await step('trust');
+    await open();
+    await screen.findByText('Alpha');
+    await type('qq');
+    await waitFor(() => expect(asked).toBe(true));
+    await type('qqz');
+    await screen.findByText("We don't have this publisher yet", undefined, { timeout: 5000 });
+    await act(async () => release());
+    await wait(100);
+    expect(screen.getByText("We don't have this publisher yet")).toBeTruthy();
+});
+
+it('with setup off the same picks write tabs only', async () => {
+    endSetup();
+    await open();
+    await press('explore-add');
+    await pickTown('zzm');
+    await waitFor(() => expect(chips()).toContain('place-4'));
+    await press('page-pill-publications');
+    await press('explore-add');
+    await screen.findByText('Alpha');
+    await press('explore-add-0');
+    await settleWrites();
+    await waitFor(() => expect(chips()).toEqual(['pub:a']));
+    expect(await newsRows()).toEqual([]);
+    expect(await homeTown()).toBeNull();
+    expect(await getPreferenceKind('Alpha')).toBe('none');
+    expect(tip()).toBeNull();
+});

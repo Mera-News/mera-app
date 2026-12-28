@@ -87,6 +87,8 @@ export const HEADER_SIDE_PAD = 6;
 export const HEADER_TOP_PAD = 5;
 const HEADER_ROW_HEIGHT = HEADER_TRACK_HEIGHT;
 export const HEADER_BOTTOM_PAD = 5;
+/** The header under the status bar, which setup lights. */
+export const HEADER_HEIGHT = HEADER_TOP_PAD + HEADER_ROW_HEIGHT + HEADER_BOTTOM_PAD;
 /** Clear space between the track and a side control. */
 const TRACK_SIDE_GAP = 4;
 /** World's rows start at the page side inset. */
@@ -132,6 +134,8 @@ interface PageStripProps {
   readonly inlineRemove?: boolean;
   /** The top row is drawn only: not pressable, not read. */
   readonly picture?: boolean;
+  /** `segmented`, in setup: the track is drawn only. The side controls stay live. */
+  readonly dead?: boolean;
 }
 
 const NO_DOT: PageDot = { visible: false };
@@ -381,6 +385,7 @@ const PageStrip: React.FC<PageStripProps> = ({
   mirrored = false,
   inlineRemove = false,
   picture = false,
+  dead = false,
 }) => {
   const { t } = useTranslation();
   const colors = useColors();
@@ -531,6 +536,8 @@ const PageStrip: React.FC<PageStripProps> = ({
     return (
       <View pointerEvents="box-none" testID="page-strip">
         {top && drawn ? <View {...drawn}>{top}</View> : top}
+        {/* No empty row: Publications with no tab starts its list right under the top row. */}
+        {pills.length ? (
         <View style={[styles.pillRow, styles.fullBleed]} pointerEvents="box-none">
           <Animated.ScrollView
             ref={scrollRef}
@@ -555,6 +562,7 @@ const PageStrip: React.FC<PageStripProps> = ({
             <GestureDetector gesture={chipDrag.gesture}>{row}</GestureDetector>
           </Animated.ScrollView>
         </View>
+        ) : null}
       </View>
     );
   }
@@ -567,7 +575,7 @@ const PageStrip: React.FC<PageStripProps> = ({
       {slots.left ? <View style={styles.sideSlot}>{leading}</View> : null}
       <View
         style={styles.trackSpace}
-        pointerEvents="box-none"
+        {...(dead ? ({ pointerEvents: 'none', ...GLYPH_HIDDEN } as const) : { pointerEvents: 'box-none' as const })}
         onLayout={(e) => {
           const w = Math.floor(e.nativeEvent.layout.width) - 2 * TRACK_SIDE_GAP;
           setTrackSpace((prev) => (prev === w ? prev : w));

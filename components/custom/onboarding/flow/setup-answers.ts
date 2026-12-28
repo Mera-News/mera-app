@@ -8,6 +8,7 @@ import { deleteUserLocation } from '@/lib/database/services/location-persona-act
 import { getAll as getAllLocations, setPlaceRemoved } from '@/lib/database/services/location-service';
 import type { ExplorePlace } from '@/lib/explore/browse-places';
 import { removePublicationTab } from '@/lib/explore/publication-tabs';
+import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import { readHomeTown, writeHomeTown } from '@/lib/subscription/ensure-country-fact';
 
 import { saveOnboardingCountry } from './deps';
@@ -35,9 +36,16 @@ export async function removeSetupPlace(id: PageId, left: readonly ExplorePage[])
     for (const row of rows) await deleteUserLocation(row);
     // Taking an answer back must not block the country for later.
     await setPlaceRemoved(code, null, false);
+    // Its × hid the country while it still had the row. The add unhides it; the remove takes its browse row back.
+    await addWorldCountry(code);
+    await removeWorldCountry(code);
     if ((await readHomeTown())?.countryCode === code) await writeHomeTown(null);
     const next = left.find((p) => p.kind === 'country' || p.kind === 'place');
-    if (next) await saveSetupPlace(countryOf(next.id), next.kind === 'place' ? next.place : undefined);
+    if (!next) return;
+    const nextCode = countryOf(next.id);
+    // Its town, whatever the tabs' order; a region has no `city` and is no home town.
+    const [town] = left.flatMap((p) => (p.kind === 'place' && p.place.city && countryOf(p.id) === nextCode ? [p.place] : []));
+    await saveSetupPlace(nextCode, town);
 }
 
 /** Picking set the star and the tab, so × takes back both. A tab that cannot go puts the star back. */

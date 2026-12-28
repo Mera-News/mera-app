@@ -53,7 +53,6 @@ jest.mock('@/lib/hooks/use-collapsible-header', () => {
 });
 jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn() }));
 jest.mock('@/components/custom/explore/ScopeArticleList', () => () => null);
-jest.mock('@/components/custom/explore/AllPublicationsList', () => () => null);
 jest.mock('@/components/custom/explore/PublicationArticleList', () => ({ __esModule: true, default: () => null, CountryLatestList: () => null }));
 jest.mock('@/components/custom/explore/PlaceArticleList', () => ({ PlaceArticleList: () => null }));
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
@@ -155,7 +154,7 @@ it('the button names what the open side adds; no field and no news search until 
     expect(screen.queryByTestId('page-pill-publications')).toBeNull();
 });
 
-it('Places: nothing listed at rest; a town makes its tab and its country, opens it, and the field waits for the next one', async () => {
+it('Places: nothing listed at rest; a town makes its tab and its country, opens it, and the field closes', async () => {
     await open();
     await press('explore-add');
     expect(field()!.props.placeholder).toBe('City, town, village or country');
@@ -170,11 +169,13 @@ it('Places: nothing listed at rest; a town makes its tab and its country, opens 
     await waitFor(() => expect(chips()).toEqual(['world', 'country:NL', 'place-3', 'place-4']));
     await waitFor(() => expect(selected('page-pill-place-4')).toBe(true));
     expect((await getBrowsePlaces()).map((p) => p.city)).toEqual(['', 'Zzmarkerton']);
-    expect(field()!.props.value).toBe('');
+    expect(field()).toBeNull();
+    expect(screen.queryByTestId('page-pill-country:NL-remove')).toBeNull();
     expect(usePageOrderStore.getState().stored).toEqual(['world', 'country:NL', 'place:NL|overijssel|', 'place:NL|overijssel|zzmarkerton']);
 
     // Already a tab: a check, and a tap only opens it.
     await press('page-pill-world');
+    await press('explore-add');
     await type('zzm');
     await screen.findByTestId('explore-add-town-0');
     expect(selected('explore-add-town-0')).toBe(true);
@@ -184,10 +185,11 @@ it('Places: nothing listed at rest; a town makes its tab and its country, opens 
     expect(chips()).toHaveLength(4);
 
     // A country the same way, and Return takes one named in full.
+    await press('explore-add');
     await type('belgium');
     await act(async () => void fireEvent(field()!, 'submitEditing'));
     await waitFor(() => expect(selected('page-pill-country:BE')).toBe(true));
-    expect(field()).toBeTruthy();
+    expect(field()).toBeNull();
 });
 
 it("Publications: the country's are listed at once, never a tab or one not preferred; a tap adds the tab and no star", async () => {
@@ -199,21 +201,22 @@ it("Publications: the country's are listed at once, never a tab or one not prefe
     await screen.findByText('Bravo');
     expect(screen.queryByTestId('explore-add-1')).toBeNull();
     await press('explore-add-0');
-    await waitFor(() => expect(chips()).toEqual(['pub:all', 'pub:a', 'pub:b']));
+    await waitFor(() => expect(chips()).toEqual(['pub:a', 'pub:b']));
     await waitFor(() => expect(selected('page-pill-pub:b')).toBe(true));
     expect(await getPreferenceKind('Bravo')).toBe('none');
-    expect(screen.queryByTestId('page-pill-pub:all-remove')).toBeNull();
-    expect(screen.getByTestId('page-pill-pub:b-remove')).toBeTruthy();
+    expect(field()).toBeNull();
 
     // Found by name, a tab keeps its row with a check.
+    await press('explore-add');
+    expect(screen.getByTestId('page-pill-pub:b-remove')).toBeTruthy();
     await type('alph');
     await waitFor(() => expect(selected('explore-add-0')).toBe(true));
     await press('explore-add-0');
     await waitFor(() => expect(selected('page-pill-pub:a')).toBe(true));
-    expect(field()).toBeTruthy();
+    expect(field()).toBeNull();
 });
 
-it('Done, Back, a tap on the news and leaving the tab each close the field', async () => {
+it('the check, Back, a tap on the news and leaving the tab each close the field', async () => {
     let back: Parameters<typeof BackHandler.addEventListener>[1] | undefined;
     jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
         back = handler;
@@ -231,6 +234,10 @@ it('Done, Back, a tap on the news and leaving the tab each close the field', asy
     };
     await press('explore-add');
     await type('q');
+    // With words the check is Return: no full match, so nothing closes.
+    await press('explore-add-done');
+    expect(field()!.props.value).toBe('q');
+    await type('');
     await press('explore-add-done');
     await closed();
     await act(async () => expect(back!({} as never)).toBe(true));
@@ -246,7 +253,7 @@ it('Done, Back, a tap on the news and leaving the tab each close the field', asy
     jest.restoreAllMocks();
 });
 
-it('says when the search failed and when a tab was not saved, and keeps the field', async () => {
+it('says when the search failed and when a tab was not saved', async () => {
     const said = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => {});
     await open();
     await press('explore-add');
@@ -262,26 +269,19 @@ it('says when the search failed and when a tab was not saved, and keeps the fiel
     write.mockRestore();
     said.mockRestore();
     expect(chips()).toEqual(['world', 'country:NL']);
-    expect(field()).toBeTruthy();
+    expect(field()).toBeNull();
 });
 
-it('a quick second tap adds nothing, on a row or on the news under it', async () => {
+it('a quick second tap adds nothing, on the news that came under the finger', async () => {
     await open();
     await press('page-pill-publications');
     await press('explore-add');
     await screen.findByText('Alpha');
     await press('explore-add-0');
-    // The list slid under the finger: another publication would be first now.
-    const next = screen.queryByTestId('explore-add-0');
-    if (next) await act(async () => void fireEvent.press(next));
-    expect(screen.getByTestId('explore-add-rest')).toBeTruthy();
-    await waitFor(() => expect(chips()).toEqual(['pub:all', 'pub:a']));
-    await waitFor(() => expect(screen.queryByTestId('explore-add-rest')).toBeNull());
-    expect(chips()).toEqual(['pub:all', 'pub:a']);
-    // The new tab's stories show: the list stays away until the reader types or taps the field again.
     expect(screen.queryByTestId('explore-add-list')).toBeNull();
-    await fireEvent(field()!, 'pressIn');
-    expect(screen.getByTestId('explore-add-list')).toBeTruthy();
+    expect(screen.getByTestId('explore-add-rest')).toBeTruthy();
+    await waitFor(() => expect(chips()).toEqual(['pub:a']));
+    await waitFor(() => expect(screen.queryByTestId('explore-add-rest')).toBeNull());
 });
 
 it('Return adds only a publication named in full', async () => {
@@ -298,7 +298,7 @@ it('Return adds only a publication named in full', async () => {
     }
     await type(' BRAVO');
     await act(async () => void fireEvent(field()!, 'submitEditing'));
-    await waitFor(() => expect(chips()).toEqual(['pub:all', 'pub:b']));
+    await waitFor(() => expect(chips()).toEqual(['pub:b']));
 });
 
 it('nothing lies over the news, so a swipe scrolls it, and the scroll closes the field', async () => {

@@ -21,12 +21,15 @@
 //    removable chip and a grip on every chip, and the held one can be dragged
 //    (use-chip-drag), one after another; a tap outside the chips, a chip tap, a page change or
 //    leaving the tab ends it. Nothing else changes while it is on.
+//  - Setup (lib/setup/setup-store): Explore's page opens nothing and still scrolls, no chip is held or dragged,
+//    a tap on the open tab does nothing, and For you's two pages are fixed.
 //  - While Explore's add field is open (`adding`) the chips carry their × too, and the matches lie
 //    over the page from the header's bottom edge.
 
 import StatusBarScrim from '@/components/custom/StatusBarScrim';
 import { hapticSelection } from '@/lib/haptics';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
+import { isSetupOn, useSetupOn } from '@/lib/setup/setup-store';
 import { useIsFocused, useNavigation, useRoute } from 'expo-router';
 import { scrollToTopWithRetry } from '@/components/custom/feed/scroll-to-top-with-retry';
 import {
@@ -56,10 +59,12 @@ import PagePager from './PagePager';
 import { createPageActiveSource, PageActiveContext } from './page-active';
 import { survivingPage } from './tab-swipe';
 import { PageScrollContext, retapTarget, scrollListToTop, type PageScrollTarget, type RegisterPageScroll } from './page-scroll';
-import PageStrip, { HEADER_BOTTOM_PAD, HEADER_SIDE_PAD, HEADER_TOP_PAD } from './PageStrip';
+import PageStrip, { HEADER_BOTTOM_PAD, HEADER_HEIGHT, HEADER_SIDE_PAD, HEADER_TOP_PAD } from './PageStrip';
 import { PAGE_SIDE_INSET, pageMeta, TAB_LABEL_KEYS, isPlacePage, type PageId } from './page-registry';
 import { tabSwipeProgress } from './swipe-progress';
 import type { PageHeaderBinding, TabPagesProps } from './types';
+
+export { HEADER_HEIGHT };
 
 
 const TabPages: React.FC<TabPagesProps> = ({
@@ -67,6 +72,8 @@ const TabPages: React.FC<TabPagesProps> = ({
   pages,
   renderPage,
   group = '',
+  settled,
+  onPick,
   top,
   removablePage,
   onRemovePage,
@@ -94,12 +101,15 @@ const TabPages: React.FC<TabPagesProps> = ({
   // Per group, so a side that is opened again shows the page it was left on.
   const [chosen, setChosen] = useState<Readonly<Record<string, PageId | null>>>(() => ({ [group]: peekPendingPage(tab) }));
   const lastIndexRef = useRef<Record<string, number>>({});
-  // The page open when the reader moved a tab. With none picked yet the first page shows, and another
-  // may just have become first. A ref: the saved order can render before a state set beside it.
+  // The page on screen. With none picked yet the first one shows, and another may become first (a star moves a
+  // favourite up, a drag moves a tab). A ref: the new order can render before a state set beside it.
   const keptRef = useRef<Record<string, PageId>>({});
   const activeId = survivingPage(ids, chosen[group] ?? keptRef.current[group] ?? ids[0] ?? null, lastIndexRef.current[group] ?? 0);
   const index = activeId ? Math.max(0, ids.indexOf(activeId)) : 0;
   lastIndexRef.current[group] = index;
+  if (settled && activeId) keptRef.current[group] = activeId;
+  const setupOn = useSetupOn();
+  const dead = setupOn && tab === 'world';
   // Explore's remove mode: × on the removable chips.
   const [removing, setRemoving] = useState(false);
   const canRemove = Boolean(removablePage && onRemovePage);
@@ -137,6 +147,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   const pick = useCallback(
     (id: PageId) => {
       setRemoving(false);
+      onPick?.();
       if (id !== activeId) {
         // The reader chose a page: an unanswered request no longer applies.
         consumePendingPage(tab);
@@ -145,7 +156,7 @@ const TabPages: React.FC<TabPagesProps> = ({
       }
       select(id);
     },
-    [activeId, select, tab],
+    [activeId, select, tab, onPick],
   );
 
   // ── Requests from elsewhere: a page ──
@@ -246,6 +257,7 @@ const TabPages: React.FC<TabPagesProps> = ({
     const tabs = findTabAncestor(own, tab);
     if (!tabs) return undefined;
     return tabs.addListener('tabPress', (event) => {
+      if (isSetupOn()) return;
       const { activeId: active, reveal: show, motionAllowed: moving } = retap.current;
       const target = retapTarget(scrollTargets.current, active, false);
       if (!target) return;
@@ -322,9 +334,10 @@ const TabPages: React.FC<TabPagesProps> = ({
         style={styles.fill}
         collapsable={false}
         testID={testID ? `${testID}-body` : undefined}
-        {...(removing || adding
+        {...(removing || adding || dead
           ? { onStartShouldSetResponderCapture: () => true, onResponderRelease: endModes, onResponderTerminate: endModes }
           : null)}
+        {...(dead ? ({ accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const) : null)}
       >
       <PagePager
           // A new set of pages is not a slide between two of them.
@@ -335,7 +348,7 @@ const TabPages: React.FC<TabPagesProps> = ({
           renderPanel={renderPanel}
           keep={keep}
           onIndexChange={(i) => pick(ids[i])}
-          enabled
+          enabled={!(setupOn && tab === 'feed')}
           progress={tabSwipeProgress(tab)}
           testID={testID ? `${testID}-pager` : undefined}
         />
@@ -390,16 +403,10 @@ const TabPages: React.FC<TabPagesProps> = ({
             title={title}
             removing={removing || !!adding}
             removable={canRemove ? removablePage : undefined}
-            onLongPressPill={canRemove ? () => setRemoving(!adding) : undefined}
+            onLongPressPill={canRemove && !setupOn ? () => setRemoving(!adding) : undefined}
+            dead={setupOn && tab !== 'world'}
             onRemovePill={onRemovePage}
-            onReorder={
-              onReorderPages
-                ? (next) => {
-                    keptRef.current[group] = activeId;
-                    onReorderPages(next);
-                  }
-                : undefined
-            }
+            onReorder={onReorderPages}
           />
         </View>
         {/* Absolute, so neither the header height nor stripHeight counts it. */}

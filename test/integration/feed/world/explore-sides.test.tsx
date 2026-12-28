@@ -6,7 +6,7 @@ import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { consumePendingPage, setPendingPage } from '@/components/custom/nav/navigate-to-page';
-import { forgetAllPublications } from '@/lib/explore/all-publications';
+import { setPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { addPublicationTab } from '@/lib/explore/publication-tabs';
 import { resetPageOrders, setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
 import { useNetworkStore } from '@/lib/stores/network-store';
@@ -117,7 +117,6 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     sent = [];
     resetPageOrders();
-    forgetAllPublications();
     consumePendingPage('world');
     useNetworkStore.setState({ isConnected: true, serverReachable: true } as never);
     server.use(
@@ -146,8 +145,8 @@ it('opens on Places; each side has its own tabs and keeps the one it was left on
     await press('country:NL');
 
     await press('publications');
-    await waitFor(() => expect(chips()).toEqual(['pub:all', 'pub:a', 'pub:b']));
-    expect(isOpen('pub:all')).toBe(true);
+    await waitFor(() => expect(chips()).toEqual(['pub:a', 'pub:b']));
+    expect(isOpen('pub:a')).toBe(true);
     await press('pub:b');
 
     await press('places');
@@ -157,43 +156,27 @@ it('opens on Places; each side has its own tabs and keeps the one it was left on
     expect(isOpen('pub:b')).toBe(true);
 });
 
-it("All mixes everyone's newest by time, one ordinary request per publication, and none before it is opened", async () => {
+it('there is no All tab, and an order or a request that still holds pub:all opens the first publication', async () => {
     await addTwo();
+    setWorldPageOrder(['pub:all', 'pub:a', 'pub:b', 'world']);
+    setPendingPage('pub:all');
     await open();
-    await waitFor(() => expect(chips()).toContain('country:NL'));
-    expect(sent).toEqual([]);
-    await press('publications');
-    await screen.findByTestId('row-a1');
-    // Two of Alpha's, then Bravo's older one, then Alpha again.
-    expect(screen.getAllByTestId(/^row-/).map((r) => r.props.testID)).toEqual(['row-a1', 'row-a2', 'row-b1', 'row-a3']);
-    expect(sent.map((r) => r.vars.newsPublisherId).sort()).toEqual(['a', 'b']);
-    for (const { vars } of sent) expect(JSON.stringify(vars)).not.toMatch(/"a".*"b"|"b".*"a"/);
-});
-
-it('coming back to All asks no publication again; pulling the list does', async () => {
-    await addTwo();
-    await open();
-    await press('publications');
-    await screen.findByTestId('row-a1');
-    await press('places');
-    await press('publications');
-    await screen.findByTestId('row-a1');
-    expect(sent).toHaveLength(2);
-    await act(async () => screen.getByTestId('explore-pub-list-all').props.refreshControl.props.onRefresh());
-    await waitFor(() => expect(sent).toHaveLength(4));
-});
-
-it('All is first and stays: not removed, not moved, and nothing goes before it', async () => {
-    await addTwo();
-    await open();
-    await press('publications');
-    await waitFor(() => expect(chips()).toHaveLength(3));
-    const actions = (id: string) => (screen.getByTestId(`page-pill-${id}`).props.accessibilityActions ?? []).map((a: { name: string }) => a.name);
-    expect(actions('pub:all')).toEqual([]);
-    expect(actions('pub:a')).toEqual(['later', 'remove']);
+    await waitFor(() => expect(chips()).toEqual(['pub:a', 'pub:b']));
+    expect(isOpen('pub:a')).toBe(true);
     await fireEvent(screen.getByTestId('page-pill-pub:b'), 'accessibilityAction', { nativeEvent: { actionName: 'earlier' } });
-    expect(chips()).toEqual(['pub:all', 'pub:b', 'pub:a']);
     expect(usePageOrderStore.getState().stored).not.toContain('pub:all');
+});
+
+it('with no tab picked, a star that moves another publication first keeps the open one', async () => {
+    await addTwo();
+    await open();
+    await press('publications');
+    await waitFor(() => expect(chips()).toEqual(['pub:a', 'pub:b']));
+    await act(async () => {
+        await setPreferenceKind('Bravo', 'boost');
+    });
+    await waitFor(() => expect(chips()).toEqual(['pub:b', 'pub:a']));
+    expect(isOpen('pub:a')).toBe(true);
 });
 
 it("an order from before the two sides keeps each side's own, and moving a place leaves the publications", async () => {
@@ -204,7 +187,7 @@ it("an order from before the two sides keeps each side's own, and moving a place
     await fireEvent(screen.getByTestId('page-pill-world'), 'accessibilityAction', { nativeEvent: { actionName: 'earlier' } });
     expect(chips()).toEqual(['world', 'country:NL']);
     await press('publications');
-    await waitFor(() => expect(chips()).toEqual(['pub:all', 'pub:b', 'pub:a']));
+    await waitFor(() => expect(chips()).toEqual(['pub:b', 'pub:a']));
 });
 
 it('a link or shortcut to a publication opens its side, already open or not', async () => {
@@ -223,10 +206,13 @@ it('a link or shortcut to a publication opens its side, already open or not', as
     expect(isOpen('pub:a')).toBe(true);
 });
 
-it('with no publication: one button that opens the publication field', async () => {
+it('with no publication: the empty frame and its words under the switch and the add button', async () => {
     await open();
     await press('publications');
-    await fireEvent.press(await screen.findByTestId('explore-find-publication'));
+    await screen.findByText('No publication selected');
+    expect(screen.getByTestId('explore-empty-mark', hidden)).toBeTruthy();
+    expect(screen.queryByTestId('explore-find-publication')).toBeNull();
+    await fireEvent.press(screen.getByTestId('explore-add'));
     expect(screen.getByTestId('explore-add-field').props.placeholder).toBe('Find a publication');
     expect(chips()).toEqual([]);
 });

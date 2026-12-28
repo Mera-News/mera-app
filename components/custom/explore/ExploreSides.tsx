@@ -20,10 +20,13 @@ export default function ExploreSides({
     side,
     onSelect,
     onAdd,
+    dead = false,
 }: {
     readonly side: ExploreSide;
     readonly onSelect: (side: ExploreSide) => void;
     readonly onAdd: () => void;
+    /** Setup: each side has its own question, so the switch does nothing. The add button stays. */
+    readonly dead?: boolean;
 }) {
     const { t } = useTranslation();
     const open = SIDES.find((s) => s.id === side)!;
@@ -34,6 +37,7 @@ export default function ExploreSides({
             pages={SIDES.map(({ id, icon }) => ({ id: asPageId(id), label: t(`explore.sides.${id}`), icon }))}
             activeId={asPageId(side)}
             onSelect={(id) => onSelect(id as string as ExploreSide)}
+            dead={dead}
             trailing={<RingButton icon={open.icon} plus={open.gap} label={t(open.add)} onPress={onAdd} testID="explore-add" />}
         />
     );

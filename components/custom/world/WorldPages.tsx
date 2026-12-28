@@ -1,6 +1,6 @@
-import AllPublicationsList from '@/components/custom/explore/AllPublicationsList';
-import { AddField, AddList } from '@/components/custom/explore/ExploreAdd';
+import { AddField, AddList, queueWrite, useHasWords } from '@/components/custom/explore/ExploreAdd';
 import ExploreSides from '@/components/custom/explore/ExploreSides';
+import ExploreTip from '@/components/custom/explore/ExploreTip';
 import NoPublications from '@/components/custom/explore/NoPublications';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PageSortChip, { type ExploreSort } from '@/components/custom/explore/PageSortChip';
@@ -9,21 +9,25 @@ import ScopeArticleList, { type ExploreWindowHours } from '@/components/custom/e
 import { useExplorePages, type ExplorePage } from '@/components/custom/explore/use-explore-pages';
 import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
 import { consumePendingPage, peekPendingPage, usePendingPageRequest } from '@/components/custom/nav/navigate-to-page';
-import TabPages from '@/components/custom/nav/TabPages';
+import TabPages, { HEADER_HEIGHT } from '@/components/custom/nav/TabPages';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
-import {
-    removeExplorePageWithUndo,
-} from '@/components/custom/publication-preferences/follow-publication';
-import { foldedName, placeName, shownRegion } from '@/lib/explore/place-pages';
+import { removeSetupPlace, removeSetupPublication } from '@/components/custom/onboarding/flow/setup-answers';
+import { removeExplorePageWithUndo } from '@/components/custom/publication-preferences/follow-publication';
+import { placesAdded } from '@/components/custom/setup/use-setup-added';
+import { foldedName, placeName, removePlacePage, shownRegion } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
 import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import { hapticSelection } from '@/lib/haptics';
-import { ALL_PUBLICATIONS_PAGE, setWorldPageOrder, sideOfPage, usePageOrderStore, withSideOrder, withStoredTowns, type ExploreSide } from '@/lib/navigation/page-order';
+import { setWorldPageOrder, sideOfPage, usePageOrderStore, withSideOrder, withStoredTowns, type ExploreSide } from '@/lib/navigation/page-order';
 import { bumpTranslationEpoch } from '@/lib/translation-queue';
-import { useListEndClearance } from '@/lib/navigation/tab-bar';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { TAB_BAR_HEIGHT, useListEndClearance, useTabBarTop } from '@/lib/navigation/tab-bar';
+import { reportSetupBand, useSetupCardRoom, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Keyboard, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { toastManager } from '@/lib/toast-manager';
 import { ArticleService } from '@/lib/article-service';
 import { effectivePick, topicLabel } from '@/lib/explore/topic-filter';
 import type { CanonicalTopic, CanonicalTopicFacet } from '@/lib/generated/graphql-types';
@@ -36,6 +40,50 @@ import WorldTopicPill from './WorldTopicPill';
 import { countryPillLabel } from './world-arrange';
 
 const DEFAULT_WINDOW: ExploreWindowHours = 24;
+/** A side with no tab still draws its header over the empty frame: a page with no chip. */
+const NO_PUBLICATION_PAGE = 'pub:none' as PageId;
+/** A double tap's second tap: it must not reach what came under the finger. */
+const REST_MS = 500;
+/** The questions Explore answers, and the side each is about. */
+const SETUP_SIDE: Partial<Record<SetupStep, ExploreSide>> = { live: 'places', trust: 'publications' };
+
+/** What setup's dimming leaves bright here: the field's row, or the whole page down to just inside the card. */
+function useSetupBright(bright: 'field' | 'list' | 'page' | null) {
+    const step = useSetupStep();
+    const { height } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
+    const measured = useTabBarTop();
+    const card = Math.max(0, useSetupCardRoom() - 24);
+    // As TabPages and SetupCard place the header and the card.
+    const headerTop = Math.max(insets.top, Platform.OS === 'ios' ? (initialWindowMetrics?.insets.top ?? 0) : 0);
+    const barTop = measured !== null && measured > insets.bottom ? measured : insets.bottom + TAB_BAR_HEIGHT;
+    const top = bright === 'page' ? 0 : headerTop;
+    const band = !bright
+        ? null
+        : bright === 'field'
+          ? HEADER_HEIGHT
+          : height - barTop - 12 - card + 22 - top;
+    useEffect(() => {
+        if (band === null) return undefined;
+        reportSetupBand({ top, height: band });
+        return () => reportSetupBand(null);
+    }, [top, band, step]);
+}
+
+/** × in setup takes back what the pick wrote, and there is no Undo. */
+function removeInSetup(page: ExplorePage, pages: readonly ExplorePage[], failed: () => void): void {
+    const { stored } = usePageOrderStore.getState();
+    if (stored?.includes(page.id)) setWorldPageOrder(stored.filter((id) => id !== page.id));
+    queueWrite(async () => {
+        if (page.kind === 'publication') return removeSetupPublication(page.pub);
+        if (page.kind === 'place') await removePlacePage(page.id);
+        else await removeWorldCountry(alpha2OfPage(page.id) ?? '');
+        await removeSetupPlace(
+            page.id,
+            pages.filter((p) => p.id !== page.id),
+        );
+    }, failed);
+}
 
 /** One side's tabs, as the reader has them now, into the one stored order. */
 const saveOrder = (side: ExploreSide, ids: readonly string[]) => {
@@ -47,8 +95,7 @@ const saveOrder = (side: ExploreSide, ids: readonly string[]) => {
  * The Explore tab, in two sides (owner), each with its own chips,
  * in the reader's order (`useExplorePages`; one stored order holds both):
  *  - Places: World, the country pages, the region and town tabs.
- *  - Publications: one page per publication tab, after All, their newest stories
- *    together (`AllPublicationsList`).
+ *  - Publications: one page per publication tab; with none, the empty frame.
  * The switch at the top is For you's; the side stays as it was left while the
  * app runs, and a request for a page (a link, a shortcut) opens the side it is on.
  * A World or country page is a `ScopeArticleList` (server-paginated top headlines,
@@ -57,20 +104,29 @@ const saveOrder = (side: ExploreSide, ids: readonly string[]) => {
  *
  * The Top headlines / Latest menu starts the list of a country and of a publication:
  * one choice for every page, held in memory only, so a relaunch opens on Top
- * headlines. World and All have no such menu. A country's Latest is newest first
+ * headlines. World has no such menu. A country's Latest is newest first
  * (`CountryLatestList`), without the topic pick or the reader's Places; a server
  * that ignores the order latches country pages back to Headlines.
  *
  * The button at the top adds a tab to the open side: its field takes the switch's
- * place and its matches lie under the tabs (`ExploreAdd`). A long press on a chip shows × on every chip but World
+ * place and its matches lie under the tabs (`ExploreAdd`); a pick closes it. A long press on a chip shows × on every chip but World
  * (× removes with Undo) and lifts the chip, which can be dragged to a new place.
+ *
+ * Setup asks two questions here (lib/setup/setup-store). The question names the side, the field is open with the
+ * keyboard down while the side has nothing added, × takes the pick's writes back with no Undo, and the topic
+ * pill and the sort menu are away. TabPages keeps the page from opening anything.
  */
 export function WorldPages() {
     const { t } = useTranslation();
     const { pages, loaded, countries, tabs, muted } = useExplorePages();
     const countriesKey = countries.join(',');
     const listEndClearance = useListEndClearance();
-    const [side, setSide] = useState<ExploreSide>(() => sideOfPage(peekPendingPage('world') ?? 'world'));
+    const [ownSide, setSide] = useState<ExploreSide>(() => sideOfPage(peekPendingPage('world') ?? 'world'));
+    const setupStep = useSetupStep();
+    const setupSide = (setupStep && SETUP_SIDE[setupStep]) || null;
+    // In the same draw as the question, and it stays there afterwards.
+    if (setupSide && setupSide !== ownSide) setSide(setupSide);
+    const side = setupSide ?? ownSide;
     // A page asked for from elsewhere opens on its own side; TabPages then takes the request.
     const request = usePendingPageRequest();
     useEffect(() => {
@@ -156,18 +212,73 @@ export function WorldPages() {
     );
     const sidePills: PagePill[] = useMemo(() => {
         const own = pills.filter((p) => sideOfPage(p.id) === side);
-        if (side === 'places') return own;
-        return [{ id: ALL_PUBLICATIONS_PAGE, label: t('explore.allPublications'), fixed: true, hidden: own.length === 0 }, ...own];
-    }, [pills, side, t]);
-    // The add field, in the switch's place. Before the tabs are read, an order saved here would be one without them.
-    const [adding, setAdding] = useState(false);
-    const openAdd = useCallback(() => setAdding(loaded), [loaded]);
-    const closeAdd = useCallback(() => setAdding(false), []);
+        return own.length || side === 'places' ? own : [{ id: NO_PUBLICATION_PAGE, label: '', hidden: true }];
+    }, [pills, side]);
+
+    // What the reader has added to this side. A country or region that came with a town does not count.
+    const added = side === 'places' ? placesAdded(pages.map((p) => p.id)) : tabs.length;
+    // The add field, in the switch's place: 'keys' from the add button, 'rest' as setup opens it, keyboard down.
+    const [adding, setAdding] = useState<false | 'keys' | 'rest'>(false);
+    // A late read can still add a tab under a field setup opened.
+    const field = adding === 'rest' && added > 0 ? false : adding;
+    const [resting, setResting] = useState(false);
+    useEffect(() => {
+        if (!resting) return undefined;
+        const timer = setTimeout(() => setResting(false), REST_MS);
+        return () => clearTimeout(timer);
+    }, [resting]);
+    const [tip, setTip] = useState<ExploreSide | null>(null);
+    const tipped = useRef(new Set<ExploreSide>());
+    const dropTip = useCallback(() => setTip(null), []);
+
+    // Read by `closeAdd`, which must stay one function: TabPages calls it again each time it changes.
+    const question = useRef({ side: setupSide, added });
+    useLayoutEffect(() => {
+        question.current = { side: setupSide, added };
+    });
+    // Before the tabs are read, an order saved here would be one without them.
+    const openAdd = useCallback(() => {
+        setTip(null);
+        setAdding(loaded && 'keys');
+    }, [loaded]);
+    const closeAdd = useCallback((by?: 'back' | 'keyboard') => {
+        const now = question.current;
+        // With nothing added, Places goes back to its question's first look: the field stays, the keyboard goes.
+        // Android's keyboard leaving does the same on both sides.
+        if (now.side && now.added === 0 && (by === 'keyboard' || now.side === 'places')) {
+            Keyboard.dismiss();
+            return false;
+        }
+        setAdding(false);
+        return true;
+    }, []);
+    const onPicked = () => {
+        Keyboard.dismiss();
+        setAdding(false);
+        setResting(true);
+        if (setupSide && added === 0 && !tipped.current.has(side)) {
+            tipped.current.add(side);
+            setTip(side);
+        }
+    };
+    // A new question: its field stands open while nothing is added. After TabPages' own effects, which close
+    // the last one.
+    const arrived = useRef<SetupStep | null>(null);
+    useEffect(() => {
+        if (!loaded || arrived.current === setupStep) return;
+        arrived.current = setupStep;
+        setTip(null);
+        if (setupStep) setAdding(setupSide && question.current.added === 0 ? 'rest' : false);
+    }, [loaded, setupStep, setupSide]);
+
+    const words = useHasWords();
+    useSetupBright(!setupSide || !loaded || added > 0 || words ? null : side === 'places' ? (field ? 'field' : null) : field ? 'list' : 'page');
 
     const onRemovePage = useCallback(
         (id: PageId) => {
             const page = pages.find((p) => p.id === id);
             if (!page || page.kind === 'world') return;
+            if (setupStep) return removeInSetup(page, pages, () => toastManager.showInfo(t('you.sources.saveError')));
             const label = twinName(page) ?? pageLabel(page);
             const removable =
                 page.kind === 'publication'
@@ -183,7 +294,7 @@ export function WorldPages() {
                 pages.map((p) => p.id),
             );
         },
-        [pages, pageLabel, twinName, t],
+        [pages, pageLabel, twinName, t, setupStep],
     );
 
     const reportFacets = useCallback(
@@ -203,28 +314,15 @@ export function WorldPages() {
     const renderPage = useCallback(
         ({ pageId, active, header }: PageRenderProps) => {
             const markActive = () => setActiveId(pageId);
-            if (pageId === ALL_PUBLICATIONS_PAGE) {
+            if (pageId === NO_PUBLICATION_PAGE) {
                 // Before the tabs are read there is nothing to say about them.
                 if (!loaded) return null;
-                if (tabs.length === 0) {
-                    return <NoPublications active={active} headerHeight={header.headerHeight} bottomClearance={listEndClearance} onActive={markActive} onFind={openAdd} />;
-                }
-                return (
-                    <AllPublicationsList
-                        key={language}
-                        publications={tabs}
-                        onActive={markActive}
-                        active={active}
-                        headerHeight={header.headerHeight}
-                        scrollHandler={header.scrollHandler}
-                        bottomClearance={listEndClearance}
-                    />
-                );
+                return <NoPublications active={active} headerHeight={header.headerHeight} bottomClearance={listEndClearance} onActive={markActive} />;
             }
             const page = pages.find((p) => p.id === pageId);
             if (!page) return null;
             const sort = sortOf(page);
-            const sortMenu = hasLatest(page) ? <PageSortChip value={chosenSort} onChange={setChosenSort} /> : undefined;
+            const sortMenu = hasLatest(page) && !setupStep ? <PageSortChip value={chosenSort} onChange={setChosenSort} /> : undefined;
             if (page.kind === 'publication') {
                 return (
                     <PublicationArticleList
@@ -296,7 +394,7 @@ export function WorldPages() {
                 />
             );
         },
-        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, latchCountryLatest, tabs, openAdd, hasLatest, chosenSort],
+        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, latchCountryLatest, hasLatest, chosenSort, setupStep],
     );
 
     const activeFacets = activeId ? pageFacets[activeId] : undefined;
@@ -304,7 +402,7 @@ export function WorldPages() {
     // A set pick keeps the pill (and its ✕) while the next page loads.
     // Latest takes no topic pick, so the pill hides there.
     const showPill =
-        WORLD_TOPIC_PILL_ENABLED &&
+        WORLD_TOPIC_PILL_ENABLED && !setupStep &&
         !!activePage && sortOf(activePage) !== 'latest' && activePage.kind !== 'place' &&
         online && !latched && topics.length > 0 && (!!pick || !!activeFacets?.some((f) => f.count > 0));
 
@@ -314,14 +412,22 @@ export function WorldPages() {
                 tab="world"
                 pages={sidePills}
                 group={side}
+                settled={loaded}
+                onPick={dropTip}
                 renderPage={renderPage}
-                top={adding ? <AddField side={side} onClose={closeAdd} /> : <ExploreSides side={side} onSelect={openSide} onAdd={openAdd} />}
-                removablePage={(id) => id !== 'world' && id !== ALL_PUBLICATIONS_PAGE}
+                top={
+                    field ? (
+                        <AddField key={side} side={side} autoFocus={field === 'keys'} added={added > 0} onClose={closeAdd} />
+                    ) : (
+                        <ExploreSides side={side} onSelect={openSide} onAdd={openAdd} dead={!!setupStep} />
+                    )
+                }
+                removablePage={(id) => id !== 'world'}
                 onRemovePage={onRemovePage}
                 // Before the tabs are read, an order saved here would be one without them.
-                onReorderPages={loaded ? (ids) => saveOrder(side, ids) : undefined}
+                onReorderPages={loaded && !setupStep ? (ids) => saveOrder(side, ids) : undefined}
                 adding={
-                    adding
+                    field
                         ? {
                               onClose: closeAdd,
                               list: (headerHeight) => (
@@ -332,6 +438,7 @@ export function WorldPages() {
                                       muted={muted}
                                       saveOrder={(ids) => saveOrder(side, ids)}
                                       headerHeight={headerHeight}
+                                      onPicked={onPicked}
                                   />
                               ),
                           }
@@ -340,8 +447,15 @@ export function WorldPages() {
                 testID="world-pages"
             />
             {showPill ? <WorldTopicPill topics={topics} facets={activeFacets ?? []} pick={pick} onPick={setPick} /> : null}
+            {tip ? <ExploreTip side={tip} /> : null}
+            {resting ? <View style={styles.rest} onStartShouldSetResponder={() => true} testID="explore-add-rest" /> : null}
         </>
     );
 }
+
+const styles = StyleSheet.create({
+    // Over the header too: the add button is back under a second tap.
+    rest: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, zIndex: 20, elevation: 20 },
+});
 
 export default WorldPages;

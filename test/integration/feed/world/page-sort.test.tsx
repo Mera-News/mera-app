@@ -22,7 +22,7 @@ jest.mock('react-native-reanimated', () => {
 });
 jest.mock('@/components/ui/bottom-sheet', () => ({ BottomSheet: () => null }));
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
-jest.mock('@/components/custom/explore/ExploreAdd', () => ({ AddField: () => null, AddList: () => null }));
+jest.mock('@/components/custom/explore/ExploreAdd', () => ({ AddField: () => null, AddList: () => null, useHasWords: () => false }));
 jest.mock('@/components/custom/explore/ExploreSides', () => ({ onSelect }: any) => {
     const { Pressable } = jest.requireActual('react-native');
     return jest.requireActual('react').createElement(Pressable, { testID: 'page-pill-publications', onPress: () => onSelect('publications') });

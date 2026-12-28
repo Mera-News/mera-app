@@ -65,6 +65,10 @@ export interface TabPagesProps {
   readonly renderPage: (props: PageRenderProps) => React.ReactNode;
   /** Which set `pages` is, for a tab with more than one (Explore's sides). Each remembers its open page. */
   readonly group?: string;
+  /** The pages are the real ones: the page on screen stays when they are put in another order. */
+  readonly settled?: boolean;
+  /** The reader tapped or swiped to a page. */
+  readonly onPick?: () => void;
   /** Explore: the header's top row, over the chips. */
   readonly top?: React.ReactNode;
   /** Explore: chips a long press can remove (× on the chip). World never is. */
