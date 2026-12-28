@@ -1285,14 +1285,14 @@
     },
     "rowUnreadA11y": "{{title}}, ungelesen, {{age}}",
     "whatsNew": {
-      "town": "Füge deine Stadt, deinen Ort oder dein Dorf unter „Entdecken“ hinzu, um die lokalen Nachrichten zu sehen.",
-      "sides": "Der Tab Entdecken hat jetzt zwei Seiten: Orte und Publikationen.",
-      "preferredFirst": "Publikationen, die du als „Abonniert“ oder „Bevorzugt“ markierst, stehen in Entdecken ganz oben, mit einem Stern.",
-      "storyFilter": "Filtere eine Geschichte, der du folgst, nach Land oder Publikation.",
-      "coverage": "Sieh in Entdecken, wie viele Publikationen über eine Geschichte berichten.",
-      "tripStart": "Wähle, ab wann Nachrichten zu einer bevorstehenden Reise oder einem Ereignis erscheinen sollen.",
-      "moveTab": "Halte einen Tab in Entdecken gedrückt und ziehe ihn an die gewünschte Stelle.",
-      "exportHistory": "Exportiere deinen Leseverlauf in den Einstellungen unter „Deine Daten“."
+      "town": "Füge deine Stadt, deinen Ort oder dein Dorf unter „Entdecken“ hinzu, um die lokalen Nachrichten zu sehen",
+      "sides": "Der Tab Entdecken hat jetzt zwei Seiten: Orte und Publikationen",
+      "preferredFirst": "Publikationen, die du als „Abonniert“ oder „Bevorzugt“ markierst, stehen in Entdecken ganz oben, mit einem Stern",
+      "storyFilter": "Filtere eine Geschichte, der du folgst, nach Land oder Publikation",
+      "coverage": "Sieh in Entdecken, wie viele Publikationen über eine Geschichte berichten",
+      "tripStart": "Wähle, ab wann Nachrichten zu einer bevorstehenden Reise oder einem Ereignis erscheinen sollen",
+      "moveTab": "Halte einen Tab in Entdecken gedrückt und ziehe ihn an die gewünschte Stelle",
+      "exportHistory": "Exportiere deinen Leseverlauf in den Einstellungen unter „Deine Daten“"
     }
   },
   "settings": {

@@ -769,14 +769,14 @@
     },
     "rowUnreadA11y": "{{title}}, neperskaityta, {{age}}",
     "whatsNew": {
-      "town": "Pridėkite savo miestą, miestelį ar kaimą skiltyje „Naršyti“, kad matytumėte jo vietines naujienas.",
-      "sides": "Skiltis „Naršyti“ dabar turi dvi dalis: „Vietos“ ir „Leidiniai“.",
-      "preferredFirst": "Leidiniai, kuriuos pažymėjote „Prenumeruojama“ ar „Pageidaujama“, skiltyje „Naršyti“ rodomi pirmi, su žvaigžde.",
-      "storyFilter": "Filtruokite sekamą istoriją pagal šalį ar leidinį.",
-      "coverage": "Skiltyje „Naršyti“ pamatysite, kiek leidinių rašo apie tą pačią istoriją.",
-      "tripStart": "Pasirinkite, nuo kada turi būti rodomos naujienos apie artėjančią kelionę ar renginį.",
-      "moveTab": "Paspauskite ir palaikykite skirtuką skiltyje „Naršyti“, tada nuvilkite jį, kur norite.",
-      "exportHistory": "Eksportuokite savo skaitymo istoriją skiltyje „Nustatymai“, poskyryje „Jūsų duomenys“."
+      "town": "Pridėkite savo miestą, miestelį ar kaimą skiltyje „Naršyti“, kad matytumėte jo vietines naujienas",
+      "sides": "Skiltis „Naršyti“ dabar turi dvi dalis: „Vietos“ ir „Leidiniai“",
+      "preferredFirst": "Leidiniai, kuriuos pažymėjote „Prenumeruojama“ ar „Pageidaujama“, skiltyje „Naršyti“ rodomi pirmi, su žvaigžde",
+      "storyFilter": "Filtruokite sekamą istoriją pagal šalį ar leidinį",
+      "coverage": "Skiltyje „Naršyti“ pamatysite, kiek leidinių rašo apie tą pačią istoriją",
+      "tripStart": "Pasirinkite, nuo kada turi būti rodomos naujienos apie artėjančią kelionę ar renginį",
+      "moveTab": "Paspauskite ir palaikykite skirtuką skiltyje „Naršyti“, tada nuvilkite jį, kur norite",
+      "exportHistory": "Eksportuokite savo skaitymo istoriją skiltyje „Nustatymai“, poskyryje „Jūsų duomenys“"
     }
   },
   "clusterDetail": {

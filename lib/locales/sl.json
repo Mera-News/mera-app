@@ -769,14 +769,14 @@
     },
     "rowUnreadA11y": "{{title}}, neprebrano, {{age}}",
     "whatsNew": {
-      "town": "Dodajte svoje mesto, kraj ali vas v »Raziskuj«, da boste videli lokalne novice.",
-      "sides": "»Raziskuj« zdaj ponuja dve strani: »Kraji« in »Mediji«.",
-      "preferredFirst": "Vaši mediji z oznako »Naročeno« in »Prednostno« so v »Raziskuj« na vrhu, z zvezdico.",
-      "storyFilter": "Filtrirajte zgodbo, ki jo spremljate, po državi ali mediju.",
-      "coverage": "V »Raziskuj« vidite, koliko medijev poroča o isti zgodbi.",
-      "tripStart": "Izberite, od kdaj naj se prikazujejo novice o prihajajočem potovanju ali dogodku.",
-      "moveTab": "V »Raziskuj« držite prst na zavihku in ga povlecite, kamor želite.",
-      "exportHistory": "Zgodovino branja lahko izvozite na zaslonu »Nastavitve« v razdelku »Vaši podatki«."
+      "town": "Dodajte svoje mesto, kraj ali vas v »Raziskuj«, da boste videli lokalne novice",
+      "sides": "»Raziskuj« zdaj ponuja dve strani: »Kraji« in »Mediji«",
+      "preferredFirst": "Vaši mediji z oznako »Naročeno« in »Prednostno« so v »Raziskuj« na vrhu, z zvezdico",
+      "storyFilter": "Filtrirajte zgodbo, ki jo spremljate, po državi ali mediju",
+      "coverage": "V »Raziskuj« vidite, koliko medijev poroča o isti zgodbi",
+      "tripStart": "Izberite, od kdaj naj se prikazujejo novice o prihajajočem potovanju ali dogodku",
+      "moveTab": "V »Raziskuj« držite prst na zavihku in ga povlecite, kamor želite",
+      "exportHistory": "Zgodovino branja lahko izvozite na zaslonu »Nastavitve« v razdelku »Vaši podatki«"
     }
   },
   "clusterDetail": {
