@@ -61,12 +61,18 @@ node-forge
   Licensed under "(BSD-3-Clause OR GPL-2.0)". This project elects to use
   node-forge under the BSD-3-Clause license.
 
-mera-news-browser / @duckduckgo/autoconsent
-  Both are bundled in the app under the Mozilla Public License 2.0.
-  mera-news-browser is Copyright 2026 Mera Labs B.V.
-  (https://github.com/Mera-News/mera-news-browser). autoconsent is by
-  DuckDuckGo (https://github.com/duckduckgo/autoconsent). The licence texts are
-  in the mera-news-browser package.
+mera-news-browser
+  Copyright Mera Labs B.V., under the AGPL-3.0-only with the additional
+  permissions in its LICENSE-EXCEPTIONS.md. Its source is at
+  https://github.com/Mera-News/mera-news-browser. Its file
+  src/consent/dpg-rule.ts is adapted from autoconsent and stays under the
+  Mozilla Public License 2.0.
+
+@duckduckgo/autoconsent
+  Bundled in the app through mera-news-browser, under the Mozilla Public
+  License 2.0. By DuckDuckGo. Its source is at
+  https://github.com/duckduckgo/autoconsent. The licence texts are in the
+  mera-news-browser package.
 
 Apache License 2.0 dependencies
   This project transitively depends on packages licensed under the Apache

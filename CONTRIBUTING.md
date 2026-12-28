@@ -38,7 +38,7 @@ For larger feature PRs, **open an issue for discussion before building**. This a
 
 - **Do not add any new dependency without discussion first.** This is a hard rule: open an issue before adding a package.
 - **Never add packages that request sensitive device permissions**: camera, photo library, location, contacts, microphone, etc. Mera does not use them, and adding one changes our privacy posture and store-review footprint. If a feature seems to need one, raise it for discussion before writing any code.
-- **License review**: run `npx license-checker --summary` and confirm every new dependency permits commercial, proprietary redistribution. GPL and AGPL dependencies are not allowed: Mera Labs also sells commercial licences (see [COMMERCIAL.md](COMMERCIAL.md)), so the dependencies must stay permissive.
+- **License review**: run `npx license-checker --summary` and confirm every new dependency permits commercial, proprietary redistribution. GPL and AGPL dependencies are not allowed, except Mera Labs' own packages (`mera-news-client` and `mera-news-browser`): Mera Labs also sells commercial licences (see [COMMERCIAL.md](COMMERCIAL.md)), so all other dependencies must stay permissive.
 
 ## Development Setup
 
