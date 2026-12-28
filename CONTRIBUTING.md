@@ -64,7 +64,7 @@ See the version-bump checklist in [COMMANDS.md](COMMANDS.md) for the full releas
 
 - **ESLint**: run `npm run lint` before committing. The CI pipeline enforces this.
 - **TypeScript**: strict mode. Do not add `// @ts-ignore` or `any` types without a comment explaining why.
-- **NativeWind + Gluestack UI v4**: all UI components use these libraries. Refer to the [Gluestack UI v4 docs](https://v4.gluestack.io/ui/docs/components/) before making UI changes.
+- **NativeWind + Gluestack UI v4**: all UI components use these libraries. Refer to the [Gluestack UI v4 docs](https://gluestack.io/ui/docs/components/all-components) before making UI changes.
 - **Routing vs rendering**: `/app` files contain routing only (no JSX rendering, no state). All rendering lives in `/components/custom/{feature}/`. See `CLAUDE.md` for details.
 - **State management**: Zustand for shared/global/persisted state. React `useState`/`useRef` for local/ephemeral state.
 
