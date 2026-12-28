@@ -1,7 +1,9 @@
 // Setup's loop of light (the Mera AI page), made from canvas `Style.dc.html`, column 2, and checked in.
 // Run after a change: npx tsx scripts/animations/gen_setup_light.ts
-// Each row has one fill, so Android draws it as one path, and moves as four groups of eight. The lit shapes are
-// a second copy of the rows, seen through the cone as a matte.
+// A grey row has one fill, so Android draws it as one path, and moves as four groups of eight. The lit shapes
+// are a second copy of the rows, each in its own group, whose opacity comes and goes as its centre crosses an
+// edge of the cone: a shape lights as a whole. Under it a solid patch in the cone's colour covers the grey
+// shape, so there is never one over the other.
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
@@ -18,7 +20,8 @@ const PITCH = 19, COUNT = 32, ROUND = COUNT * PITCH;
 const ROUNDS = [11, 11, 12, 14, 14, 13];
 const UNIT = 12.4; // a FIELD_SHAPES unit at size 1
 const KIND = [3, 0, 1, 2]; // the drawing's hexagon, dot, card, triangle
-const SOFT: [out: number, alpha: number][] = [[5, 1 / 3], [2.5, 1 / 2], [0, 1]]; // the cone's 5 pt edge
+const HALF = 0.42; // the cone's half width for every point up from the dot
+const SOFT = 5; // a shape's centre goes from grey to lit over 5 pt at the edge
 
 // Mirrors lib/theme/tokens (base, ink); the drawing's strengths over them, as solid colours.
 const THEMES = {
@@ -30,8 +33,9 @@ const round = (v: number, step = 100) => Math.round(v * step) / step;
 const fixed = (v: unknown): Json => ({ a: 0, k: v });
 const rgb = (hex: string) => [1, 3, 5].map((i) => Math.round((parseInt(hex.slice(i, i + 2), 16) / 255) * 1e4) / 1e4);
 const transform = (more?: Json): Json => ({ p: fixed([0, 0]), a: fixed([0, 0]), s: fixed([100, 100]), r: fixed(0), o: fixed(100), ...more });
-const group = (it: Json[], more?: Json): Json => ({ ty: 'gr', it: [...it, { ty: 'tr', ...transform(more) }] });
-const fill = (color: string, alpha = 1): Json => ({ ty: 'fl', c: fixed(rgb(color)), o: fixed(round(alpha * 100)), r: 2 });
+// A group's transform names only what is not the default: both phones' players fill in the rest.
+const group = (it: Json[], more?: Json): Json => ({ ty: 'gr', it: [...it, { ty: 'tr', ...more }] });
+const fill = (color: string, rule = 2, opacity = 100): Json => ({ ty: 'fl', c: fixed(rgb(color)), o: fixed(opacity), r: rule }); // 1 nonzero, 2 even-odd
 
 /** The keys that are not already within `slack` of the line between their neighbours. */
 function track(keys: Key[], slack: number, step: number): Json {
@@ -45,8 +49,8 @@ function track(keys: Key[], slack: number, step: number): Json {
 }
 
 /** One FIELD_SHAPES shape at a place and size, as Lottie paths. */
-function paths(kind: number, x: number, y: number, size: number): Json[] {
-    return [...FIELD_SHAPES[kind].matchAll(/M[^M]+/g)].map(([sub]) => {
+function paths(kind: number, x: number, y: number, size: number, turnHole = false): Json[] {
+    return [...FIELD_SHAPES[kind].matchAll(/M[^M]+/g)].map(([sub], contour) => {
         const v: number[][] = [], i: number[][] = [], o: number[][] = [];
         for (const [, cmd, rest] of sub.matchAll(/([MLCQ])([^MLCQZ]*)/g)) {
             const n = rest.trim().split(/[\s,]+|(?<=\d)(?=-)/).map(Number);
@@ -59,8 +63,10 @@ function paths(kind: number, x: number, y: number, size: number): Json[] {
             i.push(cmd === 'C' ? [p[1][0] - to[0], p[1][1] - to[1]] : cmd === 'Q' ? q(to) : [0, 0]);
             o.push([0, 0]);
         }
-        const points = (list: number[][]) => list.map((pt) => pt.map((n) => round(n)));
-        return { ty: 'sh', ks: fixed({ c: true, v: points(v), i: points(i), o: points(o) }) };
+        const points = (list: number[][]) => list.map((pt) => pt.map((n) => round(n, 10)));
+        // Turned, the hole winds like the outline: even-odd still leaves it open, nonzero fills it.
+        const [at, into, out] = turnHole && contour ? [v.reverse(), o.reverse(), i.reverse()] : [v, i, o];
+        return { ty: 'sh', ks: fixed({ c: true, v: points(at), i: points(into), o: points(out) }) };
     });
 }
 
@@ -102,8 +108,8 @@ function alongRound(part: Quarter, bends: number[], value: (run: number) => numb
         const from = k === 0 ? part.start : 0, to = k === part.rounds ? part.start : ROUND;
         const begins = k === 0 ? 0 : (k * ROUND - part.start) / part.speed;
         for (const run of [from, ...bends.filter((b) => b > from && b < to).sort((a, b) => a - b), to]) {
-            const jump = run === ROUND ? 0.01 : 0; // going back a round: two keys, never at one time
-            const frame = round((begins + (run - from) / part.speed) * FPS - jump);
+            const jump = run === ROUND ? 0.1 : 0; // going back a round: two keys, never at one time
+            const frame = round((begins + (run - from) / part.speed) * FPS - jump, 10);
             if (!keys.length || frame > keys[keys.length - 1][0]) keys.push([frame, value(run)]);
         }
     }
@@ -112,7 +118,13 @@ function alongRound(part: Quarter, bends: number[], value: (run: number) => numb
 
 const moved = (part: Quarter) => ({ p: alongRound(part, [], (run) => [SHIFT + RIGHT - run - part.last, 0]) });
 
-const greyRow = (row: Row, color: string): Json => group([
+/** The page's colour at the sides, the drawing's grey in the middle. */
+const sides = (row: Row, base: string, grey: string): Json => ({
+    ty: 'gf', t: 1, r: 2, o: fixed(100), s: fixed([0, round(row.y)]), e: fixed([W, round(row.y)]),
+    g: { p: 3, k: fixed([0, ...rgb(base), 0.5, ...rgb(grey), 1, ...rgb(base)]) },
+});
+
+const greyRow = (row: Row, base: string, grey: string): Json => group([
     ...quarters(row).map((part) => group(part.shapes.map(({ at, back, kind }) => {
         const x = (run: number) => RIGHT - back - run; // the drawing's x
         return group(paths(kind, 0, 0, UNIT), {
@@ -121,52 +133,84 @@ const greyRow = (row: Row, color: string): Json => group([
             s: alongRound(part, [x(436), x(201), x(-34)], (run) => {
                 const size = 100 * (0.38 + 0.72 * 0.62 * Math.max(0, 1 - Math.abs(x(run) - 201) / MID));
                 return [size, size];
-                // 3% of a size is under half a point, and it is only met out at the sides, under the fade.
+                // 3% of a size is under half a point, and it is only met out at the sides.
             }, 3, 1),
         });
     }), moved(part))),
-    fill(color),
+    sides(row, base, grey),
 ]);
 
-const litRow = (row: Row, color: string): Json => group([
-    ...quarters(row).map((part) => group(part.shapes.flatMap(({ at, kind }) => paths(kind, at, row.y, UNIT * 1.1)), moved(part))),
-    fill(color),
-]);
+/** The cone's lean, keyed every 0.2 s: the drawn swing, 5 s there and back. */
+const EVERY = 12;
+const LEANS = Array.from({ length: OP / EVERY + 1 }, (_, n) => 1.12 * Math.sin(((n * EVERY) / FPS) * ((2 * Math.PI) / 5) + 0.1));
+/** As the player draws it between those keys. */
+const leanAt = (frame: number) => {
+    const n = Math.min(Math.floor(frame / EVERY), LEANS.length - 2);
+    return LEANS[n] + (LEANS[n + 1] - LEANS[n]) * (frame / EVERY - n);
+};
 
-/** The cone: from the dot upwards, 0.42 to each side for every point up, swinging 5 s there and back. */
-const cone = (color: string): Json[] => SOFT.map(([out, alpha]) => {
-    const keys = [];
-    for (let t = 0; t <= OP; t += 12) {
-        const lean = 1.12 * Math.sin((t / FPS) * ((2 * Math.PI) / 5) + 0.1);
-        const v = [[MID - out, APEX], [MID + APEX * (lean - 0.42) - out, 0], [MID + APEX * (lean + 0.42) + out, 0], [MID + out, APEX]];
-        const flat = v.map(() => [0, 0]);
-        keys.push({ t, s: [{ c: true, v: v.map((p) => p.map((n) => round(n))), i: flat, o: flat }] });
+/** 0 to 1 by how far a shape's centre is inside the cone, over the loop: keys only where that changes. */
+function lighting(part: Quarter, back: number, y: number): Key[] {
+    const up = APEX - y;
+    const lit = (frame: number) => {
+        const x = RIGHT - back - mod(part.start + (part.speed * frame) / FPS);
+        return Math.max(0, Math.min(1, (HALF * up - Math.abs(x - 201 - up * leanAt(frame))) / SOFT + 1));
+    };
+    const keys: Key[] = [[0, [Math.round(lit(0) * 100)]]];
+    const add = (frame: number, v: number) => {
+        if (frame > keys[keys.length - 1][0]) keys.push([frame, [Math.round(v * 100)]]);
+    };
+    let was = lit(0), peak = [0, 0];
+    for (let n = 1; n <= OP * 10; n++) {
+        const frame = n / 10, v = lit(frame), flat = v === 0 || v === 1, wasFlat = was === 0 || was === 1;
+        if (wasFlat && v !== was) { add((n - 1) / 10, was); peak = [0, 0]; }
+        if (!flat && v > peak[1]) peak = [frame, v];
+        if (flat && !wasFlat) {
+            // A shape the edge only grazes: it never gets all the way, and goes back.
+            if (keys[keys.length - 1][1][0] === v * 100 && peak[1] > 0) add(peak[0], peak[1]);
+            add(frame, v);
+        }
+        was = v;
     }
-    return group([{ ty: 'sh', ks: { a: 1, k: keys } }, fill(color, alpha)]);
-});
+    add(OP, was);
+    return keys;
+}
+
+const litRow = (row: Row, color: string, cone: string): Json => group(quarters(row).map((part) => group(part.shapes.flatMap(({ at, back, kind }) => {
+    const keys = lighting(part, back, row.y);
+    if (keys.every(([, [v]]) => v === 0)) return []; // never in the cone
+    // The patch's opacity is over 100 on purpose: the player caps the product, so the patch is solid from a
+    // quarter of the way and a part-lit shape is one shape, with no grey one showing inside it.
+    return [group(
+        [...paths(kind, at, row.y, UNIT * 1.1, true), fill(color), fill(cone, 1, 400)],
+        { o: { a: 1, k: keys.map(([t, [v]]) => ({ t, s: v })) } }, // a bare number: both players take it
+    )];
+}), moved(part))));
+
+/** The cone: from the dot upwards, the same width to each side of its lean. */
+const coneShape = (color: string): Json => group([{
+    ty: 'sh',
+    ks: {
+        a: 1,
+        k: LEANS.map((lean, n) => {
+            const v = [[MID, APEX], [MID + APEX * (lean - HALF), 0], [MID + APEX * (lean + HALF), 0]].map((p) => p.map((c) => round(c)));
+            const flat = v.map(() => [0, 0]);
+            return { t: n * EVERY, s: [{ c: true, v, i: flat, o: flat }] };
+        }),
+    },
+}, fill(color)]);
 
 function light(theme: (typeof THEMES)['dark']): Json {
     const layer = (nm: string, shapes: Json[], more?: Json): Json => ({ ty: 4, nm, ks: transform(), shapes, ip: 0, op: OP, st: 0, bm: 0, ...more });
-    const [r, g, b] = rgb(theme.base);
-    const fade = group([
-        { ty: 'rc', p: fixed([MID, H / 2]), s: fixed([W, H + 4]), r: fixed(0) },
-        {
-            ty: 'gf', t: 1, r: 1, o: fixed(100), s: fixed([0, H / 2]), e: fixed([W, H / 2]),
-            // The page's colour, clear in the middle and solid 235 from it.
-            g: { p: 3, k: fixed([0, r, g, b, 0.5, r, g, b, 1, r, g, b, 0, 1, 0.5, 0, 1, 1]) },
-        },
-    ]);
     const dot = group([{ ty: 'el', p: fixed([MID, APEX]), s: fixed([10, 10]) }, fill(theme.dot)]);
     return {
         v: '5.7.0', fr: FPS, ip: 0, op: OP, w: W, h: H, assets: [],
         // Top first. Every layer needs its own number: Android's player keeps them by it.
         layers: [
             layer('dot', [dot]),
-            layer('matte', cone('#FFFFFF'), { td: 1 }),
-            layer('lit', rows.map((row) => litRow(row, theme.lit)), { tt: 1 }),
-            layer('cone', cone(theme.cone)),
-            layer('fade', [fade]),
-            layer('grey', rows.map((row) => greyRow(row, theme.grey))),
+            layer('lit', rows.map((row) => litRow(row, theme.lit, theme.cone))),
+            layer('grey', rows.map((row) => greyRow(row, theme.base, theme.grey))),
+            layer('cone', [coneShape(theme.cone)]),
         ].map((l, n) => ({ ...l, ind: n + 1 })),
     };
 }

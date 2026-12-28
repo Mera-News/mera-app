@@ -53,10 +53,51 @@ describe.each(['dark', 'light'] as const)('the %s loop', (mode) => {
         expect(rounds).toEqual([11, 11, 12, 14, 14, 13].map((n) => [n, n, n, n]));
     });
 
-    it('fades to the page colour', () => {
-        const fill = walk(doc.layers).find((n) => n.ty === 'gf')!;
+    it('fades the grey rows to the page colour at the sides', () => {
+        const fills = walk(doc.layers).filter((n) => n.ty === 'gf');
         const base = [1, 3, 5].map((i) => parseInt(COLORS[mode].base.slice(i, i + 2), 16) / 255);
-        fill.g.k.k.slice(1, 4).forEach((v: number, i: number) => expect(v).toBeCloseTo(base[i], 3));
+        expect(fills).toHaveLength(6);
+        for (const { g } of fills) {
+            for (const stop of [1, 9]) g.k.k.slice(stop, stop + 3).forEach((v: number, i: number) => expect(v).toBeCloseTo(base[i], 3));
+        }
+    });
+
+    it('lights each shape as a whole, at the edge of the cone as it is drawn', () => {
+        const layer = (nm: string) => doc.layers.find((l: Node) => l.nm === nm);
+        // No matte: a matte lights the part of a shape that is inside, and cuts it in two.
+        expect(doc.layers.some((l: Node) => l.td || l.tt)).toBe(false);
+        const between = (keys: Node[], frame: number): any => {
+            const n = keys.findIndex((key) => key.t > frame);
+            const a = keys[n - 1], b = keys[n];
+            return [a, b, (frame - a.t) / (b.t - a.t)];
+        };
+        const cone = layer('cone').shapes[0].it[0].ks.k;
+        const quarters = layer('lit').shapes.flatMap((row: Node) => row.it.filter((q: Node) => q.ty === 'gr'));
+        let ramps = 0;
+        for (const quarter of quarters) {
+            const moves = quarter.it[quarter.it.length - 1].p.k;
+            for (const shape of quarter.it.filter((n: Node) => n.ty === 'gr')) {
+                // One opacity for the whole shape: its own group holds its paths and its fills.
+                const keys = shape.it[shape.it.length - 1].o.k;
+                const points = shape.it.filter((n: Node) => n.ty === 'sh').flatMap((n: Node) => n.ks.k.v);
+                expect(walk(shape.it.slice(0, -1)).some((n) => n.ty === 'gr')).toBe(false);
+                const middle = (axis: number) => (Math.min(...points.map((p: number[]) => p[axis])) + Math.max(...points.map((p: number[]) => p[axis]))) / 2;
+                const n = keys.findIndex((key: Node, i: number) => i && keys[i - 1].s === 0 && key.s === 100);
+                if (n < 0) continue;
+                ramps++;
+                const frame = (keys[n - 1].t + keys[n].t) / 2; // half bright
+                const [a, b, f] = between(moves, frame);
+                const x = middle(0) + a.s[0] + (b.s[0] - a.s[0]) * f, y = middle(1);
+                const [c, d, g] = between(cone, frame);
+                const edge = (v: number) => {
+                    const top = c.s[0].v[v][0] + (d.s[0].v[v][0] - c.s[0].v[v][0]) * g;
+                    return 235 + ((top - 235) * (110 - y)) / 110;
+                };
+                // The drawing: half lit with the centre 2.5 pt outside the edge.
+                expect(Math.abs(Math.min(x - edge(1), edge(2) - x) + 2.5)).toBeLessThan(1.5);
+            }
+        }
+        expect(ramps).toBeGreaterThan(150);
     });
 });
 
