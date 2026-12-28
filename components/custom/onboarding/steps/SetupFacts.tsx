@@ -347,8 +347,8 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
 }
 
 const styles = StyleSheet.create({
-    ask: { paddingTop: 8, gap: 18 },
-    topicsPage: { paddingTop: 8, gap: 16 },
+    ask: { gap: 18 },
+    topicsPage: { gap: 16 },
     // The question's size (BlankSentence).
     heading: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
     thinking: { alignItems: 'center', gap: 16, paddingVertical: 32 },

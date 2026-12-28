@@ -227,9 +227,12 @@ describe('the fact sheet', () => {
         reads('Zebra keeps bees');
         await openFact();
         expect(await screen.findByText('Tell Mera about yourself', hidden)).toBeTruthy();
+        expect(StyleSheet.flatten((await find('setup-facts')).props.style).paddingTop).toBeUndefined();
         await handIn('zebra keeps bees');
         await topicsLand('Zebra keeps bees');
         await find('chat-topics-card');
+        // The heading sits where the sheet's body starts, as drawn.
+        expect(StyleSheet.flatten((await find('setup-facts-topics')).props.style).paddingTop).toBeUndefined();
         expect(query('setup-card')).toBeNull();
         expect(query('sheet-fact-done')).toBeNull();
         // The drawing's pill, with the card's text size.

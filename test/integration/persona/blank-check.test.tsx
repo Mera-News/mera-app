@@ -22,6 +22,18 @@ jest.mock('react-native-reanimated', () => {
     const actual = jest.requireActual('react-native-reanimated/mock');
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => false };
 });
+const mockReturnKeys: unknown[] = [];
+jest.mock('react-native/Libraries/Components/TextInput/TextInput', () => {
+    const { createElement } = jest.requireActual('react');
+    const Actual = jest.requireActual('react-native/Libraries/Components/TextInput/TextInput').default;
+    return {
+        __esModule: true,
+        default: (props: { returnKeyType?: string }) => {
+            mockReturnKeys.push(props.returnKeyType);
+            return createElement(Actual, props);
+        },
+    };
+});
 const mockClean = jest.fn(async (): Promise<unknown> => null);
 const mockComplete = jest.fn(async (_input: unknown): Promise<unknown> => null);
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
@@ -58,6 +70,14 @@ beforeEach(() => {
 afterEach(() => useAppLanguageStore.setState({ appLanguage: 'en' }));
 
 describe('the field', () => {
+    // iOS keeps the plain return key when a recycled one-line field with "done" becomes this multiline one.
+    it('gets its return key after it is mounted, so the native field takes it', async () => {
+        mockReturnKeys.length = 0;
+        await render(<Field returnKeyType="done" />);
+        expect(mockReturnKeys[0]).toBeUndefined();
+        expect(mockReturnKeys.at(-1)).toBe('done');
+    });
+
     it('empty and at rest: an outlined check, disabled; focused it only puts the keyboard away', async () => {
         const hand = jest.fn();
         await render(<Field onSubmitEditing={hand} />);
