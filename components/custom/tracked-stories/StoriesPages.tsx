@@ -4,7 +4,6 @@
 
 import TapPressable from '@/components/custom/cards/TapPressable';
 import TabPages from '@/components/custom/nav/TabPages';
-import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import SetupSpot from '@/components/custom/setup/SetupSpot';
 import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
@@ -16,7 +15,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useIsFocused } from 'expo-router';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import TrackedStoriesScreen from './TrackedStoriesScreen';
 
@@ -31,24 +30,15 @@ export function StoriesPages() {
     [],
   );
   return (
-    <OriginalViewScope>
     <TabPages
       tab="stories"
       pages={pills}
       title={title}
-      trailing={
-        <View style={styles.trailing}>
-          <View style={styles.follow}>
-            <FollowStoryButton />
-          </View>
-          <OriginalToggle compact />
-        </View>
-      }
+      trailing={<FollowStoryButton />}
       onPick={dropBubble}
       renderPage={renderPage}
       testID="stories-pages"
     />
-    </OriginalViewScope>
   );
 }
 
@@ -88,8 +78,6 @@ function FollowStoryButton() {
 }
 
 const styles = StyleSheet.create({
-  trailing: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
-  follow: { flexShrink: 1 },
   tap: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
   pill: {
     flexDirection: 'row',

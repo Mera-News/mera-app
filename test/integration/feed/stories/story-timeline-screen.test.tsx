@@ -15,7 +15,6 @@ import {
   trackStory,
   type TrackedStoryMemberSnapshot,
 } from '@/lib/database/services/tracked-story-service';
-import { useOriginalPublicationStore, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { STORY_KEEP_FOR_VALUES } from '@/lib/tracking/story-keep';
 import { initI18nEn } from '@/test/helpers';
 import { openChoiceMenu } from '@/test/integration/feed/nav/choice-menu-support';
@@ -112,19 +111,6 @@ it('a confirmed shorter window drops the older article from the page', async () 
   await waitFor(() => expect(screen.queryByTestId('story-timeline-card-old')).toBeNull());
   expect(screen.getByTestId('story-timeline-card-recent')).toBeTruthy();
   expect((await getTrackedStoryById(story.id))?.keepFor).toBe('1w');
-});
-
-it('View original in the header names a member\'s publication as it names itself', async () => {
-  usePublicationDisplayStore.setState({ names: { 'Le Quotidien': 'Le Quotidien, Shown' } });
-  useOriginalPublicationStore.setState({ names: { 'Le Quotidien': 'Le Quotidien, Own' } });
-  const story = await trackStory({
-    stableClusterId: null, articleId: 'recent', title: 'Headline recent', originSurface: 'feed',
-    topicText: 'harbour bridge repairs', initialSnapshot: { ...snap('recent', HOUR), publicationName: 'Le Quotidien' },
-  });
-  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
-  await fireEvent.press(await screen.findByTestId('original-toggle'));
-  expect(screen.getAllByText(/Le Quotidien, Own/, { includeHiddenElements: true }).length).toBeGreaterThan(0);
-  expect(screen.queryByText(/Le Quotidien, Shown/, { includeHiddenElements: true })).toBeNull();
 });
 
 it('renders a gap row with both dates beside the cards', async () => {

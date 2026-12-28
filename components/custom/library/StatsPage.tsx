@@ -41,7 +41,7 @@ import logger from '@/lib/logger';
 import { MERA_BUTTON_EDGE, MERA_BUTTON_SIZE, useMeraButtonBottom } from '@/lib/navigation/tab-bar';
 import { availableCards, emptyReadingStats, type ReadingStats, type StatsCardId } from '@/lib/stats/reading-stats';
 import { loadReadingStats } from '@/lib/stats/reading-stats-source';
-import { OriginalToggle, OriginalViewContext, useOriginalView, usePublicationName } from '@/components/custom/original-view/OriginalView';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -310,7 +310,6 @@ const StatsPage: React.FC<Props> = ({ active, scrollHandler, headerHeight, listE
     // meanwhile must show without a pull.
     const isFocused = useIsFocusedSafe();
     const visible = active && isFocused;
-    const view = useOriginalView(active);
     useEffect(() => {
         if (!hasFetched.current) {
             hasFetched.current = true;
@@ -387,7 +386,6 @@ const StatsPage: React.FC<Props> = ({ active, scrollHandler, headerHeight, listE
                         <Text style={{ color: c.ink3, fontSize: 13, lineHeight: 19 }}>{t('library.stats.counted')}</Text>
                     </View>
                     {active && !selecting ? <SharePill onPress={startSelecting} testID="stats-share" /> : null}
-                    <OriginalToggle />
                 </View>
                 {!selecting && !cards.includes('top') ? <HistoryRow /> : null}
             </View>
@@ -395,7 +393,6 @@ const StatsPage: React.FC<Props> = ({ active, scrollHandler, headerHeight, listE
 
     return (
         // The cards follow the app's theme (the share images choose their own).
-        <OriginalViewContext.Provider value={view}>
         <CardPaletteContext.Provider value={inAppCardPalette(themeMode)}>
         <View ref={rootRef} style={{ flex: 1 }} onLayout={onLayout} collapsable={false}>
             <Animated.FlatList
@@ -508,7 +505,6 @@ const StatsPage: React.FC<Props> = ({ active, scrollHandler, headerHeight, listE
             <StatsShareModal open={previewOpen} onClose={closePreview} groups={groups} stats={stats} box={previewBox} />
         </View>
         </CardPaletteContext.Provider>
-        </OriginalViewContext.Provider>
     );
 };
 

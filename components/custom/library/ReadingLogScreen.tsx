@@ -7,7 +7,7 @@
 
 import TapPressable from '@/components/custom/cards/TapPressable';
 import { ActivityScreen, shareActivityText } from '@/components/custom/library/activity-ui';
-import { OriginalViewContext, useOriginalView, usePublicationNames } from '@/components/custom/original-view/OriginalView';
+import { usePublicationNames } from '@/components/custom/original-view/OriginalView';
 import { useReadingLog } from '@/components/custom/library/use-reading-log';
 import { SourceFlag } from '@/components/custom/SourceFlag';
 import { Box } from '@/components/ui/box';
@@ -115,9 +115,8 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
     const c = useColors();
     const locale = i18n?.language;
     const log = useReadingLog({ language, initialDay });
-    const view = useOriginalView();
     const names = useMemo(() => log.all.map((v) => v.publicationName), [log.all]);
-    const nameOf = usePublicationNames(names, view);
+    const nameOf = usePublicationNames(names);
     const languageName = language ? (getLocalizedLanguageName(language, locale) ?? language.toUpperCase()) : null;
     const pub = useCallback((v: VisitedArticle) => nameOf(v.publicationName), [nameOf]);
     const headline = (v: VisitedArticle) => v.titleOriginal ?? v.titleEn ?? '';
@@ -160,7 +159,6 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
     );
 
     return (
-        <OriginalViewContext.Provider value={view}>
         <ActivityScreen
             title={t('library.activity.logTitle')}
             onBack={onBack}
@@ -216,7 +214,6 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
                 ) : undefined
             }
         />
-        </OriginalViewContext.Provider>
     );
 };
 

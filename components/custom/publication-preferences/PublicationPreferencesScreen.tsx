@@ -14,7 +14,6 @@ import { MaterialIcons } from '@expo/vector-icons';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import SourcesList, { type SourceItem } from './SourcesList';
 import { filterTagged, useAdjustedSources, type AdjustedSource, type SourceFilter, type TaggedPublication } from './use-adjusted-sources';
 
@@ -87,7 +86,7 @@ const PublicationPreferencesScreen: React.FC<PublicationPreferencesScreenProps> 
     return (
         // No opaque fill: the route mounts the page backdrop.
         <Box className="flex-1">
-            <DrillDownHeader title={t('you.sources.title')} onBack={onBack} rightAction={<OriginalToggle />} />
+            <DrillDownHeader title={t('you.sources.title')} onBack={onBack} />
             {isLoading ? (
                 <Box className="flex-1 items-center justify-center">
                     <Spinner size="large" />
@@ -182,11 +181,4 @@ const styles = StyleSheet.create({
     chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 999, borderWidth: 1 },
 });
 
-/** With its own View original state, off again once the reader leaves. */
-const PublicationPreferencesScreenWithOriginal: React.FC<React.ComponentProps<typeof PublicationPreferencesScreen>> = (props) => (
-    <OriginalViewScope>
-        <PublicationPreferencesScreen {...props} />
-    </OriginalViewScope>
-);
-
-export default PublicationPreferencesScreenWithOriginal;
+export default PublicationPreferencesScreen;

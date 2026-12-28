@@ -9,7 +9,7 @@ import { useExplorePages, type ExplorePage } from '@/components/custom/explore/u
 import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
 import { consumePendingPage, peekPendingPage, usePendingPageRequest } from '@/components/custom/nav/navigate-to-page';
 import TabPages from '@/components/custom/nav/TabPages';
-import { OriginalToggle, OriginalViewContext, useOriginalView, usePublicationNames } from '@/components/custom/original-view/OriginalView';
+import { usePublicationNames } from '@/components/custom/original-view/OriginalView';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import { removeSetupPlace, removeSetupPublication } from '@/components/custom/onboarding/flow/setup-answers';
 import { removeExplorePageWithUndo } from '@/components/custom/publication-preferences/follow-publication';
@@ -151,10 +151,9 @@ export function WorldPages() {
         if (latched) setPick(null);
     }, [latched]);
 
-    // Display sites show the display name (the publication's own under View original). Writes keep rawName.
-    const view = useOriginalView();
+    // Display sites show the display name. Writes keep rawName.
     const rawNames = useMemo(() => pages.flatMap((p) => (p.kind === 'publication' ? [p.pub.rawName] : [])), [pages]);
-    const publicationNameOf = usePublicationNames(rawNames, view);
+    const publicationNameOf = usePublicationNames(rawNames);
     const places = useMemo(() => pages.flatMap((p) => (p.kind === 'place' ? [p.place] : [])), [pages]);
     const pageLabel = useCallback(
         (p: ExplorePage) => {
@@ -382,10 +381,9 @@ export function WorldPages() {
         online && !latched && topics.length > 0 && (!!pick || !!activeFacets?.some((f) => f.count > 0));
 
     return (
-        <OriginalViewContext.Provider value={view}>
+        <>
             <TabPages
                 tab="world"
-                trailing={<OriginalToggle compact style={styles.originalToggle} />}
                 pages={sidePills}
                 group={side}
                 settled={loaded}
@@ -433,12 +431,11 @@ export function WorldPages() {
             />
             {showPill ? <WorldTopicPill topics={topics} facets={activeFacets ?? []} pick={pick} onPick={setPick} /> : null}
             {resting ? <View style={styles.rest} onStartShouldSetResponder={() => true} testID="explore-add-rest" /> : null}
-        </OriginalViewContext.Provider>
+        </>
     );
 }
 
 const styles = StyleSheet.create({
-    originalToggle: { marginEnd: 8 },
     // Over the header too: the add button is back under a second tap.
     rest: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, zIndex: 20, elevation: 20 },
 });

@@ -39,7 +39,6 @@ import { useTranslation } from 'react-i18next';
 import { type ListRenderItem } from 'react-native';
 import Animated, { type SharedValue, useAnimatedScrollHandler } from 'react-native-reanimated';
 import SavedExportModal from './SavedExportModal';
-import { OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import SavedExportRow, { SAVED_PINNED_HEIGHT } from './SavedExportRow';
 import {
     groupSavedItems,
@@ -331,11 +330,4 @@ const SavedSuggestionsScreen: React.FC<SavedSuggestionsScreenProps> = ({
     );
 };
 
-/** With its own View original state, off again once the reader leaves. */
-const SavedSuggestionsScreenWithOriginal: React.FC<React.ComponentProps<typeof SavedSuggestionsScreen>> = (props) => (
-    <OriginalViewScope active={props.active}>
-        <SavedSuggestionsScreen {...props} />
-    </OriginalViewScope>
-);
-
-export default SavedSuggestionsScreenWithOriginal;
+export default SavedSuggestionsScreen;

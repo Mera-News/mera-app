@@ -1,5 +1,5 @@
 import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-panel/DrillDownHeader';
-import { OriginalToggle, OriginalViewContext, useOriginalView, usePublicationNames } from '@/components/custom/original-view/OriginalView';
+import { usePublicationNames } from '@/components/custom/original-view/OriginalView';
 import { Group, GroupLabel } from '@/components/custom/you/rows';
 import { Appear } from '@/components/ui/appear';
 import { Pressable } from '@/components/ui/pressable';
@@ -66,13 +66,12 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
     const [isLoading, setIsLoading] = useState(true);
     const [revertingId, setRevertingId] = useState<string | null>(null);
     const [targets, setTargets] = useState<ReadonlyMap<string, ChangeTarget>>(new Map());
-    const view = useOriginalView();
-    // Publication rows key by name, so they read in the app language (or as published).
+    // Publication rows key by name, so they read in the app language.
     const publicationNames = useMemo(
         () => rows.flatMap((r) => (r.actionType === ACTION_NAMES.SET_PUBLICATION_PREF && targetIdOf(r) ? [targetIdOf(r)] : [])),
         [rows],
     );
-    const publicationNameOf = usePublicationNames(publicationNames, view);
+    const publicationNameOf = usePublicationNames(publicationNames);
 
     // Reactive newest-first log. revertChange flips `reverted` and appends a
     // `revert_change` row, both of which arrive through this same subscription.
@@ -211,9 +210,8 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
     );
 
     return (
-        <OriginalViewContext.Provider value={view}>
         <View style={{ flex: 1 }}>
-            <DrillDownHeader title={t('personaAudit.title')} onBack={onBack} rightAction={<OriginalToggle />} />
+            <DrillDownHeader title={t('personaAudit.title')} onBack={onBack} />
             {isLoading ? (
                 <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
                     <Spinner size="large" />
@@ -234,7 +232,6 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
                 </Appear>
             )}
         </View>
-        </OriginalViewContext.Provider>
     );
 };
 

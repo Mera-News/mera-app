@@ -55,7 +55,7 @@ the app version set to 1.3.8 for that build only, so its bundles differ from the
 
 Built from the `v153` branch. Changes since the 1.5.2 builds:
 
-- Publication names show in the reader's language, with View original on every screen that has them.
+- Publication names show in the reader's language.
 - Places and publications are found when typed in another script.
 - The Feed sorts by Mera's pick, by priority or newest first; nothing on screen moves with the last two.
 - A fact's page sorts its stories and has a switch for the discarded ones.

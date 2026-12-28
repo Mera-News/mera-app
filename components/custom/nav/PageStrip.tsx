@@ -559,13 +559,12 @@ const PageStrip: React.FC<PageStripProps> = ({
         {/* No empty row: Publications with no tab starts its list right under the top row. */}
         {pills.length ? (
         <View
-          style={[styles.pillRow, styles.fullBleed, top ? styles.underTop : null, trailing ? styles.pillRowEnd : null]}
+          style={[styles.pillRow, styles.fullBleed, top ? styles.underTop : null]}
           {...(dead ? ({ pointerEvents: 'none', ...GLYPH_HIDDEN } as const) : { pointerEvents: 'box-none' as const })}
           testID="page-strip-chips"
         >
           <Animated.ScrollView
             ref={scrollRef}
-            style={trailing ? styles.pillScroll : undefined}
             horizontal
             showsHorizontalScrollIndicator={false}
             // One tap on a chip or its × with a keyboard up (setup).
@@ -589,7 +588,6 @@ const PageStrip: React.FC<PageStripProps> = ({
             <NoTopEdgeBlur />
             <GestureDetector gesture={chipDrag.gesture}>{row}</GestureDetector>
           </Animated.ScrollView>
-          {trailing}
         </View>
         ) : null}
       </View>
@@ -645,9 +643,6 @@ const styles = StyleSheet.create({
   // 1pt edge each side, in a frame 5pt taller each side. The row is that
   // whole frame: a horizontal scroller clips anything taller (it cut the ✎).
   pillRow: { height: PILL_HEIGHT + 2 * CHIP_EDGE_PX + 2 * PILL_FRAME_PAD },
-  // Explore's View original, held at the chip row's end while the chips scroll.
-  pillRowEnd: { flexDirection: 'row', alignItems: 'center' },
-  pillScroll: { flex: 1 },
   // A one-page tab's row: grows by a line when `trailing` wraps, and the header measures it.
   titleRow: {
     flexDirection: 'row',

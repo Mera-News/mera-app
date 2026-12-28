@@ -4,7 +4,6 @@
 // every one of those screens draws (back, title row, intro, one list).
 
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
-import { OriginalToggle } from '@/components/custom/original-view/OriginalView';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { getCountryName } from '@/lib/algorithms/country-utils';
@@ -123,13 +122,12 @@ export function ActivityScreen<T>({
             <View style={styles.titleRow}>
                 <Text
                     accessibilityRole="header"
-                    style={{ flexGrow: 1, flexShrink: 1, color: c.ink, fontSize: 30, lineHeight: 40, fontWeight: '700' }}
+                    style={{ flex: 1, color: c.ink, fontSize: 30, lineHeight: 40, fontWeight: '700' }}
                     testID={`${testID}-title`}
                 >
                     {title}
                 </Text>
                 {onShare ? <SharePill onPress={onShare} testID={shareTestID} /> : null}
-                <OriginalToggle />
             </View>
             {intro ? (
                 <Text style={{ color: c.ink2, fontSize: 14, lineHeight: 21 }} testID={`${testID}-intro`}>
@@ -188,7 +186,6 @@ const styles = StyleSheet.create({
         gap: 6,
     },
     header: { paddingTop: 12, paddingBottom: 16, gap: 12 },
-    // The pills drop under a title that leaves them no room.
-    titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 12 },
+    titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     bar: { height: 6, borderRadius: 999 },
 });

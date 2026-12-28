@@ -8,7 +8,6 @@
 // On the Archive page the header names the list, so the row is Group by and
 // Export alone, in the list's own header.
 
-import { OriginalToggle } from '@/components/custom/original-view/OriginalView';
 import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import PageTitleRow from '@/components/custom/nav/PageTitleRow';
 import type { SavedList } from '@/lib/saved-state';
@@ -134,7 +133,6 @@ const SavedExportRow: React.FC<Props> = ({
                     testID="saved-export-open"
                 />
             ) : null}
-            <OriginalToggle compact />
         </View>
     );
 

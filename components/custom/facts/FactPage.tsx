@@ -27,7 +27,6 @@ import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import { factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
 import { isFactTopicsAuto, setFactTopicsAuto, type FactFeedLevel } from '@/lib/database/services/fact-service';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
-import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
 import logger from '@/lib/logger';
 import { primaryStatement } from '@/lib/stores/fact-rows-selector';
@@ -521,8 +520,6 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                     }
                     onBack={() => (router.canGoBack() ? router.back() : navigateToPage('feed'))}
                     rightAction={
-                        <>
-                        <OriginalToggle compact />
                         <Pressable
                             testID="fact-menu"
                             onPress={() => setMenuOpen(true)}
@@ -532,7 +529,6 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                         >
                             <MaterialIcons name="more-horiz" size={24} color={colors.ink} />
                         </Pressable>
-                        </>
                     }
                 />
             </View>
@@ -671,11 +667,4 @@ const Pill: React.FC<{
     );
 };
 
-/** With its own View original state, off again once the reader leaves. */
-const FactPageWithOriginal: React.FC<React.ComponentProps<typeof FactPage>> = (props) => (
-    <OriginalViewScope>
-        <FactPage {...props} />
-    </OriginalViewScope>
-);
-
-export default FactPageWithOriginal;
+export default FactPage;

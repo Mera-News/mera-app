@@ -18,7 +18,6 @@ import { hapticLight } from '@/lib/haptics';
 import { formatDayMonth } from '@/lib/stats/visited-publications';
 import { useColors } from '@/lib/theme/tokens';
 import { timelineCardToArticle, type TimelineEntry } from './merge-timeline';
-import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import { type TimelineRow, useStoryTimelineScreen } from './useStoryTimelineScreen';
 import StoryFilterSheet, { useFilterNames } from './StoryFilterSheet';
 import WideNetNote from './WideNetNote';
@@ -316,7 +315,6 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                     </Box>
                     {/* Stopping is the ONLY way to unfollow a story (Q13): it
                         destroys everything saved here, hence the confirm. */}
-                    <OriginalToggle compact />
                     <Pressable
                         testID="story-timeline-more"
                         onPress={() => setMenuOpen(true)}
@@ -506,11 +504,4 @@ const styles = StyleSheet.create({
     showAll: { minHeight: 44, marginTop: 16, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 22, borderWidth: 1, justifyContent: 'center' },
 });
 
-/** With its own View original state, off again once the reader leaves. */
-const StoryTimelineScreenWithOriginal: React.FC<React.ComponentProps<typeof StoryTimelineScreen>> = (props) => (
-    <OriginalViewScope>
-        <StoryTimelineScreen {...props} />
-    </OriginalViewScope>
-);
-
-export default StoryTimelineScreenWithOriginal;
+export default StoryTimelineScreen;

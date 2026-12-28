@@ -8,7 +8,6 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Box } from '@/components/ui/box';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
 import PageTitleRow from '@/components/custom/nav/PageTitleRow';
-import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
 import { useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { hapticLight } from '@/lib/haptics';
@@ -214,24 +213,21 @@ const FactChecksPanel: React.FC<FactChecksPanelProps> = ({
                             <PageTitleRow
                                 title={t('library.checks.count', { count: items.length })}
                                 trailing={
-                                    <View style={styles.titleEnd}>
-                                        {/* The outlined pill (the Activity boards' Share), 36pt drawn in a 44pt frame. */}
-                                        <Pressable
-                                            onPress={() => setExportOpen(true)}
-                                            accessibilityRole="button"
-                                            accessibilityLabel={t('factCheckExport.openA11y')}
-                                            testID="fact-checks-export"
-                                            style={styles.pillFrame}
-                                        >
-                                            <View style={[styles.pill, { borderColor: colors.edge }]}>
-                                                <MaterialIcons name="ios-share" size={16} color={colors.ink} {...DECORATIVE_ICON_A11Y} />
-                                                <Text scaleTier="chrome" style={[styles.pillLabel, { color: colors.ink }]}>
-                                                    {t('library.saved.export')}
-                                                </Text>
-                                            </View>
-                                        </Pressable>
-                                        <OriginalToggle compact />
-                                    </View>
+                                    // The outlined pill (the Activity boards' Share), 36pt drawn in a 44pt frame.
+                                    <Pressable
+                                        onPress={() => setExportOpen(true)}
+                                        accessibilityRole="button"
+                                        accessibilityLabel={t('factCheckExport.openA11y')}
+                                        testID="fact-checks-export"
+                                        style={styles.pillFrame}
+                                    >
+                                        <View style={[styles.pill, { borderColor: colors.edge }]}>
+                                            <MaterialIcons name="ios-share" size={16} color={colors.ink} {...DECORATIVE_ICON_A11Y} />
+                                            <Text scaleTier="chrome" style={[styles.pillLabel, { color: colors.ink }]}>
+                                                {t('library.saved.export')}
+                                            </Text>
+                                        </View>
+                                    </Pressable>
                                 }
                                 testID="fact-checks-title-row"
                             />
@@ -292,7 +288,6 @@ const FactChecksPanel: React.FC<FactChecksPanelProps> = ({
 };
 
 const styles = StyleSheet.create({
-    titleEnd: { flexDirection: 'row', alignItems: 'center', gap: 4 },
     pillFrame: { minHeight: 44, justifyContent: 'center', flexShrink: 0 },
     pill: {
         minHeight: 36,
@@ -306,11 +301,4 @@ const styles = StyleSheet.create({
     pillLabel: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
 });
 
-/** With its own View original state, off again once the reader leaves. */
-const FactChecksPanelWithOriginal: React.FC<React.ComponentProps<typeof FactChecksPanel>> = (props) => (
-    <OriginalViewScope active={props.active}>
-        <FactChecksPanel {...props} />
-    </OriginalViewScope>
-);
-
-export default FactChecksPanelWithOriginal;
+export default FactChecksPanel;

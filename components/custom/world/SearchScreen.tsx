@@ -1,5 +1,4 @@
 import ExploreSearchBar from '@/components/custom/explore/ExploreSearchBar';
-import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import ExploreSearchResults from '@/components/custom/explore/ExploreSearchResults';
 import { useReportSurface } from '@/components/custom/nav/current-surface';
 import { tabRoute } from '@/components/custom/nav/page-registry';
@@ -44,7 +43,6 @@ const SearchScreen: React.FC = () => {
     }, []);
 
     return (
-        <OriginalViewScope>
         <Box className="flex-1" testID="search-screen">
             <HStack className="items-center px-4 pb-2" style={{ paddingTop: insets.top + 8 }}>
                 <ExploreSearchBar
@@ -64,7 +62,6 @@ const SearchScreen: React.FC = () => {
                         {t('common.cancel')}
                     </Text>
                 </Pressable>
-                <OriginalToggle compact />
             </HStack>
             <Box className="flex-1">
                 <ExploreSearchResults
@@ -79,7 +76,6 @@ const SearchScreen: React.FC = () => {
                 />
             </Box>
         </Box>
-        </OriginalViewScope>
     );
 };
 
