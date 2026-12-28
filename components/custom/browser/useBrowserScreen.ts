@@ -2,6 +2,7 @@
 // container and cookie level, turns the view's events into the one status line, and runs
 // the close-time keep rule.
 
+import { useDisplayPublication } from '@/lib/stores/publication-display-store';
 import { useStarredPublicationsStore } from '@/components/custom/cards/starred-publications';
 import { normPublicationName } from '@/lib/algorithms/geo-language-priority';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
@@ -535,10 +536,11 @@ export function useBrowserScreen(p: BrowserParams) {
   const keptName = p.publicationName || (setup?.keptBy ?? '').replace(/(^|\s)\S/g, (c) => c.toUpperCase());
   const subscribed = ctx?.subscribedPublications?.has(normPublicationName(keptName) ?? '') ?? false;
   const shared = !capabilities().siteContainers;
+  const keptShown = useDisplayPublication(keptName);
   const storageLine = shared
     ? t('browser.menu.shared')
     : setup?.kind === 'kept' && keptName
-      ? t(subscribed ? 'browser.menu.keptSubscribed' : 'browser.menu.keptPreferred', { publication: keptName })
+      ? t(subscribed ? 'browser.menu.keptSubscribed' : 'browser.menu.keptPreferred', { publication: keptShown })
       : t('browser.menu.cleared');
 
   // The chip: only once the page's language is known, and never on a phone that cannot translate.

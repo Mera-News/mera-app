@@ -428,6 +428,7 @@ const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
                         )}
                         <PublicationVisitBadge
                             publicationName={article.publicationSource?.publication_name}
+                            originalName={titleDisplay?.original}
                             countryCode={article.publicationSource?.country_code}
                         />
                     </>
@@ -444,6 +445,7 @@ const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
                                     articleUrl={articleUrl}
                                     sourceLanguage={sourceLanguage}
                                     publicationName={article.publicationSource?.publication_name}
+                                    originalName={titleDisplay?.original}
                                     onOpenUrl={handleArticleUrlPress}
                                     publicationKey={
                                         article.publicationSource?.newsPublisherId

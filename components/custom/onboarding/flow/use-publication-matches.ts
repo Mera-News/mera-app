@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
 import logger from '@/lib/logger';
 import SourceService from '@/lib/source-service';
+import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 
 import { useOutlets, type Outlet } from './use-outlets';
 
@@ -41,9 +42,17 @@ export function usePublicationMatches(typed: string, country: string, skip: (o: 
         };
     }, [query, attempt]);
 
+    // Typed words match the stored name or the one on screen, so the whole list needs its shown names.
+    const names = usePublicationDisplayStore((s) => s.names);
+    useEffect(() => {
+        if (query) for (const o of all) usePublicationDisplayStore.getState().request(o.name);
+    }, [query, all]);
+    const shownName = (o: Outlet) => names[o.name] ?? o.name;
+    const isNamed = (o: Outlet) => [o.name, shownName(o)].some((n) => normalizePrefName(n) === normalizePrefName(query));
+
     const current = answer && answer.query === query ? answer : null;
     const lower = query.toLowerCase();
-    const local = query ? all.filter((o) => o.name.toLowerCase().includes(lower)) : [];
+    const local = query ? all.filter((o) => [o.name, shownName(o)].some((n) => n.toLowerCase().includes(lower))) : [];
     const known = new Set(local.flatMap((o) => [o.id, normalizePrefName(o.name)]));
     const found = [...local, ...(current?.hits ?? []).filter((o) => !known.has(o.id) && !known.has(normalizePrefName(o.name)))];
     // Nothing typed: the picked ones first and in their order, then the rest of the country's list.
@@ -54,6 +63,8 @@ export function usePublicationMatches(typed: string, country: string, skip: (o: 
         query,
         outlets,
         rows,
+        shownName,
+        isNamed,
         waiting: query ? query.length >= MIN_SERVER_QUERY && !current : !!country && loading,
         // With nothing typed it is the country's own list that may have failed.
         failed: query ? current?.hits === null : listFailed,

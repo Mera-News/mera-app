@@ -14,6 +14,7 @@ import {
 } from '@/lib/fact-check/fact-check-text';
 import type { FactCheckRow } from '@/lib/fact-check/fact-check-types';
 import { exportDay } from '@/lib/saved-articles-export';
+import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -30,6 +31,9 @@ interface FactCheckExportModalProps {
  *  (mid-recheck it still holds the previous verdict). */
 const FactCheckExportModal: React.FC<FactCheckExportModalProps> = ({ isOpen, onClose, items, onFailed }) => {
     const { t } = useTranslation();
+
+    const names = usePublicationDisplayStore((s) => s.names);
+    const shownName = useCallback((name: string) => names[name] ?? name, [names]);
 
     const rows = useMemo<ExportWizardRow[]>(
         () =>
@@ -52,11 +56,11 @@ const FactCheckExportModal: React.FC<FactCheckExportModalProps> = ({ isOpen, onC
                 return {
                     id: item.id,
                     title: item.articleTitle?.trim() || t('factCheck.dashboard.untitled'),
-                    subtitle: [payload?.publicationName?.trim(), finding].filter(Boolean).join(' · '),
+                    subtitle: [shownName(payload?.publicationName?.trim() ?? ''), finding].filter(Boolean).join(' · '),
                     disabled: !done,
                 };
             }),
-        [items, t],
+        [items, t, shownName],
     );
 
     const toggles = useMemo<ExportToggle<FactCheckExportOptions>[]>(

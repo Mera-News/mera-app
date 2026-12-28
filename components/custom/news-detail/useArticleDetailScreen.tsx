@@ -104,11 +104,11 @@ export function useArticleDetailScreen({
     // in, so the share footer can match it. Kept in ONE state object: text and
     // language must never disagree.
     const [titleDisplay, setTitleDisplay] = useState<
-        { text: string; language: string | null } | null
+        { text: string; language: string | null; original: boolean } | null
     >(null);
     const handleTitleDisplayChange = useCallback(
         (s: TranslatableDisplayState) =>
-            setTitleDisplay({ text: s.displayedText, language: s.displayedLanguage }),
+            setTitleDisplay({ text: s.displayedText, language: s.displayedLanguage, original: s.toggledToOriginal }),
         [],
     );
     const userCtx = useUserGeoLanguageContext();

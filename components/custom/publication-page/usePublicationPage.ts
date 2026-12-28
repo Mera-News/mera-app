@@ -3,7 +3,8 @@ import { getCountryName } from '@/lib/algorithms/country-utils';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
 import { useOpenArticle } from '@/lib/hooks/use-open-article';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
-import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { useOriginalPublicationNamesStore } from '@/lib/stores/original-publication-names-store';
+import { displayPublicationName, useDisplayPublication } from '@/lib/stores/publication-display-store';
 import { calendarDaysAgo, formatDayMonth } from '@/lib/stats/visited-publications';
 import { toastManager } from '@/lib/toast-manager';
 import { router } from 'expo-router';
@@ -88,7 +89,9 @@ export function usePublicationPage({
     // Display: the profile's name in the app language, else the display-store
     // name for the raw key. Every write and lookup keeps the RAW names.
     const shownFromStore = useDisplayPublication((profile?.name ?? rawName ?? '').trim());
-    const displayName = profile?.displayName?.trim() || shownFromStore || profile?.name || rawName || '';
+    // The profile's name is in the app language, so it gives way to original names.
+    const originalNames = useOriginalPublicationNamesStore((s) => s.originalNames);
+    const displayName = (originalNames ? '' : profile?.displayName?.trim()) || shownFromStore || profile?.name || rawName || '';
     const showPref = pref.names.length > 0 || !!rawName?.trim();
 
     const onTopKeys = useMemo(
@@ -197,7 +200,7 @@ export function usePublicationPage({
         const row = subscriptionRow;
         if (row) {
             void subscribeFlow.subscriptions.removeSubscription(row).then((ok) => {
-                if (ok) toastManager.showInfo(t('subscriptions.removed', { publisher: row.publisherName }));
+                if (ok) toastManager.showInfo(t('subscriptions.removed', { publisher: displayPublicationName(row.publisherName) }));
             });
         }
         const own = pref.level === 'prioritised' || pref.muted ? pref.level : 'none';

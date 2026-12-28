@@ -188,12 +188,13 @@ const MostOpenedCard: React.FC<{ readonly stats: ReadingStats }> = ({ stats }) =
     const { t } = useTranslation();
     const c = useColors();
     const [first] = stats.topPublications;
+    const firstName = useDisplayPublication(first?.publicationName ?? '');
     if (!first) return null;
     return (
         <TapPressable
             onPress={() => openLibraryScreen('history')}
             accessibilityRole="button"
-            accessibilityLabel={`${statLabel(t, 'top')}, ${first.publicationName}, ${t('library.activity.visits', { count: first.visitCount })}. ${t('publicationPage.history')}`}
+            accessibilityLabel={`${statLabel(t, 'top')}, ${firstName}, ${t('library.activity.visits', { count: first.visitCount })}. ${t('publicationPage.history')}`}
             testID="stat-tile-top"
             style={[styles.tile, styles.topCard, { backgroundColor: c.surface, borderColor: c.line }]}
         >

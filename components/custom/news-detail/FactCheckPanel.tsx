@@ -1,4 +1,5 @@
 import AiDisclosureCaption from '@/components/custom/AiDisclosureCaption';
+import { displayPublicationName } from '@/lib/stores/publication-display-store';
 import { useNoteInk } from '@/components/custom/cards/FactChips';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
@@ -239,7 +240,7 @@ const FactCheckResult: React.FC<{
             const message = buildFactCheckShareMessage({
                 article: {
                     title,
-                    publication: article?.publication ?? payload?.publicationName ?? null,
+                    publication: displayPublicationName(article?.publication ?? payload?.publicationName ?? '') || null,
                     date: shareDate(article?.pubDate, lng),
                     url: url ? appendReferrer(url, 'share') : null,
                 },

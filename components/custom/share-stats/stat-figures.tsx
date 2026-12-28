@@ -10,6 +10,7 @@
 // No "articles analysed by AI": no device-local record of it exists and one
 // may not be created (reading-stats-source.ts carries why).
 
+import { useDisplayPublication } from '@/lib/stores/publication-display-store';
 import { FlagGrid, HeatGrid, ProportionBar } from '@/components/custom/share-stats/card-charts';
 import { SHELL_METRICS, type as textType } from '@/components/custom/share-stats/card-shell';
 import { useCardInk } from '@/components/custom/share-stats/card-theme';
@@ -110,6 +111,10 @@ function FigureLine({ figure, line, variant, k }: { figure: string; line?: strin
 }
 
 const StatFigure: React.FC<Props> = ({ id, stats, variant, k = 1 }) => {
+  // The three most opened publications, as the reader sees them.
+  const firstName = useDisplayPublication(stats.topPublications?.[0]?.publicationName ?? '');
+  const secondName = useDisplayPublication(stats.topPublications?.[1]?.publicationName ?? '');
+  const thirdName = useDisplayPublication(stats.topPublications?.[2]?.publicationName ?? '');
   const { t, i18n } = useTranslation();
   const s = SIZES[variant];
   const ck = variant === 'packed' ? k * PACKED_CHART_SCALE : k;
@@ -240,11 +245,11 @@ const StatFigure: React.FC<Props> = ({ id, stats, variant, k = 1 }) => {
       // Names leave the phone ONLY through this card, and only if picked.
       const [first, second, third] = stats.topPublications;
       const line = third
-        ? t('library.stats.topLine', { second: second.publicationName, third: third.publicationName })
+        ? t('library.stats.topLine', { second: secondName, third: thirdName })
         : second
-          ? t('library.stats.topLineOne', { second: second.publicationName })
+          ? t('library.stats.topLineOne', { second: secondName })
           : null;
-      body = first ? <FigureLine figure={first.publicationName} line={line} variant={variant} k={k} /> : null;
+      body = first ? <FigureLine figure={firstName} line={line} variant={variant} k={k} /> : null;
       break;
     }
   }

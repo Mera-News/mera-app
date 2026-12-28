@@ -38,7 +38,7 @@ import { noteHeldLineKey, notReadLineKey } from '@/components/custom/cards/not-r
 import { limitUnlockTime } from '@/components/custom/cards/reset-time';
 import { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { ArticleSuggestionStatus } from '@/lib/database/article-suggestion-status';
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 type ArticleSuggestionContainerVariant = 'card' | 'screen';
@@ -166,6 +166,15 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
     const metaEntities = suggestion?.entities ?? article?.entities ?? null;
     const metaGeoTags = suggestion?.geoTags?.length ? suggestion.geoTags : article?.geo_tags ?? null;
 
+    // While Show original is up, the meta row names the publication the same way.
+    const [originalUp, setOriginalUp] = useState(false);
+    const handleTitleDisplay = useCallback(
+        (s: TranslatableDisplayState) => {
+            setOriginalUp(s.toggledToOriginal);
+            onTitleDisplayChange?.(s);
+        },
+        [onTitleDisplayChange],
+    );
     const blurImages = useBlurImagesStore((s) => s.blurImages);
     // The Feed card's image machine (rewritten -> original -> fail), so the
     // detail hero shows the same rendition the card did. Skipped under blur.
@@ -198,6 +207,7 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
                 pubDate={metaPubDate}
                 languageCode={metaLanguageCode}
                 publicationName={metaPublicationName}
+                originalName={originalUp}
                 countryCode={metaCountryCode}
                 variant={variant}
                 isNew={isNew}
@@ -227,7 +237,7 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
             style={isCard ? undefined : { paddingTop: 8 }}
             // No translated glyph: the Show original chip under the title already says it.
             showToggle={!isCard}
-            onDisplayChange={onTitleDisplayChange}
+            onDisplayChange={handleTitleDisplay}
         />
     );
 

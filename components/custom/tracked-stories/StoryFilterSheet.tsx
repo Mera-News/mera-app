@@ -2,7 +2,7 @@
 // The page behind changes with each tap; the button or a swipe only closes the sheet. The choice is not
 // stored and not sent, and no country or publication goes into a testID.
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -62,6 +62,10 @@ export default function StoryFilterSheet({
     const displayNames = usePublicationDisplayStore((s) => s.names);
     const [typed, setTyped] = useState('');
     const query = plain(typed.trim());
+    // A publication is also found by the name on screen, so rows not drawn yet need theirs too.
+    useEffect(() => {
+        if (query) for (const o of publications) usePublicationDisplayStore.getState().request(o.value.trim());
+    }, [query, publications]);
 
     const listed = (options: FilterOption[], chosen: string | null, matches: (o: FilterOption) => boolean) =>
         query

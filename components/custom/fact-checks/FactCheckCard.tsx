@@ -12,6 +12,7 @@
 // 44pt frame is the frame itself, never hitSlop (QA measures a hitSlop target
 // as its glyph box). The meta row keeps clear of it.
 
+import { useDisplayPublication } from '@/lib/stores/publication-display-store';
 import { useTapGuard } from '@/components/custom/cards/use-tap-guard';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
@@ -64,7 +65,7 @@ const FactCheckCard: React.FC<FactCheckCardProps> = ({
     const payload = item.payload as FactCheckRow | null;
     const organisations = describeCheckedBy(payload?.checkedBy);
     const outcome = describeExternalChecks(item.status, organisations.length, payload?.checkedByStatus);
-    const publication = payload?.publicationName?.trim() || null;
+    const publication = useDisplayPublication(payload?.publicationName?.trim() ?? '') || null;
     const age = formatTimeAgo(t, done ? (item.resolvedAt ?? item.requestedAt) : item.requestedAt);
     const meta = { fontSize: 12, lineHeight: META_LINE, fontWeight: '700' as const, color: c.ink2 };
     const lead = organisations[0];

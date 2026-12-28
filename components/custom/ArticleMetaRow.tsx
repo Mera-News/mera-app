@@ -30,6 +30,8 @@ interface ArticleMetaRowProps {
     pubDate?: string | null;
     languageCode?: string | null;
     publicationName?: string | null;
+    /** The original title is up: name the publication as it names itself. */
+    originalName?: boolean;
     countryCode?: string | null;
     variant: ArticleMetaRowVariant;
     isNew?: boolean;
@@ -71,6 +73,7 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
     pubDate,
     languageCode,
     publicationName,
+    originalName,
     countryCode,
     variant,
     isNew = false,
@@ -106,7 +109,7 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
     // Publication (exactly as stored, owner decision), age (the shared 60s
     // clock) and language (named in the reader's language), from the SAME
     // hook the card roots read for their spoken label.
-    const { age, language, publication } = useArticleMetaStrings(pubDate, languageCode, publicationName);
+    const { age, language, publication } = useArticleMetaStrings(pubDate, languageCode, publicationName, originalName);
 
     // No translate glyph on this row in ANY state, compact rows included
     // (owner decision): a failed translation is explained by the detail

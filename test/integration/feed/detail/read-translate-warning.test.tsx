@@ -16,7 +16,7 @@ jest.mock('@/lib/stores/app-language-store', () => ({
     useAppLanguage: () => mockAppLanguage,
     useAppLanguageStore: { getState: () => ({ appLanguage: mockAppLanguage }) },
 }));
-jest.mock('@/lib/stores/publication-display-store', () => ({ useDisplayPublication: (name: string) => name }));
+jest.mock('@/lib/stores/publication-display-store', () => ({ useShownPublication: (name: string) => name }));
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ type: 'cancel' })), WebBrowserPresentationStyle: { PAGE_SHEET: 'pageSheet' } }));
 
 const OP = 'PublicationReadingCriteria';

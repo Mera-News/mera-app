@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/modal';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
+import { useDisplayPublication } from '@/lib/stores/publication-display-store';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -51,6 +52,7 @@ const SubscribeConfirmDialog: React.FC<Props> = ({
   onDismiss,
 }) => {
   const { t } = useTranslation();
+  const shown = useDisplayPublication(publisherName ?? '');
   if (!publisherName) return null;
 
   return (
@@ -60,16 +62,16 @@ const SubscribeConfirmDialog: React.FC<Props> = ({
         // Keeps the screen reader inside the dialog while it is open, so the
         // list behind it is not reachable by swipe.
         accessibilityViewIsModal
-        accessibilityLabel={t('subscriptions.confirmTitle', { publisher: publisherName })}
+        accessibilityLabel={t('subscriptions.confirmTitle', { publisher: shown })}
       >
         <ModalHeader className="border-line pb-4">
           <Text className="text-xl font-semibold text-ink">
-            {t('subscriptions.confirmTitle', { publisher: publisherName })}
+            {t('subscriptions.confirmTitle', { publisher: shown })}
           </Text>
         </ModalHeader>
         <ModalBody className="py-6">
           <Text className="text-ink text-base leading-relaxed">
-            {t('subscriptions.confirmBody', { publisher: publisherName })}
+            {t('subscriptions.confirmBody', { publisher: shown })}
           </Text>
         </ModalBody>
         <ModalFooter className="border-t border-line pt-4">

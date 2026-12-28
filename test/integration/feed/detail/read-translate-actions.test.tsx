@@ -18,7 +18,7 @@ jest.mock('@/lib/stores/browser-settings-store', () => ({
 jest.mock('@/lib/stores/mera-protocol-store', () => ({
     useMeraProtocolStore: (pick: (s: { processingMode: string }) => unknown) => pick({ processingMode: mockProcessingMode }),
 }));
-jest.mock('@/lib/stores/publication-display-store', () => ({ useDisplayPublication: (name: string) => name }));
+jest.mock('@/lib/stores/publication-display-store', () => ({ useShownPublication: (name: string) => name }));
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ type: 'cancel' })), WebBrowserPresentationStyle: { PAGE_SHEET: 'pageSheet' } }));
 import * as WebBrowser from 'expo-web-browser';
 const mockAttest = jest.fn(async (..._a: unknown[]) => ({}));

@@ -14,7 +14,7 @@ import React, { useEffect, useMemo } from 'react';
 import type { ArticleMenuItem } from '@/components/custom/cards/ArticleOverflowMenu';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { useShownPublication } from '@/lib/stores/publication-display-store';
 import { publisherRouteInk } from '@/components/custom/news-detail/read-route-ink';
 
 /** The read route spans the text column: a 40pt outline pill inside a 44pt touch frame pulled back by
@@ -101,6 +101,8 @@ interface ReadTranslateActionsProps {
     /** Publisher name: the original button's label, spoken as "Read on
      *  {{publication}}". When absent/blank it falls back to "Read Article". */
     publicationName?: string | null;
+    /** The original title is up: name the publication as it names itself. */
+    originalName?: boolean;
     /** The screen's own "open article" handler (records the publication visit,
      *  opens the in-app browser, etc.) — called with `articleUrl` for the
      *  primary read button. */
@@ -129,6 +131,7 @@ const ReadTranslateActions: React.FC<ReadTranslateActionsProps> = ({
     articleUrl,
     sourceLanguage,
     publicationName,
+    originalName = false,
     onOpenUrl,
     publicationKey,
 }) => {
@@ -139,7 +142,7 @@ const ReadTranslateActions: React.FC<ReadTranslateActionsProps> = ({
     const support = { status: useArticleTranslationStatus(sourceLanguage, appLanguage) };
     // Display only: the publication in the app language when known. The
     // visit `onOpenUrl` records is keyed by the screen's raw name, not this.
-    const publicationShown = useDisplayPublication(publicationName?.trim() ?? '');
+    const publicationShown = useShownPublication(publicationName?.trim() ?? '', originalName);
     const publication = publicationShown ? titleCasePublication(publicationShown) : null;
     // Only an article in a known language other than the app's can warn, so only it asks Mera's server.
     const needsTranslation = support.status !== 'unknown' && pageNeedsTranslation(sourceLanguage);

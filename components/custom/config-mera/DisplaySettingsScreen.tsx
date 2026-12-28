@@ -10,6 +10,7 @@ import { Text } from '@/components/ui/text';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
 import MeraButtonLookPicker from '@/components/custom/mera-button/MeraButtonLookPicker';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
+import { useOriginalPublicationNamesStore } from '@/lib/stores/original-publication-names-store';
 import { useStartupTabStore } from '@/lib/stores/startup-tab-store';
 import { useTextScaleStore } from '@/lib/stores/text-scale-store';
 import { useAppearanceSetting } from '@/lib/theme/theme-store';
@@ -50,6 +51,8 @@ const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const setTextScale = useTextScaleStore((s) => s.setScale);
   const blurImages = useBlurImagesStore((s) => s.blurImages);
   const setBlurImages = useBlurImagesStore((s) => s.setBlurImages);
+  const originalNames = useOriginalPublicationNamesStore((s) => s.originalNames);
+  const setOriginalNames = useOriginalPublicationNamesStore((s) => s.setOriginalNames);
   const startupTab = useStartupTabStore((s) => s.startupTab);
   const setStartupTab = useStartupTabStore((s) => s.setStartupTab);
   const appearance = useAppearanceSetting();
@@ -158,6 +161,10 @@ const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
               title={t('security.blurImagesTitle')}
               subtitle={t('display.blurHint')}
               trailing={toggle(blurImages, setBlurImages, 'blur-images-switch')}
+            />
+            <Row
+              title={t('display.originalPublicationNames')}
+              trailing={toggle(originalNames, setOriginalNames, 'original-publication-names-switch')}
             />
             {/* Lite mode: On or Off. Until flipped, the phone's own default
                 applies (lib/performance/performance-mode.ts). */}

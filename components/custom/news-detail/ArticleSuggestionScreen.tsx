@@ -266,6 +266,7 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
                 aboveReason={
                     <PublicationVisitBadge
                         publicationName={suggestion.publication_name}
+                        originalName={titleDisplay?.original}
                         countryCode={suggestion.country_code}
                     />
                 }
@@ -282,6 +283,7 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
                                     articleUrl={articleUrl}
                                     sourceLanguage={sourceLanguage}
                                     publicationName={suggestion.publication_name}
+                                    originalName={titleDisplay?.original}
                                     onOpenUrl={handleArticleUrlPress}
                                     publicationKey={{ rawName: suggestion.publication_name ?? '', countryCode: suggestion.country_code }}
                                 />

@@ -2,6 +2,7 @@ import logger from '@/lib/logger';
 import { hapticLight } from '@/lib/haptics';
 import { onReturnFromBackground, openSubscribePage } from '@/lib/subscriptions/subscribe-flow';
 import { toastManager } from '@/lib/toast-manager';
+import { displayPublicationName } from '@/lib/stores/publication-display-store';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -93,7 +94,7 @@ export function useSubscribeFlow() {
       void hapticLight();
       const ok = await addSubscription(chosen);
       if (ok) {
-        toastManager.showInfo(t('subscriptions.added', { publisher: chosen.publisherName }));
+        toastManager.showInfo(t('subscriptions.added', { publisher: displayPublicationName(chosen.publisherName) }));
       }
       return ok;
     },
@@ -106,7 +107,7 @@ export function useSubscribeFlow() {
     if (!chosen) return;
     const ok = await addSubscription(chosen);
     if (ok) {
-      toastManager.showInfo(t('subscriptions.added', { publisher: chosen.publisherName }));
+      toastManager.showInfo(t('subscriptions.added', { publisher: displayPublicationName(chosen.publisherName) }));
     }
   }, [confirming, addSubscription, t]);
 

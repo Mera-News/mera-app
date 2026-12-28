@@ -1,6 +1,7 @@
 // You > Sources' list. With nothing typed it shows the host's own rows; once the reader types it shows the
 // publication search, every state named (too short, searching, failed, none), because a search that shows
 // nothing reads as broken. Sources also finds countries above the hits and opens pages. Nothing typed is stored.
+import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -96,6 +97,13 @@ export default function SourcesList({ query, items }: { readonly query: string; 
         () => (trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
         [trimmed, appLanguage],
     );
+    // The reader's own publications also match by the name on screen, which the server does not search.
+    const shownNames = usePublicationDisplayStore((s) => s.names);
+    const needle = trimmed.toLowerCase();
+    const mine = trimmed.length < MIN_QUERY_LENGTH ? [] : items.flatMap((i) =>
+        i.kind === 'publisher' && [i.rawName, shownNames[i.rawName] ?? ''].some((n) => n.toLowerCase().includes(needle)) ? [i] : [],
+    );
+    const hits = results.filter((hit) => !mine.some((m) => m.publisherId === hit._id || m.rawName === hit.name));
     const help = <InheritedStarHelp country={prefs.helpCountry} onClose={prefs.closeHelp} />;
 
     const publisherRow = (p: { publisherId: string | null; key: string; rawName: string; countryCode: string | null; sourceNames?: readonly string[] }, testID: string) => (
@@ -151,7 +159,7 @@ export default function SourcesList({ query, items }: { readonly query: string; 
                     </View>
                 </VStack>
             ) : null}
-            {!tooShort && !failed && !searching && searched && results.length === 0 && countryHits.length === 0 ? (
+            {!tooShort && !failed && !searching && searched && results.length === 0 && countryHits.length === 0 && mine.length === 0 ? (
                 <Text size="sm" className="text-ink-2">{t('subscriptions.searchNoResults')}</Text>
             ) : null}
             {tooShort ? null : (
@@ -159,7 +167,8 @@ export default function SourcesList({ query, items }: { readonly query: string; 
                     {countryHits.map((c) => (
                         <SourceRow key={c.alpha3} rawName={c.name} onPress={() => openCountry(c.alpha3)} testID={`sources-country-${c.alpha3}`} />
                     ))}
-                    {results.map((hit) =>
+                    {mine.map((item) => publisherRow(item, item.testID))}
+                    {hits.map((hit) =>
                         publisherRow({ publisherId: hit._id, key: hit._id, rawName: hit.name, countryCode: hit.country_code }, `sources-hit-${hit._id}`),
                     )}
                 </View>

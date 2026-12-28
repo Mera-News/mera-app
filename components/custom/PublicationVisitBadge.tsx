@@ -10,7 +10,7 @@ import { navigateToTabScreen } from '@/components/custom/nav/navigate-to-page';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { getVisitCountForPublication } from '@/lib/database/services/publication-visit-service';
-import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { useShownPublication } from '@/lib/stores/publication-display-store';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,16 +20,18 @@ import { useWindowDimensions } from 'react-native';
 interface Props {
     publicationName: string | null | undefined;
     countryCode: string | null | undefined;
+    /** The original title is up: name the publication as it names itself. */
+    originalName?: boolean;
 }
 
-const PublicationVisitBadge: React.FC<Props> = ({ publicationName, countryCode }) => {
+const PublicationVisitBadge: React.FC<Props> = ({ publicationName, countryCode, originalName = false }) => {
     const { t } = useTranslation();
     const colors = useColors();
     const { width: screenWidth } = useWindowDimensions();
     const [count, setCount] = useState<number | null>(null);
     const [tooltipOpen, setTooltipOpen] = useState(false);
     // Display only; the visit count below is looked up by the raw name.
-    const publicationShown = useDisplayPublication((publicationName ?? '').trim());
+    const publicationShown = useShownPublication((publicationName ?? '').trim(), originalName);
 
     useEffect(() => {
         const name = (publicationName ?? '').trim();

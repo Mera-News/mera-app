@@ -252,7 +252,7 @@ function AddPublications(props: SideProps) {
     const typed = useWords((s) => s.typed);
     const has = (o: Outlet) => ids.includes(publicationPageId(o.id));
     const isMuted = (o: Outlet) => muted.has(o.id) || muted.has(normalizePrefName(o.name));
-    const { query, rows, waiting, failed, none, retry } = usePublicationMatches(
+    const { rows, query, waiting, failed, none, retry, shownName, isNamed } = usePublicationMatches(
         typed,
         countries[0] ?? getLocales()[0]?.regionCode ?? '',
         (o) => has(o) || isMuted(o),
@@ -266,7 +266,7 @@ function AddPublications(props: SideProps) {
         });
     // Only one named in full, once every match is in: never a row the reader has not seen.
     useReturn(waiting, rows.length, props.onNothing, () => {
-        const named = waiting ? [] : rows.filter((o) => normalizePrefName(o.name) === normalizePrefName(query));
+        const named = waiting ? [] : rows.filter(isNamed);
         if (named.length !== 1) return false;
         pick(named[0]);
         return true;
@@ -278,7 +278,7 @@ function AddPublications(props: SideProps) {
             query={query}
             rows={rows}
             has={has}
-            labelOf={(o) => (has(o) ? o.name : t('nav.arrange.addA11y', { name: o.name }))}
+            labelOf={(o) => (has(o) ? shownName(o) : t('nav.arrange.addA11y', { name: shownName(o) }))}
             onPick={pick}
             searching={waiting}
             failed={failed}

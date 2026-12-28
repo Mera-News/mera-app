@@ -1924,6 +1924,7 @@
     "appearanceDark": "Dark",
     "appearanceLight": "Light",
     "appearanceTitle": "Appearance",
+    "originalPublicationNames": "Original publication names",
     "blurHint": "Softens article images across the app.",
     "minimapTitle": "Feed minimap",
     "openOn": "Open on",

@@ -40,6 +40,8 @@ type TextSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '2xs'
 export interface TranslatableDisplayState {
     /** The reader toggled to the original, or it was already in their language. */
     readonly showingOriginal: boolean;
+    /** The reader pressed Show original and it is up. */
+    readonly toggledToOriginal: boolean;
     readonly displayedText: string;
     /**
      * Canonical language code of `displayedText`: the original's when it is
@@ -745,11 +747,12 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     useEffect(() => {
         onDisplayChangeRef.current?.({
             showingOriginal,
+            toggledToOriginal: effectiveShowOriginal,
             displayedText: displayText,
             displayedLanguage,
             translationFailed: failed,
         });
-    }, [showingOriginal, displayText, displayedLanguage, failed]);
+    }, [showingOriginal, effectiveShowOriginal, displayText, displayedLanguage, failed]);
 
     // Show the toggle button when: showToggle is on and there is an original to switch to.
     const showToggleButton = showToggle && !!originalText && !originalIsTargetLang;

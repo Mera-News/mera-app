@@ -16,6 +16,7 @@
 //      otherwise expired (older superseded proposals, or in-memory store lost on
 //      app restart, dim out with no buttons).
 
+import { DisplayPublicationName, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
 import { executeProposalActions, proposalOutcome } from '@/lib/chat-tools/proposal-handlers';
@@ -77,6 +78,8 @@ export interface ActionRow {
   /** `heading` is an i18n key (older persisted results hold resolved text; the default value passes it through). */
   headingIsKey?: boolean;
   translateDetail?: boolean;
+  /** `detail` is a publication's stored name: shown as the reader sees names. */
+  publicationDetail?: boolean;
   /** Optional small pill rendered before the detail — currently the structured
    *  suppression KIND ("Category", "Publication", …). Absent for a plain
    *  keyword filter, whose label already says "phrase". */
@@ -249,6 +252,7 @@ export function actionToRow(action: ProposalAction): ActionRow {
         // publication-preferences screen and the article meta row show, and
         // machine-translating a masthead invents an outlet that does not exist.
         detail: action.publicationId,
+        publicationDetail: true,
       };
     // source-pref v47 (D2/D6). The scope LABEL is the load-bearing thing the
     // user is agreeing to ("India"), so it is the detail line; the label names
@@ -349,6 +353,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
   // `d<idx>`. A choose-one row's label is built from it, so VoiceOver reads
   // the words on screen in the reader's language, not the agent's English.
   const [shownText, setShownText] = useState<Record<string, string>>({});
+  const publicationNames = usePublicationDisplayStore((s) => s.names);
   const noteShown = (key: string) => (st: { displayedText: string }) =>
     setShownText((prev) => (prev[key] === st.displayedText ? prev : { ...prev, [key]: st.displayedText }));
 
@@ -500,7 +505,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
                     />
                   ) : (
                     <Text size="sm" style={styles.actionDetail}>
-                      {row.detail}
+                      {row.publicationDetail ? <DisplayPublicationName name={row.detail} /> : row.detail}
                     </Text>
                   ))}
               </View>
@@ -521,7 +526,9 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
                   t(row.labelKey as TKey),
                   row.heading ? (shownText[`h${idx}`] ?? row.heading) : null,
                   row.chip ? t(row.chip.key as TKey) : null,
-                  row.detail ? (shownText[`d${idx}`] ?? row.detail) : null,
+                  row.detail
+                    ? (shownText[`d${idx}`] ?? (row.publicationDetail ? (publicationNames[row.detail] ?? row.detail) : row.detail))
+                    : null,
                 ]
                   .filter(Boolean)
                   .join('. ')}
