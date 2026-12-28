@@ -60,6 +60,8 @@ const hotRows = () => labels(/^onboarding-follow-hot-\d+$/);
 const typedAsks = () => gatewayCalls('chat').filter((c) => String(c.messages[1].content).includes('Typed so far'));
 const loading = (id: string) => screen.queryByTestId(`${id}-loading`);
 
+const HINT = 'Follow an election, a team or a storm, and new articles about it gather in one place.';
+
 jest.setTimeout(30_000);
 beforeAll(initI18nEn);
 beforeEach(async () => {
@@ -80,8 +82,20 @@ describe('before anything is typed', () => {
         await waitFor(() => expect(loading('onboarding-follow-hot')).toBeNull(), { timeout: 10_000 });
         await act(async () => void (await new Promise((r) => setTimeout(r, 50))));
         expect(hotRows()).toEqual([]);
-        // The reader can still type.
+        // The reader can still type, and reads what to type.
         expect(field.props.editable).not.toBe(false);
+        expect(screen.getByText(HINT)).toBeTruthy();
+    });
+
+    it('offers the country’s stories of the year when Mera does not answer, under the line that explains', async () => {
+        server.use(...model('no'), mockGql('TrendingThisYear', { trendingThisYear: [{ __typename: 'TrendingYearItem', name: 'Rail strikes', searchText: 'rail strikes' }] }));
+        const field = await open(group('ready', ['Rents rise again']));
+        await waitFor(() => expect(hotRows()).toEqual(['Rail strikes']), { timeout: 10_000 });
+        expect(screen.getByText(HINT)).toBeTruthy();
+        await act(async () => void fireEvent.changeText(field, 'r'));
+        expect(screen.queryByText(HINT)).toBeNull();
+        await act(async () => void fireEvent.changeText(field, ''));
+        expect(screen.getByText(HINT)).toBeTruthy();
     });
 });
 

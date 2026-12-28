@@ -139,8 +139,8 @@ function Setup({ userId }: { userId: string }) {
     // Asked for as setup opens, so the trial page never waits.
     const offer = useServerTrialOffer();
     const meraAi = useMeraAi();
-    // Fetched ahead, so the story rows are there when the sheet opens.
-    useAppHotTopics(counts?.country ?? null);
+    // Fetched ahead, so the story rows are there when the sheet opens. The places question may still bring a country.
+    useAppHotTopics(counts?.country ?? null, !step || step === 'live');
 
     /** Null while the row is read. */
     const [stored, setStored] = useState<SetupStep | null>(null);

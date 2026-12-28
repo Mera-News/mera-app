@@ -1,12 +1,13 @@
 // The stories the empty Follow blank offers (flow/hot-topics.ts): asked once per country from the country's
-// headlines and the world's, the model faked at the screen's seam (flow/deps). No answer means no rows, never
-// the built-in examples.
+// headlines and the world's, the model faked at the screen's seam (flow/deps). With no answer the country's
+// stories of the year stand in, never a built-in example.
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
-import { resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useAppHotTopics, useHotTopics, useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
+import { FOLLOW_WAIT_MS, resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useAppHotTopics, useHotTopics, useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
 import { ArticleService } from '@/lib/article-service';
+import { deleteSetting } from '@/lib/database/services/setting-service';
 import { initI18nEn } from '@/test/helpers';
 
 type HintsInput = { country: { code: string; name: string }; headlines: string[]; world?: string[] };
@@ -40,7 +41,16 @@ const hook = (code: string | null, initial: Groups) =>
     renderHook(({ c, g }: { c: string | null; g: Groups }) => useHotTopics(c, g), { initialProps: { c: code, g: initial } });
 const idea = (label: string) => ({ label, search: `${label} (en)` });
 beforeAll(initI18nEn);
-beforeEach(() => mockHints.mockReset());
+const YEAR = [{ name: 'Oorlog in Gaza', searchText: 'Gaza war' }];
+const YEAR_ROWS = [{ label: 'Oorlog in Gaza', search: 'Gaza war' }];
+let mockYear: jest.SpyInstance;
+beforeEach(async () => {
+    mockHints.mockReset();
+    useNetworkStore.setState({ isConnected: true });
+    // Kept on the phone for a day: each test asks anew.
+    await deleteSetting('trending_this_year');
+    mockYear = jest.spyOn(ArticleService, 'getTrendingThisYear').mockResolvedValue([]);
+});
 
 describe('hot stories to follow', () => {
     it('asks once with the country and the world headlines, and offers the answer with the search each row follows', async () => {
@@ -81,28 +91,69 @@ describe('hot stories to follow', () => {
     it.each([
         ['no answer', null],
         ['an empty answer', []],
-    ])('with %s there are no rows, and no example stands in', async (_label, reply) => {
+    ])('with %s the country’s stories of the year stand in; with none of those there are no rows', async (_label, reply) => {
         mockHints.mockResolvedValue(reply);
+        const none = await hook('NL', groups(WORLD, COUNTRY));
+        await waitFor(() => expect(none.result.current).toEqual({ rows: [], loading: false }));
+        await none.unmount();
+
+        await deleteSetting('trending_this_year');
+        mockYear.mockResolvedValue(YEAR);
         const { result } = await hook('NL', groups(WORLD, COUNTRY));
-        await waitFor(() => expect(result.current).toEqual({ rows: [], loading: false }));
+        // For now, not to keep: the next opening asks Mera again.
+        await waitFor(() => expect(result.current).toEqual({ rows: YEAR_ROWS, partial: true, loading: false }));
     });
 
     it.each([
-        ['a country with no headlines', 'NL', groups(WORLD, group('country', 'empty', []))],
-        ['no country (the reader skipped it)', null, groups(WORLD)],
-    ])('%s has no rows, and nothing is asked', async (_label, code, given) => {
+        ['a country with no headlines', 'NL', groups(WORLD, group('country', 'empty', [])), { code: 'NL', name: 'Netherlands' }],
+        ['a country whose headlines fail to load', 'NL', groups(WORLD, group('country', 'error', [])), { code: 'NL', name: 'Netherlands' }],
+        ['no country (the reader skipped it)', null, groups(WORLD), { code: '', name: '' }],
+    ])('%s: asks with the world’s headlines', async (_label, code, given, country) => {
+        mockHints.mockResolvedValue(['Ceasefire talks']);
         const { result } = await hook(code, given);
-        expect(result.current).toEqual({ rows: [], loading: false });
+        await waitFor(() => expect(result.current).toEqual({ rows: [idea('Ceasefire talks')], loading: false }));
+        expect(mockHints.mock.calls.map((c) => c[0])).toEqual([{ country, headlines: [], world: ['Ceasefire talks resume', 'Markets slide'] }]);
+    });
+
+    it('waits for the country’s headlines before it asks with the world’s alone', async () => {
+        const { result } = await hook('NL', groups(WORLD, group('country', 'loading', [])));
+        await act(async () => undefined);
+        expect(result.current).toEqual({ rows: null, loading: true });
         expect(mockHints).not.toHaveBeenCalled();
+    });
+
+    it('with no headlines anywhere nothing is asked, and the stories of the year stand in', async () => {
+        mockYear.mockResolvedValue(YEAR);
+        const { result } = await hook('NL', groups(group('world', 'empty', []), group('country', 'empty', [])));
+        await waitFor(() => expect(result.current.rows).toEqual(YEAR_ROWS));
+        expect(mockHints).not.toHaveBeenCalled();
+    });
+
+    it('with Mera too slow the stories of the year take over, and her late answer does not swap them', async () => {
+        jest.useFakeTimers();
+        try {
+            mockYear.mockResolvedValue(YEAR);
+            let answer: (rows: string[]) => void = () => undefined;
+            mockHints.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+            const { result } = await hook('NL', groups(WORLD, COUNTRY));
+            await act(() => jest.advanceTimersByTimeAsync(FOLLOW_WAIT_MS - 1));
+            expect(result.current).toEqual({ rows: null, loading: true });
+            await act(() => jest.advanceTimersByTimeAsync(1));
+            expect(result.current.rows).toEqual(YEAR_ROWS);
+            await act(async () => answer(['Dutch cabinet crisis']));
+            expect(result.current.rows).toEqual(YEAR_ROWS);
+        } finally {
+            jest.useRealTimers();
+        }
     });
 
     it('a new country with no headlines drops the last country’s stories', async () => {
         mockHints.mockResolvedValue(['Dutch cabinet crisis']);
         const { result, rerender } = await hook('NL', groups(WORLD, COUNTRY));
         await waitFor(() => expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]));
+        mockHints.mockResolvedValue(null);
         await rerender({ c: 'BE', g: groups(WORLD, group('country', 'empty', [])) });
         await waitFor(() => expect(result.current).toEqual({ rows: [], loading: false }));
-        expect(mockHints).toHaveBeenCalledTimes(1);
     });
 
     it('a new country with headlines asks again, and never shows the last country’s answer meanwhile', async () => {
@@ -117,7 +168,7 @@ describe('hot stories to follow', () => {
 
     it('headlines that arrive later, after an offline start, are asked about', async () => {
         mockHints.mockResolvedValue(['Dutch cabinet crisis']);
-        const { result, rerender } = await hook('NL', groups(WORLD, group('country', 'offline', [])));
+        const { result, rerender } = await hook('NL', groups(group('world', 'offline', []), group('country', 'offline', [])));
         expect(result.current).toEqual({ rows: [], loading: false });
         await rerender({ c: 'NL', g: groups(WORLD, COUNTRY) });
         await waitFor(() => expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]));
@@ -149,6 +200,36 @@ describe('the Follow a story sheet', () => {
         expect(await open(['Epstein files'])).toEqual(['Epstein files']);
         expect(await open(['Never asked'])).toEqual(['Epstein files']);
         expect(mockHints).toHaveBeenCalledTimes(2);
+    });
+
+    it('with no country asks with the world’s headlines, but not while the reader may still pick one', async () => {
+        mockHints.mockResolvedValue(['Ceasefire talks']);
+        const { result, rerender } = await renderHook(({ picking }: { picking: boolean }) => useAppHotTopics(null, picking), { initialProps: { picking: true } });
+        await act(async () => void (await new Promise((r) => setTimeout(r, 50))));
+        expect(mockHints).not.toHaveBeenCalled();
+        await rerender({ picking: false });
+        await waitFor(() => expect(result.current.rows).toEqual([idea('Ceasefire talks')]));
+    });
+
+    it('an answer later than the wait is kept for the next opening, and swaps nothing in this one', async () => {
+        jest.useFakeTimers();
+        try {
+            mockYear.mockResolvedValue(YEAR);
+            let answer: (rows: string[]) => void = () => undefined;
+            mockHints.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
+            const view = await renderHook(() => useAppHotTopics('NL'));
+            await act(() => jest.advanceTimersByTimeAsync(FOLLOW_WAIT_MS));
+            expect(view.result.current.rows).toEqual(YEAR_ROWS);
+            await act(async () => answer(['Dutch cabinet crisis']));
+            await view.rerender({});
+            expect(view.result.current.rows).toEqual(YEAR_ROWS);
+            await view.unmount();
+            const next = await renderHook(() => useAppHotTopics('NL'));
+            expect(next.result.current).toEqual({ rows: [idea('Dutch cabinet crisis')], loading: false });
+            expect(mockHints).toHaveBeenCalledTimes(1);
+        } finally {
+            jest.useRealTimers();
+        }
     });
 });
 

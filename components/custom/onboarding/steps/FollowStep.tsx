@@ -1,6 +1,6 @@
 // The app's Follow a story sheet: "I want to follow ___".
-//   PICK      an empty blank shows today's hottest stories as rows to tap (flow/hot-topics.ts; the vetted
-//             examples when Mera has none). As the reader types (from 3 characters, about 500 ms after the
+//   PICK      an empty blank has a line that explains under it, then today's hottest stories as rows to tap
+//             (flow/hot-topics.ts; the stories of the year when Mera has none). As the reader types (from 3 characters, about 500 ms after the
 //             last key; Return at once) the matches take their place: a placeholder while Mera writes, then
 //             the reader's own words first and Mera's versions shortest first. The own row appears only once
 //             Mera's answer (or its failure) is in. When Mera has a row with the same words, that row takes
@@ -24,7 +24,7 @@ import { useContinue } from '../flow/continue';
 import { followOnboardingStory, unfollowOnboardingStory, useStoredFollows } from '../flow/deps';
 import type { StepProps } from '../flow/step-props';
 import { useFollowRows, type FollowChoice as Choice } from '../flow/use-follow-rows';
-import BlankSentence from '../parts/BlankSentence';
+import BlankSentence, { SentenceHint } from '../parts/BlankSentence';
 import PickList from '../parts/PickList';
 
 type Stage = 'pick' | 'picked';
@@ -133,8 +133,12 @@ export default function FollowStep({ counts, onDone, hotTopics, autoFocus, close
         ready={rows.ready}
         testID="onboarding-follow-field"
       />
+      {/* Under the blank, not over it: it goes as the reader types, and the field must not move. */}
       {stage === 'pick' && !value.trim() ? (
-        <PickList rows={rows.hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" />
+        <>
+          <SentenceHint>{t('onboarding.v2.follow.hint')}</SentenceHint>
+          <PickList rows={rows.hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" />
+        </>
       ) : null}
       {rows.matching ? (
         <PickList
