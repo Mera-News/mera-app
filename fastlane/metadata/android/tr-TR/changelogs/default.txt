@@ -1,7 +1,7 @@
+• Uygulama ve arkasındaki motor artık açık kaynaktır
 • Akışını önceliğe göre ya da en yeniler önce sırala
 • Yayın adları artık kendi dilinde görünüyor, özgün ad ise tek dokunuş uzakta
 • Yerleri ve yayınları kendi alfabenle ara
 • Bir bilginin haberlerini sırala ya da yalnızca Mera'nın elediklerini gör
 • Takip ettiğin bir haberi dile göre filtrele
 • Daha net bir ilk kurulum ve Mera'nın ne yaptığını gösteren yeni küçük hareketli simgeler
-• Uygulama ve arkasındaki motor artık açık kaynaktır

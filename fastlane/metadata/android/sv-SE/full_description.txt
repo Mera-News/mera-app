@@ -1,4 +1,4 @@
-Mera News är en gratis nyhetsapp. Följ berättelser och ämnen som du bryr dig om, bläddra bland rubriker land för land och se vad faktagranskare har publicerat. Uppgradera till Mera AI och spara ännu mer tid: Mera hittar och läser nyheterna åt dig.
+Mera News är en gratis nyhetsapp med öppen källkod. Följ berättelser och ämnen som du bryr dig om, bläddra bland rubriker land för land och se vad faktagranskare har publicerat. Uppgradera till Mera AI och spara ännu mer tid: Mera hittar och läser nyheterna åt dig.
 
 GRATIS, UTAN TIDSGRÄNS
 

@@ -1,4 +1,4 @@
-Mera News on ilmainen uutissovellus. Seuraa sinulle tärkeitä juttuja ja aiheita, selaa otsikoita maittain ja katso, mitä faktantarkistajat ovat julkaisseet. Päivitä Mera AI:hin ja säästä vielä enemmän aikaa: Mera etsii ja lukee uutiset puolestasi.
+Mera News on ilmainen avoimen lähdekoodin uutissovellus. Seuraa sinulle tärkeitä juttuja ja aiheita, selaa otsikoita maittain ja katso, mitä faktantarkistajat ovat julkaisseet. Päivitä Mera AI:hin ja säästä vielä enemmän aikaa: Mera etsii ja lukee uutiset puolestasi.
 
 ILMAINEN, ILMAN AIKARAJAA
 

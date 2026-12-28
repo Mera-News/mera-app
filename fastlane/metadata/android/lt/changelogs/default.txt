@@ -1,7 +1,7 @@
+• Programa ir ją veikiantis variklis dabar yra atvirojo kodo
 • Rikiuokite srautą pagal prioritetą arba naujausius pirmiausia
 • Leidinių pavadinimai dabar rodomi jūsų kalba, o originalų galite pamatyti vienu palietimu
 • Ieškokite vietų ir leidinių savo rašmenimis
 • Rikiuokite faktų istorijas arba rodykite tik tai, ką atmetė Mera
 • Filtruokite sekamą istoriją pagal kalbą
 • Aiškesnė pirmoji sąranka ir nauji judantys ženklai, rodantys, ką daro Mera
-• Programa ir ją veikiantis variklis dabar yra atvirojo kodo

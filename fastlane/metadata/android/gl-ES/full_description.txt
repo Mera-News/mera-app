@@ -1,4 +1,4 @@
-Mera News é unha aplicación de noticias gratuíta. Segue as historias e os temas que che importan, explora os titulares país por país e mira o que publicaron os verificadores de datos. Pásate a Mera IA para aforrar aínda máis tempo: Mera atopa e le as noticias por ti.
+Mera News é unha aplicación de noticias gratuíta e de código aberto. Segue as historias e os temas que che importan, explora os titulares país por país e mira o que publicaron os verificadores de datos. Pásate a Mera IA para aforrar aínda máis tempo: Mera atopa e le as noticias por ti.
 
 GRATUÍTO, SEN LÍMITE DE TEMPO
 

@@ -1,7 +1,7 @@
+• The app and the engine behind it are now open source
 • Sort your Feed by priority or newest first
 • Publication names now appear in your language, with the original name one tap away
 • Search for places and publications in your own script
 • Sort the stories of a fact, or show only what Mera discarded
 • Filter a story you follow by language
 • A clearer first setup, and new moving signs that show what Mera is doing
-• The app and the engine behind it are now open source

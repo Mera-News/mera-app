@@ -1,7 +1,7 @@
+• A aplicação e o motor por trás dela são agora de código aberto
 • Ordena o Feed por prioridade ou pelas mais recentes primeiro
 • Nomes das publicações agora na tua língua, com o nome original a um toque de distância
 • Pesquisa lugares e publicações na tua própria escrita
 • Ordena as histórias de um facto, ou mostra só o que a Mera descartou
 • Filtra uma história que acompanhas por idioma
 • Configuração inicial mais clara e novos sinais animados que mostram o que a Mera faz
-• A aplicação e o motor por trás dela são agora de código aberto

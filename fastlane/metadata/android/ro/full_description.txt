@@ -1,4 +1,4 @@
-Mera News este o aplicație de știri gratuită. Urmărește poveștile și subiectele care te interesează, răsfoiește titlurile țară cu țară și vezi ce au publicat verificatorii de fapte. Treci la Mera AI ca să economisești și mai mult timp: Mera găsește și citește știrile pentru tine.
+Mera News este o aplicație de știri gratuită și open source. Urmărește poveștile și subiectele care te interesează, răsfoiește titlurile țară cu țară și vezi ce au publicat verificatorii de fapte. Treci la Mera AI ca să economisești și mai mult timp: Mera găsește și citește știrile pentru tine.
 
 GRATUIT, FĂRĂ LIMITĂ DE TIMP
 

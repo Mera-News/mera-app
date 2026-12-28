@@ -1,7 +1,7 @@
+• Open source na ngayon ang app at ang engine sa likod nito
 • Ayusin ang Feed ayon sa prayoridad o pinakabago muna
 • Nasa iyong wika na ang mga pangalan ng publikasyon, isang tap lang ang orihinal
 • Maghanap ng mga lugar at publikasyon gamit ang sarili mong alpabeto
 • Ayusin ang mga kuwento ng isang katotohanan, o ipakita lang ang tinanggal ni Mera
 • I-filter ayon sa wika ang kuwentong sinusundan mo
 • Mas malinaw na unang setup at mga bagong animasyon na nagpapakita ng ginagawa ni Mera
-• Open source na ngayon ang app at ang engine sa likod nito

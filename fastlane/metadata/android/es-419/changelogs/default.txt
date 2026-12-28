@@ -1,7 +1,7 @@
+• La app Mera News y su motor son ahora de código abierto
 • Ordena tus Noticias por prioridad o por lo más reciente primero
 • Los nombres de las publicaciones ahora aparecen en tu idioma, con el nombre original a un toque
 • Busca lugares y publicaciones con tu propio alfabeto
 • Ordena las historias de un hecho, o muestra solo lo que Mera descartó
 • Filtra una historia que sigues por idioma
 • Configuración inicial más clara y nuevas animaciones que muestran qué está haciendo Mera
-• La app Mera News y su motor son ahora de código abierto

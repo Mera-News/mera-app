@@ -1,4 +1,4 @@
-Mera News is a free news app. Follow the stories and topics you care about, browse headlines country by country, and see what fact-checkers have published. Upgrade to Mera AI to save even more time: Mera finds and reads the news for you.
+Mera News is a free, open source news app. Follow the stories and topics you care about, browse headlines country by country, and see what fact-checkers have published. Upgrade to Mera AI to save even more time: Mera finds and reads the news for you.
 
 FREE, WITH NO TIME LIMIT
 

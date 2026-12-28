@@ -1,7 +1,7 @@
+• Appen og motoren bak den er nå åpen kildekode
 • Sorter feeden etter prioritet eller nyeste først
 • Navn på publikasjoner vises nå på ditt språk, med det originale navnet ett trykk unna
 • Søk etter steder og publikasjoner i din egen skrift
 • Sorter sakene til et faktum, eller vis bare det Mera har forkastet
 • Filtrer en sak du følger etter språk
 • Et tydeligere førstegangsoppsett og nye bevegelige tegn som viser hva Mera gjør
-• Appen og motoren bak den er nå åpen kildekode

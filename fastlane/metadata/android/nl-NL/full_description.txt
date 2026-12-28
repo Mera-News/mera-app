@@ -1,4 +1,4 @@
-Mera News is een gratis nieuwsapp. Volg de verhalen en onderwerpen die je belangrijk vindt, bekijk koppen land voor land en zie wat factcheckers hebben gepubliceerd. Upgrade naar Mera AI om nog meer tijd te besparen: Mera vindt en leest het nieuws voor je.
+Mera News is een gratis nieuwsapp die open source is. Volg de verhalen en onderwerpen die je belangrijk vindt, bekijk koppen land voor land en zie wat factcheckers hebben gepubliceerd. Upgrade naar Mera AI om nog meer tijd te besparen: Mera vindt en leest het nieuws voor je.
 
 GRATIS, ZONDER TIJDSLIMIET
 

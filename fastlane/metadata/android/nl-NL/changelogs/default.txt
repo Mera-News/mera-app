@@ -1,7 +1,7 @@
+• De app en de engine erachter zijn nu open source
 • Sorteer je feed op prioriteit of nieuwste eerst
 • Namen van media verschijnen nu in jouw taal, met de oorspronkelijke naam één tik verder
 • Zoek plaatsen en media in je eigen schrift
 • Sorteer de verhalen van een feit, of toon alleen wat Mera heeft afgewezen
 • Filter een verhaal dat je volgt op taal
 • Een duidelijkere eerste installatie en nieuwe bewegende signalen die laten zien wat Mera doet
-• De app en de engine erachter zijn nu open source

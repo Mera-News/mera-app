@@ -1,4 +1,4 @@
-A Mera News egy ingyenes híralkalmazás. Kövesd a téged érdeklő történeteket és témákat, böngészd a címeket országonként, és nézd meg, mit tettek közzé a tényellenőrzők. Válts Mera MI-re, hogy még több időt spórolj: a Mera megkeresi és elolvassa helyetted a híreket.
+A Mera News egy ingyenes, nyílt forráskódú híralkalmazás. Kövesd a téged érdeklő történeteket és témákat, böngészd a címeket országonként, és nézd meg, mit tettek közzé a tényellenőrzők. Válts Mera MI-re, hogy még több időt spórolj: a Mera megkeresi és elolvassa helyetted a híreket.
 
 INGYENES, IDŐKORLÁT NÉLKÜL
 

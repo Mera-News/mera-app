@@ -1,4 +1,4 @@
-Mera News to darmowa aplikacja z wiadomościami. Śledź ważne dla Ciebie historie i tematy, przeglądaj nagłówki kraj po kraju i sprawdzaj, co opublikowały organizacje fact-checkingowe. Przejdź na Mera AI, aby oszczędzić jeszcze więcej czasu: Mera znajduje i czyta wiadomości za Ciebie.
+Mera News to darmowa aplikacja z wiadomościami, z otwartym kodem źródłowym. Śledź ważne dla Ciebie historie i tematy, przeglądaj nagłówki kraj po kraju i sprawdzaj, co opublikowały organizacje fact-checkingowe. Przejdź na Mera AI, aby oszczędzić jeszcze więcej czasu: Mera znajduje i czyta wiadomości za Ciebie.
 
 ZA DARMO, BEZ LIMITU CZASU
 

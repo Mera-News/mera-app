@@ -1,4 +1,4 @@
-Mera News është një aplikacion lajmesh falas. Ndiqni historitë dhe temat që ju interesojnë, shfletoni titujt vend për vend dhe shihni çfarë kanë publikuar verifikuesit e fakteve. Kaloni te Mera AI për të kursyer edhe më shumë kohë: Mera i gjen dhe i lexon lajmet për ju.
+Mera News është një aplikacion lajmesh falas dhe me burim të hapur. Ndiqni historitë dhe temat që ju interesojnë, shfletoni titujt vend për vend dhe shihni çfarë kanë publikuar verifikuesit e fakteve. Kaloni te Mera AI për të kursyer edhe më shumë kohë: Mera i gjen dhe i lexon lajmet për ju.
 
 FALAS, PA AFAT KOHOR
 

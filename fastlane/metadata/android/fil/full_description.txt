@@ -1,4 +1,4 @@
-Ang Mera News ay isang libreng news app. Sundan ang mga kuwento at paksang mahalaga sa iyo, mag-browse ng mga headline bansa-bansa, at tingnan kung ano ang nailathala ng mga fact-checker. Mag-upgrade sa Mera AI para mas makatipid pa ng oras: si Mera ang naghahanap at nagbabasa ng balita para sa iyo.
+Ang Mera News ay isang libre at open source na news app. Sundan ang mga kuwento at paksang mahalaga sa iyo, mag-browse ng mga headline bansa-bansa, at tingnan kung ano ang nailathala ng mga fact-checker. Mag-upgrade sa Mera AI para mas makatipid pa ng oras: si Mera ang naghahanap at nagbabasa ng balita para sa iyo.
 
 LIBRE, WALANG LIMITASYON SA ORAS
 

@@ -1,4 +1,4 @@
-Mera News je brezplačna aplikacija za novice. Spremljajte zgodbe in teme, ki vas zanimajo, brskajte po naslovih država za državo in si oglejte, kaj so objavili preverjevalci dejstev. Nadgradite na Mera AI in prihranite še več časa: Mera za vas poišče in prebere novice.
+Mera News je brezplačna odprtokodna aplikacija za novice. Spremljajte zgodbe in teme, ki vas zanimajo, brskajte po naslovih država za državo in si oglejte, kaj so objavili preverjevalci dejstev. Nadgradite na Mera AI in prihranite še več časa: Mera za vas poišče in prebere novice.
 
 BREZPLAČNO, BREZ ČASOVNE OMEJITVE
 

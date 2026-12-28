@@ -1,7 +1,7 @@
+• Aplikacija i softverski mehanizam iza nje sada su otvorenog koda
 • Poredaj svoj Feed po prioritetu ili prvo najnovije
 • Nazivi izvora sada se prikazuju na tvom jeziku, a izvorni naziv je jedan dodir daleko
 • Traži mjesta i izvore u svom pismu
 • Poredaj priče o činjenici ili prikaži samo one koje je Mera odbacila
 • Filtriraj priču koju pratiš po jeziku
 • Jasnije prvo postavljanje i nove pokretne oznake koje pokazuju što Mera radi
-• Aplikacija i softverski mehanizam iza nje sada su otvorenog koda

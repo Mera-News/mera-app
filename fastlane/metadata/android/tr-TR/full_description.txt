@@ -1,4 +1,4 @@
-Mera News ücretsiz bir haber uygulaması. Önemsediğin haberleri ve konuları takip et, ülke ülke manşetlere göz at ve doğruluk kontrolü yapanların neler yayımladığını gör. Daha da fazla zaman kazanmak için Mera AI'a yükselt: Mera haberleri senin için bulup okur.
+Mera News ücretsiz ve açık kaynaklı bir haber uygulaması. Önemsediğin haberleri ve konuları takip et, ülke ülke manşetlere göz at ve doğruluk kontrolü yapanların neler yayımladığını gör. Daha da fazla zaman kazanmak için Mera AI'a yükselt: Mera haberleri senin için bulup okur.
 
 ÜCRETSİZ, SÜRE SINIRI YOK
 

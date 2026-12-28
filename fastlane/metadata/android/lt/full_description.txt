@@ -1,4 +1,4 @@
-Mera News yra nemokama naujienų programėlė. Sek tau rūpimas istorijas ir temas, naršyk antraštes šalis po šalies ir matyk, ką paskelbė faktų tikrintojai. Pereik prie Mera DI ir sutaupyk dar daugiau laiko: Mera suranda ir perskaito naujienas už tave.
+Mera News yra nemokama atvirojo kodo naujienų programėlė. Sek tau rūpimas istorijas ir temas, naršyk antraštes šalis po šalies ir matyk, ką paskelbė faktų tikrintojai. Pereik prie Mera DI ir sutaupyk dar daugiau laiko: Mera suranda ir perskaito naujienas už tave.
 
 NEMOKAMA, BE LAIKO APRIBOJIMO
 

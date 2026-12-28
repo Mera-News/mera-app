@@ -1,4 +1,4 @@
-Mera News ir bezmaksas ziņu lietotne. Seko sev svarīgiem stāstiem un tēmām, pārlūko virsrakstus pa valstīm un skati, ko publicējuši faktu pārbaudītāji. Pārej uz Mera MI, lai ietaupītu vēl vairāk laika: Mera atrod un izlasa ziņas tavā vietā.
+Mera News ir bezmaksas atvērtā koda ziņu lietotne. Seko sev svarīgiem stāstiem un tēmām, pārlūko virsrakstus pa valstīm un skati, ko publicējuši faktu pārbaudītāji. Pārej uz Mera MI, lai ietaupītu vēl vairāk laika: Mera atrod un izlasa ziņas tavā vietā.
 
 BEZMAKSAS, BEZ LAIKA IEROBEŽOJUMA
 

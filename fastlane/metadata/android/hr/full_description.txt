@@ -1,4 +1,4 @@
-Mera News je besplatna aplikacija za vijesti. Prati priče i teme koje te zanimaju, pregledavaj naslove zemlju po zemlju i vidi što su objavili provjeravatelji činjenica. Prijeđi na Mera AI i uštedi još više vremena: Mera pronalazi i čita vijesti za tebe.
+Mera News je besplatna aplikacija za vijesti otvorenog koda. Prati priče i teme koje te zanimaju, pregledavaj naslove zemlju po zemlju i vidi što su objavili provjeravatelji činjenica. Prijeđi na Mera AI i uštedi još više vremena: Mera pronalazi i čita vijesti za tebe.
 
 BESPLATNO, BEZ VREMENSKOG OGRANIČENJA
 

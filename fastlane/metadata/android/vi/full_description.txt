@@ -1,4 +1,4 @@
-Mera News là ứng dụng tin tức miễn phí. Theo dõi những câu chuyện và chủ đề bạn quan tâm, xem tin nổi bật theo từng quốc gia và xem những gì các đơn vị kiểm chứng sự kiện đã công bố. Nâng cấp lên Mera AI để tiết kiệm thêm nhiều thời gian: Mera tìm và đọc tin cho bạn.
+Mera News là ứng dụng tin tức miễn phí, mã nguồn mở. Theo dõi những câu chuyện và chủ đề bạn quan tâm, xem tin nổi bật theo từng quốc gia và xem những gì các đơn vị kiểm chứng sự kiện đã công bố. Nâng cấp lên Mera AI để tiết kiệm thêm nhiều thời gian: Mera tìm và đọc tin cho bạn.
 
 MIỄN PHÍ, KHÔNG GIỚI HẠN THỜI GIAN
 

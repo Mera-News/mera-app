@@ -1,4 +1,4 @@
-Mera News je bezplatná spravodajská aplikácia. Sledujte príbehy a témy, na ktorých vám záleží, prezerajte si titulky krajinu po krajine a pozrite si, čo zverejnili overovatelia faktov. Prejdite na Mera AI a ušetrite ešte viac času: Mera správy nájde a prečíta za vás.
+Mera News je bezplatná spravodajská aplikácia s otvoreným zdrojovým kódom. Sledujte príbehy a témy, na ktorých vám záleží, prezerajte si titulky krajinu po krajine a pozrite si, čo zverejnili overovatelia faktov. Prejdite na Mera AI a ušetrite ešte viac času: Mera správy nájde a prečíta za vás.
 
 ZADARMO A BEZ ČASOVÉHO OBMEDZENIA
 

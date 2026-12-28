@@ -1,4 +1,4 @@
-Mera News è un'app di notizie gratuita. Segui le storie e gli argomenti che ti interessano, sfoglia i titoli paese per paese e scopri cosa hanno pubblicato i fact checker. Passa a Mera AI per risparmiare ancora più tempo: Mera trova e legge le notizie per te.
+Mera News è un'app di notizie gratuita e open source. Segui le storie e gli argomenti che ti interessano, sfoglia i titoli paese per paese e scopri cosa hanno pubblicato i fact checker. Passa a Mera AI per risparmiare ancora più tempo: Mera trova e legge le notizie per te.
 
 GRATIS, SENZA LIMITI DI TEMPO
 

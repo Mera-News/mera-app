@@ -1,7 +1,7 @@
+• A Mera News alkalmazás és a mögötte álló motor mostantól nyílt forráskódú
 • Rendezd a hírfolyamot prioritás szerint vagy a legújabbakkal elöl
 • A kiadványok nevei a te nyelveden jelennek meg, az eredeti név pedig egy koppintásra
 • Helyeket és kiadványokat a saját írásoddal keress
 • Rendezd a tény történeteit, vagy mutasd csak azokat, amelyeket Mera elvetett
 • Szűrd a követett történetet nyelv szerint
 • Tisztább első beállítás, és új mozgó jelek, amelyek megmutatják, mit csinál Mera
-• A Mera News alkalmazás és a mögötte álló motor mostantól nyílt forráskódú
