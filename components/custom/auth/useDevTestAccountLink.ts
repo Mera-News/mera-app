@@ -117,7 +117,11 @@ export function useDevTestAccountLink(params: DevTestAccountLinkParams): void {
                 });
                 return '/' as const;
             })
-            .then((to) => router.replace(to));
+            .then((to) => {
+                // The link opens above the app: the old account's tabs must go too.
+                if (router.canDismiss()) router.dismissAll();
+                router.replace(to);
+            });
         // Runs once per mount: the link's params are read on arrival.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);

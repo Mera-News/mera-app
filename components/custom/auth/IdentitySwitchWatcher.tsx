@@ -87,7 +87,9 @@ export default function IdentitySwitchWatcher() {
       // verdict, the wipe, the stamp and the fail-closed screen; a second
       // implementation of any of that is a second thing to get wrong. With the
       // session now resolved it sees a plain mismatch and does the right thing.
-      router.replace('/logged-in');
+      // From the root, so the old account's tabs unmount: a replace alone leaves them below an open article.
+      if (router.canDismiss()) router.dismissAll();
+      router.replace('/');
     })();
 
     return () => {
