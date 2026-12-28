@@ -107,7 +107,7 @@ const onContinue = jest.fn();
 const startSetup = (step: SetupStep) => {
     beginSetup('user-1');
     setSetupStep(step);
-    setSetupHandlers({ onContinue });
+    setSetupHandlers({ onContinue, onBack: jest.fn() });
 };
 
 const hidden = { includeHiddenElements: true };

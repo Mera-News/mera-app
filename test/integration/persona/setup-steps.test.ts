@@ -44,7 +44,7 @@ it('counts a place once: its town, not the country and region tabs the same pick
 });
 
 it('is off again after endSetup, and a late write leaves it off', () => {
-    const handlers = { onContinue: jest.fn() };
+    const handlers = { onContinue: jest.fn(), onBack: jest.fn() };
     beginSetup('user-1');
     setSetupHandlers(handlers);
     continueSetup();

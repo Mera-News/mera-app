@@ -1,4 +1,4 @@
-// Setup's question card: how far, one question and Continue. Its light says how the question went: blue while it
+// Setup's question card: how far, one question, Back and Continue. Its light says how the question went: blue while it
 // is open, green once something is added, crimson at "are you sure". The host draws it over the screen, and a
 // sheet in its own window.
 import { MaterialIcons } from '@expo/vector-icons';
@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import Animated, { Easing, FadeIn, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import { dotCount, dotNumber } from '@/components/custom/onboarding/flow/onboarding-step';
@@ -18,6 +19,7 @@ import { Appear } from '@/components/ui/appear';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
 import {
+    backSetup,
     continueSetup,
     reportSetupCardHeight,
     useSetupAsked,
@@ -235,13 +237,20 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                     <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.more, tight && styles.moreTight, { color: colors.ink2 }, dir.text]}>{t('onboarding.v2.card.profileMore')}</Text>
                 ) : null}
             </ScrollView>
-            <SetupRay on={ray}>
-                <Pressable onPress={continueSetup} accessibilityRole="button" style={[styles.button, { backgroundColor: colors.accent }]} testID="setup-continue">
-                    <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.label, { color: colors.onAccent }]}>
-                        {t(step === 'ending' ? 'onboarding.v2.ending.start' : 'onboarding.v2.top.continue')}
-                    </Text>
-                </Pressable>
-            </SetupRay>
+            <View style={[styles.buttons, { flexDirection: dir.row }]}>
+                {step === 'live' || step === 'ending' ? null : (
+                    <Pressable onPress={backSetup} accessibilityRole="button" accessibilityLabel={t('onboarding.v2.top.back')} style={[styles.back, { borderColor: edge }]} testID="setup-back">
+                        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="chevron-left" size={28} color={colors.ink2} style={{ transform: [{ scaleX: dir.mirror }] }} testID="setup-back-chevron" />
+                    </Pressable>
+                )}
+                <SetupRay on={ray} style={styles.onward}>
+                    <Pressable onPress={continueSetup} accessibilityRole="button" style={[styles.button, { backgroundColor: colors.accent }]} testID="setup-continue">
+                        <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.label, { color: colors.onAccent }]}>
+                            {t(step === 'ending' ? 'onboarding.v2.ending.start' : 'onboarding.v2.top.continue')}
+                        </Text>
+                    </Pressable>
+                </SetupRay>
+            </View>
             {(added > 0 || step === 'feed') && !inSheet && tab ? (
                 <View style={[styles.arrow, { left: arrowLeft, backgroundColor: colors.surfaceRaised, borderColor: edge }]} testID="setup-card-arrow" />
             ) : null}
@@ -289,6 +298,9 @@ const styles = StyleSheet.create({
     asked: { fontSize: 20, lineHeight: 28, fontWeight: '700' },
     more: { fontSize: 17, lineHeight: 24 },
     moreTight: { lineHeight: 22 },
+    buttons: { alignItems: 'center', gap: 12 },
+    onward: { flex: 1 },
+    back: { width: 46, height: 46, borderRadius: 23, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
     button: { minHeight: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
     label: { fontSize: 17, lineHeight: 24, fontWeight: '600', textAlign: 'center' },
 });

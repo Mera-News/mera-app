@@ -7,7 +7,7 @@ export type SetupStep = 'live' | 'trust' | 'follow' | 'trial' | 'facts' | 'feed'
 export type SetupLevel = 'next' | 'marked' | 'quiet';
 /** A place in the window the dark cover leaves open, `r` its corner. */
 export type SetupHole = { x: number; y: number; w: number; h: number; r: number; level: SetupLevel | null };
-type SetupHandlers = { onContinue: () => void };
+type SetupHandlers = { onContinue: () => void; onBack: () => void };
 
 interface SetupState {
     userId: string | null;
@@ -84,6 +84,11 @@ export function reportSetupCardHeight(cardHeight: number): void {
 /** The card's Continue: asks once when nothing was added, then goes on. */
 export function continueSetup(): void {
     handlers?.onContinue();
+}
+
+/** The card's Back: one question back, a sheet closing first, as the edge swipe does. */
+export function backSetup(): void {
+    handlers?.onBack();
 }
 
 /** The host registers it; null when it unmounts. */

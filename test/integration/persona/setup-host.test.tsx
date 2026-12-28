@@ -345,6 +345,63 @@ it('Back on the trial page and an edge swipe go one question back', async () => 
     await on('trust');
 });
 
+describe('the card’s Back', () => {
+    const card = () => screen.queryByTestId('setup-back');
+
+    it('is on every question but the first, and one press moves one question, even tapped twice', async () => {
+        await open('notifications');
+        await on('notifications');
+        expect(card()).toBeTruthy();
+        await press('setup-back');
+        await on('facts');
+        await press('setup-back');
+        // Mera AI's page has its own.
+        await screen.findByTestId('fake-trial');
+        expect(card()).toBeNull();
+        await press('fake-trial-back');
+        await on('follow');
+        await settle();
+        await fireEvent.press(card()!);
+        await fireEvent.press(card()!);
+        await sheetGone();
+        await on('trust');
+        await press('setup-back');
+        await on('live');
+        expect(card()).toBeNull();
+        expect(router.push).not.toHaveBeenCalledWith('/logged-in/preferences/language');
+    });
+
+    it('closes the sheet first, and works at "are you sure"', async () => {
+        await open('follow');
+        await waitFor(() => expect(sheet()).toBe('follow'));
+        await press();
+        expect(line()).toBe(words('onboarding.v2.card.skipStories'));
+        await settle();
+        await fireEvent.press(card()!);
+        expect(useAppSheet.getState().closing).toBe(true);
+        expect(line()).toBe(words('onboarding.v2.card.skipStories'));
+        await sheetGone();
+        await on('trust');
+    });
+
+    it('keeps what was added: the card is green with its count, Continue goes on at once, and no bubble', async () => {
+        await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'Port strike' });
+        await open('notifications');
+        await on('notifications');
+        await press('setup-back');
+        await on('facts');
+        await press('setup-back');
+        await screen.findByTestId('fake-trial');
+        await press('fake-trial-back');
+        await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.storiesFollowed', { count: 1 })));
+        expect(screen.getByTestId('setup-card-check', { includeHiddenElements: true })).toBeTruthy();
+        expect(sheet()).toBeNull();
+        expect(screen.queryByTestId('setup-bubble', { includeHiddenElements: true })).toBeNull();
+        await press();
+        await screen.findByTestId('fake-trial');
+    });
+});
+
 it('a double tap moves one question', async () => {
     await open('live');
     await on('live');

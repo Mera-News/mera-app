@@ -370,6 +370,7 @@ function Setup({ userId }: { userId: string }) {
                 if (step && ASKS.includes(step) && added === 0 && !asked) setSetupAsked(true);
                 else advance();
             },
+            onBack: back,
         });
     });
     useEffect(() => () => setSetupHandlers(null), []);

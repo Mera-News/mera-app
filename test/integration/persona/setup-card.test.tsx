@@ -177,3 +177,33 @@ describe('how far', () => {
         expect(at()).toBeCloseTo(0);
     });
 });
+
+describe('its Back', () => {
+    afterEach(() => act(async () => useAppLanguageStore.setState({ appLanguage: 'en' })));
+
+    it.each([false, true])('stands before Continue, outside the ray, at the button’s height (in a sheet: %s)', async (inSheet) => {
+        await render(<SetupCard inSheet={inSheet} />);
+        const back = screen.getByRole('button', { name: 'Back' });
+        expect(StyleSheet.flatten(back.props.style)).toMatchObject({ width: 46, height: 46, borderRadius: 23 });
+        const ray = screen.getByTestId('setup-continue').parent!;
+        expect(StyleSheet.flatten(ray.props.style).flex).toBe(1);
+        expect(ray.parent!.children).toEqual([back, ray]);
+    });
+
+    it('turns round in a right-to-left language', async () => {
+        const chevron = () => StyleSheet.flatten(screen.getByTestId('setup-back-chevron', { includeHiddenElements: true }).props.style).transform;
+        const row = () => StyleSheet.flatten(screen.getByTestId('setup-back').parent!.props.style).flexDirection;
+        const view = await render(<SetupCard />);
+        expect([chevron(), row()]).toEqual([[{ scaleX: 1 }], 'row']);
+        await act(async () => useAppLanguageStore.setState({ appLanguage: 'ar' }));
+        await view.rerender(<SetupCard />);
+        expect([chevron(), row()]).toEqual([[{ scaleX: -1 }], 'row-reverse']);
+    });
+
+    it('is not on the first question', async () => {
+        setSetupStep('live');
+        await render(<SetupCard />);
+        expect(screen.getByTestId('setup-continue')).toBeTruthy();
+        expect(screen.queryByTestId('setup-back')).toBeNull();
+    });
+});
