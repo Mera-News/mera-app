@@ -1,18 +1,20 @@
 // Setup's question card: the dots, one question and Continue. The host draws it over the screen, and a sheet
 // in its own window.
-import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import { dotCount, dotNumber } from '@/components/custom/onboarding/flow/onboarding-step';
 import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
+import { Appear } from '@/components/ui/appear';
 import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
-import { continueSetup, reportSetupCardHeight, useSetupAsked, useSetupStep } from '@/lib/setup/setup-store';
+import { continueSetup, reportSetupCardHeight, useSetupAsked, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useMeraAi } from '@/lib/subscription/use-mera-ai';
-import { useColors } from '@/lib/theme/tokens';
+import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
 import { useSetupAdded } from './use-setup-added';
 
@@ -26,8 +28,14 @@ const WORDS = {
     ending: { ask: 'onboarding.v2.ending.title', skip: null, added: null },
 } as const;
 
+/** The tab the card's arrow points at once something is added. */
+const TAB_OF: Partial<Record<SetupStep, TabId>> = { live: 'world', trust: 'world', follow: 'stories', facts: 'feed', notifications: 'you' };
+
 const GAP = 12;
 const SIDE = 14;
+const ARROW = 14;
+/** iOS's bar floats this far in from the sides; Android's spans the window. */
+const BAR_INSET = Platform.OS === 'ios' ? 20 : 0;
 
 /** Reads the store and the counts itself. At one place from the window's bottom, so it goes in a view that
  *  fills the window: over a screen, or with `inSheet` in a sheet's window. */
@@ -36,6 +44,9 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
     const colors = useColors();
     const dir = useOnboardingDirection();
     const insets = useSafeAreaInsets();
+    const { width, height } = useWindowDimensions();
+    // The design's border and coming dots on dark, where the hairline token is too faint.
+    const edge = useThemeMode() === 'light' ? colors.line : '#555555';
     const step = useSetupStep();
     const live = useSetupAdded(step);
     // A sheet keeps the count it opened with, or the words change as it closes.
@@ -48,6 +59,15 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
     const measuredTop = useTabBarTop();
     const keyboard = useKeyboardHeight();
     // Gone while the keyboard is up, and until the count is read: never a false zero.
+    const words = step ? WORDS[step] : null;
+    const line =
+        !words || added === null
+            ? ''
+            : added > 0 && words.added
+              ? t(words.added, { count: added })
+              : asked && words.skip
+                ? t(words.skip)
+                : t(words.ask).replace('{blank}', '').trim();
     const shown = step !== null && added !== null && keyboard === 0;
 
     useEffect(() => {
@@ -55,23 +75,32 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
     }, [inSheet, shown]);
     useEffect(() => (inSheet ? undefined : () => reportSetupCardHeight(0)), [inSheet]);
 
-    if (step === null || added === null || keyboard > 0) return null;
+    // A new question takes the screen reader to the card; new words on it are read out (Android's
+    // live region does that itself).
+    const said = useRef<React.ComponentRef<typeof Text>>(null);
+    const spoken = useRef<SetupStep | null>(null);
+    useEffect(() => {
+        if (!shown || !line) return;
+        if (spoken.current !== step) {
+            spoken.current = step;
+            if (said.current) AccessibilityInfo.sendAccessibilityEvent(said.current, 'focus');
+        } else if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(line);
+    }, [shown, step, line]);
 
-    const words = WORDS[step];
-    const line =
-        added > 0 && words.added
-            ? t(words.added, { count: added })
-            : asked && words.skip
-              ? t(words.skip)
-              : t(words.ask).replace('{blank}', '').trim();
+    if (step === null || added === null) return null;
+
     const pages = dotCount(step, ai, trialOnOffer(offer));
     const page = dotNumber(step, pages);
     // A tab first reports the bare home-indicator inset: that is not the bar yet.
     const barTop = measuredTop !== null && measuredTop > insets.bottom ? measuredTop : insets.bottom + TAB_BAR_HEIGHT;
+    const tab = TAB_OF[step];
+    // `left` mirrors with the layout, as the native bar does.
+    const arrowLeft = tab ? BAR_INSET + ((width - 2 * BAR_INSET) * (TAB_ORDER.indexOf(tab) + 0.5)) / TAB_ORDER.length - SIDE - ARROW / 2 : 0;
 
     return (
-        <View
-            style={[styles.card, { backgroundColor: colors.surfaceRaised, borderColor: colors.line, bottom: barTop + GAP }]}
+        <Appear
+            show={keyboard === 0}
+            style={[styles.card, { backgroundColor: colors.surfaceRaised, borderColor: edge, bottom: barTop + GAP }]}
             onLayout={inSheet ? undefined : (e) => reportSetupCardHeight(e.nativeEvent.layout.height)}
             testID="setup-card"
         >
@@ -87,26 +116,34 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                             style={[
                                 styles.dot,
                                 i + 1 === page && styles.current,
-                                { backgroundColor: i + 1 === page ? colors.ink : i + 1 < page ? colors.ink3 : colors.line },
+                                { backgroundColor: i + 1 === page ? colors.ink : i + 1 < page ? colors.ink3 : edge },
                             ]}
                         />
                     ))}
                 </View>
             ) : null}
-            <View style={styles.words} accessibilityLiveRegion="polite">
-                <Text style={[asked && !added ? styles.asked : styles.line, { color: colors.ink }, dir.text]} testID="setup-card-line">
+            {/* At large text the card grows upwards, then its words scroll. */}
+            <ScrollView
+                style={[styles.scroll, { maxHeight: height * 0.3 }]}
+                contentContainerStyle={[styles.words, step === 'notifications' && styles.shorter]}
+                accessibilityLiveRegion="polite"
+            >
+                <Text ref={said} style={[asked && !added ? styles.asked : styles.line, { color: colors.ink }, dir.text]} testID="setup-card-line">
                     {line}
                 </Text>
                 {step === 'facts' && !asked && !added ? (
                     <Text style={[styles.more, { color: colors.ink2 }, dir.text]}>{t('onboarding.v2.card.profileMore')}</Text>
                 ) : null}
-            </View>
+            </ScrollView>
             <Pressable onPress={continueSetup} accessibilityRole="button" style={[styles.button, { backgroundColor: colors.accent }]} testID="setup-continue">
                 <Text style={[styles.label, { color: colors.onAccent }]}>
                     {t(step === 'ending' ? 'onboarding.v2.ending.start' : 'onboarding.v2.top.continue')}
                 </Text>
             </Pressable>
-        </View>
+            {added > 0 && !inSheet && tab ? (
+                <View style={[styles.arrow, { left: arrowLeft, backgroundColor: colors.surfaceRaised, borderColor: edge }]} testID="setup-card-arrow" />
+            ) : null}
+        </Appear>
     );
 }
 
@@ -124,7 +161,19 @@ const styles = StyleSheet.create({
     dots: { gap: 6 },
     dot: { width: 6, height: 6, borderRadius: 3 },
     current: { width: 18 },
-    words: { minHeight: 84, justifyContent: 'center', gap: 4, marginVertical: 12 },
+    scroll: { flexGrow: 0, marginVertical: 12 },
+    words: { minHeight: 84, justifyContent: 'center', gap: 4 },
+    shorter: { minHeight: 72 },
+    // A square turned on its corner: the two lower edges show under the card.
+    arrow: {
+        position: 'absolute',
+        bottom: -ARROW / 2 - 1,
+        width: ARROW,
+        height: ARROW,
+        borderRightWidth: 1,
+        borderBottomWidth: 1,
+        transform: [{ rotate: '45deg' }],
+    },
     // Line heights of 1.4 and over: no script is clipped.
     line: { fontSize: 23, lineHeight: 33, fontWeight: '600' },
     asked: { fontSize: 20, lineHeight: 28, fontWeight: '600' },

@@ -43,6 +43,7 @@ import { hapticLight, hapticMedium } from '@/lib/haptics';
 import { SPRING } from '@/lib/motion';
 import { useTabBarTop } from '@/lib/navigation/tab-bar';
 import { setMeraButtonAway, useMeraButtonAway } from '@/lib/navigation/mera-button-away';
+import { useSetupOn } from '@/lib/setup/setup-store';
 import { isSplashHeld } from '@/lib/splash-hold';
 import { useSegments } from 'expo-router';
 import {
@@ -298,10 +299,14 @@ const MeraButtonHost: React.FC = () => {
     const id = setTimeout(() => setTapOver(true), 300);
     return () => clearTimeout(id);
   }, [chatOpen]);
+  const setup = useSetupOn();
   const visible = placeable && meraButtonVisible({ route, hydrated, chatOpen: false, arrangeOpen, keyboardUp: keyboardUp && !chatOpen, scrolledAway: scrolledAway && !screenReader, meraAi });
   // A story timeline speaks for Stories; Search and the article pages carry
   // no page of their own: the generic set.
   const page: MeraPageKey = (onTab ? pageKeyFor(surface) : route === 'story' ? 'stories' : null) ?? 'settings';
+
+  // Setup's questions are the only thing to tap.
+  if (setup) return null;
 
   return (
     <View

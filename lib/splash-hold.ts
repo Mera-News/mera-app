@@ -30,6 +30,7 @@
 // same look. The cap grows on such a boot to cover the account check and the
 // rebuild.
 
+import { isSetupOn } from '@/lib/setup/setup-store';
 import * as SplashScreen from 'expo-splash-screen';
 import { usePathname } from 'expo-router';
 import { useEffect, useSyncExternalStore } from 'react';
@@ -216,8 +217,8 @@ export function SplashReleaser(): null {
   useEffect(() => {
     // The rebuild navigates through tabs and screens the reader is not meant to watch.
     if (restoreLook === 'running') return;
-    // Its loading logo is still the start; the flow releases with its first step.
-    if (pathname === ONBOARDING_PATHNAME) return;
+    // Its loading logo is still the start; setup releases with its first question.
+    if (pathname === ONBOARDING_PATHNAME || isSetupOn()) return;
     if (isPastStartupGates(pathname)) releaseSplash(`route:${pathname}`);
   }, [pathname]);
   return null;

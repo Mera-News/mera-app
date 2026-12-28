@@ -15,6 +15,7 @@ import IdentitySwitchWatcher from '@/components/custom/auth/IdentitySwitchWatche
 import AutoPaywallHost from '@/components/custom/for-you/AutoPaywallHost';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 import SetupHost from '@/components/custom/setup/SetupHost';
+import { useSetupStep } from '@/lib/setup/setup-store';
 
 export default function LoggedInLayout() {
   const colors = useColors();
@@ -23,182 +24,187 @@ export default function LoggedInLayout() {
   const restoring = useRestoreInProgress();
   const push = restoring ? 'none' : 'default';
   const fade = restoring ? 'none' : 'fade';
+  // Setup's two full pages lie over the app: a screen reader reads the page only.
+  const step = useSetupStep();
+  const covered = step === 'trial' || step === 'ending';
 
   return (
     <View style={{ flex: 1 }}>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.base },
-          animation: push,
-          // iOS's native fade is 500 ms untimed (owner: snappy). iOS only; the push ignores it.
-          animationDuration: 150,
-        }}
-      >
-        <Stack.Screen
-          name="index"
-          // The gate and onboarding open on the logo the screen before them shows: a push slides it over itself.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="onboarding"
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="welcome-back"
-          options={() => ({
+      <View style={{ flex: 1 }} accessibilityElementsHidden={covered} importantForAccessibility={covered ? 'no-hide-descendants' : 'auto'}>
+        <Stack
+          screenOptions={{
             headerShown: false,
-            animation: isSplashHeld() ? 'none' : push
-          })}
-        />
-        <Stack.Screen
-          name="app_container"
-          // Into the app is a short fade, from the native splash or from the launch logo.
-          options={() => ({
-            headerShown: false,
-            animation: isSplashHeld() ? 'none' : fade
-          })}
-        />
-        <Stack.Screen
-          name="suggestion-detail"
-          options={{
-            headerShown: false,
-            animation: push
+            contentStyle: { backgroundColor: colors.base },
+            animation: push,
+            // iOS's native fade is 500 ms untimed (owner: snappy). iOS only; the push ignores it.
+            animationDuration: 150,
           }}
-        />
-        <Stack.Screen
-          name="sources-publishers"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="sources-articles"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="persona-articles"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="country-articles"
-          // Redirect stub (navx): nothing to slide in.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="publisher-articles"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="publication"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="notifications"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="article-detail"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="config-panel"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="sources"
-          // Redirect stub (navx): nothing to slide in.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="profile-advanced"
-          // Redirect stub (navx): nothing to slide in.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="saved-suggestions"
-          // Redirect stub (navx): nothing to slide in.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="story-timeline"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        <Stack.Screen
-          name="fact-feed"
-          // A redirect stub now (One interest lives in the Feed tab's stack):
-          // no slide-in for a screen that is never drawn.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="facts"
-          // Redirect stub (navx): nothing to slide in.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="publication-preferences"
-          // Redirect stub (navx): nothing to slide in.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="visited-publications"
-          // Redirect stub (navx): nothing to slide in.
-          options={{ headerShown: false, animation: 'none' }}
-        />
-        <Stack.Screen
-          name="browser"
-          // Slides in from the right like the edge swipe that closes it (owner). The native swipe is off:
-          // the browser's own edge swipe goes back a page before it leaves.
-          options={{ headerShown: false, animation: restoring ? 'none' : 'slide_from_right', gestureEnabled: false }}
-        />
-        <Stack.Screen
-          name="publication-history"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
-        />
-        {/* The app's first modal presentation. A route, not an in-tree Modal,
-            because a push tap can only open a route (NotificationHref and the
-            stash/PIN/startup-gate machinery are route-based), so one route
-            serves the push, the drawer row and the auto-show host. The
-            transparent content style overrides the black page fill above, or
-            the card would sit on a black page instead of over the app. */}
-        <Stack.Screen
-          name="feedback-request"
-          options={{
-            headerShown: false,
-            presentation: 'transparentModal',
-            animation: fade,
-            contentStyle: { backgroundColor: 'transparent' },
-          }}
-        />
-      </Stack>
+        >
+          <Stack.Screen
+            name="index"
+            // The gate and onboarding open on the logo the screen before them shows: a push slides it over itself.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="onboarding"
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="welcome-back"
+            options={() => ({
+              headerShown: false,
+              animation: isSplashHeld() ? 'none' : push
+            })}
+          />
+          <Stack.Screen
+            name="app_container"
+            // Into the app is a short fade, from the native splash or from the launch logo.
+            options={() => ({
+              headerShown: false,
+              animation: isSplashHeld() ? 'none' : fade
+            })}
+          />
+          <Stack.Screen
+            name="suggestion-detail"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="sources-publishers"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="sources-articles"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="persona-articles"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="country-articles"
+            // Redirect stub (navx): nothing to slide in.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="publisher-articles"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="publication"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="notifications"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="article-detail"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="config-panel"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="sources"
+            // Redirect stub (navx): nothing to slide in.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="profile-advanced"
+            // Redirect stub (navx): nothing to slide in.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="saved-suggestions"
+            // Redirect stub (navx): nothing to slide in.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="story-timeline"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          <Stack.Screen
+            name="fact-feed"
+            // A redirect stub now (One interest lives in the Feed tab's stack):
+            // no slide-in for a screen that is never drawn.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="facts"
+            // Redirect stub (navx): nothing to slide in.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="publication-preferences"
+            // Redirect stub (navx): nothing to slide in.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="visited-publications"
+            // Redirect stub (navx): nothing to slide in.
+            options={{ headerShown: false, animation: 'none' }}
+          />
+          <Stack.Screen
+            name="browser"
+            // Slides in from the right like the edge swipe that closes it (owner). The native swipe is off:
+            // the browser's own edge swipe goes back a page before it leaves.
+            options={{ headerShown: false, animation: restoring ? 'none' : 'slide_from_right', gestureEnabled: false }}
+          />
+          <Stack.Screen
+            name="publication-history"
+            options={{
+              headerShown: false,
+              animation: push
+            }}
+          />
+          {/* The app's first modal presentation. A route, not an in-tree Modal,
+              because a push tap can only open a route (NotificationHref and the
+              stash/PIN/startup-gate machinery are route-based), so one route
+              serves the push, the drawer row and the auto-show host. The
+              transparent content style overrides the black page fill above, or
+              the card would sit on a black page instead of over the app. */}
+          <Stack.Screen
+            name="feedback-request"
+            options={{
+              headerShown: false,
+              presentation: 'transparentModal',
+              animation: fade,
+              contentStyle: { backgroundColor: 'transparent' },
+            }}
+          />
+        </Stack>
+      </View>
       {/* A session that died mid-use goes to the sign-in gate on the next
           return to the app, never mid-read (renders nothing). */}
       <ReauthOnReturn />

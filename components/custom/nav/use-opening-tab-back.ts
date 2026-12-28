@@ -6,6 +6,7 @@ import { router, useSegments } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { BackHandler } from 'react-native';
 
+import { isSetupOn, useSetupOn } from '@/lib/setup/setup-store';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 
@@ -17,17 +18,19 @@ export function useOpeningTabBack(): void {
     const tab = segments[1] === 'app_container' ? (segments[2] as TabId | undefined) : undefined;
     const atRoot = segments.length === 3;
     const now = useRef({ tab, atRoot });
-    const opening = useRef(tab);
+    // Setup moves the tabs itself: the app opens, for Back, on the tab setup leaves the reader on.
+    const setup = useSetupOn();
+    const opening = useRef(setup ? undefined : tab);
     useEffect(() => {
         now.current = { tab, atRoot };
-        opening.current ??= tab;
+        if (!setup) opening.current ??= tab;
     });
     // Subscribed once: handlers added later (a selection mode, the browser) keep answering first.
     useEffect(() => {
         const sub = BackHandler.addEventListener('hardwareBackPress', () => {
             const { tab: current, atRoot: root } = now.current;
-            // A pushed screen, in a tab or over the tabs, pops as usual.
-            if (!current || !root) return false;
+            // In setup Back is its host's. A pushed screen, in a tab or over the tabs, pops as usual.
+            if (isSetupOn() || !current || !root) return false;
             const chat = useFloatingChatStore.getState();
             if (chat.isExpanded) {
                 chat.collapse();

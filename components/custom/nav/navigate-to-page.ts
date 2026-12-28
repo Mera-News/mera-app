@@ -70,6 +70,11 @@ export interface NavigateToTabScreenOptions extends NavigateToPageOptions {
 type StackPopper = () => void;
 const stackPoppers = new Map<TabId, StackPopper>();
 
+/** Pop `tab`'s stack to its root, when its root screen is mounted. */
+export function popTab(tab: TabId): void {
+  stackPoppers.get(tab)?.();
+}
+
 /** Register `pop` as `tab`'s stack popper; returns the unregister. */
 function registerTabStack(tab: TabId, pop: StackPopper): () => void {
   stackPoppers.set(tab, pop);
@@ -116,7 +121,7 @@ function openTab(tab: TabId, origin: SurfaceId | null, replace: boolean | undefi
   const fromRootPush = origin === null || tabForSurface(origin) === null;
   const dismissed = fromRootPush && router.canDismiss();
   if (dismissed) router.dismissAll();
-  stackPoppers.get(tab)?.();
+  popTab(tab);
   const href = tabRoute(tab);
   if (replace && !dismissed) router.replace(href);
   else router.navigate(href);

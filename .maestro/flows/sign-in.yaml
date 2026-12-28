@@ -1,7 +1,6 @@
-# Subflow: first launch to the Feed through language, consent (device sign-in) and the new onboarding;
-# the mock backend answers the device sign-in with its fixture account. lib/e2e/device-attest.ts answers
-# attestation in this build.
-# The floating Continue (onboarding-continue) and Skip (onboarding-skip) are drawn by the flow.
+# Subflow: first launch to the Feed through language, consent (device sign-in) and setup; the mock backend
+# answers the device sign-in with its fixture account. lib/e2e/device-attest.ts answers attestation in
+# this build. Setup adds nothing here: with nothing added, Continue (setup-continue) asks once, then goes on.
 appId: ${APP_ID}
 ---
 - launchApp:
@@ -26,109 +25,60 @@ appId: ${APP_ID}
 - tapOn:
     id: "consent-accept"
 # Agree is the sign-in, and consent was accepted with it, so no gate here.
-# I live in: pick the Netherlands from the field's list; Continue comes once its news has answered.
+# Places, on Explore.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-country-field-input"
+      id: "setup-continue"
+    timeout: 60000
+- tapOn:
+    id: "setup-continue"
+- tapOn:
+    id: "setup-continue"
+# Publications.
+- tapOn:
+    id: "setup-continue"
+- tapOn:
+    id: "setup-continue"
+# Stories: the Follow a story sheet opens over the page, with the card in it.
+- extendedWaitUntil:
+    visible:
+      id: "sheet-follow"
     timeout: 30000
 - tapOn:
-    id: "onboarding-country-field-input"
-- inputText: "Netherlands"
+    id: "setup-continue"
 - tapOn:
-    id: "onboarding-country-NL"
+    id: "setup-continue"
+# The Mera AI page: the mock's default tier has Mera AI, so it names the plan and goes on to Profile.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-continue"
-# I also read news from: Continue with no answer.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-also-field-input"
+      id: "setup-trial-profile"
     timeout: 30000
 - tapOn:
-    id: "onboarding-continue"
-# Publications I trust: the same.
+    id: "setup-trial-profile"
+# Profile: the Add a fact sheet opens.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-trust-field-input"
+      id: "sheet-fact"
     timeout: 30000
 - tapOn:
-    id: "onboarding-continue"
-# The Explore page: the panel's own Continue.
-- extendedWaitUntil:
-    visible:
-      id: "setup-real-page"
-    timeout: 30000
+    id: "setup-continue"
 - tapOn:
-    id: "onboarding-continue"
-# Follow a story: type a team, pick it as written, then its news.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-follow-field-input"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-follow-field-input"
-- inputText: "Ajax"
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-follow-pick-own"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-follow-pick-own"
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-news-follow"
-    timeout: 30000
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-continue"
-# Its card stays over "Follow another story"; Continue goes to the Stories page.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-follow-field-input"
-    timeout: 30000
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-continue"
-- extendedWaitUntil:
-    visible:
-      id: "setup-real-page"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-continue"
-# Notifications: one step up the wheel, Save (the first Save asks for the permission), then Continue.
+    id: "setup-continue"
+# Reminder, in Settings > Notifications.
 - extendedWaitUntil:
     visible:
       id: "hour-picker-wheel"
     timeout: 30000
-- swipe:
-    from:
-      id: "hour-picker-wheel"
-    direction: UP
 - tapOn:
-    id: "hour-picker-save"
-# Android 13 and later ask for the notification permission; any answer keeps the hour.
+    id: "setup-continue"
 - tapOn:
-    text: "Allow"
-    optional: true
+    id: "setup-continue"
+# The last page. Then For you with Mera AI, Explore without.
+- extendedWaitUntil:
+    visible:
+      id: "setup-ending-start"
+    timeout: 30000
 - tapOn:
-    id: "onboarding-continue"
-# Onboarding collects no facts. Where it lands depends on Mera AI: on (the mock's default tier) opens
-# For You's Profile page with the Add a fact sheet over it, off (scenario tier none) the locked For You
-# screen. The landing waits up to 2.5 s for the plan answer, so give it a moment, then close the sheet if it is up.
+    id: "setup-ending-start"
 - waitForAnimationToEnd:
     timeout: 6000
-- runFlow:
-    when:
-      visible:
-        id: "sheet-fact"
-    commands:
-      - back

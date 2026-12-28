@@ -1,0 +1,384 @@
+// Setup's host over the real app: which question, on and back, the finish. Real: the host, the card, the
+// sheet and setup stores, the navigation helpers, the plan and the database. Faked: the router (a segments
+// store), the two full pages (their props are the contract), the model and the background work.
+import React from 'react';
+import { BackHandler } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { router, useFocusEffect, useSegments } from 'expo-router';
+import i18next from 'i18next';
+import { create } from 'zustand';
+
+import * as navigation from '@/components/custom/nav/navigate-to-page';
+import { isOnboardingDone } from '@/components/custom/onboarding/onboarding-done';
+import { flushPendingNotificationHours, savePendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
+import SetupHost, { TAP_LOCK_MS } from '@/components/custom/setup/SetupHost';
+import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { addFact } from '@/lib/database/services/fact-service';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { trackStory } from '@/lib/database/services/tracked-story-service';
+import logger from '@/lib/logger';
+import { reportTabBarTop } from '@/lib/navigation/tab-bar';
+import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
+import { writeHomeTown } from '@/lib/subscription/ensure-country-fact';
+import { platform } from '@/lib/platform';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { beginSetup, endSetup, isSetupOn } from '@/lib/setup/setup-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { initI18nEn, mockGql, server } from '@/test/helpers';
+import { settleWrites } from '@/test/integration/data/services/persona/support';
+
+jest.mock('@/components/custom/onboarding/mark/LoadingMark', () => {
+    const { View } = jest.requireActual('react-native');
+    return { __esModule: true, default: () => <View testID="setup-loading" /> };
+});
+type MockTrialProps = { offered: boolean; gone: boolean; onDone: () => void; onBack: () => void; tapped: () => boolean };
+jest.mock('@/components/custom/onboarding/steps/TrialStep', () => {
+    const R = jest.requireActual('react');
+    const { Pressable, Text, View } = jest.requireActual('react-native');
+    return {
+        __esModule: true,
+        default: function TrialStep({ offered, gone, onDone, onBack, tapped }: MockTrialProps) {
+            R.useEffect(() => {
+                if (gone) onDone();
+            }, [gone, onDone]);
+            return (
+                <View testID="fake-trial">
+                    <Text testID="fake-trial-offered">{String(offered)}</Text>
+                    <Pressable testID="fake-trial-without" onPress={() => tapped() && onDone()} />
+                    <Pressable testID="fake-trial-back" onPress={onBack} />
+                </View>
+            );
+        },
+    };
+});
+jest.mock('@/components/custom/onboarding/steps/EndingStep', () => {
+    const { Pressable } = jest.requireActual('react-native');
+    return { __esModule: true, default: ({ onStart }: { onStart: () => void }) => <Pressable testID="fake-ending" onPress={onStart} /> };
+});
+jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({ useAppHotTopics: jest.fn(() => ({ rows: [], loading: false })) }));
+jest.mock('@/components/custom/onboarding/flow/deps', () => ({
+    ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
+    warmOnboardingModels: jest.fn(),
+}));
+jest.mock('@/lib/onboarding-data/background', () => ({
+    startOnboardingBackgroundWork: jest.fn(),
+    kickOnboardingFeedSync: jest.fn(),
+    releaseCountryRowAfterSweep: jest.fn(async () => undefined),
+}));
+jest.mock('@/components/custom/onboarding/pending-notification-hours', () => ({
+    ...jest.requireActual('@/components/custom/onboarding/pending-notification-hours'),
+    flushPendingNotificationHours: jest.fn(async () => undefined),
+}));
+jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
+
+const mockRoute = create(() => ({ segments: [] as string[] }));
+const go = (href: unknown) => {
+    const path = typeof href === 'string' ? href : (href as { pathname: string }).pathname;
+    mockRoute.setState({ segments: path.split('/').filter(Boolean) });
+};
+const tab = () => mockRoute.getState().segments.slice(2).join('/');
+const sheet = () => useAppSheet.getState().sheet?.kind ?? null;
+
+const backs: Parameters<typeof BackHandler.addEventListener>[1][] = [];
+jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, listener) => {
+    backs.push(listener);
+    return { remove: () => void backs.splice(backs.indexOf(listener), 1) };
+});
+
+const ASK = {
+    live: 'onboarding.v2.country.newsSentence',
+    trust: 'onboarding.v2.sources.sentence',
+    follow: 'onboarding.v2.card.stories',
+    facts: 'onboarding.v2.card.profile',
+    notifications: 'onboarding.v2.notify.sentence',
+} as const;
+type Asked = keyof typeof ASK;
+
+const words = (key: string, options?: object) => String(i18next.t(key as never, options as never)).replace('{blank}', '').trim();
+const line = () => screen.queryByTestId('setup-card-line')?.props.children as string | undefined;
+const on = (step: Asked) => waitFor(() => expect(line()).toBe(words(ASK[step])));
+const dots = (current: number, total: number) => screen.getByLabelText(words('onboarding.v2.top.step', { current, total }));
+
+const wait = (ms: number) => act(() => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+const settle = () => wait(TAP_LOCK_MS + 20);
+/** The sheet host is not mounted: a sheet told to close is gone at once. */
+const sheetGone = async () => {
+    if (useAppSheet.getState().closing) await act(async () => clearAppSheet());
+};
+const press = async (id = 'setup-continue') => {
+    await settle();
+    await fireEvent.press(screen.getByTestId(id));
+    await sheetGone();
+};
+/** Continue twice: it asks once with nothing added. */
+const pass = async () => {
+    await press();
+    await press();
+};
+const back = async () => {
+    await settle();
+    let handled: boolean | null | undefined;
+    await act(async () => {
+        handled = backs.at(-1)?.({} as never);
+    });
+    await sheetGone();
+    return handled;
+};
+
+const offer = (eligible: boolean) =>
+    mockGql('GetTrialOffer', {
+        userBilling: {
+            __typename: 'UserBilling',
+            entitlementExpiresAt: null,
+            trialOffer: { __typename: 'TrialOffer', eligible, days: 30, endsAt: null },
+        },
+    });
+const plan = (tier: 'individual' | 'free' | null) =>
+    useSubscriptionStore.setState({ serverTier: tier, lastKnownTier: null, tier: null, serverPaid: null, trialOffer: null, trialEndsAt: null, trialUsedAt: null });
+
+async function open(row?: string) {
+    if (row) await setSetting('onboarding_step', row);
+    beginSetup('user-1');
+    await render(
+        <GestureHandlerRootView>
+            <SetupHost />
+        </GestureHandlerRootView>,
+    );
+}
+
+jest.spyOn(AppScheduler, 'trigger').mockResolvedValue(undefined as never);
+
+jest.setTimeout(30_000);
+beforeAll(initI18nEn);
+beforeEach(() => {
+    reportTabBarTop(83, 1334);
+    go('/logged-in/app_container/world');
+    jest.mocked(useSegments).mockImplementation((() => mockRoute((s) => s.segments)) as never);
+    jest.mocked(useFocusEffect).mockImplementation((effect) => React.useEffect(effect, [effect]));
+    jest.mocked(router.navigate).mockImplementation(go);
+    jest.mocked(router.replace).mockImplementation(go);
+    jest.mocked(router.push).mockImplementation(go);
+    jest.mocked(flushPendingNotificationHours).mockClear();
+    useAppSheet.setState({ sheet: null, closing: false });
+    plan('individual');
+    server.use(offer(true));
+});
+afterEach(async () => {
+    await act(async () => endSetup());
+    await cleanup();
+    await settleWrites();
+    backs.length = 0;
+});
+
+it('with Mera AI: each question in order, each opening its screen and sheet', async () => {
+    await open();
+    await on('live');
+    expect(tab()).toBe('world');
+    dots(1, 5);
+    await pass();
+    await on('trust');
+    expect(tab()).toBe('world');
+    await pass();
+    await on('follow');
+    await waitFor(() => expect(sheet()).toBe('follow'));
+    expect(tab()).toBe('stories');
+    await pass();
+    await screen.findByTestId('fake-trial');
+    await press('fake-trial-without');
+    await on('facts');
+    await waitFor(() => expect(sheet()).toBe('fact'));
+    expect(tab()).toBe('feed');
+    dots(4, 5);
+    await pass();
+    await on('notifications');
+    await waitFor(() => expect(tab()).toBe('you/notifications'));
+    dots(5, 5);
+    const pop = jest.spyOn(navigation, 'popTab');
+    await pass();
+    await screen.findByTestId('fake-ending');
+    expect(pop).toHaveBeenCalledWith('you');
+    pop.mockRestore();
+    // One handler for the whole run, so a later handler always answers first.
+    expect(backs).toHaveLength(1);
+});
+
+it('without Mera AI and no trial: no trial page, no facts, four dots', async () => {
+    plan('free');
+    server.use(offer(false));
+    await open('follow');
+    await on('follow');
+    dots(3, 4);
+    await pass();
+    await on('notifications');
+    dots(4, 4);
+    await pass();
+    await screen.findByTestId('fake-ending');
+});
+
+it('on offer and passed by: the reminder comes next, without the facts', async () => {
+    plan('free');
+    await open('trial');
+    await screen.findByTestId('fake-trial');
+    await waitFor(() => expect(screen.getByTestId('fake-trial-offered').props.children).toBe('true'));
+    await press('fake-trial-without');
+    await on('notifications');
+});
+
+it('Continue asks once, an add changes the words, one and more, then Continue goes on at once', async () => {
+    await open('follow');
+    await on('follow');
+    await waitFor(() => expect(sheet()).toBe('follow'));
+    await press();
+    expect(line()).toBe(words('onboarding.v2.card.skipStories'));
+    await act(async () => void (await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'Port strike' })));
+    await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.storiesFollowed', { count: 1 })));
+    await act(async () => void (await trackStory({ articleId: 'a2', title: 'Ferry fire', originSurface: 'chat', topicText: 'Ferry fire' })));
+    await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.storiesFollowed', { count: 2 })));
+    await press();
+    await screen.findByTestId('fake-trial');
+});
+
+it('coming back to a question starts at the question, and Back goes one at a time to the language screen', async () => {
+    await open('follow');
+    await on('follow');
+    await press();
+    expect(await back()).toBe(true);
+    await on('trust');
+    await press();
+    expect(await back()).toBe(true);
+    await on('live');
+    await pass();
+    await on('trust');
+    expect(await back()).toBe(true);
+    await on('live');
+    expect(await back()).toBe(true);
+    expect(router.push).toHaveBeenLastCalledWith('/logged-in/preferences/language');
+    // Over the language screen nothing is drawn, and its own Back answers.
+    expect(screen.queryByTestId('setup-card')).toBeNull();
+    expect(await back()).toBe(false);
+});
+
+it('Back on the trial page and an edge swipe go one question back', async () => {
+    await open('trial');
+    await screen.findByTestId('fake-trial');
+    await press('fake-trial-back');
+    await on('follow');
+    await settle();
+    await act(async () => fireGestureHandler(getByGestureTestId('setup-edge-swipe'), [{ translationX: 0 }, { translationX: 100 }]));
+    await sheetGone();
+    await on('trust');
+});
+
+it('a double tap moves one question', async () => {
+    await open('live');
+    await on('live');
+    await press();
+    await settle();
+    await fireEvent.press(screen.getByTestId('setup-continue'));
+    await fireEvent.press(screen.getByTestId('setup-continue'));
+    await on('trust');
+});
+
+it.each([
+    ['no row', undefined, 'live'],
+    ['an unknown row', 'junk', 'live'],
+    ['the old stories page', 'explorePage', 'follow'],
+    ['the old reminder lead-in', 'profilePage', 'notifications'],
+] as const)('%s opens %s on the right question', async (_what, row, step) => {
+    await open(row);
+    await on(step);
+});
+
+it('writes the question on every move', async () => {
+    await open();
+    await on('live');
+    await pass();
+    await on('trust');
+    await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('trust'));
+});
+
+it('shows the mark and no card until the tab bar has reported its place, or a second has passed', async () => {
+    reportTabBarTop(0, 1);
+    await open();
+    expect(screen.getByTestId('setup-loading')).toBeTruthy();
+    expect(screen.queryByTestId('setup-card')).toBeNull();
+    await on('live');
+    expect(screen.queryByTestId('setup-loading')).toBeNull();
+});
+
+it('a plan not read for 5 s passes the facts', async () => {
+    plan(null);
+    server.use(mockGql('GetTrialOffer', { userBilling: null }));
+    await open('facts');
+    await on('facts');
+    expect(sheet()).toBeNull();
+    await waitFor(() => expect(line()).toBe(words(ASK.notifications)), { timeout: 8000 });
+});
+
+it('a sheet pulled down stays down', async () => {
+    await open('follow');
+    await waitFor(() => expect(sheet()).toBe('follow'));
+    await act(async () => clearAppSheet());
+    await settle();
+    expect(sheet()).toBeNull();
+});
+
+it.each([
+    ['individual', 'feed'],
+    ['free', 'world'],
+] as const)('the finish on %s: done, the row gone, the hours sent, on %s, setup off', async (tier, where) => {
+    plan(tier);
+    server.use(offer(false));
+    await savePendingNotificationHours([8]);
+    await open('ending');
+    await screen.findByTestId('fake-ending');
+    expect(await back()).toBe(true);
+    expect(screen.getByTestId('fake-ending')).toBeTruthy();
+    await press('fake-ending');
+    await waitFor(() => expect(isSetupOn()).toBe(false), { timeout: 8000 });
+    expect(await isOnboardingDone()).toBe(true);
+    expect(await getSetting('onboarding_step')).toBeNull();
+    await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalledWith(expect.any(String)));
+    expect(tab()).toBe(where);
+});
+
+it('a wipe ends setup', async () => {
+    await open();
+    await on('live');
+    await act(async () => platform('test').resetHostState!());
+    expect(isSetupOn()).toBe(false);
+    expect(screen.queryByTestId('setup-card')).toBeNull();
+});
+
+it('over a whole walk, no logger call holds a typed place, story or fact', async () => {
+    const spies = (['debug', 'info', 'warn', 'error', 'captureException', 'captureMessage', 'addBreadcrumb'] as const)
+        .filter((name) => typeof (logger as unknown as Record<string, unknown>)[name] === 'function')
+        .map((name) => jest.spyOn(logger, name as 'info'));
+    await open();
+    await on('live');
+    await act(async () => {
+        await saveOnboardingCountry('NL');
+        await writeHomeTown({ countryCode: 'NL', region: null, city: 'Markertown', normalized: 'markertown' });
+        await addFact('Keeps markerbees');
+    });
+    await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.placesAdded', { count: 1 })));
+    await press();
+    await on('trust');
+    await pass();
+    await on('follow');
+    await act(async () => void (await trackStory({ articleId: 'a1', title: 'Markerstory', originSurface: 'chat', topicText: 'Markerstory' })));
+    await press();
+    await screen.findByTestId('fake-trial');
+    await press('fake-trial-without');
+    await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.factsAdded', { count: 1 })));
+    await press();
+    await on('notifications');
+    await pass();
+    await press('fake-ending');
+    await waitFor(() => expect(isSetupOn()).toBe(false), { timeout: 8000 });
+    const said = JSON.stringify(spies.flatMap((s) => s.mock.calls), (_k, v) => (v instanceof Error ? `${v.message} ${v.stack}` : v));
+    expect(said).not.toMatch(/marker/i);
+    spies.forEach((s) => s.mockRestore());
+});

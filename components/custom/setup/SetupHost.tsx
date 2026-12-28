@@ -1,14 +1,18 @@
-// Setup over the real app: which question, on to the next one, resume and finish. Mounted once in the
-// logged-in layout; it draws while setup is on (OnboardingScreen turns it on).
+// Setup over the real app: which question, on and back, the screen each one opens, resume and finish.
+// Mounted once in the logged-in layout; it draws while setup is on (OnboardingScreen turns it on).
 //
 // The question lives in the `onboarding_step` row, written on every move; everything else is what the
-// answers already saved. Finish is local first: the done row, the step row cleared, then every server call
-// in the background.
-import React, { useEffect, useRef, useState } from 'react';
-import { Keyboard, StyleSheet, View } from 'react-native';
-import { useSegments } from 'expo-router';
+// answers already saved. The plan is read at each move, not from the render: Try turns Mera AI on between
+// the two. A plan still unread passes over nothing: the trial and facts questions give it 5 s each.
+// Finish is local first: the done row, the step row cleared, then every server call in the background.
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { BackHandler, Keyboard, Platform, StyleSheet, View } from 'react-native';
+import { router, useSegments } from 'expo-router';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { setPendingPage } from '@/components/custom/nav/navigate-to-page';
+import { navigateToPage, navigateToTabScreen, popTab, setPendingPage } from '@/components/custom/nav/navigate-to-page';
+import { tabRoute, type TabId } from '@/components/custom/nav/page-registry';
 import {
     clearOnboardingStep,
     readOnboardingStep,
@@ -17,18 +21,27 @@ import {
     warmOnboardingModels,
     writeOnboardingStep,
 } from '@/components/custom/onboarding/flow/deps';
-import { nextStep } from '@/components/custom/onboarding/flow/onboarding-step';
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { useAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
+import { nextStep, previousStep, type StepContext } from '@/components/custom/onboarding/flow/onboarding-step';
 import LoadingMark from '@/components/custom/onboarding/mark/LoadingMark';
 import { markOnboardingDone, markOnboardingStarted } from '@/components/custom/onboarding/onboarding-done';
 import { finishLanding } from '@/components/custom/onboarding/onboarding-landing';
 import { flushPendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
+import EndingStep from '@/components/custom/onboarding/steps/EndingStep';
+import TrialStep from '@/components/custom/onboarding/steps/TrialStep';
+import { openAddFactSheet, openFollowSheet, closeAppSheetThen, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { AccountService } from '@/lib/account-service';
+import { requestRestart, restartContext, useRestartHold } from '@/lib/app-restart';
+import { ArticleService } from '@/lib/article-service';
 import { authClient } from '@/lib/auth-client';
 import { deleteSetting } from '@/lib/database/services/setting-service';
 import { OnboardingStage } from '@/lib/generated/graphql-types';
+import { needsRtlRestart } from '@/lib/i18n';
 import { reconcileAppLanguageWithPersona } from '@/lib/language-sync';
 import logger from '@/lib/logger';
 import { loadPageOrders } from '@/lib/navigation/page-order';
+import { useTabBarTop } from '@/lib/navigation/tab-bar';
 import { ensurePushTokenRegistered } from '@/lib/notification-service';
 import {
     endSetup,
@@ -43,18 +56,53 @@ import {
     type SetupStep,
 } from '@/lib/setup/setup-store';
 import { releaseSplash } from '@/lib/splash-hold';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
-import { getMeraAi } from '@/lib/subscription/use-mera-ai';
+import { getMeraAi, useMeraAi } from '@/lib/subscription/use-mera-ai';
+import { useColors } from '@/lib/theme/tokens';
 
 import SetupCard from './SetupCard';
-import { clearTrialStartedHere, readTrialStartedHere } from './trial-mark';
+import { clearTrialStartedHere, readTrialStartedHere, writeTrialStartedHere } from './trial-mark';
 import { useSetupAdded } from './use-setup-added';
 
+/** A quick double tap must not act on the question its first tap brought in. */
+export const TAP_LOCK_MS = 350;
+const PLAN_WAIT_MS = 5_000;
+/** How long the first question waits for the tab bar to report its place. */
+const BAR_WAIT_MS = 1_000;
+/** The finish ends setup once the landing's tab is on screen, or after this. */
+const LANDING_WAIT_MS = 2_000;
 /** Bound on the finish's session lookup: better-auth's transport has no timeout of its own. */
 const SESSION_LOOKUP_TIMEOUT_MS = 3_000;
+/** iOS: the strip at the leading edge a swipe starts in, and how far it goes to count. */
+const EDGE_WIDTH = 14;
+const SWIPE_BACK_PX = 60;
 
 /** The questions whose first Continue with nothing added asks "are you sure". */
 const ASKS: readonly SetupStep[] = ['live', 'trust', 'follow', 'facts', 'notifications'];
+
+/** The real screen under each question. Explore picks its side from the question itself. */
+function openScreen(step: SetupStep): void {
+    if (step === 'live' || step === 'trust') {
+        popTab('world');
+        router.navigate(tabRoute('world'));
+    } else if (step === 'follow') navigateToPage('stories');
+    else if (step === 'facts') navigateToPage('profile');
+    else if (step === 'notifications') navigateToTabScreen('you', 'notifications');
+}
+
+/** True once per lock. The lock holds until what the tap changed is drawn, and counts from there. */
+function useTapLock(): () => boolean {
+    const lockedUntil = useRef(0);
+    return useCallback(() => {
+        if (Date.now() < lockedUntil.current) return false;
+        lockedUntil.current = Infinity;
+        setTimeout(() => {
+            lockedUntil.current = Date.now() + TAP_LOCK_MS;
+        }, 0);
+        return true;
+    }, []);
+}
 
 export default function SetupHost() {
     const userId = useSetupOn() ? setupUserId() : null;
@@ -62,17 +110,29 @@ export default function SetupHost() {
 }
 
 function Setup({ userId }: { userId: string }) {
-    const inApp = (useSegments() as string[])[1] === 'app_container';
+    const colors = useColors();
+    const dir = useOnboardingDirection();
+    const insets = useSafeAreaInsets();
+    // Without 'index': ['logged-in', 'app_container', <tab>] is a tab's root.
+    const segments = (useSegments() as string[]).filter((s) => s !== 'index');
+    const inApp = segments[1] === 'app_container';
+    const tab = inApp ? (segments[2] as TabId | undefined) : undefined;
     const counts = useOnboardingCounts();
     const step = useSetupStep();
     const added = useSetupAdded(step);
     const asked = useSetupAsked();
-    const offer = useServerTrialOffer();
     const band = useSetupBand();
+    const sheet = useAppSheet((s) => s.sheet);
+    const barTop = useTabBarTop();
+    // Asked for as setup opens, so the trial page never waits.
+    const offer = useServerTrialOffer();
+    const meraAi = useMeraAi();
+    // Fetched ahead, so the story rows are there when the sheet opens.
+    useAppHotTopics(counts?.country ?? null);
+
     /** Null while the row is read. */
     const [stored, setStored] = useState<SetupStep | null>(null);
     const startedHere = useRef(false);
-    const finishing = useRef(false);
 
     // Start Mera and the persona load behind the first question, then read the row.
     useEffect(() => {
@@ -95,24 +155,128 @@ function Setup({ userId }: { userId: string }) {
         };
     }, [userId]);
 
-    // Resume once both the row and the saved counts have been read (never on a false zero).
+    // The real screens cannot mirror themselves, so a right-to-left layout is restarted into before the
+    // first question; never on a start that is itself a restart, so it cannot loop. Refused, setup goes on.
+    const [directed, setDirected] = useState(false);
     useEffect(() => {
-        if (!step && stored && counts) setSetupStep(stored);
-    }, [step, stored, counts]);
+        if (!inApp || directed) return undefined;
+        let cancelled = false;
+        // After this commit, so the restart authority has seen the new route (setup's own refuses one).
+        const timer = setTimeout(async () => {
+            if (needsRtlRestart(useAppLanguageStore.getState().appLanguage) && !(await restartContext()).wasJsRestart) {
+                await requestRestart('language');
+            }
+            if (!cancelled) setDirected(true);
+        }, 0);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    }, [inApp, directed]);
+
+    // Released for the finish, whose landing asks for that restart again if this one was refused.
+    const [over, setOver] = useState(false);
+    useRestartHold(directed && !over, 'setup', 'hard');
+
+    // Resume once the row and the saved counts have been read (never on a false zero) and the card's
+    // place above the tab bar is known.
+    const ready = directed && !!stored && !!counts;
+    const [barLate, setBarLate] = useState(false);
+    useEffect(() => {
+        if (!ready) return undefined;
+        const timer = setTimeout(() => setBarLate(true), BAR_WAIT_MS);
+        return () => clearTimeout(timer);
+    }, [ready]);
+    const barKnown = barTop !== null && barTop > insets.bottom;
+    useEffect(() => {
+        if (!step && ready && (barKnown || barLate)) setSetupStep(stored);
+    }, [step, ready, stored, barKnown, barLate]);
 
     // The launch look ends with the first question on screen.
     useEffect(() => {
         if (step) releaseSplash('onboarding');
     }, [step]);
 
+    // The screen under a new question, then (once its tab has focus) the sheet that answers it.
+    const opened = useRef<SetupStep | null>(null);
+    const sheetDecided = useRef<SetupStep | null>(null);
+    useEffect(() => {
+        if (!step || !inApp || opened.current === step) return;
+        // The Notifications screen setup pushed, so Settings does not open on it later.
+        if (opened.current === 'notifications') popTab('you');
+        opened.current = step;
+        sheetDecided.current = null;
+        openScreen(step);
+    }, [step, inApp]);
+    useEffect(() => {
+        const openSheet =
+            step === 'follow' && tab === 'stories' ? openFollowSheet : step === 'facts' && tab === 'feed' && meraAi === 'on' ? openAddFactSheet : null;
+        // Once per arrival, and only with nothing added. While another sheet is leaving, an open is ignored.
+        if (!openSheet || added === null || sheet || sheetDecided.current === step) return;
+        sheetDecided.current = step;
+        if (added === 0) openSheet();
+    }, [step, tab, added, sheet, meraAi]);
+
     // Something added: an answer all taken back starts at the question again.
     useEffect(() => {
         if (asked && added) setSetupAsked(false);
     }, [asked, added]);
 
+    // A plan still unread gets 5 s from when a question that needs it opens. One that ran out of them is
+    // passed over until the plan is read, so Back does not bounce off it.
+    const [waited, setWaited] = useState<SetupStep | null>(null);
+    const gaveUp = useRef(new Set<SetupStep>());
+    useEffect(() => {
+        if (step !== 'facts' && step !== 'trial') return undefined;
+        const timer = setTimeout(() => {
+            if (getMeraAi() === 'unknown') gaveUp.current.add(step);
+            setWaited(step);
+        }, PLAN_WAIT_MS);
+        return () => {
+            clearTimeout(timer);
+            setWaited(null);
+        };
+    }, [step]);
+    const late = waited === step;
+
+    // Once the Profile question is up, a plan that flickers off keeps the reader on it.
+    const [factsShown, setFactsShown] = useState(false);
+    useEffect(() => {
+        if (step !== 'facts') setFactsShown(false);
+        else if (meraAi === 'on') setFactsShown(true);
+    }, [step, meraAi]);
+    const unfit = step === 'facts' && !factsShown && (meraAi === 'off' || (meraAi === 'unknown' && late));
+
+    const context = (): StepContext => {
+        const plan = getMeraAi();
+        const unread = (s: SetupStep) => plan === 'unknown' && !gaveUp.current.has(s);
+        return {
+            trial: !startedHere.current && (unread('trial') || plan === 'on' || (plan === 'off' && (offer === undefined || trialOnOffer(offer)))),
+            ai: plan === 'on' || unread('facts'),
+        };
+    };
+
+    // The Mera AI page. The offer goes to whom the locked For You screen would offer it; a reader with Mera
+    // AI on sees the page too, unless they started the trial on it.
+    const onOffer = meraAi === 'off' && trialOnOffer(offer);
+    /** Known that there is nothing to show: no plan and an answered offer that is none. */
+    const noOffer = meraAi === 'off' && offer !== undefined && !trialOnOffer(offer);
+    const noTrial = startedHere.current || (!onOffer && meraAi !== 'on' && (noOffer || late));
+    const [articleCount, setArticleCount] = useState<number | null>(null);
+    useEffect(() => {
+        if (onOffer || meraAi === 'on') void ArticleService.getRecentArticleCount().then(setArticleCount);
+    }, [onOffer, meraAi]);
+    const trialStarted = useCallback(() => {
+        startedHere.current = true;
+        void writeTrialStartedHere();
+    }, []);
+
+    const finishing = useRef(false);
+    const [landed, setLanded] = useState<TabId | null>(null);
     const finish = async () => {
         if (finishing.current) return;
         finishing.current = true;
+        setOver(true);
         try {
             await markOnboardingDone();
         } catch (error) {
@@ -124,35 +288,90 @@ function Setup({ userId }: { userId: string }) {
         // For you opens on Feed: Profile was the last page shown there.
         setPendingPage('feed');
         await finishLanding();
-        endSetup();
+        setLanded(getMeraAi() === 'off' ? 'world' : 'feed');
     };
+    // Off once the landing's tab is on screen, so the app behind setup wakes there.
+    useEffect(() => {
+        if (!landed) return undefined;
+        if (tab === landed) {
+            endSetup();
+            return undefined;
+        }
+        const timer = setTimeout(endSetup, LANDING_WAIT_MS);
+        return () => clearTimeout(timer);
+    }, [landed, tab]);
 
+    const move = (to: SetupStep) => {
+        Keyboard.dismiss();
+        closeAppSheetThen(() => {
+            setSetupStep(to);
+            void writeOnboardingStep(to).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
+        });
+    };
     const advance = () => {
         if (!step) return;
-        const plan = getMeraAi();
-        const to = nextStep(step, {
-            trial: !startedHere.current && (plan !== 'off' || offer === undefined || trialOnOffer(offer)),
-            ai: plan !== 'off',
-        });
-        if (!to) {
-            void finish();
-            return;
-        }
-        Keyboard.dismiss();
-        setSetupStep(to);
-        void writeOnboardingStep(to).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
+        const to = nextStep(step, context());
+        if (to) move(to);
+        else void finish();
     };
 
-    useEffect(() => {
+    const tapped = useTapLock();
+    /** One question back; from the first one to the language screen, pushed so its own Back returns here. */
+    const back = (): boolean => {
+        // Nothing to go back to before the first question, or once the answers are in.
+        if (!step || step === 'ending' || !tapped()) return true;
+        Keyboard.dismiss();
+        const prev = previousStep(step, context());
+        if (prev) move(prev);
+        else router.push('/logged-in/preferences/language');
+        return true;
+    };
+    const hardwareBack = (): boolean => {
+        // The language screen, or a screen pushed over the tabs or in one, pops itself.
+        if (!inApp || (segments.length > 3 && step !== 'notifications')) return false;
+        return back();
+    };
+
+    // The latest closures for handlers that outlive a render. A layout effect, so a child's effect (the
+    // trial page leaving by itself) already finds this render's.
+    const latest = useRef({ advance, back, hardwareBack });
+    useLayoutEffect(() => {
+        latest.current = { advance, back, hardwareBack };
         setSetupHandlers({
             onContinue: () => {
+                if (!tapped()) return;
                 if (step && ASKS.includes(step) && added === 0 && !asked) setSetupAsked(true);
                 else advance();
             },
-            onAdvance: advance,
+            onAdvance: () => {
+                // The reminder's Save, which may answer after the reader has moved on.
+                if (step === 'notifications') advance();
+            },
         });
     });
     useEffect(() => () => setSetupHandlers(null), []);
+    // Subscribed once: handlers added later (a field, a sheet) keep answering first.
+    useEffect(() => {
+        const sub = BackHandler.addEventListener('hardwareBackPress', () => latest.current.hardwareBack());
+        return () => sub.remove();
+    }, []);
+    // Once, when the question stops fitting.
+    useEffect(() => {
+        if (unfit) latest.current.advance();
+    }, [unfit]);
+    const onDone = useCallback(() => latest.current.advance(), []);
+    const onBack = useCallback(() => void latest.current.back(), []);
+    const edgeSwipe = useMemo(
+        () =>
+            Gesture.Pan()
+                .runOnJS(true)
+                .activeOffsetX(dir.rtl ? -20 : 20)
+                .onEnd((e) => {
+                    if (e.translationX * (dir.rtl ? -1 : 1) > SWIPE_BACK_PX) onBack();
+                })
+                .withTestId('setup-edge-swipe'),
+        [dir.rtl, onBack],
+    );
 
     // The mark over everything; the View takes the touches the mark lets through.
     if (!step) {
@@ -165,6 +384,35 @@ function Setup({ userId }: { userId: string }) {
     // Not over the language screen, pushed from the first question.
     if (!inApp) return null;
 
+    // Android's own edge swipe is its Back.
+    const strip =
+        Platform.OS === 'ios' ? (
+            <GestureDetector gesture={edgeSwipe}>
+                <View style={[styles.edge, dir.flip ? { end: 0 } : { start: 0 }]} />
+            </GestureDetector>
+        ) : null;
+
+    if (step === 'trial' || step === 'ending') {
+        return (
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.base }]} accessibilityViewIsModal testID="setup-page">
+                {step === 'trial' ? (
+                    <TrialStep
+                        offered={onOffer}
+                        gone={noTrial}
+                        articleCount={articleCount}
+                        onStarted={trialStarted}
+                        onBack={onBack}
+                        onDone={onDone}
+                        tapped={tapped}
+                    />
+                ) : (
+                    <EndingStep onStart={() => void finish()} />
+                )}
+                {strip}
+            </View>
+        );
+    }
+
     return (
         <>
             {band ? (
@@ -173,6 +421,7 @@ function Setup({ userId }: { userId: string }) {
                     <View style={[styles.dim, { top: band.top + band.height, bottom: 0 }]} testID="setup-dim-below" />
                 </>
             ) : null}
+            {strip}
             <SetupCard />
         </>
     );
@@ -196,4 +445,5 @@ async function finishInBackground(fallbackUserId: string): Promise<void> {
 
 const styles = StyleSheet.create({
     dim: { position: 'absolute', left: 0, right: 0, backgroundColor: 'rgba(0,0,0,0.6)' },
+    edge: { position: 'absolute', top: 0, bottom: 0, width: EDGE_WIDTH },
 });

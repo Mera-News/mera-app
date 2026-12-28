@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { useToast } from '@/components/ui/toast';
 import { probeLanguage } from '@/lib/hooks/use-language-switch';
+import { useSetupOn } from '@/lib/setup/setup-store';
 import { getModels, mlkitCodeOf, requiredModels, useLanguageModels } from '@/lib/translation/language-models';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import {
@@ -57,10 +58,10 @@ const TranslationUnavailablePrompt: React.FC = () => {
     const blocked = useTranslationBlocked(appLanguage);
     // The first-launch language list (AuthScreen, /login) shows its own
     // toast and falls back to English, so this card stays off that screen.
-    // Onboarding shows no translated content, so there is nothing to warn
-    // about there, and the card would cover its top controls.
+    // Onboarding and setup are no place for it: the card would cover their controls.
     const pathname = usePathname();
-    const noNoticeHere = pathname === '/login' || pathname === '/logged-in/onboarding' || pathname === '/logged-in/welcome-back';
+    const setup = useSetupOn();
+    const noNoticeHere = setup || pathname === '/login' || pathname === '/logged-in/onboarding' || pathname === '/logged-in/welcome-back';
     const toast = useToast();
     const shownToastIdRef = useRef<string | null>(null);
     const startupProbedRef = useRef<string | null>(null);

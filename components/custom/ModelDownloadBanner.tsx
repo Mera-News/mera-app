@@ -3,6 +3,7 @@ import { HStack } from '@/components/ui/hstack';
 import { Progress, ProgressFilledTrack } from '@/components/ui/progress';
 import { Text } from '@/components/ui/text';
 import { useDownloadBytes } from '@/lib/mera-protocol-toolkit/core/downloadService';
+import { useSetupOn } from '@/lib/setup/setup-store';
 import { useThemeMode } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
@@ -16,7 +17,9 @@ const ModelDownloadBanner: React.FC = () => {
     // Violet is this banner's own colour; light takes a deeper one for 4.5:1.
     const light = useThemeMode() === 'light';
 
-    if (totalBytes === 0) return null;
+    const setup = useSetupOn();
+
+    if (totalBytes === 0 || setup) return null;
 
     return (
         <Box className={`px-4 py-3 border-t ${light ? 'bg-panel border-line' : 'bg-zinc-900 border-zinc-800'}`}>

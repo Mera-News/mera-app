@@ -24,6 +24,7 @@ import {
 } from '@/lib/app-restart';
 import { deleteByTypes, getByTypes, markActioned, notify } from '@/lib/database/services/notification-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { isSetupOn } from '@/lib/setup/setup-store';
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -93,7 +94,8 @@ export async function noticePendingUpdate(id: string): Promise<void> {
             context: since ? { since } : undefined,
             replaces: UPDATE_ROWS,
         };
-        if (routeBlocksRestart() || AppState.currentState !== 'active') {
+        // Setup holds a restart off, so its toast's Restart would do nothing there.
+        if (isSetupOn() || routeBlocksRestart() || AppState.currentState !== 'active') {
             await notify(row);
             return;
         }

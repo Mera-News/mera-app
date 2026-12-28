@@ -12,7 +12,7 @@
 // mount for the push and drawer paths, so nothing presents a request twice.
 //
 // NEVER OVER SOMETHING ELSE. It waits while the PIN lock is up, before the
-// startup gate has passed, on the onboarding and PIN routes and
+// startup gate has passed, during setup, on the onboarding and PIN routes and
 // the modal itself, while the bug-report modal or the floating chat is open,
 // while ConsentGate is showing, and while a notification tap for a feedback
 // request is stashed and about to be opened by the startup gate or the tap
@@ -40,6 +40,7 @@ import {
     isFeedbackRequestRoutePending,
     isStartupGatePassed,
 } from '@/lib/stores/pending-notification-route';
+import { isSetupOn, useSetupOn } from '@/lib/setup/setup-store';
 import { usePinStore } from '@/lib/stores/pin-store';
 import { consentBlocksFeedbackRequest } from './feedback-request-consent';
 
@@ -60,6 +61,7 @@ function routeBlocks(pathname: string | null | undefined): boolean {
 /** Synchronous gates, read fresh from the stores at the moment of showing. */
 function storesBlock(): boolean {
     if (!isStartupGatePassed()) return true;
+    if (isSetupOn()) return true;
     if (usePinStore.getState().locked) return true;
     if (useFeedbackStore.getState().visible) return true;
     if (useFloatingChatStore.getState().isExpanded) return true;
@@ -77,6 +79,7 @@ export default function FeedbackRequestAutoShowHost() {
     const pinLocked = usePinStore((s) => s.locked);
     const feedbackVisible = useFeedbackStore((s) => s.visible);
     const chatOpen = useFloatingChatStore((s) => s.isExpanded);
+    const setup = useSetupOn();
 
     const [tick, setTick] = useState(0);
     const inFlight = useRef(false);
@@ -90,7 +93,7 @@ export default function FeedbackRequestAutoShowHost() {
     }, []);
 
     useEffect(() => {
-        if (isPending || !userId || pinLocked || feedbackVisible || chatOpen) return;
+        if (isPending || !userId || pinLocked || feedbackVisible || chatOpen || setup) return;
         if (routeBlocks(pathname)) return;
 
         const timer = setTimeout(() => {
@@ -119,7 +122,7 @@ export default function FeedbackRequestAutoShowHost() {
             })();
         }, SETTLE_MS);
         return () => clearTimeout(timer);
-    }, [tick, pathname, isPending, userId, pinLocked, feedbackVisible, chatOpen]);
+    }, [tick, pathname, isPending, userId, pinLocked, feedbackVisible, chatOpen, setup]);
 
     return null;
 }

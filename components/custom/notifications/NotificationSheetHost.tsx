@@ -2,6 +2,7 @@ import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { noticeLook } from '@/components/custom/toast/notice-tone';
 import { FACTS_ENDED, RESTORE_ENDED_FACTS } from '@/lib/database/services/fact-expiry';
 import { APP_UPDATED, RESTART_FOR_UPDATE, UPDATE_AVAILABLE, useOpenUpdateNotes } from '@/lib/ota-notice';
+import { useSetupOn } from '@/lib/setup/setup-store';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import React from 'react';
@@ -37,6 +38,8 @@ export default function NotificationSheetHost() {
     const { updateReady, updateReadyOpen, notesAt, factsEnded, factsEndedOpen } = useNotificationSheet();
     const params = parseJson<Record<string, unknown>>(updateReady?.contextJson ?? null) ?? undefined;
     const endedParams = parseJson<Record<string, unknown>>(factsEnded?.contextJson ?? null) ?? undefined;
+    // Nothing opens over setup.
+    if (useSetupOn()) return null;
 
     return (
         <>

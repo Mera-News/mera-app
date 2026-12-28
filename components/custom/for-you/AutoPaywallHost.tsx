@@ -10,6 +10,7 @@ import { AppState } from 'react-native';
 import { routeBlocksRestart } from '@/lib/app-restart';
 import { getCurrentPathname } from '@/lib/nav-state';
 import { getPlanPaidElsewhere } from '@/lib/revenuecat';
+import { isSetupOn } from '@/lib/setup/setup-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useReadHold, utcDay } from '@/lib/subscription/read-hold';
 import { useUpgradeFrom } from './ReadHoldUpgradeButton';
@@ -17,10 +18,10 @@ import { useUpgradeFrom } from './ReadHoldUpgradeButton';
 export const AUTO_PAYWALL_KEY = 'auto_paywall_shown_for';
 
 function busyRoute(): boolean {
-    // Sign-in, PIN, onboarding and Welcome back (a reader mid-decision) never leave their route; the browser and Manage plan are
+    // Setup, sign-in, PIN, onboarding and Welcome back (a reader mid-decision) never leave their route; the browser and Manage plan are
     // places a sudden paywall would cut into. A later return to the app tries again.
     const path = getCurrentPathname();
-    return routeBlocksRestart() || path.includes('/welcome-back') || path.includes('/browser') || path.includes('manage-subscription');
+    return isSetupOn() || routeBlocksRestart() || path.includes('/welcome-back') || path.includes('/browser') || path.includes('manage-subscription');
 }
 
 export default function AutoPaywallHost(): null {

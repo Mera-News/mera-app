@@ -6,6 +6,7 @@ import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import ModelDownloadBanner from '@/components/custom/ModelDownloadBanner';
 import { setTabDot, useTabDot } from '@/components/custom/nav/current-surface';
+import { useSetupOn } from '@/lib/setup/setup-store';
 import { TAB_LABEL_KEYS, TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
 import { useOpeningTabBack } from '@/components/custom/nav/use-opening-tab-back';
 import { useStoriesDot } from '@/components/custom/tracked-stories/use-stories-dot';
@@ -15,6 +16,7 @@ import { useChecksUnseen } from '@/lib/stores/fact-checks-store';
 import { useFloatingChatShown } from '@/lib/stores/floating-chat-store';
 import { useColors } from '@/lib/theme/tokens';
 import { type ReactElement, useEffect, useState } from 'react';
+import { useSegments } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 // Foreground polling, AppState listening, and recoverCycle calls have moved
@@ -47,6 +49,10 @@ export default function AppLayout() {
         models.getRequiredModelsOnLaunch((require('@/lib/stores/app-language-store') as typeof import('@/lib/stores/app-language-store')).useAppLanguageStore.getState().appLanguage);
     }, []);
     const chatShown = useFloatingChatShown();
+    // In setup only its own tab answers: the others are off (code still moves between them), no badge.
+    const setup = useSetupOn();
+    const open = (useSegments() as string[])[2];
+    const stopped = (tab: TabId) => ({ disabled: setup && tab !== open, disablePopToTop: setup || undefined });
     const dot = {
         feed: useTabDot('feed'),
         stories: useTabDot('stories'),
@@ -81,9 +87,9 @@ export default function AppLayout() {
     // Real Triggers with no wrapper: expo-router drops any other child type.
     const triggers: Record<TabId, ReactElement> = {
         feed: (
-            <NativeTabs.Trigger key="feed" name="feed" disableScrollToTop accessibilityLabel={label('feed', dot.feed)}>
+            <NativeTabs.Trigger key="feed" name="feed" {...stopped('feed')} disableScrollToTop accessibilityLabel={label('feed', dot.feed)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.feed)}</Label>
-                <Badge hidden={!dot.feed} />
+                <Badge hidden={setup || !dot.feed} />
                 <Icon
                     sf={{ default: 'newspaper', selected: 'newspaper' }}
                     src={<VectorIcon family={MaterialIcons} name="newspaper" />}
@@ -91,9 +97,9 @@ export default function AppLayout() {
             </NativeTabs.Trigger>
         ),
         stories: (
-            <NativeTabs.Trigger key="stories" name="stories" disableScrollToTop accessibilityLabel={label('stories', storiesDot)}>
+            <NativeTabs.Trigger key="stories" name="stories" {...stopped('stories')} disableScrollToTop accessibilityLabel={label('stories', storiesDot)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.stories)}</Label>
-                <Badge hidden={!storiesDot} />
+                <Badge hidden={setup || !storiesDot} />
                 <Icon
                     sf={{ default: 'list.bullet.indent', selected: 'list.bullet.indent' }}
                     src={<VectorIcon family={MaterialIcons} name="format-list-bulleted" />}
@@ -101,16 +107,16 @@ export default function AppLayout() {
             </NativeTabs.Trigger>
         ),
         world: (
-            <NativeTabs.Trigger key="world" name="world" disableScrollToTop accessibilityLabel={label('world', dot.world)}>
+            <NativeTabs.Trigger key="world" name="world" {...stopped('world')} disableScrollToTop accessibilityLabel={label('world', dot.world)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.world)}</Label>
-                <Badge hidden={!dot.world} />
+                <Badge hidden={setup || !dot.world} />
                 <Icon sf={{ default: 'globe', selected: 'globe' }} src={<VectorIcon family={MaterialIcons} name="public" />} />
             </NativeTabs.Trigger>
         ),
         library: (
-            <NativeTabs.Trigger key="library" name="library" disableScrollToTop accessibilityLabel={label('library', libraryDot)}>
+            <NativeTabs.Trigger key="library" name="library" {...stopped('library')} disableScrollToTop accessibilityLabel={label('library', libraryDot)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.library)}</Label>
-                <Badge hidden={!libraryDot} />
+                <Badge hidden={setup || !libraryDot} />
                 <Icon
                     sf={{ default: 'bookmark', selected: 'bookmark' }}
                     src={<VectorIcon family={MaterialIcons} name="bookmark-border" />}
@@ -118,9 +124,9 @@ export default function AppLayout() {
             </NativeTabs.Trigger>
         ),
         you: (
-            <NativeTabs.Trigger key="you" name="you" disableScrollToTop accessibilityLabel={label('you', dot.you)}>
+            <NativeTabs.Trigger key="you" name="you" {...stopped('you')} disableScrollToTop accessibilityLabel={label('you', dot.you)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.you)}</Label>
-                <Badge hidden={!dot.you} />
+                <Badge hidden={setup || !dot.you} />
                 {/* Settings (folder `you`): the gear. */}
                 <Icon sf={{ default: 'gearshape', selected: 'gearshape' }} src={<VectorIcon family={MaterialIcons} name="settings" />} />
             </NativeTabs.Trigger>
@@ -143,9 +149,9 @@ export default function AppLayout() {
                     // tab bar). The selected PILL's tint is the system's on
                     // iOS 26 (no prop reaches it; native list).
                     tintColor={colors.ink}
-                    iconColor={{ default: colors.ink3, selected: colors.ink }}
+                    iconColor={{ default: setup ? colors.line : colors.ink3, selected: colors.ink }}
                     badgeBackgroundColor={colors.accentMark}
-                    minimizeBehavior="onScrollDown"
+                    minimizeBehavior={setup ? 'never' : 'onScrollDown'}
                     // iOS: under the open chat the bar still took presses meant
                     // for the composer's Send and Stop, which sit over it.
                     hidden={Platform.OS === 'ios' && chatShown}

@@ -2,7 +2,7 @@
 // opened with.
 import { render, screen } from '@testing-library/react-native';
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 
 let mockAdded = 0;
 jest.mock('@/components/custom/setup/use-setup-added', () => ({ useSetupAdded: () => mockAdded }));
@@ -49,4 +49,33 @@ it('over a screen, follows the count', async () => {
     mockAdded = 1;
     await view.rerender(<SetupCard />);
     expect(line()).not.toBe(asked);
+});
+
+it('points at the open tab once something is added, never from a sheet', async () => {
+    mockAdded = 1;
+    const view = await render(<SetupCard />);
+    const arrow = StyleSheet.flatten(screen.getByTestId('setup-card-arrow', { includeHiddenElements: true }).props.style);
+    // Stories is the second of the five tabs.
+    expect(arrow.left).toBeGreaterThan(0);
+    expect(arrow.left).toBeLessThan(Dimensions.get('window').width / 2);
+    await view.unmount();
+    await render(<SetupCard inSheet />);
+    expect(screen.queryByTestId('setup-card-arrow', { includeHiddenElements: true })).toBeNull();
+});
+
+it('draws no arrow before anything is added', async () => {
+    await render(<SetupCard />);
+    expect(screen.queryByTestId('setup-card-arrow', { includeHiddenElements: true })).toBeNull();
+});
+
+it('takes a new question to the screen reader, and reads new words out on iPhone', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+    const view = await render(<SetupCard />);
+    expect(focus).toHaveBeenCalledWith(expect.anything(), 'focus');
+    expect(say).not.toHaveBeenCalled();
+    mockAdded = 1;
+    await view.rerender(<SetupCard />);
+    expect(say).toHaveBeenCalledWith(line());
+    expect(focus).toHaveBeenCalledTimes(1);
 });

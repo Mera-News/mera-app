@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
 
 import logger from '@/lib/logger';
+import { useSetupCardRoom } from '@/lib/setup/setup-store';
 
 /**
  * Height of the bottom tab bar's own content area, excluding the device's
@@ -99,9 +100,9 @@ export function listEndClearance(os: string, insetsBottom: number): number {
   return tabBarClearance(os, insetsBottom) + LIST_END_RESERVE;
 }
 
-/** `listEndClearance`, on the measured overlap (`useTabBarClearance`). */
+/** `listEndClearance`, on the measured overlap (`useTabBarClearance`), plus setup's card while it is up. */
 export function useListEndClearance(): number {
-  return useTabBarClearance() + LIST_END_RESERVE;
+  return useTabBarClearance() + LIST_END_RESERVE + useSetupCardRoom();
 }
 
 /** The Mera button's bottom offset inside a tab (its parent ends where the
