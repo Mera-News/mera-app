@@ -167,14 +167,17 @@ it('changes one whole line at a time from the first change on, never a neighbour
     }
 });
 
-it('a tap gives the start without the ending, the cursor where a blank in the middle was', async () => {
+it.each([
+    ['a blank in the middle: only the words before it', 'At {blank} I drive', 'At a bus I drive', 'At ', 3],
+    ['a blank that comes first: the words after it, the cursor in front', '{blank} is what I drive', 'a bus is what I drive', ' is what I drive', 0],
+])('a tap gives the start without the ending, %s', async (_, template, shown, value, cursor) => {
     addEndings('drive', ['a bus']);
-    i18n.addResource('en', 'translation', 'sheets.starters.drive', 'At {blank} I drive');
+    i18n.addResource('en', 'translation', 'sheets.starters.drive', template);
     const onPick = jest.fn();
     await render(<FactStarters hasHome hidden={false} fieldLabel="Something for Mera to know" onPick={onPick} />);
-    expect(screen.getAllByText('At a bus I drive', { includeHiddenElements: true }).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(shown, { includeHiddenElements: true }).length).toBeGreaterThan(0);
     await act(async () => fireEvent.press(lines()[3]));
-    expect(onPick).toHaveBeenCalledWith('At  I drive', 3);
+    expect(onPick).toHaveBeenCalledWith(value, cursor);
     addEndings('drive', []);
     i18n.addResource('en', 'translation', 'sheets.starters.drive', 'I drive {blank}');
 });

@@ -344,7 +344,7 @@
         "continue": "जारी रखें"
       },
       "country": {
-        "sentence": "{blank} में मेरा निवास है",
+        "sentence": "मेरा घर {blank} में है",
         "townNoMatch": "कोई स्थान नहीं मिला",
         "newsSentence": "आप किन जगहों से खबरें चाहते हैं? {blank}"
       },

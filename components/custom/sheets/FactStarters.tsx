@@ -28,11 +28,14 @@ const ORDER_PINNED = [1, 3, 0, 2, 0, 3];
 const STEP_MS = 1800;
 const ENDINGS = ['a', 'b', 'c', 'd'] as const;
 
-/** What a start puts in the field, and where the cursor goes: the blank's place in the sentence. */
+/** What a start puts in the field, and where the cursor goes. It stops at the blank (owner): words after it, as in
+ * Hindi, made an unfilled sentence look finished. A blank that comes first keeps them, or the tap would add nothing. */
 export function starterText(template: string): { value: string; cursor: number } {
     const at = template.indexOf(BLANK_TOKEN);
+    const head = template.slice(0, at);
+    if (at >= 0 && head.trim()) return { value: head, cursor: at };
     const value = template.replace(BLANK_TOKEN, '');
-    return { value, cursor: at < 0 ? value.length : at };
+    return { value, cursor: at < 0 ? value.length : 0 };
 }
 
 /** Every start as the field would hold it, trimmed: a start alone is not yet a fact. */
