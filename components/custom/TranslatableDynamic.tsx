@@ -704,6 +704,9 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         originalLanguage,
         textSource,
         retryToken,
+        // `pending` is per text, not per source: when another node's request for this text ends without
+        // an answer for this node (other source key, dropped), nothing else would make this one ask.
+        translationPending,
     ]);
 
     // `displayText` and `displayedLanguage` are assigned together, branch by

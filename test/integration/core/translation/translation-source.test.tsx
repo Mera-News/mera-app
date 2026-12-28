@@ -5,6 +5,7 @@
 import React from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
+import { createPageActiveSource, PageActiveContext } from '@/components/custom/nav/page-active';
 import { translateTextDetailed, __resetTranslationStateForTests } from '@/lib/translation-service';
 import { __resetLanguageModelsForTests, refreshModels } from '@/lib/translation/language-models';
 import { translationCacheKey, useAppLanguageStore } from '@/lib/stores/app-language-store';
@@ -21,6 +22,7 @@ jest.mock('expo-device', () => ({ __esModule: true, ...jest.requireActual('expo-
 const TRUTH: Record<string, string> = {
     'हिंदी शीर्षक': 'hi',
     'Dutch cabinet falls': 'en',
+    'Storm tonight': 'en',
     'ଓଡ଼ିଆ ଶୀର୍ଷକ': 'or',
     '日本語の見出し': 'ja',
 };
@@ -150,6 +152,48 @@ describe('the language of the cache', () => {
         await act(async () => useAppLanguageStore.setState({ cache: new Map() }));
         await waitFor(() => expect(calls()).toHaveLength(2));
         await waitFor(() => expect(screen.getByText('pt:Dutch cabinet falls')).toBeTruthy());
+    });
+});
+
+// Two nodes can hold one text: Profile's fact card (no language) under the topics sheet's title (English).
+describe('the same text in two places', () => {
+    const later = () => {
+        let release!: () => void;
+        hold = new Promise((r) => (release = r));
+        return () => { hold = null; release(); };
+    };
+
+    it('one that names the language and one that does not are both translated', async () => {
+        const release = later();
+        const card = <TranslatableDynamic key="card" text="Dutch cabinet falls" />;
+        const view = await render(<>{card}</>);
+        await waitFor(() => expect(calls()).toHaveLength(1));
+        await view.rerender(<>{card}<TranslatableDynamic key="title" text="Dutch cabinet falls" textLanguage="en" /></>);
+        await act(() => new Promise((r) => setTimeout(r, 50)));
+        release();
+        await waitFor(() => expect(screen.getAllByText('pt:Dutch cabinet falls')).toHaveLength(2), { timeout: 1500 });
+        expect(screen.queryByText('Dutch cabinet falls')).toBeNull();
+    });
+
+    it('one asks itself when the request it waited on was dropped and its node is no longer looked at', async () => {
+        const release = later();
+        const hidden = createPageActiveSource(false);
+        const under = (
+            <PageActiveContext.Provider key="under" value={hidden}>
+                <TranslatableDynamic text="Dutch cabinet falls" textLanguage="en" />
+            </PageActiveContext.Provider>
+        );
+        // The first text holds the one slot, so the second is still queued when the route changes.
+        const first = <TranslatableDynamic key="first" text="Storm tonight" textLanguage="en" />;
+        const view = await render(<>{first}</>);
+        await waitFor(() => expect(calls()).toHaveLength(1));
+        await view.rerender(<>{first}{under}</>);
+        await waitFor(() => expect(useAppLanguageStore.getState().pending.has('Dutch cabinet falls')).toBe(true));
+        await view.rerender(<>{first}{under}<TranslatableDynamic key="title" text="Dutch cabinet falls" textLanguage="en" /></>);
+        await act(() => new Promise((r) => setTimeout(r, 50)));
+        await act(async () => bumpTranslationEpoch('route'));
+        release();
+        await waitFor(() => expect(screen.getAllByText('pt:Dutch cabinet falls')).toHaveLength(2), { timeout: 1500 });
     });
 });
 
