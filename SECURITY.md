@@ -11,7 +11,7 @@
 
 **Do NOT open a public GitHub issue for security vulnerabilities.**
 
-Email: security@mera.news
+Email: contact@mera.news
 
 Please include:
 - A description of the vulnerability
@@ -24,7 +24,7 @@ We will acknowledge your report within **5 business days** and aim to ship a fix
 ## Scope
 
 **In scope:**
-- Authentication flows (Better Auth OTP, session management)
+- Sign-in (App Attest on iOS, Play Integrity on Android) and session management
 - E2EE inference path (XChaCha20-Poly1305 + X25519 ECDH key exchange)
 - Secure key storage (expo-secure-store)
 - Push notification handling

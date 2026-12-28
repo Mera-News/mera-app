@@ -42,7 +42,7 @@ For larger feature PRs, **open an issue for discussion before building**. This a
 
 ## Development Setup
 
-See the [README Quick Start](README.md#quick-start) for setup instructions. This app requires backend services. The inference gateway (`mera-inference-gateway`) is published and can be self-hosted; the auth and GraphQL server is private, so you must either point at a Mera Labs deployment or implement the contracts documented in the README.
+See [docs/build.md](docs/build.md) for setup instructions. This app requires backend services. The inference gateway (`mera-inference-gateway`) is published and can be self-hosted; the auth and GraphQL server is private, so you must either point at a Mera Labs deployment or implement the contracts described in [docs/build.md](docs/build.md).
 
 Day-to-day commands (npm scripts, Expo, EAS build/submit, OTA) live in [COMMANDS.md](COMMANDS.md).
 
@@ -97,5 +97,5 @@ Tick the box in the pull request to say you agree. A pull request without it is 
 
 ## Contact
 
-- **Security vulnerabilities**: see [SECURITY.md](SECURITY.md) and email security@mera.news. Do not open public issues for vulnerabilities.
+- **Security vulnerabilities**: see [SECURITY.md](SECURITY.md) and email contact@mera.news. Do not open public issues for vulnerabilities.
 - **Licensing questions**: contact@mera.news
