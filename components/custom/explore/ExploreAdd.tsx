@@ -33,8 +33,8 @@ import { addPlacePage, regionTab } from '@/lib/explore/place-pages';
 import { addPublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry } from '@/lib/explore/world-pages';
 import { placeTab, type ExploreSide } from '@/lib/navigation/page-order';
-import { useListEndClearance } from '@/lib/navigation/tab-bar';
-import { isSetupOn } from '@/lib/setup/setup-store';
+import { useListEndClearance, useTabBarClearance, useTabBarTop } from '@/lib/navigation/tab-bar';
+import { isSetupOn, useSetupCardRoom } from '@/lib/setup/setup-store';
 import { tint, useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -186,7 +186,12 @@ function useRoom(headerHeight: number): number {
     const { height } = useWindowDimensions();
     const keyboard = useKeyboardHeight();
     const bar = useListEndClearance();
-    return height - headerHeight - (keyboard || bar) - LIST_PAD;
+    // Setup's card stands on the tab bar, over the Mera button's place: a list's usual end space is not held here.
+    const cardRoom = useSetupCardRoom();
+    const clearance = useTabBarClearance();
+    // The measured bar too: Android's content ends at the bar, its clearance is 0, and the window height holds it.
+    const barTop = Math.max(clearance, useTabBarTop() ?? 0);
+    return height - headerHeight - (keyboard || (cardRoom ? barTop + cardRoom : bar)) - LIST_PAD;
 }
 
 function AddPlaces(props: SideProps) {

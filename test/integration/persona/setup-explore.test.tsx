@@ -495,6 +495,43 @@ describe('as drawn', () => {
         expect(styleOf('explore-add-0')).toMatchObject({ minHeight: 46, marginHorizontal: 12, borderBottomWidth: StyleSheet.hairlineWidth });
     });
 
+    it('the list takes the height down to the card, and never goes under it', async () => {
+        const ten = Array.from({ length: 10 }, (_, i) => publisher(`p${i}`, `Paper ${i}`));
+        server.use(
+            graphql.query('GetNewsPublishers', () =>
+                HttpResponse.json({ data: { newsPublishers: { __typename: 'NewsPublishersResponse', newsPublishers: ten, publishers: ten, pageInfo, itemCursors: [] } } }),
+            ),
+        );
+        const before = Dimensions.get('window');
+        const tall = (height: number) => act(() => Dimensions.set({ window: { ...before, width: 402, height } }));
+        const rows = () => styleOf('explore-add-list-scroll').maxHeight as number;
+        try {
+            mockTabBottom = 83;
+            await tall(874);
+            reportTabBarTop(83, 874);
+            reportSetupCardHeight(200);
+            await step('trust');
+            await open();
+            await screen.findByText('Paper 0');
+            expect(rows()).toBe(8 * 46);
+            const matches = () => StyleSheet.flatten(screen.getByTestId('explore-add-matches', hidden).props.style);
+            expect(matches().marginTop).toBe(5);
+            // Small phones: fewer whole rows, and the last one ends above the card. Android's clearance is
+            // 0 while its window still holds the bar.
+            for (const os of ['ios', 'android'] as const) {
+                const replaced = jest.replaceProperty(Platform, 'OS', os);
+                await tall(668);
+                await tall(667);
+                expect(rows()).toBeGreaterThan(0);
+                expect(rows() % 46).toBe(0);
+                expect((matches().top as number) + 5 + rows()).toBeLessThanOrEqual(667 - 83 - 12 - 200);
+                replaced.restore();
+            }
+        } finally {
+            await tall(before.height);
+        }
+    });
+
     it('a town row has a + too', async () => {
         await open();
         await waitFor(() => expect(field()).toBeTruthy());

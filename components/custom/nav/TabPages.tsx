@@ -421,7 +421,7 @@ const TabPages: React.FC<TabPagesProps> = ({
       </Animated.View>
 
       {adding ? (
-        <View pointerEvents="box-none" style={[styles.matches, { top: headerHeight }]}>
+        <View pointerEvents="box-none" style={[styles.matches, { top: headerHeight }]} testID="explore-add-matches">
           {adding.list(headerHeight)}
         </View>
       ) : null}
@@ -440,7 +440,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   headerEdge: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-  matches: { position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 10, paddingHorizontal: PAGE_SIDE_INSET },
+  matches: { position: 'absolute', marginTop: 5, bottom: 0, left: 0, right: 0, zIndex: 10, paddingHorizontal: PAGE_SIDE_INSET },
 });
 
 export default TabPages;
