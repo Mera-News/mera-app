@@ -52,7 +52,12 @@ jest.mock('@/lib/hooks/use-collapsible-header', () => {
     return { useCollapsibleHeader: () => header };
 });
 jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn() }));
-jest.mock('@/components/custom/explore/ScopeArticleList', () => () => null);
+jest.mock('@/components/custom/explore/ScopeArticleList', () => {
+    const R = jest.requireActual('react');
+    const { View } = jest.requireActual('react-native');
+    const TapsOff = () => <View testID="scope-list" tapsOff={R.useContext(jest.requireActual('@/components/custom/nav/page-active').PageTapsOffContext)} />;
+    return TapsOff;
+});
 jest.mock('@/components/custom/explore/PublicationArticleList', () => ({ __esModule: true, default: () => null, CountryLatestList: () => null }));
 jest.mock('@/components/custom/explore/PlaceArticleList', () => ({ PlaceArticleList: () => null }));
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
@@ -243,7 +248,7 @@ it('the check, Back, a tap on the news and leaving the tab each close the field'
     await act(async () => expect(back!({} as never)).toBe(true));
     expect(back).toBeUndefined();
     await closed();
-    await fireEvent(screen.getByTestId('world-pages-body'), 'responderRelease');
+    await fireEvent(screen.getByTestId('world-pages-body'), 'touchEnd');
     await closed();
     mockFocused = false;
     await view.rerender(ui());
@@ -303,15 +308,16 @@ it('Return adds only a publication named in full', async () => {
 
 it('nothing lies over the news, so a swipe scrolls it, and the scroll closes the field', async () => {
     await open();
-    const body = () => screen.getByTestId('world-pages-body').props;
-    expect(body().onStartShouldSetResponderCapture).toBeUndefined();
+    const tapsOff = () => screen.getAllByTestId('scope-list')[0].props.tapsOff;
+    expect(tapsOff()).toBe(false);
     await press('explore-add');
     expect(screen.queryByTestId('explore-remove-mode-scrim')).toBeNull();
-    // The card under the finger never opens; a true from the grant would hold the native scroll.
-    expect(body().onStartShouldSetResponderCapture()).toBe(true);
-    expect(body().onResponderGrant).toBeUndefined();
-    await fireEvent(screen.getByTestId('world-pages-body'), 'responderTerminate');
+    // The card under the finger never opens, and a page that claims the touch would stop the list scrolling on iOS.
+    expect(tapsOff()).toBe(true);
+    expect(Object.keys(screen.getByTestId('world-pages-body').props).filter((k) => k.includes('Responder'))).toEqual([]);
+    await fireEvent(screen.getByTestId('world-pages-body'), 'touchCancel');
     expect(field()).toBeNull();
+    expect(tapsOff()).toBe(false);
 });
 
 it("the field sets its own line height: iOS keeps the last field's for the placeholder", async () => {
