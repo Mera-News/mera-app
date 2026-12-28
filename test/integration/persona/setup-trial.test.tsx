@@ -79,6 +79,18 @@ it('Try starts the trial once, notes it and goes on', async () => {
     expect(onDone).toHaveBeenCalledTimes(1);
 });
 
+it('two taps on Try before the page redraws start and go on once', async () => {
+    start.mockResolvedValue('started');
+    await show();
+    const press = screen.getByTestId('setup-trial-try').props.onClick;
+    await act(async () => {
+        press({ stopPropagation: () => undefined });
+        press({ stopPropagation: () => undefined });
+    });
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(onDone).toHaveBeenCalledTimes(1);
+});
+
 it.each([
     ['offline', true],
     ['failed', true],
