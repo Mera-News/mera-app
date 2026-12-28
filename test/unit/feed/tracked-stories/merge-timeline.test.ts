@@ -239,19 +239,19 @@ describe('filterTimeline', () => {
   const bare: TimelineEntry = { head: card('bare', undefined, undefined, 7), copies: [] };
   const world: TimelineEntry = { head: card('un', 'GLOBAL', 'UN News', 1), copies: [] };
   const all = [folded, bare, single, world];
-  const none = { country: null, publication: null };
+  const none = { country: null, language: null, publication: null };
   const heads = (entries: TimelineEntry[]) => entries.map((e) => e.head.articleId);
 
   it('finds a match behind another copy, shows that copy and sorts by its date', () => {
-    const { entries } = filterTimeline(all, { country: 'ISR', publication: null });
+    const { entries } = filterTimeline(all, { country: 'ISR', language: null, publication: null });
     expect(heads(entries)).toEqual(['one', 'il']);
     // Removing this card must still remove every copy, the hidden one too.
     expect(entries[1].copies.map((c) => c.articleId)).toEqual(['eg', 'il2']);
   });
 
   it('needs the country and the publication on the same copy', () => {
-    expect(heads(filterTimeline(all, { country: 'ISR', publication: 'Srugim' }).entries)).toEqual(['one', 'il']);
-    expect(filterTimeline(all, { country: 'ISR', publication: 'Ahram' }).entries).toEqual([]);
+    expect(heads(filterTimeline(all, { country: 'ISR', language: null, publication: 'Srugim' }).entries)).toEqual(['one', 'il']);
+    expect(filterTimeline(all, { country: 'ISR', language: null, publication: 'Ahram' }).entries).toEqual([]);
   });
 
   it('keeps the whole list, in its order, with nothing chosen', () => {
@@ -267,16 +267,34 @@ describe('filterTimeline', () => {
   });
 
   it('each list narrows the other, never itself', () => {
-    const byCountry = filterTimeline(all, { country: 'ISR', publication: null });
+    const byCountry = filterTimeline(all, { country: 'ISR', language: null, publication: null });
     expect(byCountry.countries).toHaveLength(3);
     expect(byCountry.publications.map((o) => o.value)).toEqual(['Srugim', 'Maariv']);
-    const byPublication = filterTimeline(all, { country: null, publication: 'Ahram' });
+    const byPublication = filterTimeline(all, { country: null, language: null, publication: 'Ahram' });
     expect(byPublication.countries.map((o) => o.value)).toEqual(['EGY']);
     expect(byPublication.publications).toHaveLength(4);
   });
 
+  it('offers languages under one code each, and wants everything chosen on the same copy', () => {
+    const inLanguage = (c: TimelineCard, languageCode: string) => ({ ...c, languageCode });
+    const spoken: TimelineEntry[] = [
+      { head: inLanguage(folded.head, 'ar'), copies: [inLanguage(folded.copies[0], 'iw'), inLanguage(folded.copies[1], 'en-US')] },
+      { head: inLanguage(single.head, 'he'), copies: [] },
+      bare,
+    ];
+    const { languages } = filterTimeline(spoken, none);
+    expect(languages).toEqual([{ value: 'he', count: 2 }, { value: 'ar', count: 1 }, { value: 'en', count: 1 }]);
+    for (const o of languages) expect(filterTimeline(spoken, { ...none, language: o.value }).entries).toHaveLength(o.count);
+    const hebrew = filterTimeline(spoken, { ...none, language: 'he' });
+    expect(heads(hebrew.entries)).toEqual(['one', 'il']);
+    expect(hebrew.countries.map((o) => o.value)).toEqual(['ISR']);
+    expect(hebrew.publications.map((o) => o.value)).toEqual(['Srugim']);
+    expect(hebrew.languages).toHaveLength(3);
+    expect(filterTimeline(spoken, { ...none, country: 'EGY', language: 'he' }).entries).toEqual([]);
+  });
+
   it('every count is the number of cards that choice shows', () => {
-    for (const start of [none, { country: 'ISR', publication: null }, { country: null, publication: 'Srugim' }]) {
+    for (const start of [none, { country: 'ISR', language: null, publication: null }, { country: null, language: null, publication: 'Srugim' }]) {
       const { countries, publications } = filterTimeline(all, start);
       for (const o of countries) expect(filterTimeline(all, { ...start, country: o.value }).entries).toHaveLength(o.count);
       for (const o of publications) expect(filterTimeline(all, { ...start, publication: o.value }).entries).toHaveLength(o.count);

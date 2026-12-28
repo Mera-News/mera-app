@@ -408,6 +408,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                 onClose={() => setFilterOpen(false)}
                 filter={filter}
                 countries={filtered.countries}
+                languages={filtered.languages}
                 publications={filtered.publications}
                 count={filtered.entries.length}
                 onChange={(next) => {

@@ -193,7 +193,7 @@ describe('the filter', () => {
     ...snap(id, ageMs), countryCode, publicationName, ...more,
   });
   /** Four cards: `il` and `eg` are copies of one story, `eg` in front. */
-  async function openStory() {
+  async function openStory(languages: Record<string, string> = {}) {
     const story = await trackStory({
       stableClusterId: null, articleId: 'one', title: 'Headline one', originSurface: 'feed',
       topicText: 'harbour bridge repairs', keepFor: 'always', initialSnapshot: from('one', HOUR, 'ISR', 'Srugim'),
@@ -203,7 +203,7 @@ describe('the filter', () => {
       from('il', 3 * HOUR, 'ISR', 'Maariv', { storyKey: 'k' }),
       from('gb', 4 * HOUR, 'GBR', 'The Bridge'),
       from('old', 9 * DAY, 'GBR', 'Old Post'),
-    ];
+    ].map((o) => ({ ...o, languageCode: languages[o.articleId] }));
     await applyUpdates(story.id, { newMemberIds: others.map((o) => o.articleId), newSnapshots: others });
     await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
     await screen.findByTestId('story-timeline-card-eg');
@@ -255,6 +255,18 @@ describe('the filter', () => {
     expect(screen.queryByLabelText(/^Maariv, /)).toBeNull();
   });
 
+  it('shows one language, names it under the title, and finds it by its own name', async () => {
+    await openStory({ il: 'he', eg: 'ar', gb: 'en', old: 'en' });
+    await press('story-filter-open');
+    expect(screen.getByLabelText('English, 3 articles')).toBeTruthy();
+    await act(async () => void (await fireEvent.changeText(screen.getByTestId('story-filter-search-field'), 'עברית')));
+    expect(screen.queryByLabelText(/^English, /)).toBeNull();
+    await pick('Hebrew');
+    await press('story-filter-show');
+    expect(cards()).toEqual(['il']);
+    expect(meta()).toHaveTextContent('1 of 4 articles · Hebrew');
+  });
+
   it('an empty result offers every article, and brings the whole story back', async () => {
     await openStory();
     await press('story-filter-open');
@@ -275,7 +287,7 @@ describe('the filter', () => {
     const { result } = await renderHook(() => useStoryTimelineScreen({ trackedStoryId: story.id, onBack: () => {}, onDeleted: () => {} }));
     await act(async () => void result.current.onFocus());
     await waitFor(() => expect(result.current.entries).toHaveLength(4));
-    await act(async () => result.current.setFilter({ country: null, publication: 'Maariv' }));
+    await act(async () => result.current.setFilter({ country: null, language: null, publication: 'Maariv' }));
     expect(result.current.exportRows.map((r) => r.id)).toEqual(['il']);
     await act(async () => result.current.setConfirmRemove(result.current.filtered.entries[0]));
     await act(async () => void (await result.current.handleConfirmRemove()));

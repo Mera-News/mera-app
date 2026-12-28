@@ -43,7 +43,7 @@ import logger from '@/lib/logger';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const NO_FILTER: TimelineFilter = { country: null, publication: null };
+const NO_FILTER: TimelineFilter = { country: null, language: null, publication: null };
 
 /** Cap on the quota-free per-article title lookups fired to backfill blank-title
  *  cards from pre-fix archives (Part E stopgap). */
@@ -150,7 +150,7 @@ export function useStoryTimelineScreen({
     // The reader's filter: this visit only, never stored or sent. `entries` stays the whole story.
     const [filter, setFilter] = useState(NO_FILTER);
     const filtered = useMemo(() => filterTimeline(entries, filter), [entries, filter]);
-    const isFiltered = entries.length > 0 && (!!filter.country || !!filter.publication);
+    const isFiltered = entries.length > 0 && (!!filter.country || !!filter.language || !!filter.publication);
     const [isLoading, setIsLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
     // Why the list is empty, when it is not simply "no coverage yet". A load

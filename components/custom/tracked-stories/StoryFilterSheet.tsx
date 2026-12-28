@@ -1,6 +1,6 @@
-// A followed story's filter: one country and one publication at most, from the articles on this phone.
+// A followed story's filter: one country, one language and one publication at most, from the articles on this phone.
 // The page behind changes with each tap; the button or a swipe only closes the sheet. The choice is not
-// stored and not sent, and no country or publication goes into a testID.
+// stored and not sent, and no country, language or publication goes into a testID.
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,9 +11,11 @@ import ExploreSearchBar from '@/components/custom/explore/ExploreSearchBar';
 import { localizedCountryName, searchSourceCountries } from '@/components/custom/publication-preferences/country-search';
 import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { SourceFlag } from '@/components/custom/SourceFlag';
+import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
 import { useDisplayPublication, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useColors } from '@/lib/theme/tokens';
+import { getLanguageName, getNativeLanguageName } from '@/lib/translation-service';
 import type { FilterOption, TimelineFilter } from './merge-timeline';
 
 /** Rows per list with nothing typed. */
@@ -29,11 +31,14 @@ function useCountryName() {
         code === 'GLOBAL' ? t('articleDetail.sourceCountryGlobal') : localizedCountryName(code, i18n.language, true);
 }
 
-/** What is chosen, for the line under the title: "Israel, Srugim". */
-export function useFilterNames({ country, publication }: TimelineFilter): string {
+const languageName = (code: string, appLanguage: string) => getLocalizedLanguageName(code, appLanguage) ?? code.toUpperCase();
+
+/** What is chosen, for the line under the title: "Israel, Hebrew, Srugim". */
+export function useFilterNames({ country, language, publication }: TimelineFilter): string {
+    const { i18n } = useTranslation();
     const countryName = useCountryName();
     const publicationName = useDisplayPublication(publication?.trim());
-    return [country && countryName(country), publicationName].filter(Boolean).join(', ');
+    return [country && countryName(country), language && languageName(language, i18n.language), publicationName].filter(Boolean).join(', ');
 }
 
 export default function StoryFilterSheet({
@@ -41,6 +46,7 @@ export default function StoryFilterSheet({
     onClose,
     filter,
     countries,
+    languages,
     publications,
     count,
     onChange,
@@ -50,6 +56,7 @@ export default function StoryFilterSheet({
     onClose: () => void;
     filter: TimelineFilter;
     countries: FilterOption[];
+    languages: FilterOption[];
     publications: FilterOption[];
     /** The cards the page shows now. */
     count: number;
@@ -74,6 +81,10 @@ export default function StoryFilterSheet({
               options.filter((o, i) => i < TOP || o.value === chosen);
     const found = new Set(query ? searchSourceCountries(typed, i18n.language, Infinity).map((h) => h.alpha3) : []);
     const countryRows = listed(countries, filter.country, (o) => found.has(o.value) || plain(countryName(o.value)).includes(query));
+    // Found by its name in the app's language, in English and in its own.
+    const languageRows = listed(languages, filter.language, (o) =>
+        [languageName(o.value, i18n.language), getLanguageName(o.value), getNativeLanguageName(o.value)].some((name) => name && plain(name).includes(query)),
+    );
     const publicationRows = listed(publications, filter.publication, (o) =>
         [o.value, displayNames[o.value.trim()] ?? ''].some((name) => plain(name).includes(query)),
     );
@@ -129,6 +140,18 @@ export default function StoryFilterSheet({
                 />
             ))}
             {countryRows.length === 0 ? none(t('trackedStories.filter.noCountries')) : null}
+            {/* No line for "none found": an older article may name no language, and a search is rarely for one. */}
+            {languageRows.length > 0 ? heading(t('library.stats.languages')) : null}
+            {languageRows.map((o, i) => (
+                <OptionRow
+                    key={o.value}
+                    name={languageName(o.value, i18n.language)}
+                    option={o}
+                    chosen={o.value === filter.language}
+                    onPress={() => onChange({ ...filter, language: o.value === filter.language ? null : o.value })}
+                    testID={`story-filter-language-${i}`}
+                />
+            ))}
             {heading(t('explore.sides.publications'))}
             {publicationRows.map((o, i) => (
                 <PublicationRow
@@ -170,7 +193,7 @@ function OptionRow({ name, option, chosen, onPress, testID }: RowProps & { name:
             <View style={styles.tick}>
                 {chosen ? <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={16} color={colors.accentMark} /> : null}
             </View>
-            <SourceFlag countryCode={option.countryCode} size="lg" />
+            {option.countryCode === undefined ? null : <SourceFlag countryCode={option.countryCode} size="lg" />}
             <Text numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_SCALE.content} style={[styles.name, { color: colors.ink }]}>
                 {name}
             </Text>

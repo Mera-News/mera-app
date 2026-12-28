@@ -10,6 +10,7 @@
 import type { TrackedStoryMemberSnapshot } from '@/lib/database/models/TrackedStory';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
 import type { UserGeoLanguageContext } from '@/lib/algorithms/geo-language-priority';
+import { canonicalizeLanguageCode } from '@/lib/algorithms/language-codes';
 import { makeRepCompare } from '@/lib/algorithms/representative-compare';
 import { foldKeysOf } from '@/lib/tracking/story-fold-key';
 
@@ -132,9 +133,10 @@ export function foldTimeline(
     .sort((a, b) => b.head.pubDateMs - a.head.pubDateMs);
 }
 
-/** The story page's filter: one country (alpha-3 or GLOBAL) and one publication (its raw name) at most. */
+/** The story page's filter: at most one country (alpha-3 or GLOBAL), one language (canonical code) and one publication (its raw name). */
 export interface TimelineFilter {
   country: string | null;
+  language: string | null;
   publication: string | null;
 }
 
@@ -142,18 +144,20 @@ export interface TimelineFilter {
 export interface FilterOption {
   value: string;
   count: number;
-  countryCode: string;
+  /** Its flag; absent for a language. */
+  countryCode?: string;
 }
 
 /**
  * The entries a filter keeps, and what each list of its sheet can offer, most cards first. An entry
- * matches when ONE of its copies has both the country and the publication; that copy is then shown.
+ * matches when ONE of its copies has everything chosen; that copy is then shown.
  * The others stay in `copies`, so "Not part of this story" still removes every one of them.
  */
-export function filterTimeline(entries: TimelineEntry[], { country, publication }: TimelineFilter) {
+export function filterTimeline(entries: TimelineEntry[], { country, language, publication }: TimelineFilter) {
   const countries = new Map<string, FilterOption>();
+  const languages = new Map<string, FilterOption>();
   const publications = new Map<string, FilterOption>();
-  const add = (into: Map<string, FilterOption>, seen: Set<string>, value: string, countryCode: string) => {
+  const add = (into: Map<string, FilterOption>, seen: Set<string>, value: string, countryCode?: string) => {
     if (seen.has(value)) return; // one card, however many copies
     seen.add(value);
     const option = into.get(value);
@@ -164,21 +168,26 @@ export function filterTimeline(entries: TimelineEntry[], { country, publication 
   for (const entry of entries) {
     const members = [entry.head, ...entry.copies];
     const inCountries = new Set<string>();
+    const inLanguages = new Set<string>();
     const inPublications = new Set<string>();
     let head: TimelineCard | null = null;
     for (const c of members) {
+      const spoken = canonicalizeLanguageCode(c.languageCode);
       const countryFits = !country || c.countryCode === country;
+      const languageFits = !language || spoken === language;
       const publicationFits = !publication || c.publicationName === publication;
-      if (publicationFits && c.countryCode) add(countries, inCountries, c.countryCode, c.countryCode);
-      if (countryFits && c.publicationName?.trim()) add(publications, inPublications, c.publicationName, c.countryCode ?? '');
-      if (!head && countryFits && publicationFits) head = c;
+      if (languageFits && publicationFits && c.countryCode) add(countries, inCountries, c.countryCode, c.countryCode);
+      if (countryFits && publicationFits && spoken) add(languages, inLanguages, spoken);
+      if (countryFits && languageFits && c.publicationName?.trim()) add(publications, inPublications, c.publicationName, c.countryCode ?? '');
+      if (!head && countryFits && languageFits && publicationFits) head = c;
     }
     if (head) shown.push(head === entry.head ? entry : { head, copies: members.filter((c) => c !== head) });
   }
   const mostFirst = (m: Map<string, FilterOption>) => [...m.values()].sort((a, b) => b.count - a.count);
   return {
-    entries: country || publication ? shown.sort((a, b) => b.head.pubDateMs - a.head.pubDateMs) : entries,
+    entries: country || language || publication ? shown.sort((a, b) => b.head.pubDateMs - a.head.pubDateMs) : entries,
     countries: mostFirst(countries),
+    languages: mostFirst(languages),
     publications: mostFirst(publications),
   };
 }
