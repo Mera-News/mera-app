@@ -126,7 +126,7 @@ describe("What's new", () => {
 
 describe("What's new, by itself once per release", () => {
     const FEED = '/logged-in/app_container/feed';
-    const FREE_LINES = ['town', 'sides', 'preferredFirst', 'storyFilter', 'coverage', 'moveTab', 'exportHistory'] as const;
+    const FREE_LINES = ['names', 'searchScript', 'storyLanguage', 'siteData'] as const;
     const wait = (ms = 3000) => act(() => jest.advanceTimersByTimeAsync(ms));
     const app = async (signedIn = true) => {
         if (signedIn) await signInFixtureAccount();
@@ -163,11 +163,11 @@ describe("What's new, by itself once per release", () => {
         const first = await app();
         expect(screen.getByText('What\'s new')).toBeTruthy();
         for (const id of FREE_LINES) expect(screen.getByText(t(`notificationCenter.whatsNew.${id}`))).toBeTruthy();
-        expect(screen.queryByTestId('whats-new-tripStart')).toBeNull();
+        expect(screen.queryByTestId('whats-new-feedSort')).toBeNull();
         expect(screen.queryByText(t('notificationCenter.ageNow'))).toBeNull();
         expect(screen.queryByText(t('notificationCenter.update.notesEmpty'))).toBeNull();
         // Written when it opens, so a reader who kills the app with it up has had it.
-        await expect(getSetting('whats_new_seen')).resolves.toBe('1.5.2');
+        await expect(getSetting('whats_new_seen')).resolves.toBe('1.5.3');
 
         await fireEvent.press(screen.getByTestId('update-notes-done'));
         await first.unmount();
@@ -179,14 +179,14 @@ describe("What's new, by itself once per release", () => {
     it('a reader with Mera AI also reads about trips and events', async () => {
         useSubscriptionStore.setState({ serverTier: 'individual' });
         await app();
-        expect(screen.getByTestId('whats-new-tripStart')).toBeTruthy();
+        expect(screen.getByTestId('whats-new-feedSort')).toBeTruthy();
     });
 
     it('an account made after the release (setup on the store build) is marked and never shown it', async () => {
-        jest.setSystemTime(Date.UTC(2026, 11, 28, 16));
+        jest.setSystemTime(Date.UTC(2026, 11, 29, 16));
         await app();
         expect(card()).toBeNull();
-        await expect(getSetting('whats_new_seen')).resolves.toBe('1.5.2');
+        await expect(getSetting('whats_new_seen')).resolves.toBe('1.5.3');
     });
 
     it('with no session yet it waits, writing nothing', async () => {
@@ -234,7 +234,7 @@ describe("What's new, by itself once per release", () => {
     });
 
     it('a reader already marked (new setup, or seen) gets nothing', async () => {
-        await setSetting('whats_new_seen', '1.5.2');
+        await setSetting('whats_new_seen', '1.5.3');
         await app();
         expect(card()).toBeNull();
     });

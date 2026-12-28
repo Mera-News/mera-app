@@ -132,7 +132,7 @@ describe('Welcome back', () => {
         expect(restoreRun).toHaveBeenCalledWith(icloudProvider, BACKUP, expect.any(Function));
         expect(screen.queryByTestId('welcome-back-code-input')).toBeNull();
         // A log out wiped the What's new mark; a returning reader is not shown it again.
-        expect(await getSetting('whats_new_seen')).toBe('1.5.2');
+        expect(await getSetting('whats_new_seen')).toBe('1.5.3');
         // Nothing on the phone to replace yet: no confirm.
         expect(showDialog).not.toHaveBeenCalled();
     });

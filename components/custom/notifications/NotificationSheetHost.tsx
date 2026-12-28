@@ -19,14 +19,12 @@ const ENDED = noticeLook(FACTS_ENDED);
 
 // The feature list of WHATS_NEW_RELEASE (lib/ota-notice), most useful first. `paid`: only for a plan with Mera AI.
 const FEATURES = [
-    { id: 'town' },
-    { id: 'sides' },
-    { id: 'preferredFirst' },
-    { id: 'storyFilter' },
-    { id: 'coverage' },
-    { id: 'tripStart', paid: true },
-    { id: 'moveTab' },
-    { id: 'exportHistory' },
+    { id: 'names' },
+    { id: 'searchScript' },
+    { id: 'feedSort', paid: true },
+    { id: 'factSort', paid: true },
+    { id: 'storyLanguage' },
+    { id: 'siteData' },
 ] as const;
 
 // Made when the update was prepared (scripts/ota-notes-translate.js). Keyed by the English note with

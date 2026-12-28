@@ -699,14 +699,12 @@
     "ageHours": "{{n}}h",
     "ageDays": "{{n}}d",
     "whatsNew": {
-      "town": "Add your city, town or village to Explore to see its local news",
-      "sides": "Explore now has two sides: Places and Publications",
-      "preferredFirst": "Your Subscribed and Preferred publications come first in Explore, with a star",
-      "storyFilter": "Filter a story you follow by country or publication",
-      "coverage": "See how many publications cover a story in Explore",
-      "tripStart": "Choose when news about a coming trip or event should start",
-      "moveTab": "Hold a tab in Explore and drag it where you want it",
-      "exportHistory": "Export your reading history in Settings, under Your data"
+      "names": "Publication names now appear in your language, with the original name one tap away",
+      "searchScript": "Search for places and publications in your own script",
+      "feedSort": "Sort your Feed by priority or newest first",
+      "factSort": "Sort the stories of a fact, or show only what Mera discarded",
+      "storyLanguage": "Filter a story you follow by language",
+      "siteData": "Sites you open in the app remember your choices for 7 days"
     },
     "update": {
       "updatedTitle": "Mera updated",
@@ -741,6 +739,7 @@
       },
       "follow": {
         "sentence": "Follow a story",
+        "hint": "Follow an election, a team or a storm, and new articles about it gather in one place.",
         "field": "A story to follow",
         "pickOne": "Pick the one you mean.",
         "saveFailed": "Couldn't follow that. Try another."
