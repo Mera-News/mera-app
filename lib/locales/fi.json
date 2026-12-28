@@ -697,22 +697,25 @@
     "ageHours": "{{n}} t",
     "ageDays": "{{n}} pv",
     "update": {
-      "availableTitle": "Päivitys valmis",
-      "availableBody": "Käynnistä nyt tai Mera päivittyy seuraavan kerran, kun avaat sen.",
-      "restart": "Käynnistä uudelleen",
       "updatedTitle": "Mera päivittyi",
       "updatedBody": "Napauta nähdäksesi, mitä uutta.",
       "notesTitle": "Mitä uutta",
       "notesEmpty": "Korjauksia ja parannuksia.",
-      "seeWhatsNew": "Katso, mitä uutta",
-      "heldDraft": "Lähetä tai tyhjennä kirjoittamasi teksti ja napauta sitten Käynnistä uudelleen.",
-      "heldReply": "Mera on valmis käynnistymään uudelleen, kun tämä vastaus on valmis.",
-      "heldBusy": "Lopeta nykyinen toimi ja napauta sitten Käynnistä uudelleen.",
       "storyGone": "Tämä juttu ei ole enää saatavilla.",
       "publicationGone": "Tämä julkaisu ei ole enää saatavilla.",
       "notNow": "Ei nyt"
     },
-    "rowUnreadA11y": "{{title}}, lukematon, {{age}}"
+    "rowUnreadA11y": "{{title}}, lukematon, {{age}}",
+    "whatsNew": {
+      "town": "Lisää kaupunkisi, kyläsi tai maasi välilehdelle \"Tutustu\", niin näet sen paikalliset uutiset.",
+      "sides": "\"Tutustu\" on nyt kahdessa osassa: \"Paikat\" ja \"Julkaisut\".",
+      "preferredFirst": "Julkaisut, joilla on merkintä \"Tilattu\" tai \"Suosikki\", näkyvät välilehdellä \"Tutustu\" ensimmäisinä ja tähdellä merkittyinä.",
+      "storyFilter": "Suodata seuraamasi juttu maan tai julkaisun mukaan.",
+      "coverage": "Näet välilehdellä \"Tutustu\", kuinka moni julkaisu uutisoi samasta jutusta.",
+      "tripStart": "Valitse, milloin tulevan matkan tai tapahtuman uutiset alkavat näkyä.",
+      "moveTab": "Paina näkymässä \"Tutustu\" välilehteä pitkään ja vedä se haluamaasi kohtaan.",
+      "exportHistory": "Vie lukuhistoriasi näytön \"Asetukset\" kohdasta \"Tietosi\"."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "toinen kieli",

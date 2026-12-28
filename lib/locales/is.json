@@ -697,22 +697,25 @@
     "ageHours": "{{n}} klst.",
     "ageDays": "{{n}} d.",
     "update": {
-      "availableTitle": "Uppfærsla tilbúin",
-      "availableBody": "Endurræstu núna, eða Mera uppfærist næst þegar þú opnar appið.",
-      "restart": "Endurræsa",
       "updatedTitle": "Mera uppfært",
       "updatedBody": "Ýttu til að sjá hvað er nýtt.",
       "notesTitle": "Hvað er nýtt",
       "notesEmpty": "Lagfæringar og endurbætur.",
-      "seeWhatsNew": "Sjá hvað er nýtt",
-      "heldDraft": "Sendu eða hreinsaðu það sem þú skrifaðir, og ýttu svo á Endurræsa.",
-      "heldReply": "Mera verður tilbúið til endurræsingar þegar þetta svar klárast.",
-      "heldBusy": "Ljúktu við það sem þú ert að gera, og ýttu svo á Endurræsa.",
       "storyGone": "Sú frétt er ekki lengur aðgengileg.",
       "publicationGone": "Sá miðill er ekki lengur aðgengilegur.",
       "notNow": "Ekki núna"
     },
-    "rowUnreadA11y": "{{title}}, ólesið, {{age}}"
+    "rowUnreadA11y": "{{title}}, ólesið, {{age}}",
+    "whatsNew": {
+      "town": "Bættu borginni þinni, bænum eða þorpinu við Skoða til að sjá fréttir þaðan.",
+      "sides": "Skoða er núna með tvær hliðar: „Staðir“ og „Miðlar“",
+      "preferredFirst": "Miðlarnir þínir, merktir „Í áskrift“ eða „Í uppáhaldi“, birtast fyrst í Skoða með stjörnu.",
+      "storyFilter": "Í sögu sem þú fylgist með geturðu síað eftir landi eða miðli.",
+      "coverage": "Sjáðu í Skoða hversu margir miðlar fjalla um sömu sögu.",
+      "tripStart": "Veldu hvenær fréttir um komandi ferð eða viðburð eiga að byrja að birtast.",
+      "moveTab": "Haltu inni flipa í Skoða og dragðu hann þangað sem þú vilt.",
+      "exportHistory": "Þú getur flutt út lestrarferilinn þinn á skjánum „Stillingar“, undir „Gögnin þín“."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "annað tungumál",

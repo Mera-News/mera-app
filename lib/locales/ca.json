@@ -728,22 +728,25 @@
     "ageHours": "{{n}} h",
     "ageDays": "{{n}} d",
     "update": {
-      "availableTitle": "Actualització a punt",
-      "availableBody": "Reinicia ara, o Mera s'actualitzarà la pròxima vegada que l'obris.",
-      "restart": "Reinicia",
       "updatedTitle": "Mera s'ha actualitzat",
       "updatedBody": "Toca per veure què hi ha de nou.",
       "notesTitle": "Novetats",
       "notesEmpty": "Correccions i millores.",
-      "seeWhatsNew": "Mira les novetats",
-      "heldDraft": "Envia o esborra el que has escrit, i després toca Reinicia.",
-      "heldReply": "Mera estarà a punt per reiniciar quan acabi aquesta resposta.",
-      "heldBusy": "Acaba el que estàs fent, i després toca Reinicia.",
       "storyGone": "Aquesta notícia ja no està disponible.",
       "publicationGone": "Aquesta publicació ja no està disponible.",
       "notNow": "Ara no"
     },
-    "rowUnreadA11y": "{{title}}, sense llegir, {{age}}"
+    "rowUnreadA11y": "{{title}}, sense llegir, {{age}}",
+    "whatsNew": {
+      "town": "Afegeix la teva ciutat, el teu poble o la teva vila a Explora per veure'n les notícies locals",
+      "sides": "Explora ara té dos apartats: Llocs i Publicacions",
+      "preferredFirst": "Les publicacions que tens com a «Subscrit» o «Preferit» apareixen primer a Explora, amb una estrella",
+      "storyFilter": "Filtra una història que segueixes per país o publicació",
+      "coverage": "Mira quantes publicacions cobreixen una mateixa història a Explora",
+      "tripStart": "Tria a partir de quan han de començar les notícies sobre un proper viatge o esdeveniment",
+      "moveTab": "Mantén premuda una pestanya a Explora i arrossega-la on vulguis",
+      "exportHistory": "Exporta el teu historial de lectura a Configuració, dins de Les teves dades"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "un altre idioma",

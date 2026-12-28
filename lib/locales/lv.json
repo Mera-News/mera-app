@@ -724,22 +724,25 @@
     "ageHours": "{{n}}h",
     "ageDays": "{{n}}d",
     "update": {
-      "availableTitle": "Atjauninājums gatavs",
-      "availableBody": "Restartē tagad, vai Mera atjauninās nākamreiz, kad to atvērsi.",
-      "restart": "Restartēt",
       "updatedTitle": "Mera atjaunināta",
       "updatedBody": "Pieskaries, lai redzētu, kas jauns.",
       "notesTitle": "Kas jauns",
       "notesEmpty": "Labojumi un uzlabojumi.",
-      "seeWhatsNew": "Skatīt, kas jauns",
-      "heldDraft": "Nosūti vai notīri to, ko ierakstīji, un pēc tam pieskaries Restartēt.",
-      "heldReply": "Mera būs gatava restartēšanai, kad šī atbilde beigsies.",
-      "heldBusy": "Pabeidz, ko dari, un pēc tam pieskaries Restartēt.",
       "storyGone": "Šis stāsts vairs nav pieejams.",
       "publicationGone": "Šis izdevums vairs nav pieejams.",
       "notNow": "Ne tagad"
     },
-    "rowUnreadA11y": "{{title}}, neizlasīts, {{age}}"
+    "rowUnreadA11y": "{{title}}, neizlasīts, {{age}}",
+    "whatsNew": {
+      "town": "Pievieno sadaļā “Pārlūkot” savu pilsētu, mazpilsētu vai ciemu, lai redzētu vietējās ziņas",
+      "sides": "Sadaļā “Pārlūkot” tagad ir divas puses: “Vietas” un “Izdevumi”",
+      "preferredFirst": "Tavi izdevumi ar atzīmi “Abonēts” vai “Iecienīts” sadaļā “Pārlūkot” ir pirmie, ar zvaigznīti",
+      "storyFilter": "Filtrē stāstu, kuram seko, pēc valsts vai izdevuma",
+      "coverage": "Skati sadaļā “Pārlūkot”, cik izdevumu raksta par vienu un to pašu stāstu",
+      "tripStart": "Izvēlies, no kura laika rādīt ziņas par gaidāmu ceļojumu vai pasākumu",
+      "moveTab": "Turi nospiestu cilni sadaļā “Pārlūkot” un velc to, kur vēlies",
+      "exportHistory": "Eksportē savu lasīšanas vēsturi sadaļā “Iestatījumi”, zem virsraksta “Tavi dati”"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "cita valoda",

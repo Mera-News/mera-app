@@ -697,22 +697,25 @@
     "ageHours": "{{n}} t",
     "ageDays": "{{n}} p",
     "update": {
-      "availableTitle": "Uuendus on valmis",
-      "availableBody": "Taaskäivita kohe või uuendab Mera end järgmisel avamisel.",
-      "restart": "Taaskäivita",
       "updatedTitle": "Mera on uuendatud",
       "updatedBody": "Puuduta, et näha, mis on uut.",
       "notesTitle": "Mis on uut",
       "notesEmpty": "Parandused ja täiustused.",
-      "seeWhatsNew": "Vaata, mis on uut",
-      "heldDraft": "Saada või kustuta kirjutatu ja puuduta seejärel Taaskäivita.",
-      "heldReply": "Mera on taaskäivitamiseks valmis, kui see vastus lõpeb.",
-      "heldBusy": "Lõpeta, mida teed, ja puuduta seejärel Taaskäivita.",
       "storyGone": "See lugu pole enam saadaval.",
       "publicationGone": "See väljaanne pole enam saadaval.",
       "notNow": "Mitte praegu"
     },
-    "rowUnreadA11y": "{{title}}, lugemata, {{age}}"
+    "rowUnreadA11y": "{{title}}, lugemata, {{age}}",
+    "whatsNew": {
+      "town": "Lisa vahekaardile „Avasta“ oma linn, alev või küla, et näha kohalikke uudiseid.",
+      "sides": "Vahekaardil „Avasta“ on nüüd kaks poolt: „Kohad“ ja „Väljaanded“.",
+      "preferredFirst": "Sinu „Tellitud“ ja „Eelistatud“ väljaanded tulevad vahekaardil „Avasta“ esimesena ja neil on täht.",
+      "storyFilter": "Filtreeri jälgitud lugu riigi või väljaande järgi.",
+      "coverage": "Vaata vahekaardil „Avasta“, mitu väljaannet loo kohta kirjutab.",
+      "tripStart": "Vali, mis ajast näed uudiseid eelseisva reisi või ürituse kohta.",
+      "moveTab": "Hoia vahekaardil „Avasta“ mõnda vahekaarti all ja lohista see sinna, kuhu soovid.",
+      "exportHistory": "Ekspordi lugemisajalugu lehel „Seaded“, rubriigis „Sinu andmed“."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "teine keel",

@@ -817,22 +817,25 @@
     "ageHours": "{{n}}aw",
     "ageDays": "{{n}}d",
     "update": {
-      "availableTitle": "Diweddariad yn barod",
-      "availableBody": "Ailgychwyn nawr, neu bydd Mera yn diweddaru y tro nesaf y byddwch yn ei agor.",
-      "restart": "Ailgychwyn",
       "updatedTitle": "Mae Mera wedi diweddaru",
       "updatedBody": "Tapiwch i weld beth sy'n newydd.",
       "notesTitle": "Beth sy'n newydd",
       "notesEmpty": "Atgyweiriadau a gwelliannau.",
-      "seeWhatsNew": "Gweld beth sy'n newydd",
-      "heldDraft": "Anfonwch neu clirio'r hyn a deipiwyd, yna tapiwch Ailgychwyn.",
-      "heldReply": "Bydd Mera yn barod i ailgychwyn pan fydd yr ateb hwn yn gorffen.",
-      "heldBusy": "Gorffennwch yr hyn rydych yn ei wneud, yna tapiwch Ailgychwyn.",
       "storyGone": "Nid yw'r stori honno ar gael bellach.",
       "publicationGone": "Nid yw'r cyhoeddiad hwnnw ar gael bellach.",
       "notNow": "Nid nawr"
     },
-    "rowUnreadA11y": "{{title}}, heb ei ddarllen, {{age}}"
+    "rowUnreadA11y": "{{title}}, heb ei ddarllen, {{age}}",
+    "whatsNew": {
+      "town": "Ychwanegwch eich dinas, tref neu bentref at Archwilio i weld ei newyddion lleol",
+      "sides": "Mae dwy ochr i Archwilio nawr: “Lleoedd” a “Cyhoeddiadau”",
+      "preferredFirst": "Mae eich cyhoeddiadau “Wedi tanysgrifio” a “Wedi'i ffafrio” yn dod gyntaf yn Archwilio, gyda seren",
+      "storyFilter": "Hidlwch stori rydych yn ei dilyn yn ôl gwlad neu gyhoeddiad",
+      "coverage": "Gwelwch faint o gyhoeddiadau sy'n rhoi sylw i stori yn Archwilio",
+      "tripStart": "Dewiswch pryd dylai newyddion am daith neu ddigwyddiad sydd ar y gweill ddechrau",
+      "moveTab": "Daliwch dab yn Archwilio a'i lusgo i ble bynnag y mynnwch",
+      "exportHistory": "Allforiwch eich hanes darllen yn Gosodiadau, o dan “Eich data”"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "iaith arall",

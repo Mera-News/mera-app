@@ -697,22 +697,25 @@
     "ageHours": "{{n}}sa",
     "ageDays": "{{n}}si",
     "update": {
-      "availableTitle": "Sasisho liko tayari",
-      "availableBody": "Anzisha upya sasa, au Mera itasasisha wakati mwingine utakapoifungua.",
-      "restart": "Anzisha upya",
       "updatedTitle": "Mera imesasishwa",
       "updatedBody": "Gusa ili uone kilicho kipya.",
       "notesTitle": "Kipya ni nini",
       "notesEmpty": "Marekebisho na maboresho.",
-      "seeWhatsNew": "Tazama kilicho kipya",
-      "heldDraft": "Tuma au futa ulichoandika, kisha gusa Anzisha upya.",
-      "heldReply": "Mera itakuwa tayari kuanzishwa upya jibu hili likikamilika.",
-      "heldBusy": "Maliza unachofanya, kisha gusa Anzisha upya.",
       "storyGone": "Habari hiyo haipatikani tena.",
       "publicationGone": "Chapisho hilo halipatikani tena.",
       "notNow": "Sio sasa"
     },
-    "rowUnreadA11y": "{{title}}, haijasomwa, {{age}}"
+    "rowUnreadA11y": "{{title}}, haijasomwa, {{age}}",
+    "whatsNew": {
+      "town": "Ongeza jiji, mji au kijiji chako kwenye Gundua ili uone habari zake za mtaa",
+      "sides": "Gundua sasa ina pande mbili: Maeneo na Machapisho",
+      "preferredFirst": "Machapisho yako yenye alama ya 'Umejiandikisha' na 'Unapendelewa' yanaonekana kwanza kwenye Gundua, yakiwa na nyota",
+      "storyFilter": "Chuja habari unayoifuatilia kwa nchi au chapisho",
+      "coverage": "Ona machapisho mangapi yanaripoti habari fulani kwenye Gundua",
+      "tripStart": "Chagua tarehe ambayo habari kuhusu safari au tukio lijalo zitaanza kuonekana",
+      "moveTab": "Shikilia kichupo kwenye Gundua kisha kiburute mahali unapotaka",
+      "exportHistory": "Kwenye Mipangilio, chini ya Data yako, unaweza kuhamisha historia yako ya kusoma"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "lugha nyingine",

@@ -759,22 +759,25 @@
     "ageHours": "{{n}} h",
     "ageDays": "{{n}} d",
     "update": {
-      "availableTitle": "Aktualizace je připravena",
-      "availableBody": "Restartujte teď, nebo se Mera aktualizuje, až ji příště otevřete.",
-      "restart": "Restartovat",
       "updatedTitle": "Mera je aktualizována",
       "updatedBody": "Klepněte a podívejte se, co je nového.",
       "notesTitle": "Co je nového",
       "notesEmpty": "Opravy a vylepšení.",
-      "seeWhatsNew": "Podívat se, co je nového",
-      "heldDraft": "Odešlete nebo smažte, co jste napsal, a pak klepněte na Restartovat.",
-      "heldReply": "Mera bude připravena k restartu, až tahle odpověď doběhne.",
-      "heldBusy": "Dokončete, co děláte, a pak klepněte na Restartovat.",
       "storyGone": "Tenhle příběh už není dostupný.",
       "publicationGone": "Tenhle zdroj už není dostupný.",
       "notNow": "Teď ne"
     },
-    "rowUnreadA11y": "{{title}}, nepřečteno, {{age}}"
+    "rowUnreadA11y": "{{title}}, nepřečteno, {{age}}",
+    "whatsNew": {
+      "town": "Přidejte do záložky „Prozkoumat“ své město nebo obec a uvidíte místní zprávy.",
+      "sides": "Prozkoumat má nyní dvě části: „Místa“ a „Zdroje“.",
+      "preferredFirst": "Zdroje, které jste označili jako „Předplaceno“ nebo „Upřednostňováno“, se v záložce „Prozkoumat“ zobrazují nahoře s hvězdičkou.",
+      "storyFilter": "Filtrujte příběh, který sledujete, podle země nebo zdroje.",
+      "coverage": "V záložce „Prozkoumat“ uvidíte, kolik zdrojů pokrývá stejný příběh.",
+      "tripStart": "Vyberte, od kdy se mají zobrazovat zprávy o nadcházející cestě nebo akci.",
+      "moveTab": "Na záložce v „Prozkoumat“ podržte prst a přetáhněte ji, kam chcete.",
+      "exportHistory": "V „Nastavení“ v části „Vaše data“ exportujte historii čtení."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "jiný jazyk",

@@ -1,0 +1,842 @@
+{
+  "en": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Add your city, town or village to Explore to see its local news",
+        "sides": "Explore now has two sides: Places and Publications",
+        "preferredFirst": "Your Subscribed and Preferred publications come first in Explore, with a star",
+        "storyFilter": "Filter a story you follow by country or publication",
+        "coverage": "See how many publications cover a story in Explore",
+        "tripStart": "Choose when news about a coming trip or event should start",
+        "moveTab": "Hold a tab in Explore and drag it where you want it",
+        "exportHistory": "Export your reading history in Settings, under Your data"
+      }
+    }
+  },
+  "ca": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Afegeix la teva ciutat, el teu poble o la teva vila a Explora per veure'n les notícies locals",
+        "sides": "Explora ara té dos apartats: Llocs i Publicacions",
+        "preferredFirst": "Les publicacions que tens com a «Subscrit» o «Preferit» apareixen primer a Explora, amb una estrella",
+        "storyFilter": "Filtra una història que segueixes per país o publicació",
+        "coverage": "Mira quantes publicacions cobreixen una mateixa història a Explora",
+        "tripStart": "Tria a partir de quan han de començar les notícies sobre un proper viatge o esdeveniment",
+        "moveTab": "Mantén premuda una pestanya a Explora i arrossega-la on vulguis",
+        "exportHistory": "Exporta el teu historial de lectura a Configuració, dins de Les teves dades"
+      }
+    }
+  },
+  "af": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Voeg jou stad, dorp of dorpie by Verken om die plaaslike nuus te sien",
+        "sides": "Verken het nou twee kante: Plekke en Publikasies",
+        "preferredFirst": "Jou publikasies wat as 'Ingeteken' of 'Voorkeur' gemerk is, verskyn eerste in Verken, met 'n ster",
+        "storyFilter": "Filtreer 'n verhaal wat jy volg volgens land of publikasie",
+        "coverage": "Sien in Verken hoeveel publikasies oor 'n verhaal berig",
+        "tripStart": "Kies wanneer nuus oor 'n komende reis of gebeurtenis moet begin",
+        "moveTab": "Druk en hou 'n oortjie in Verken vas en sleep dit waar jy dit wil hê",
+        "exportHistory": "Voer jou leesgeskiedenis uit in Instellings, onder 'Jou data'"
+      }
+    }
+  },
+  "bg": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Добави града, градчето или селото си в „Разгледай“, за да виждаш местните новини.",
+        "sides": "„Разгледай“ има две части: „Места“ и „Издания“.",
+        "preferredFirst": "Изданията с отметки „Абониран“ и „Предпочитан“ са първи в „Разгледай“ и имат звезда.",
+        "storyFilter": "Филтрирай история, която следваш, по държава или издание.",
+        "coverage": "Виж в „Разгледай“ колко издания отразяват една и съща история.",
+        "tripStart": "Избери кога да започнат да се появяват новините за предстоящо пътуване или събитие.",
+        "moveTab": "Натисни и задръж раздел в „Разгледай“ и го плъзни там, където искаш.",
+        "exportHistory": "Експортирай историята си на четене в „Настройки“, под „Твоите данни“."
+      }
+    }
+  },
+  "ar": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "أضف مدينتك أو بلدتك أو قريتك إلى استكشاف لترى أخبارها المحلية",
+        "sides": "أصبح في استكشاف الآن جانبان: الأماكن والمنشورات",
+        "preferredFirst": "منشوراتك التي عليها علامة «مشترك» أو «مفضل» تظهر أولا في استكشاف، ومعها نجمة",
+        "storyFilter": "صفِّ القصة التي تتابعها حسب البلد أو المنشور",
+        "coverage": "شاهد عدد المنشورات التي تغطي قصة في استكشاف",
+        "tripStart": "اختر من أي تاريخ تبدأ الأخبار عن رحلة أو حدث قادم",
+        "moveTab": "اضغط مطولا على تبويب في استكشاف، ثم اسحبه إلى المكان الذي تريده",
+        "exportHistory": "صدِّر سجل قراءتك من الإعدادات، ضمن بياناتك"
+      }
+    }
+  },
+  "cy": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Ychwanegwch eich dinas, tref neu bentref at Archwilio i weld ei newyddion lleol",
+        "sides": "Mae dwy ochr i Archwilio nawr: “Lleoedd” a “Cyhoeddiadau”",
+        "preferredFirst": "Mae eich cyhoeddiadau “Wedi tanysgrifio” a “Wedi'i ffafrio” yn dod gyntaf yn Archwilio, gyda seren",
+        "storyFilter": "Hidlwch stori rydych yn ei dilyn yn ôl gwlad neu gyhoeddiad",
+        "coverage": "Gwelwch faint o gyhoeddiadau sy'n rhoi sylw i stori yn Archwilio",
+        "tripStart": "Dewiswch pryd dylai newyddion am daith neu ddigwyddiad sydd ar y gweill ddechrau",
+        "moveTab": "Daliwch dab yn Archwilio a'i lusgo i ble bynnag y mynnwch",
+        "exportHistory": "Allforiwch eich hanes darllen yn Gosodiadau, o dan “Eich data”"
+      }
+    }
+  },
+  "cs": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Přidejte do záložky „Prozkoumat“ své město nebo obec a uvidíte místní zprávy.",
+        "sides": "Prozkoumat má nyní dvě části: „Místa“ a „Zdroje“.",
+        "preferredFirst": "Zdroje, které jste označili jako „Předplaceno“ nebo „Upřednostňováno“, se v záložce „Prozkoumat“ zobrazují nahoře s hvězdičkou.",
+        "storyFilter": "Filtrujte příběh, který sledujete, podle země nebo zdroje.",
+        "coverage": "V záložce „Prozkoumat“ uvidíte, kolik zdrojů pokrývá stejný příběh.",
+        "tripStart": "Vyberte, od kdy se mají zobrazovat zprávy o nadcházející cestě nebo akci.",
+        "moveTab": "Na záložce v „Prozkoumat“ podržte prst a přetáhněte ji, kam chcete.",
+        "exportHistory": "V „Nastavení“ v části „Vaše data“ exportujte historii čtení."
+      }
+    }
+  },
+  "da": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Tilføj din storby, by eller landsby til Udforsk for at se lokale nyheder",
+        "sides": "Udforsk har nu to sider: Steder og Medier",
+        "preferredFirst": "Medier, du har markeret som \"Abonneret\" eller \"Foretrukken\", vises først i Udforsk med en stjerne",
+        "storyFilter": "Filtrer en historie, du følger, efter land eller medie",
+        "coverage": "Se hvor mange medier der dækker en historie i Udforsk",
+        "tripStart": "Vælg, hvornår nyheder om en kommende rejse eller begivenhed skal begynde",
+        "moveTab": "Hold fingeren nede på en fane i Udforsk og træk den hen, hvor du vil have den",
+        "exportHistory": "Eksportér din læsehistorik i Indstillinger under Dine data"
+      }
+    }
+  },
+  "es": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Añade tu ciudad, pueblo o aldea en Explorar para ver sus noticias locales",
+        "sides": "Explorar ahora tiene dos partes: Lugares y Publicaciones",
+        "preferredFirst": "Tus publicaciones marcadas como «Suscrito» o «Preferida» aparecen primero en Explorar, con una estrella",
+        "storyFilter": "Filtra una historia que sigues por país o publicación",
+        "coverage": "Mira cuántas publicaciones cubren una historia en Explorar",
+        "tripStart": "Elige cuándo deben empezar las noticias sobre un viaje o evento próximo",
+        "moveTab": "Mantén pulsada una pestaña en Explorar y arrástrala donde quieras",
+        "exportHistory": "Exporta tu historial de lectura en Ajustes, en «Tus datos»"
+      }
+    }
+  },
+  "fr": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Ajoutez votre ville, commune ou village à Explorer pour voir ses actualités locales",
+        "sides": "Explorer a désormais deux volets, Lieux et Publications",
+        "preferredFirst": "Vos publications « Abonné » et « Préférée » apparaissent en premier dans Explorer, avec une étoile",
+        "storyFilter": "Filtrez une actualité que vous suivez par pays ou par publication",
+        "coverage": "Voyez combien de publications couvrent une actualité dans Explorer",
+        "tripStart": "Choisissez la date à partir de laquelle les actualités sur un prochain voyage ou événement apparaissent",
+        "moveTab": "Maintenez un onglet d'Explorer enfoncé, puis faites-le glisser où vous voulez",
+        "exportHistory": "Exportez votre historique de lecture dans Paramètres, sous Vos données"
+      }
+    }
+  },
+  "de": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Füge deine Stadt, deinen Ort oder dein Dorf unter „Entdecken“ hinzu, um die lokalen Nachrichten zu sehen.",
+        "sides": "Der Tab Entdecken hat jetzt zwei Seiten: Orte und Publikationen.",
+        "preferredFirst": "Publikationen, die du als „Abonniert“ oder „Bevorzugt“ markierst, stehen in Entdecken ganz oben, mit einem Stern.",
+        "storyFilter": "Filtere eine Geschichte, der du folgst, nach Land oder Publikation.",
+        "coverage": "Sieh in Entdecken, wie viele Publikationen über eine Geschichte berichten.",
+        "tripStart": "Wähle, ab wann Nachrichten zu einer bevorstehenden Reise oder einem Ereignis erscheinen sollen.",
+        "moveTab": "Halte einen Tab in Entdecken gedrückt und ziehe ihn an die gewünschte Stelle.",
+        "exportHistory": "Exportiere deinen Leseverlauf in den Einstellungen unter „Deine Daten“."
+      }
+    }
+  },
+  "bn": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "সেখানকার স্থানীয় খবর দেখতে 'অন্বেষণ'-এ আপনার শহর, ছোট শহর বা গ্রাম যোগ করুন",
+        "sides": "'অন্বেষণ'-এ এখন দুটি ভাগ আছে: 'জায়গা' ও 'প্রকাশনা'",
+        "preferredFirst": "আপনার 'সাবস্ক্রাইব করা' ও 'পছন্দের' প্রকাশনা 'অন্বেষণ'-এ তারকা চিহ্ন সহ সবার আগে থাকবে",
+        "storyFilter": "আপনার অনুসরণ করা কোনো গল্প দেশ বা প্রকাশনা অনুযায়ী ফিল্টার করুন",
+        "coverage": "কতগুলো প্রকাশনা একই গল্প প্রকাশ করেছে, তা 'অন্বেষণ'-এ দেখুন",
+        "tripStart": "কোনো আসন্ন ভ্রমণ বা অনুষ্ঠানের খবর কবে থেকে দেখতে চান, তা বেছে নিন",
+        "moveTab": "'অন্বেষণ'-এর কোনো ট্যাব ধরে রেখে আপনার পছন্দমতো জায়গায় টেনে নিয়ে যান",
+        "exportHistory": "'সেটিংস'-এ 'আপনার ডেটা'-র অধীনে আপনার পড়ার ইতিহাস রপ্তানি করুন"
+      }
+    }
+  },
+  "eo": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Aldonu vian urbon, urbeton aŭ vilaĝon al \"Esplori\" por vidi ĝiajn lokajn novaĵojn.",
+        "sides": "\"Esplori\" nun havas du flankojn, \"Lokoj\" kaj \"Gazetoj\".",
+        "preferredFirst": "Viaj gazetoj markitaj \"Abonita\" kaj \"Preferata\" nun aperas unue en \"Esplori\", kun stelo.",
+        "storyFilter": "Filtru rakonton, kiun vi sekvas, laŭ lando aŭ gazeto.",
+        "coverage": "Vidu en \"Esplori\", kiom da gazetoj raportas pri rakonto.",
+        "tripStart": "Elektu, kiam novaĵoj pri venonta vojaĝo aŭ evento komencu aperi.",
+        "moveTab": "Tenu langeton en \"Esplori\" kaj trenu ĝin tien, kie vi volas.",
+        "exportHistory": "Eksportu vian legohistorion en \"Agordoj\", sub \"Viaj datumoj\"."
+      }
+    }
+  },
+  "fa": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "شهر، شهرک یا روستای خود را به «کاوش» اضافه کنید تا اخبار محلی‌اش را ببینید.",
+        "sides": "حالا «کاوش» دو بخش دارد: «مکان‌ها» و «رسانه‌ها».",
+        "preferredFirst": "رسانه‌های «مشترک» و «ترجیح داده شده» شما با ستاره، در بالای «کاوش» نمایش داده می‌شوند.",
+        "storyFilter": "داستانی را که دنبال می‌کنید بر اساس کشور یا رسانه فیلتر کنید.",
+        "coverage": "در «کاوش» ببینید چند رسانه درباره یک داستان گزارش داده‌اند.",
+        "tripStart": "انتخاب کنید اخبار مربوط به سفر یا رویداد پیش رو از چه تاریخی نمایش داده شود.",
+        "moveTab": "یک برگه را در «کاوش» نگه دارید و به هر جا که خواستید بکشید.",
+        "exportHistory": "در «تنظیمات»، زیر «داده‌های شما»، از تاریخچه مطالعه‌تان خروجی بگیرید."
+      }
+    }
+  },
+  "be": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Дадайце свой горад, пасёлак або вёску ў «Агляд», каб бачыць мясцовыя навіны.",
+        "sides": "У раздзеле «Агляд» цяпер дзве часткі: «Месцы» і «Выданні».",
+        "preferredFirst": "Выданні з адзнакамі «Падпісаны» і «Пераважаецца» ідуць першымі ў раздзеле «Агляд» і пазначаны зоркай.",
+        "storyFilter": "Фільтруйце гісторыю, за якою сочыце, па краіне або выданні.",
+        "coverage": "Глядзіце ў раздзеле «Агляд», колькі выданняў пішуць пра адну гісторыю.",
+        "tripStart": "Выбірайце, з якой даты навіны пра будучую паездку або падзею пачынаюць з'яўляцца.",
+        "moveTab": "Націсніце і ўтрымлівайце ўкладку ў раздзеле «Агляд», а потым перацягніце яе туды, дзе яна вам патрэбна.",
+        "exportHistory": "Экспартуйце гісторыю чытання на экране «Налады», у раздзеле «Вашы даныя»."
+      }
+    }
+  },
+  "et": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Lisa vahekaardile „Avasta“ oma linn, alev või küla, et näha kohalikke uudiseid.",
+        "sides": "Vahekaardil „Avasta“ on nüüd kaks poolt: „Kohad“ ja „Väljaanded“.",
+        "preferredFirst": "Sinu „Tellitud“ ja „Eelistatud“ väljaanded tulevad vahekaardil „Avasta“ esimesena ja neil on täht.",
+        "storyFilter": "Filtreeri jälgitud lugu riigi või väljaande järgi.",
+        "coverage": "Vaata vahekaardil „Avasta“, mitu väljaannet loo kohta kirjutab.",
+        "tripStart": "Vali, mis ajast näed uudiseid eelseisva reisi või ürituse kohta.",
+        "moveTab": "Hoia vahekaardil „Avasta“ mõnda vahekaarti all ja lohista see sinna, kuhu soovid.",
+        "exportHistory": "Ekspordi lugemisajalugu lehel „Seaded“, rubriigis „Sinu andmed“."
+      }
+    }
+  },
+  "gl": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Engade a túa cidade, vila ou aldea a Explorar para ver as súas noticias locais",
+        "sides": "Explorar ten agora dúas partes: Lugares e Publicacións",
+        "preferredFirst": "As publicacións marcadas como «Subscrito» e «Preferida» aparecen primeiro en Explorar, cunha estrela",
+        "storyFilter": "Filtra unha historia que segues por país ou publicación",
+        "coverage": "Ve cantas publicacións cobren unha historia en Explorar",
+        "tripStart": "Escolle cando deben empezar as noticias sobre unha viaxe ou un evento que se aproxima",
+        "moveTab": "Mantén premida unha pestana en Explorar e arrástrala onde queiras",
+        "exportHistory": "Exporta o teu historial de lectura en Axustes, na sección Os teus datos"
+      }
+    }
+  },
+  "ga": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Cuir do chathair, do bhaile nó do shráidbhaile leis an táb Iniúch chun an nuacht áitiúil ann a fheiceáil",
+        "sides": "Tá dhá thaobh ar an táb Iniúch anois: Áiteanna agus Foilseacháin",
+        "preferredFirst": "Sa táb Iniúch, tagann na foilseacháin atá marcáilte mar \"Síntiúsach\" nó \"Is fearr leat\" ar dtús, agus réalta leo",
+        "storyFilter": "Scag scéal a leanann tú de réir tíre nó foilseacháin",
+        "coverage": "Féach sa táb Iniúch cé mhéad foilseachán atá ag tuairisciú ar scéal",
+        "tripStart": "Roghnaigh cathain a thosóidh an nuacht faoi thuras nó imeacht atá romhat",
+        "moveTab": "Coinnigh do mhéar ar tháb in Iniúch agus tarraing é go dtí an áit is mian leat",
+        "exportHistory": "Easpórtáil do stair léitheoireachta sna Socruithe, faoi Do chuid sonraí"
+      }
+    }
+  },
+  "ht": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Ajoute vil, bouk oswa vilaj ou nan Eksplore pou wè nouvèl lokal li",
+        "sides": "Eksplore gen de pati kounye a: Kote ak Piblikasyon",
+        "preferredFirst": "Piblikasyon ou make \"Abonen\" ak \"Prefere\" yo parèt an premye nan Eksplore, ak yon zetwal",
+        "storyFilter": "Filtre yon istwa w ap swiv selon peyi oswa piblikasyon",
+        "coverage": "Gade nan Eksplore konbyen piblikasyon ki pale sou yon istwa",
+        "tripStart": "Chwazi kilè pou nouvèl sou yon vwayaj oswa yon evènman k ap vini kòmanse parèt",
+        "moveTab": "Peze yon onglè nan Eksplore, kenbe l epi trennen l kote ou vle a",
+        "exportHistory": "Ekspòte istorik lekti ou nan Paramèt, anba Done ou yo"
+      }
+    }
+  },
+  "el": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Πρόσθεσε την πόλη, την κωμόπολη ή το χωριό σου στην Εξερεύνηση για να δεις τα τοπικά νέα του.",
+        "sides": "Η Εξερεύνηση έχει τώρα δύο μέρη: Τοποθεσίες και Πηγές",
+        "preferredFirst": "Οι πηγές σου με την ένδειξη «Συνδρομητής» ή «Προτιμώμενο» εμφανίζονται πρώτες στην Εξερεύνηση, με ένα αστέρι.",
+        "storyFilter": "Φίλτραρε μια ιστορία που ακολουθείς ανά χώρα ή πηγή.",
+        "coverage": "Δες πόσες πηγές καλύπτουν μια ιστορία στην Εξερεύνηση.",
+        "tripStart": "Διάλεξε από πότε θα εμφανίζονται νέα για ένα ταξίδι ή μια εκδήλωση που πλησιάζει.",
+        "moveTab": "Πάτα παρατεταμένα μια καρτέλα στην Εξερεύνηση και σύρε την όπου θέλεις.",
+        "exportHistory": "Κάνε εξαγωγή του ιστορικού ανάγνωσής σου στις Ρυθμίσεις, στην ενότητα «Τα δεδομένα σου»."
+      }
+    }
+  },
+  "id": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Tambahkan kota, kota kecil, atau desa Anda ke Jelajahi untuk melihat berita lokalnya",
+        "sides": "Jelajahi sekarang punya dua sisi: Tempat dan Media",
+        "preferredFirst": "Media yang Anda tandai \"Berlangganan\" dan \"Diutamakan\" kini tampil lebih dulu di Jelajahi, dengan bintang",
+        "storyFilter": "Saring cerita yang Anda ikuti berdasarkan negara atau media",
+        "coverage": "Lihat berapa banyak media yang memberitakan sebuah cerita di Jelajahi",
+        "tripStart": "Pilih kapan berita tentang perjalanan atau acara mendatang mulai muncul",
+        "moveTab": "Tekan dan tahan tab di Jelajahi, lalu seret ke posisi yang Anda inginkan",
+        "exportHistory": "Ekspor riwayat bacaan Anda di Pengaturan, di bawah \"Data Anda\""
+      }
+    }
+  },
+  "hi": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "अपने शहर, कस्बे या गाँव को एक्सप्लोर में जोड़ें और वहाँ की स्थानीय खबरें देखें",
+        "sides": "एक्सप्लोर में अब दो हिस्से हैं: स्थान और प्रकाशन",
+        "preferredFirst": "आपके 'सदस्यता ली' और 'पसंदीदा' प्रकाशन एक्सप्लोर में सितारे के साथ सबसे ऊपर दिखते हैं",
+        "storyFilter": "अपनी फ़ॉलो की गई स्टोरी को देश या प्रकाशन के हिसाब से फ़िल्टर करें",
+        "coverage": "एक्सप्लोर में देखें कि किसी स्टोरी को कितने प्रकाशन कवर कर रहे हैं",
+        "tripStart": "चुनें कि आने वाली यात्रा या कार्यक्रम से जुड़ी खबरें किस तारीख से शुरू हों",
+        "moveTab": "एक्सप्लोर में किसी टैब को दबाए रखें और उसे जहाँ चाहें वहाँ खींचकर ले जाएँ",
+        "exportHistory": "सेटिंग्स में 'आपका डेटा' के अंतर्गत अपनी रीडिंग हिस्ट्री एक्सपोर्ट करें"
+      }
+    }
+  },
+  "fi": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Lisää kaupunkisi, kyläsi tai maasi välilehdelle \"Tutustu\", niin näet sen paikalliset uutiset.",
+        "sides": "\"Tutustu\" on nyt kahdessa osassa: \"Paikat\" ja \"Julkaisut\".",
+        "preferredFirst": "Julkaisut, joilla on merkintä \"Tilattu\" tai \"Suosikki\", näkyvät välilehdellä \"Tutustu\" ensimmäisinä ja tähdellä merkittyinä.",
+        "storyFilter": "Suodata seuraamasi juttu maan tai julkaisun mukaan.",
+        "coverage": "Näet välilehdellä \"Tutustu\", kuinka moni julkaisu uutisoi samasta jutusta.",
+        "tripStart": "Valitse, milloin tulevan matkan tai tapahtuman uutiset alkavat näkyä.",
+        "moveTab": "Paina näkymässä \"Tutustu\" välilehteä pitkään ja vedä se haluamaasi kohtaan.",
+        "exportHistory": "Vie lukuhistoriasi näytön \"Asetukset\" kohdasta \"Tietosi\"."
+      }
+    }
+  },
+  "he": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "להוסיף ל'גילוי' את העיר, העיירה או הכפר שלך כדי לראות את החדשות המקומיות",
+        "sides": "ל'גילוי' יש עכשיו שני חלקים: 'מקומות' ו'כלי תקשורת'",
+        "preferredFirst": "כלי תקשורת שסימנת כ'מנוי' או 'מועדף' מופיעים ראשונים ב'גילוי', עם כוכב",
+        "storyFilter": "לסנן כתבה במעקב לפי מדינה או כלי תקשורת",
+        "coverage": "ב'גילוי' אפשר לראות כמה כלי תקשורת מסקרים את אותה כתבה",
+        "tripStart": "לבחור מתי יתחילו להופיע חדשות על טיול או אירוע שעומד להתקיים",
+        "moveTab": "ללחוץ לחיצה ארוכה על לשונית ב'גילוי' ולגרור אותה למקום הרצוי",
+        "exportHistory": "לייצא את היסטוריית הקריאה שלך ב'הגדרות', תחת 'הנתונים שלך'"
+      }
+    }
+  },
+  "hr": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Dodajte svoj grad, mjesto ili selo kako biste vidjeli lokalne vijesti na kartici „Istraži“.",
+        "sides": "Kartica „Istraži“ sada ima dvije strane: „Mjesta“ i „Izvori“.",
+        "preferredFirst": "Vaši izvori označeni kao „Pretplaćeno“ i „Preferirano“ prikazuju se prvi na kartici „Istraži“, sa zvjezdicom.",
+        "storyFilter": "Filtrirajte priču koju pratite po zemlji ili izvoru.",
+        "coverage": "Na kartici „Istraži“ vidite koliko izvora izvještava o istoj priči.",
+        "tripStart": "Odaberite od kojeg datuma se vijesti o predstojećem putovanju ili događaju počinju prikazivati.",
+        "moveTab": "Dodirnite i zadržite karticu u „Istraži“ pa je povucite na željeno mjesto.",
+        "exportHistory": "Otvorite „Postavke“ i pod „Vaši podaci“ izvezite povijest čitanja."
+      }
+    }
+  },
+  "gu": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "તમારું શહેર, નગર અથવા ગામ 'શોધો'માં ઉમેરો, જેથી ત્યાંના સ્થાનિક સમાચાર જોઈ શકો.",
+        "sides": "'શોધો'માં હવે બે વિભાગ છે: 'સ્થળો' અને 'પ્રકાશનો'.",
+        "preferredFirst": "'સબ્સ્ક્રાઇબ કર્યું' અને 'પસંદગીમાં' વાળા તમારા પ્રકાશનો હવે 'શોધો'માં સૌથી પહેલાં, સ્ટાર સાથે દેખાશે.",
+        "storyFilter": "તમે અનુસરો છો તે વાર્તાને દેશ અથવા પ્રકાશન પ્રમાણે ફિલ્ટર કરો.",
+        "coverage": "'શોધો'માં જુઓ કે કોઈ વાર્તાને કેટલા પ્રકાશનો આવરી રહ્યા છે.",
+        "tripStart": "આવનારી સફર કે કાર્યક્રમ વિશેના સમાચાર ક્યારથી શરૂ થાય તે પસંદ કરો.",
+        "moveTab": "'શોધો'માં કોઈ ટેબને થોડી વાર દબાવી રાખો અને જ્યાં ઇચ્છો ત્યાં ખસેડો.",
+        "exportHistory": "'સેટિંગ્સ'માં, 'તમારો ડેટા' હેઠળ તમારો વાંચન ઇતિહાસ એક્સપોર્ટ કરો."
+      }
+    }
+  },
+  "ja": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "探索に都市、町、村を追加すると、地元のニュースが見られます。",
+        "sides": "探索は、「場所」と「メディア」の2つに分かれました。",
+        "preferredFirst": "探索では、あなたの「購読中」と「優先」のメディアが先に表示され、星マークが付きます。",
+        "storyFilter": "フォローしているストーリーを、国やメディアで絞り込めます。",
+        "coverage": "探索で、同じストーリーを報じているメディアの数を確認できます。",
+        "tripStart": "これから行く旅行やイベントに関するニュースを、いつから表示するか選べます。",
+        "moveTab": "探索のタブを長押しして、好きな場所までドラッグできます。",
+        "exportHistory": "設定の「あなたのデータ」から、閲覧履歴を書き出せます。"
+      }
+    }
+  },
+  "it": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Aggiungi la tua città, cittadina o paese a Esplora per vedere le notizie locali",
+        "sides": "Esplora ora ha due sezioni: Luoghi e Testate",
+        "preferredFirst": "Le tue testate «Abbonato» e «Preferita» compaiono per prime in Esplora, con una stella",
+        "storyFilter": "Filtra una storia che segui per paese o testata",
+        "coverage": "Vedi in Esplora quante testate coprono una storia",
+        "tripStart": "Scegli da quando devono iniziare le notizie su un prossimo viaggio o evento",
+        "moveTab": "Tieni premuta una scheda in Esplora e trascinala dove vuoi",
+        "exportHistory": "Esporta la cronologia di lettura in Impostazioni, alla voce «I tuoi dati»"
+      }
+    }
+  },
+  "hu": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Add hozzá a városodat, községedet vagy faludat a „Felfedezés” lapon, hogy lásd a helyi híreket.",
+        "sides": "A „Felfedezés” mostantól két részből áll: a „Helyek” és a „Kiadványok”.",
+        "preferredFirst": "Az „Előfizetve” és a „Preferált” jelölésű kiadványaid csillaggal, elöl jelennek meg a „Felfedezés” lapon.",
+        "storyFilter": "Szűrd a követett történeteidet ország vagy kiadvány szerint.",
+        "coverage": "Nézd meg a „Felfedezés” lapon, hány kiadvány ír ugyanarról a történetről.",
+        "tripStart": "Válaszd ki, mikortól jelenjenek meg a közelgő utazásodról vagy eseményedről szóló hírek.",
+        "moveTab": "Tarts lenyomva egy fület a „Felfedezés” lapon, és húzd a kívánt helyre.",
+        "exportHistory": "Exportáld az olvasási előzményeidet a „Beállítások” képernyőn, „Az adataid” alatt."
+      }
+    }
+  },
+  "ms": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Tambah bandar, pekan atau kampung anda ke Teroka untuk melihat berita tempatannya.",
+        "sides": "Teroka kini ada dua bahagian: Tempat dan Penerbitan.",
+        "preferredFirst": "Penerbitan \"Dilanggan\" dan \"Diutamakan\" anda kini muncul dahulu dalam Teroka, dengan bintang.",
+        "storyFilter": "Tapis cerita yang anda ikuti mengikut negara atau penerbitan.",
+        "coverage": "Lihat berapa banyak penerbitan yang membuat liputan tentang sesuatu cerita dalam Teroka.",
+        "tripStart": "Pilih bila berita tentang perjalanan atau acara akan datang patut mula dipaparkan.",
+        "moveTab": "Tekan dan tahan tab dalam Teroka, kemudian seret ke tempat yang anda mahu.",
+        "exportHistory": "Eksport sejarah bacaan anda dalam Tetapan, di bawah Data anda."
+      }
+    }
+  },
+  "is": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Bættu borginni þinni, bænum eða þorpinu við Skoða til að sjá fréttir þaðan.",
+        "sides": "Skoða er núna með tvær hliðar: „Staðir“ og „Miðlar“",
+        "preferredFirst": "Miðlarnir þínir, merktir „Í áskrift“ eða „Í uppáhaldi“, birtast fyrst í Skoða með stjörnu.",
+        "storyFilter": "Í sögu sem þú fylgist með geturðu síað eftir landi eða miðli.",
+        "coverage": "Sjáðu í Skoða hversu margir miðlar fjalla um sömu sögu.",
+        "tripStart": "Veldu hvenær fréttir um komandi ferð eða viðburð eiga að byrja að birtast.",
+        "moveTab": "Haltu inni flipa í Skoða og dragðu hann þangað sem þú vilt.",
+        "exportHistory": "Þú getur flutt út lestrarferilinn þinn á skjánum „Stillingar“, undir „Gögnin þín“."
+      }
+    }
+  },
+  "lt": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Pridėkite savo miestą, miestelį ar kaimą skiltyje „Naršyti“, kad matytumėte jo vietines naujienas.",
+        "sides": "Skiltis „Naršyti“ dabar turi dvi dalis: „Vietos“ ir „Leidiniai“.",
+        "preferredFirst": "Leidiniai, kuriuos pažymėjote „Prenumeruojama“ ar „Pageidaujama“, skiltyje „Naršyti“ rodomi pirmi, su žvaigžde.",
+        "storyFilter": "Filtruokite sekamą istoriją pagal šalį ar leidinį.",
+        "coverage": "Skiltyje „Naršyti“ pamatysite, kiek leidinių rašo apie tą pačią istoriją.",
+        "tripStart": "Pasirinkite, nuo kada turi būti rodomos naujienos apie artėjančią kelionę ar renginį.",
+        "moveTab": "Paspauskite ir palaikykite skirtuką skiltyje „Naršyti“, tada nuvilkite jį, kur norite.",
+        "exportHistory": "Eksportuokite savo skaitymo istoriją skiltyje „Nustatymai“, poskyryje „Jūsų duomenys“."
+      }
+    }
+  },
+  "lv": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Pievieno sadaļā “Pārlūkot” savu pilsētu, mazpilsētu vai ciemu, lai redzētu vietējās ziņas",
+        "sides": "Sadaļā “Pārlūkot” tagad ir divas puses: “Vietas” un “Izdevumi”",
+        "preferredFirst": "Tavi izdevumi ar atzīmi “Abonēts” vai “Iecienīts” sadaļā “Pārlūkot” ir pirmie, ar zvaigznīti",
+        "storyFilter": "Filtrē stāstu, kuram seko, pēc valsts vai izdevuma",
+        "coverage": "Skati sadaļā “Pārlūkot”, cik izdevumu raksta par vienu un to pašu stāstu",
+        "tripStart": "Izvēlies, no kura laika rādīt ziņas par gaidāmu ceļojumu vai pasākumu",
+        "moveTab": "Turi nospiestu cilni sadaļā “Pārlūkot” un velc to, kur vēlies",
+        "exportHistory": "Eksportē savu lasīšanas vēsturi sadaļā “Iestatījumi”, zem virsraksta “Tavi dati”"
+      }
+    }
+  },
+  "pt-BR": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Adicione sua cidade, município ou vila ao Explorar para ver as notícias locais",
+        "sides": "O Explorar agora tem dois lados: Lugares e Publicações",
+        "preferredFirst": "Suas publicações marcadas como \"Assinado\" e \"Preferida\" aparecem primeiro no Explorar, com uma estrela",
+        "storyFilter": "Filtre uma história que você segue por país ou publicação",
+        "coverage": "Veja quantas publicações cobrem uma história no Explorar",
+        "tripStart": "Escolha a partir de quando devem aparecer notícias sobre uma viagem ou evento que está por vir",
+        "moveTab": "Mantenha uma aba do Explorar pressionada e arraste-a para onde quiser",
+        "exportHistory": "Exporte seu histórico de leitura em Configurações, em \"Seus dados\""
+      }
+    }
+  },
+  "mk": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Додајте го вашиот град, гратче или село во „Истражи“ за да ги видите локалните вести",
+        "sides": "„Истражи“ сега има две страни: „Места“ и „Изданија“",
+        "preferredFirst": "Изданијата означени со „Претплатено“ и „Претпочитан“ се прикажуваат први во „Истражи“, со ѕвездичка",
+        "storyFilter": "Филтрирајте ја приказната што ја следите по земја или издание",
+        "coverage": "Видете колку изданија пишуваат за иста приказна во „Истражи“",
+        "tripStart": "Изберете од кој датум да се појават вестите за претстојно патување или настан",
+        "moveTab": "Притиснете и задржете ја картичката во „Истражи“ и повлечете ја таму каде што сакате",
+        "exportHistory": "Извезете ја историјата на читање во „Поставки“, под „Вашите податоци“"
+      }
+    }
+  },
+  "mr": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "तुमचे शहर, गाव किंवा खेडे 'शोधा' मध्ये जोडा आणि तिथल्या स्थानिक बातम्या पाहा.",
+        "sides": "'शोधा' मध्ये आता दोन भाग आहेत: 'ठिकाणे' आणि 'प्रकाशने'.",
+        "preferredFirst": "तुमची 'सबस्क्राइब केले' आणि 'पसंत' प्रकाशने आता 'शोधा' मध्ये आधी दिसतील, त्यांच्यावर तारा असेल.",
+        "storyFilter": "तुम्ही फॉलो करत असलेली कथा देश किंवा प्रकाशनानुसार फिल्टर करा.",
+        "coverage": "'शोधा' मध्ये एखाद्या कथेवर किती प्रकाशने बातमी देत आहेत ते पाहा.",
+        "tripStart": "येणाऱ्या प्रवासाबद्दल किंवा कार्यक्रमाबद्दलच्या बातम्या कधीपासून सुरू व्हाव्यात ते निवडा.",
+        "moveTab": "'शोधा' मध्ये एखादा टॅब दाबून धरा आणि हवा तिथे ओढा.",
+        "exportHistory": "सेटिंग्ज मधील 'तुमचा डेटा' मध्ये तुमचा वाचन इतिहास एक्स्पोर्ट करा."
+      }
+    }
+  },
+  "no": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Legg til byen, tettstedet eller landsbyen din i Utforsk for å se lokale nyheter derfra",
+        "sides": "Utforsk har nå to deler: Steder og Publikasjoner",
+        "preferredFirst": "Publikasjoner du har merket som «Abonnerer» eller «Foretrukket», kommer først i Utforsk, med en stjerne",
+        "storyFilter": "Filtrer en sak du følger etter land eller publikasjon",
+        "coverage": "Se hvor mange publikasjoner som dekker en sak i Utforsk",
+        "tripStart": "Velg når nyheter om en kommende reise eller et arrangement skal begynne å vises",
+        "moveTab": "Hold inne en fane i Utforsk, og dra den dit du vil ha den",
+        "exportHistory": "Eksporter lesehistorikken din i Innstillinger, under Dine data"
+      }
+    }
+  },
+  "ro": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Adaugă orașul, localitatea sau satul tău în Explorează ca să vezi știrile locale.",
+        "sides": "Explorează are acum două părți: Locuri și Publicații.",
+        "preferredFirst": "Publicațiile marcate „Abonat” sau „Preferat” apar primele în Explorează, cu o stea.",
+        "storyFilter": "Filtrează o poveste pe care o urmărești după țară sau publicație.",
+        "coverage": "Vezi în Explorează câte publicații acoperă o poveste.",
+        "tripStart": "Alege din ce dată să apară știrile despre o călătorie sau un eveniment care urmează.",
+        "moveTab": "Ține apăsat un tab din Explorează și trage-l unde vrei.",
+        "exportHistory": "Exportă istoricul de citire din Setări, de la secțiunea Datele tale."
+      }
+    }
+  },
+  "ko": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "탐색에 도시, 마을 또는 국가를 추가하면 지역 뉴스를 볼 수 있어요.",
+        "sides": "이제 탐색은 장소와 매체, 두 부분으로 나뉘어요.",
+        "preferredFirst": "'구독 중'과 '선호' 매체가 별표와 함께 탐색 맨 앞에 와요.",
+        "storyFilter": "따라가는 스토리를 국가나 매체별로 걸러서 볼 수 있어요.",
+        "coverage": "탐색에서 몇 개의 매체가 같은 스토리를 다루는지 볼 수 있어요.",
+        "tripStart": "곧 있을 여행이나 행사에 관한 뉴스를 언제부터 받을지 고를 수 있어요.",
+        "moveTab": "탐색에 있는 탭을 길게 누른 다음 원하는 곳으로 끌어다 놓아 보세요.",
+        "exportHistory": "설정의 '회원님의 데이터'에서 읽기 기록을 내보낼 수 있어요."
+      }
+    }
+  },
+  "sv": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Lägg till din stad, ort eller by i Utforska för att se lokala nyheter därifrån",
+        "sides": "Utforska har nu två delar: Platser och Publikationer",
+        "preferredFirst": "Publikationer du har markerat som ”Prenumererar” eller ”Prioriterad” visas först i Utforska, med en stjärna",
+        "storyFilter": "Filtrera en berättelse du följer efter land eller publikation",
+        "coverage": "Se hur många publikationer som skriver om en berättelse i Utforska",
+        "tripStart": "Välj när nyheter om en kommande resa eller händelse ska börja visas",
+        "moveTab": "Håll in en flik i Utforska och dra den dit du vill ha den",
+        "exportHistory": "Exportera din läshistorik under Inställningar, i avsnittet Dina data"
+      }
+    }
+  },
+  "kn": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "ನಿಮ್ಮ ನಗರ, ಪಟ್ಟಣ ಅಥವಾ ಹಳ್ಳಿಯನ್ನು 'ಅನ್ವೇಷಿಸಿ' ವಿಭಾಗಕ್ಕೆ ಸೇರಿಸಿ, ಆಗ ಅಲ್ಲಿನ ಸ್ಥಳೀಯ ಸುದ್ದಿಯನ್ನು ನೋಡಬಹುದು",
+        "sides": "ಈಗ 'ಅನ್ವೇಷಿಸಿ' ವಿಭಾಗದಲ್ಲಿ 'ಸ್ಥಳಗಳು' ಮತ್ತು 'ಪ್ರಕಟಣೆಗಳು' ಎಂಬ ಎರಡು ಭಾಗಗಳಿವೆ",
+        "preferredFirst": "ನೀವು 'ಚಂದಾದಾರರಾಗಿದ್ದೀರಿ' ಮತ್ತು 'ಆದ್ಯತೆ' ಎಂದು ಗುರುತಿಸಿದ ಪ್ರಕಟಣೆಗಳು ನಕ್ಷತ್ರ ಚಿಹ್ನೆಯೊಂದಿಗೆ 'ಅನ್ವೇಷಿಸಿ' ವಿಭಾಗದಲ್ಲಿ ಮೊದಲು ಬರುತ್ತವೆ",
+        "storyFilter": "ನೀವು ಅನುಸರಿಸುವ ಸುದ್ದಿ ಕಥೆಯನ್ನು ದೇಶ ಅಥವಾ ಪ್ರಕಟಣೆಯ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿ",
+        "coverage": "'ಅನ್ವೇಷಿಸಿ' ವಿಭಾಗದಲ್ಲಿ ಒಂದು ಕಥೆಯನ್ನು ಎಷ್ಟು ಪ್ರಕಟಣೆಗಳು ವರದಿ ಮಾಡಿವೆ ಎಂಬುದನ್ನು ನೋಡಿ",
+        "tripStart": "ಮುಂಬರುವ ಪ್ರವಾಸ ಅಥವಾ ಕಾರ್ಯಕ್ರಮದ ಕುರಿತ ಸುದ್ದಿ ಯಾವ ದಿನಾಂಕದಿಂದ ಕಾಣಿಸಬೇಕು ಎಂಬುದನ್ನು ನೀವು ಆರಿಸಿ",
+        "moveTab": "'ಅನ್ವೇಷಿಸಿ' ವಿಭಾಗದ ಟ್ಯಾಬ್ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದು ನಿಮಗೆ ಬೇಕಾದ ಜಾಗಕ್ಕೆ ಎಳೆಯಿರಿ",
+        "exportHistory": "'ಸೆಟ್ಟಿಂಗ್ಸ್' ಪರದೆಯಲ್ಲಿ, 'ನಿಮ್ಮ ಡೇಟಾ' ವಿಭಾಗದ ಅಡಿಯಲ್ಲಿ ನಿಮ್ಮ ಓದಿನ ಇತಿಹಾಸವನ್ನು ರಫ್ತು ಮಾಡಿ"
+      }
+    }
+  },
+  "pl": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Dodaj swoje miasto, miejscowość lub wieś do sekcji „Odkrywaj”, aby zobaczyć lokalne wiadomości",
+        "sides": "Odkrywaj ma teraz dwie części: Miejsca i Portale",
+        "preferredFirst": "Portale oznaczone jako „Subskrybowane” lub „Preferowany” są teraz na początku sekcji „Odkrywaj” i mają gwiazdkę",
+        "storyFilter": "Filtruj śledzoną historię według kraju lub portalu",
+        "coverage": "Zobacz w sekcji „Odkrywaj”, ile portali relacjonuje daną historię",
+        "tripStart": "Wybierz, od kiedy mają pojawiać się wiadomości o nadchodzącej podróży lub wydarzeniu",
+        "moveTab": "Przytrzymaj kartę w „Odkrywaj” i przeciągnij ją tam, gdzie chcesz",
+        "exportHistory": "Historię czytania wyeksportujesz na ekranie „Ustawienia”, w sekcji „Twoje dane”"
+      }
+    }
+  },
+  "sk": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Pridajte do sekcie „Objavovať“ svoje mesto, mestečko alebo dedinu a uvidíte miestne správy odtiaľ.",
+        "sides": "Sekcia Objavovať má teraz dve časti: Miesta a Médiá.",
+        "preferredFirst": "Vaše médiá označené ako „Predplatené“ a „Uprednostňované“ sa v sekcii „Objavovať“ zobrazujú prvé, s hviezdičkou.",
+        "storyFilter": "Filtrujte príbeh, ktorý sledujete, podľa krajiny alebo média.",
+        "coverage": "V sekcii „Objavovať“ uvidíte, koľko médií informuje o rovnakom príbehu.",
+        "tripStart": "Vyberte, kedy sa majú začať zobrazovať správy o pripravovanej ceste alebo podujatí.",
+        "moveTab": "Podržte kartu v sekcii „Objavovať“ a presuňte ju tam, kde chcete.",
+        "exportHistory": "Exportujte si históriu čítania na obrazovke Nastavenia v časti „Vaše dáta“."
+      }
+    }
+  },
+  "sw": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Ongeza jiji, mji au kijiji chako kwenye Gundua ili uone habari zake za mtaa",
+        "sides": "Gundua sasa ina pande mbili: Maeneo na Machapisho",
+        "preferredFirst": "Machapisho yako yenye alama ya 'Umejiandikisha' na 'Unapendelewa' yanaonekana kwanza kwenye Gundua, yakiwa na nyota",
+        "storyFilter": "Chuja habari unayoifuatilia kwa nchi au chapisho",
+        "coverage": "Ona machapisho mangapi yanaripoti habari fulani kwenye Gundua",
+        "tripStart": "Chagua tarehe ambayo habari kuhusu safari au tukio lijalo zitaanza kuonekana",
+        "moveTab": "Shikilia kichupo kwenye Gundua kisha kiburute mahali unapotaka",
+        "exportHistory": "Kwenye Mipangilio, chini ya Data yako, unaweza kuhamisha historia yako ya kusoma"
+      }
+    }
+  },
+  "sl": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Dodajte svoje mesto, kraj ali vas v »Raziskuj«, da boste videli lokalne novice.",
+        "sides": "»Raziskuj« zdaj ponuja dve strani: »Kraji« in »Mediji«.",
+        "preferredFirst": "Vaši mediji z oznako »Naročeno« in »Prednostno« so v »Raziskuj« na vrhu, z zvezdico.",
+        "storyFilter": "Filtrirajte zgodbo, ki jo spremljate, po državi ali mediju.",
+        "coverage": "V »Raziskuj« vidite, koliko medijev poroča o isti zgodbi.",
+        "tripStart": "Izberite, od kdaj naj se prikazujejo novice o prihajajočem potovanju ali dogodku.",
+        "moveTab": "V »Raziskuj« držite prst na zavihku in ga povlecite, kamor želite.",
+        "exportHistory": "Zgodovino branja lahko izvozite na zaslonu »Nastavitve« v razdelku »Vaši podatki«."
+      }
+    }
+  },
+  "tl": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Idagdag sa Tuklasin ang iyong lungsod, bayan o nayon para makita ang lokal na balita roon",
+        "sides": "May dalawang bahagi na ang Tuklasin: Mga Lugar at Mga Publikasyon",
+        "preferredFirst": "Nauuna na sa Tuklasin, nang may bituin, ang mga publikasyong minarkahan mo ng \"Naka-subscribe\" at \"Gusto\"",
+        "storyFilter": "I-filter ayon sa bansa o publikasyon ang kuwentong sina-follow mo",
+        "coverage": "Tingnan sa Tuklasin kung ilang publikasyon ang nagbabalita tungkol sa isang kuwento",
+        "tripStart": "Piliin kung kailan dapat magsimula ang balita tungkol sa paparating na biyahe o event",
+        "moveTab": "Pindutin nang matagal ang isang tab sa Tuklasin at i-drag ito kung saan mo gusto",
+        "exportHistory": "I-export ang history ng pagbabasa mo sa Mga setting, sa ilalim ng \"Ang data mo\""
+      }
+    }
+  },
+  "zh-CN": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "把你的城市、乡镇或村庄添加到探索，即可看到当地新闻",
+        "sides": "探索现在分为两部分：地点和媒体",
+        "preferredFirst": "你标为“已订阅”或“优先”的媒体会排在探索的最前面，并带有星标",
+        "storyFilter": "按国家或媒体筛选你关注的报道时间线",
+        "coverage": "在探索中查看有多少家媒体在报道同一件事",
+        "tripStart": "出行或参加活动前，可以选择相关新闻从哪天开始显示",
+        "moveTab": "在探索中长按标签页，然后将其拖到你想要的位置",
+        "exportHistory": "在设置中的“你的数据”下导出你的阅读记录"
+      }
+    }
+  },
+  "sq": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Shto qytetin, qytezën ose fshatin tënd te Eksploro, për të parë lajmet lokale",
+        "sides": "Eksploro tani ka dy anë: Vende dhe Publikime",
+        "preferredFirst": "Publikimet e tua \"Me abonim\" dhe \"E preferuar\" shfaqen të parat te Eksploro, me një yll",
+        "storyFilter": "Filtro sipas shtetit ose publikimit një histori që e ndjek",
+        "coverage": "Shiko sa publikime e mbulojnë një histori te Eksploro",
+        "tripStart": "Zgjidh kur duhet të fillojnë lajmet për një udhëtim ose ngjarje që po vjen",
+        "moveTab": "Shtyp e mbaj një skedë te Eksploro dhe zvarrite aty ku e do",
+        "exportHistory": "Eksporto historikun e leximit nga Cilësimet, te \"Të dhënat e tua\""
+      }
+    }
+  },
+  "ta": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "உங்கள் நகரம், ஊர் அல்லது கிராமத்தின் உள்ளூர்ச் செய்திகளைப் பார்க்க, அதை ஆராய் பக்கத்தில் சேர்த்திடுங்கள்",
+        "sides": "ஆராய் பக்கத்தில் இப்போது இரண்டு பிரிவுகள் உள்ளன: இடங்கள் மற்றும் வெளியீடுகள்",
+        "preferredFirst": "\"சந்தா செலுத்தியுள்ளீர்கள்\", \"விருப்பமானது\" எனக் குறித்த வெளியீடுகள் ஆராய் பக்கத்தில் நட்சத்திரத்துடன் முதலில் வரும்",
+        "storyFilter": "நீங்கள் பின்தொடரும் கதையை நாடு அல்லது வெளியீட்டின்படி வடிகட்டுங்கள்",
+        "coverage": "ஒரு கதையைப் பற்றி எத்தனை வெளியீடுகள் செய்தி தருகின்றன என்பதை ஆராய் பக்கத்தில் பாருங்கள்",
+        "tripStart": "வரவிருக்கும் பயணம் அல்லது நிகழ்வு பற்றிய செய்திகள் எப்போதிலிருந்து வர வேண்டும் என்பதைத் தேர்வுசெய்யுங்கள்",
+        "moveTab": "ஆராய் பக்கத்தில் ஒரு தாவலை அழுத்திப் பிடித்து, வேண்டிய இடத்திற்கு இழுத்துச் செல்லுங்கள்",
+        "exportHistory": "அமைப்புகள் திரையில் \"உங்கள் தரவு\" என்பதன் கீழ் உங்கள் வாசிப்பு வரலாற்றை ஏற்றுமதி செய்யுங்கள்"
+      }
+    }
+  },
+  "th": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "เพิ่มเมือง เมืองเล็ก หรือหมู่บ้านของคุณใน \"สำรวจ\" เพื่อดูข่าวในท้องถิ่น",
+        "sides": "สำรวจมีสองส่วนแล้ว คือ \"สถานที่\" และ \"สื่อ\"",
+        "preferredFirst": "สื่อที่คุณทำเครื่องหมาย \"สมัครแล้ว\" และ \"รายการโปรด\" จะขึ้นมาก่อนใน \"สำรวจ\" พร้อมดาว",
+        "storyFilter": "กรองเรื่องราวที่คุณติดตามตามประเทศหรือสื่อได้",
+        "coverage": "ดูใน \"สำรวจ\" ได้ว่ามีสื่อกี่แห่งที่รายงานเรื่องเดียวกัน",
+        "tripStart": "เลือกได้ว่าข่าวเกี่ยวกับการเดินทางหรืองานที่กำลังจะมาถึงควรเริ่มแสดงตั้งแต่เมื่อไร",
+        "moveTab": "กดค้างแท็บใน \"สำรวจ\" แล้วลากไปยังตำแหน่งที่ต้องการ",
+        "exportHistory": "ส่งออกประวัติการอ่านของคุณได้ใน \"การตั้งค่า\" ภายใต้ \"ข้อมูลของคุณ\""
+      }
+    }
+  },
+  "uk": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Додайте до вкладки «Огляд» своє місто, містечко або село, щоб бачити місцеві новини",
+        "sides": "Тепер на вкладці «Огляд» є дві частини: «Місця» і «Видання»",
+        "preferredFirst": "Ваші видання з позначкою «Передплачено» або «Пріоритетне» тепер перші на вкладці «Огляд» і мають зірочку",
+        "storyFilter": "Фільтруйте історії, за якими ви стежите, за країною або виданням",
+        "coverage": "Дивіться на вкладці «Огляд», скільки видань пишуть про одну історію",
+        "tripStart": "Оберіть дату, з якої з'являтимуться новини про майбутню поїздку чи подію",
+        "moveTab": "На екрані «Огляд» утримуйте потрібну вкладку й перетягніть її, куди хочете",
+        "exportHistory": "Експортуйте історію читання в розділі «Ваші дані» на екрані «Налаштування»"
+      }
+    }
+  },
+  "zh-TW": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "將你的城市、城鎮或村莊加入「探索」，即可查看當地新聞。",
+        "sides": "「探索」現在分為兩個部分：「地點」和「媒體」。",
+        "preferredFirst": "在「探索」中，你標示為「已訂閱」和「優先」的媒體會排在最前面，並附上星號。",
+        "storyFilter": "依國家或媒體篩選你追蹤的報導。",
+        "coverage": "在「探索」中查看有多少家媒體報導同一則新聞。",
+        "tripStart": "選擇即將到來的旅行或活動相關新聞從哪一天開始出現。",
+        "moveTab": "在「探索」中長按分頁，然後將它拖曳到你想要的位置。",
+        "exportHistory": "在「設定」的「你的資料」下匯出你的閱讀紀錄。"
+      }
+    }
+  },
+  "vi": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Thêm thành phố, thị trấn hoặc làng của bạn vào Khám phá để xem tin tức địa phương",
+        "sides": "Khám phá giờ có hai phần: Địa điểm và Báo",
+        "preferredFirst": "Các báo có nhãn \"Đã đăng ký\" và \"Ưu tiên\" sẽ hiện lên đầu trong Khám phá, kèm một ngôi sao",
+        "storyFilter": "Lọc theo quốc gia hoặc báo trong câu chuyện bạn theo dõi",
+        "coverage": "Xem có bao nhiêu báo đưa tin cùng một câu chuyện trong Khám phá",
+        "tripStart": "Chọn ngày bắt đầu nhận tin tức về chuyến đi hoặc sự kiện sắp tới của bạn",
+        "moveTab": "Nhấn giữ một tab trong Khám phá rồi kéo đến vị trí bạn muốn",
+        "exportHistory": "Xuất lịch sử đọc trong Cài đặt, ở mục \"Dữ liệu của bạn\""
+      }
+    }
+  },
+  "nl": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Voeg je stad, stadje of dorp toe aan Verkennen om het lokale nieuws te zien",
+        "sides": "Verkennen heeft nu twee kanten: Plaatsen en Media",
+        "preferredFirst": "Je media met de markering \"Geabonneerd\" of \"Voorkeur\" staan nu bovenaan in Verkennen, met een ster",
+        "storyFilter": "Filter een verhaal dat je volgt op land of media",
+        "coverage": "Zie in Verkennen hoeveel media over een verhaal berichten",
+        "tripStart": "Kies vanaf wanneer je nieuws wilt zien over een geplande reis of een gepland evenement",
+        "moveTab": "Houd een tabblad in Verkennen ingedrukt en sleep het naar de plek die je wilt",
+        "exportHistory": "Exporteer je leesgeschiedenis in Instellingen, onder Je gegevens"
+      }
+    }
+  },
+  "ur": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "مقامی خبریں دیکھنے کے لیے اپنا شہر، قصبہ یا گاؤں 'دریافت کریں' میں شامل کریں",
+        "sides": "اب 'دریافت کریں' میں دو حصے ہیں، 'جگہیں' اور 'اشاعتیں'",
+        "preferredFirst": "آپ کی 'سبسکرائب شدہ' اور 'ترجیحی' اشاعتیں ستارے کے ساتھ 'دریافت کریں' میں سب سے پہلے دکھائی دیتی ہیں",
+        "storyFilter": "جس کہانی کو آپ فالو کرتے ہیں اسے ملک یا اشاعت کے لحاظ سے فلٹر کریں",
+        "coverage": "'دریافت کریں' میں دیکھیں کہ کتنی اشاعتیں ایک ہی کہانی کی خبر دے رہی ہیں",
+        "tripStart": "منتخب کریں کہ کسی آنے والے سفر یا تقریب کے بارے میں خبریں کب سے آنا شروع ہوں",
+        "moveTab": "'دریافت کریں' میں کوئی ٹیب دبا کر رکھیں اور جہاں چاہیں وہاں گھسیٹیں",
+        "exportHistory": "'ترتیبات' میں 'آپ کا ڈیٹا' کے تحت اپنی پڑھنے کی ہسٹری ایکسپورٹ کریں"
+      }
+    }
+  },
+  "ru": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Добавьте свой город, посёлок или деревню в «Обзор», чтобы видеть местные новости",
+        "sides": "Обзор теперь состоит из двух частей: «Места» и «Издания»",
+        "preferredFirst": "В разделе «Обзор» ваши издания с отметкой «Подписан» или «В приоритете» идут первыми и отмечены звёздочкой",
+        "storyFilter": "Фильтруйте по стране или изданию историю, за которой вы следите",
+        "coverage": "В разделе «Обзор» видно, сколько изданий пишут об одной и той же истории",
+        "tripStart": "Выбирайте, с какой даты начинать получать новости о предстоящей поездке или событии",
+        "moveTab": "Зажмите вкладку в разделе «Обзор» и перетащите её туда, где она нужна",
+        "exportHistory": "Экспортируйте историю чтения: откройте Настройки и выберите «Ваши данные»"
+      }
+    }
+  },
+  "ka": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "დაამატე შენი ქალაქი, დაბა ან სოფელი \"აღმოჩენა\"-ში და ნახე ადგილობრივი სიახლეები",
+        "sides": "ახლა \"აღმოჩენა\"-ში ორი ნაწილია: ადგილები და გამოცემები",
+        "preferredFirst": "შენი გამოწერილი და არჩეული გამოცემები ვარსკვლავით ყველაზე ზემოთ ჩანს \"აღმოჩენა\"-ში",
+        "storyFilter": "გაფილტრე სიუჟეტი, რომელსაც თვალს ადევნებ, ქვეყნის ან გამოცემის მიხედვით",
+        "coverage": "ნახე \"აღმოჩენა\"-ში, რამდენი გამოცემა აშუქებს ერთსა და იმავე სიუჟეტს",
+        "tripStart": "აირჩიე, რომელი დღიდან გამოჩნდეს სიახლეები მომავალი მოგზაურობის ან ღონისძიების შესახებ",
+        "moveTab": "ხანგრძლივად დააჭირე ჩანართს \"აღმოჩენა\"-ში და გადაათრიე, სადაც გინდა",
+        "exportHistory": "გადმოწერე შენი წაკითხვის ისტორია \"პარამეტრები\"-ში, \"შენი მონაცემები\"-ს ქვეშ"
+      }
+    }
+  },
+  "tr": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Yerel haberleri görmek için “Keşfet” sekmesine şehrinizi, ilçenizi veya köyünüzü ekleyin",
+        "sides": "Keşfet artık iki bölümden oluşuyor: Yerler ve Yayınlar",
+        "preferredFirst": "“Abonesiniz” ve “Tercih edilen” olarak işaretlediğiniz yayınlar Keşfet sekmesinde yıldızla en üstte görünür",
+        "storyFilter": "Takip ettiğiniz bir haberi ülkeye veya yayına göre filtreleyin",
+        "coverage": "Bir haberi kaç yayının ele aldığını Keşfet sekmesinde görün",
+        "tripStart": "Yaklaşan bir seyahat veya etkinlikle ilgili haberlerin ne zaman gelmeye başlayacağını seçin",
+        "moveTab": "Keşfet ekranındaki bir sekmeyi basılı tutup istediğiniz yere sürükleyin",
+        "exportHistory": "Okuma geçmişinizi “Ayarlar” ekranındaki “Verileriniz” başlığından dışa aktarın"
+      }
+    }
+  },
+  "mt": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "Żid il-belt, il-belt żgħira jew ir-raħal tiegħek f'Esplora biex tara l-aħbarijiet lokali",
+        "sides": "F'Esplora issa hemm żewġ naħat: Postijiet u Pubblikazzjonijiet",
+        "preferredFirst": "Il-pubblikazzjonijiet tiegħek immarkati \"Abbonat\" u \"Preferut\" jidhru l-ewwel f'Esplora, bi stilla",
+        "storyFilter": "Iffiltra storja li qed issegwi skont il-pajjiż jew il-pubblikazzjoni",
+        "coverage": "Ara f'Esplora kemm-il pubblikazzjoni tkopri storja",
+        "tripStart": "Agħżel meta għandhom jibdew l-aħbarijiet dwar vjaġġ jew avveniment li ġej",
+        "moveTab": "Żomm tab magħfus f'Esplora u kaxkru fejn tridu",
+        "exportHistory": "Esporta l-kronoloġija tal-qari tiegħek f'Impostazzjonijiet, taħt \"Id-data tiegħek\""
+      }
+    }
+  },
+  "te": {
+    "notificationCenter": {
+      "whatsNew": {
+        "town": "అక్కడి స్థానిక వార్తలు చూడటానికి మీ నగరం, పట్టణం లేదా గ్రామాన్ని \"అన్వేషించు\"కు జోడించండి.",
+        "sides": "ఇప్పుడు \"అన్వేషించు\"లో రెండు భాగాలు ఉన్నాయి: \"ప్రాంతాలు\" మరియు \"ప్రచురణలు\".",
+        "preferredFirst": "\"సబ్‌స్క్రైబ్ చేసారు\", \"ఇష్టమైనది\" అని గుర్తు ఉన్న మీ ప్రచురణలు ఇప్పుడు \"అన్వేషించు\"లో నక్షత్రంతో ముందుగా కనిపిస్తాయి.",
+        "storyFilter": "మీరు అనుసరించే కథనాన్ని దేశం లేదా ప్రచురణ ప్రకారం ఫిల్టర్ చేయండి.",
+        "coverage": "ఒక కథనాన్ని ఎన్ని ప్రచురణలు కవర్ చేస్తున్నాయో \"అన్వేషించు\"లో చూడండి.",
+        "tripStart": "రాబోయే ప్రయాణం లేదా కార్యక్రమం గురించిన వార్తలు ఏ తేదీ నుంచి మొదలవ్వాలో ఎంచుకోండి.",
+        "moveTab": "\"అన్వేషించు\"లోని ట్యాబ్‌ను కొంతసేపు నొక్కి ఉంచి మీకు కావలసిన చోటికి లాగండి.",
+        "exportHistory": "\"సెట్టింగ్‌లు\"లో, \"మీ డేటా\" కింద మీ పఠన చరిత్రను ఎగుమతి చేయండి."
+      }
+    }
+  }
+}

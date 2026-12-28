@@ -759,22 +759,25 @@
     "ageHours": "{{n}} h",
     "ageDays": "{{n}} d",
     "update": {
-      "availableTitle": "Aktualizácia je pripravená",
-      "availableBody": "Reštartujte teraz, alebo Mera sa aktualizuje, keď ju budete otvárať nabudúce.",
-      "restart": "Reštartovať",
       "updatedTitle": "Mera je aktualizovaná",
       "updatedBody": "Klepnutím zistíte, čo je nové.",
       "notesTitle": "Čo je nové",
       "notesEmpty": "Opravy a vylepšenia.",
-      "seeWhatsNew": "Pozrieť, čo je nové",
-      "heldDraft": "Odošlite alebo vymažte, čo ste napísali, potom klepnite na Reštartovať.",
-      "heldReply": "Mera bude pripravená na reštart, keď táto odpoveď dokončí.",
-      "heldBusy": "Dokončite, čo robíte, potom klepnite na Reštartovať.",
       "storyGone": "Tento príbeh už nie je dostupný.",
       "publicationGone": "Toto médium už nie je dostupné.",
       "notNow": "Teraz nie"
     },
-    "rowUnreadA11y": "{{title}}, neprečítané, {{age}}"
+    "rowUnreadA11y": "{{title}}, neprečítané, {{age}}",
+    "whatsNew": {
+      "town": "Pridajte do sekcie „Objavovať“ svoje mesto, mestečko alebo dedinu a uvidíte miestne správy odtiaľ.",
+      "sides": "Sekcia Objavovať má teraz dve časti: Miesta a Médiá.",
+      "preferredFirst": "Vaše médiá označené ako „Predplatené“ a „Uprednostňované“ sa v sekcii „Objavovať“ zobrazujú prvé, s hviezdičkou.",
+      "storyFilter": "Filtrujte príbeh, ktorý sledujete, podľa krajiny alebo média.",
+      "coverage": "V sekcii „Objavovať“ uvidíte, koľko médií informuje o rovnakom príbehu.",
+      "tripStart": "Vyberte, kedy sa majú začať zobrazovať správy o pripravovanej ceste alebo podujatí.",
+      "moveTab": "Podržte kartu v sekcii „Objavovať“ a presuňte ju tam, kde chcete.",
+      "exportHistory": "Exportujte si históriu čítania na obrazovke Nastavenia v časti „Vaše dáta“."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "iný jazyk",

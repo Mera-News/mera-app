@@ -697,22 +697,25 @@
     "ageHours": "{{n}}o",
     "ageDays": "{{n}}a",
     "update": {
-      "availableTitle": "Handa na ang update",
-      "availableBody": "I-restart ngayon, o ia-update ng Mera sa susunod mong pagbukas nito.",
-      "restart": "I-restart",
       "updatedTitle": "Na-update ang Mera",
       "updatedBody": "I-tap para makita ang mga bago.",
       "notesTitle": "Mga bago",
       "notesEmpty": "Mga ayos at pagpapabuti.",
-      "seeWhatsNew": "Tingnan ang mga bago",
-      "heldDraft": "Ipadala o burahin ang tinype mo, saka i-tap ang I-restart.",
-      "heldReply": "Handa nang mag-restart ang Mera kapag natapos ang sagot na ito.",
-      "heldBusy": "Tapusin ang ginagawa mo, saka i-tap ang I-restart.",
       "storyGone": "Hindi na available ang kuwentong iyon.",
       "publicationGone": "Hindi na available ang publikasyong iyon.",
       "notNow": "Hindi muna"
     },
-    "rowUnreadA11y": "{{title}}, hindi pa nababasa, {{age}}"
+    "rowUnreadA11y": "{{title}}, hindi pa nababasa, {{age}}",
+    "whatsNew": {
+      "town": "Idagdag sa Tuklasin ang iyong lungsod, bayan o nayon para makita ang lokal na balita roon",
+      "sides": "May dalawang bahagi na ang Tuklasin: Mga Lugar at Mga Publikasyon",
+      "preferredFirst": "Nauuna na sa Tuklasin, nang may bituin, ang mga publikasyong minarkahan mo ng \"Naka-subscribe\" at \"Gusto\"",
+      "storyFilter": "I-filter ayon sa bansa o publikasyon ang kuwentong sina-follow mo",
+      "coverage": "Tingnan sa Tuklasin kung ilang publikasyon ang nagbabalita tungkol sa isang kuwento",
+      "tripStart": "Piliin kung kailan dapat magsimula ang balita tungkol sa paparating na biyahe o event",
+      "moveTab": "Pindutin nang matagal ang isang tab sa Tuklasin at i-drag ito kung saan mo gusto",
+      "exportHistory": "I-export ang history ng pagbabasa mo sa Mga setting, sa ilalim ng \"Ang data mo\""
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "ibang wika",

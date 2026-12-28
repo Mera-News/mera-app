@@ -697,22 +697,25 @@
     "ageHours": "{{n}}ó",
     "ageDays": "{{n}}n",
     "update": {
-      "availableTitle": "Frissítés kész",
-      "availableBody": "Indítsd újra most, vagy a Mera a következő megnyitáskor frissül.",
-      "restart": "Újraindítás",
       "updatedTitle": "A Mera frissült",
       "updatedBody": "Koppints, és nézd meg, mi új.",
       "notesTitle": "Mi új",
       "notesEmpty": "Hibajavítások és fejlesztések.",
-      "seeWhatsNew": "Mi új megnyitása",
-      "heldDraft": "Küldd el vagy töröld, amit beírtál, aztán koppints az Újraindításra.",
-      "heldReply": "A Mera készen áll az újraindításra, amint ez a válasz befejeződik.",
-      "heldBusy": "Fejezd be, amit csinálsz, aztán koppints az Újraindításra.",
       "storyGone": "Ez a történet már nem érhető el.",
       "publicationGone": "Ez a kiadvány már nem érhető el.",
       "notNow": "Most nem"
     },
-    "rowUnreadA11y": "{{title}}, olvasatlan, {{age}}"
+    "rowUnreadA11y": "{{title}}, olvasatlan, {{age}}",
+    "whatsNew": {
+      "town": "Add hozzá a városodat, községedet vagy faludat a „Felfedezés” lapon, hogy lásd a helyi híreket.",
+      "sides": "A „Felfedezés” mostantól két részből áll: a „Helyek” és a „Kiadványok”.",
+      "preferredFirst": "Az „Előfizetve” és a „Preferált” jelölésű kiadványaid csillaggal, elöl jelennek meg a „Felfedezés” lapon.",
+      "storyFilter": "Szűrd a követett történeteidet ország vagy kiadvány szerint.",
+      "coverage": "Nézd meg a „Felfedezés” lapon, hány kiadvány ír ugyanarról a történetről.",
+      "tripStart": "Válaszd ki, mikortól jelenjenek meg a közelgő utazásodról vagy eseményedről szóló hírek.",
+      "moveTab": "Tarts lenyomva egy fület a „Felfedezés” lapon, és húzd a kívánt helyre.",
+      "exportHistory": "Exportáld az olvasási előzményeidet a „Beállítások” képernyőn, „Az adataid” alatt."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "egy másik nyelv",

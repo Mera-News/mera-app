@@ -1275,22 +1275,25 @@
     "ageHours": "{{n}} u",
     "ageDays": "{{n}} d",
     "update": {
-      "availableTitle": "Update klaar",
-      "availableBody": "Start nu opnieuw, of Mera wordt bijgewerkt de volgende keer dat je hem opent.",
-      "restart": "Opnieuw starten",
       "updatedTitle": "Mera is bijgewerkt",
       "updatedBody": "Tik om te zien wat er nieuw is.",
       "notesTitle": "Wat is er nieuw",
       "notesEmpty": "Oplossingen en verbeteringen.",
-      "seeWhatsNew": "Bekijk wat er nieuw is",
-      "heldDraft": "Verstuur of wis wat je hebt getypt en tik daarna op Opnieuw starten.",
-      "heldReply": "Mera kan opnieuw worden gestart zodra dit antwoord klaar is.",
-      "heldBusy": "Rond af wat je aan het doen bent en tik daarna op Opnieuw starten.",
       "storyGone": "Dat verhaal is niet meer beschikbaar.",
       "publicationGone": "Die bron is niet meer beschikbaar.",
       "notNow": "Niet nu"
     },
-    "rowUnreadA11y": "{{title}}, ongelezen, {{age}}"
+    "rowUnreadA11y": "{{title}}, ongelezen, {{age}}",
+    "whatsNew": {
+      "town": "Voeg je stad, stadje of dorp toe aan Verkennen om het lokale nieuws te zien",
+      "sides": "Verkennen heeft nu twee kanten: Plaatsen en Media",
+      "preferredFirst": "Je media met de markering \"Geabonneerd\" of \"Voorkeur\" staan nu bovenaan in Verkennen, met een ster",
+      "storyFilter": "Filter een verhaal dat je volgt op land of media",
+      "coverage": "Zie in Verkennen hoeveel media over een verhaal berichten",
+      "tripStart": "Kies vanaf wanneer je nieuws wilt zien over een geplande reis of een gepland evenement",
+      "moveTab": "Houd een tabblad in Verkennen ingedrukt en sleep het naar de plek die je wilt",
+      "exportHistory": "Exporteer je leesgeschiedenis in Instellingen, onder Je gegevens"
+    }
   },
   "settings": {
     "groupHelp": "Hulp",

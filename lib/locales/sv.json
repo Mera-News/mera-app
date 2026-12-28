@@ -697,22 +697,25 @@
     "ageHours": "{{n}} t",
     "ageDays": "{{n}} d",
     "update": {
-      "availableTitle": "Uppdatering klar",
-      "availableBody": "Starta om nu, eller så uppdaterar Mera nästa gång du öppnar appen.",
-      "restart": "Starta om",
       "updatedTitle": "Mera uppdaterades",
       "updatedBody": "Tryck för att se vad som är nytt.",
       "notesTitle": "Vad är nytt",
       "notesEmpty": "Rättelser och förbättringar.",
-      "seeWhatsNew": "Se vad som är nytt",
-      "heldDraft": "Skicka eller rensa det du skrev, och tryck sedan på Starta om.",
-      "heldReply": "Mera är redo att starta om när svaret är klart.",
-      "heldBusy": "Avsluta det du gör, och tryck sedan på Starta om.",
       "storyGone": "Den berättelsen finns inte längre.",
       "publicationGone": "Den publikationen finns inte längre.",
       "notNow": "Inte nu"
     },
-    "rowUnreadA11y": "{{title}}, oläst, {{age}}"
+    "rowUnreadA11y": "{{title}}, oläst, {{age}}",
+    "whatsNew": {
+      "town": "Lägg till din stad, ort eller by i Utforska för att se lokala nyheter därifrån",
+      "sides": "Utforska har nu två delar: Platser och Publikationer",
+      "preferredFirst": "Publikationer du har markerat som ”Prenumererar” eller ”Prioriterad” visas först i Utforska, med en stjärna",
+      "storyFilter": "Filtrera en berättelse du följer efter land eller publikation",
+      "coverage": "Se hur många publikationer som skriver om en berättelse i Utforska",
+      "tripStart": "Välj när nyheter om en kommande resa eller händelse ska börja visas",
+      "moveTab": "Håll in en flik i Utforska och dra den dit du vill ha den",
+      "exportHistory": "Exportera din läshistorik under Inställningar, i avsnittet Dina data"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "ett annat språk",

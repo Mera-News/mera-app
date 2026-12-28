@@ -1312,22 +1312,25 @@
     "ageHours": "{{n}} h",
     "ageDays": "{{n}} j",
     "update": {
-      "availableTitle": "Mise à jour prête",
-      "availableBody": "Redémarrez maintenant, ou Mera se mettra à jour la prochaine fois que vous l'ouvrirez.",
-      "restart": "Redémarrer",
       "updatedTitle": "Mera a été mis à jour",
       "updatedBody": "Touchez pour voir les nouveautés.",
       "notesTitle": "Nouveautés",
       "notesEmpty": "Corrections et améliorations.",
-      "seeWhatsNew": "Voir les nouveautés",
-      "heldDraft": "Envoyez ou effacez ce que vous avez écrit, puis appuyez sur Redémarrer.",
-      "heldReply": "Mera pourra redémarrer dès que cette réponse sera terminée.",
-      "heldBusy": "Terminez ce que vous faites, puis appuyez sur Redémarrer.",
       "storyGone": "Cet article n'est plus disponible.",
       "publicationGone": "Cette publication n'est plus disponible.",
       "notNow": "Pas maintenant"
     },
-    "rowUnreadA11y": "{{title}}, non lu, {{age}}"
+    "rowUnreadA11y": "{{title}}, non lu, {{age}}",
+    "whatsNew": {
+      "town": "Ajoutez votre ville, commune ou village à Explorer pour voir ses actualités locales",
+      "sides": "Explorer a désormais deux volets, Lieux et Publications",
+      "preferredFirst": "Vos publications « Abonné » et « Préférée » apparaissent en premier dans Explorer, avec une étoile",
+      "storyFilter": "Filtrez une actualité que vous suivez par pays ou par publication",
+      "coverage": "Voyez combien de publications couvrent une actualité dans Explorer",
+      "tripStart": "Choisissez la date à partir de laquelle les actualités sur un prochain voyage ou événement apparaissent",
+      "moveTab": "Maintenez un onglet d'Explorer enfoncé, puis faites-le glisser où vous voulez",
+      "exportHistory": "Exportez votre historique de lecture dans Paramètres, sous Vos données"
+    }
   },
   "settings": {
     "groupHelp": "Aide",

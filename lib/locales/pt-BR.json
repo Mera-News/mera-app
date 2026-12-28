@@ -1312,22 +1312,25 @@
     "ageHours": "{{n}}h",
     "ageDays": "{{n}}d",
     "update": {
-      "availableTitle": "Atualização pronta",
-      "availableBody": "Reinicie agora, ou o Mera será atualizado na próxima vez que você abri-lo.",
-      "restart": "Reiniciar",
       "updatedTitle": "Mera foi atualizada",
       "updatedBody": "Toque para ver as novidades.",
       "notesTitle": "Novidades",
       "notesEmpty": "Correções e melhorias.",
-      "seeWhatsNew": "Veja o que há de novo",
-      "heldDraft": "Envie ou apague o que você digitou e toque em Reiniciar.",
-      "heldReply": "A Mera vai estar pronta para reiniciar quando esta resposta terminar.",
-      "heldBusy": "Termine o que está fazendo e toque em Reiniciar.",
       "storyGone": "Essa matéria não está mais disponível.",
       "publicationGone": "Esse veículo não está mais disponível.",
       "notNow": "Agora não"
     },
-    "rowUnreadA11y": "{{title}}, não lido, {{age}}"
+    "rowUnreadA11y": "{{title}}, não lido, {{age}}",
+    "whatsNew": {
+      "town": "Adicione sua cidade, município ou vila ao Explorar para ver as notícias locais",
+      "sides": "O Explorar agora tem dois lados: Lugares e Publicações",
+      "preferredFirst": "Suas publicações marcadas como \"Assinado\" e \"Preferida\" aparecem primeiro no Explorar, com uma estrela",
+      "storyFilter": "Filtre uma história que você segue por país ou publicação",
+      "coverage": "Veja quantas publicações cobrem uma história no Explorar",
+      "tripStart": "Escolha a partir de quando devem aparecer notícias sobre uma viagem ou evento que está por vir",
+      "moveTab": "Mantenha uma aba do Explorar pressionada e arraste-a para onde quiser",
+      "exportHistory": "Exporte seu histórico de leitura em Configurações, em \"Seus dados\""
+    }
   },
   "settings": {
     "groupHelp": "Ajuda",

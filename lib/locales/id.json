@@ -1251,22 +1251,25 @@
     "ageHours": "{{n}} j",
     "ageDays": "{{n}} hr",
     "update": {
-      "availableTitle": "Pembaruan siap",
-      "availableBody": "Mulai ulang sekarang, atau Mera akan diperbarui saat kamu membukanya lain kali.",
-      "restart": "Mulai ulang",
       "updatedTitle": "Mera sudah diperbarui",
       "updatedBody": "Ketuk untuk melihat yang baru.",
       "notesTitle": "Yang baru",
       "notesEmpty": "Perbaikan dan peningkatan.",
-      "seeWhatsNew": "Lihat yang baru",
-      "heldDraft": "Kirim atau hapus yang sudah kamu ketik, lalu ketuk Mulai ulang.",
-      "heldReply": "Mera siap dimulai ulang setelah balasan ini selesai.",
-      "heldBusy": "Selesaikan yang sedang kamu kerjakan, lalu ketuk Mulai ulang.",
       "storyGone": "Cerita itu tidak lagi tersedia.",
       "publicationGone": "Penerbit itu tidak lagi tersedia.",
       "notNow": "Nanti saja"
     },
-    "rowUnreadA11y": "{{title}}, belum dibaca, {{age}}"
+    "rowUnreadA11y": "{{title}}, belum dibaca, {{age}}",
+    "whatsNew": {
+      "town": "Tambahkan kota, kota kecil, atau desa Anda ke Jelajahi untuk melihat berita lokalnya",
+      "sides": "Jelajahi sekarang punya dua sisi: Tempat dan Media",
+      "preferredFirst": "Media yang Anda tandai \"Berlangganan\" dan \"Diutamakan\" kini tampil lebih dulu di Jelajahi, dengan bintang",
+      "storyFilter": "Saring cerita yang Anda ikuti berdasarkan negara atau media",
+      "coverage": "Lihat berapa banyak media yang memberitakan sebuah cerita di Jelajahi",
+      "tripStart": "Pilih kapan berita tentang perjalanan atau acara mendatang mulai muncul",
+      "moveTab": "Tekan dan tahan tab di Jelajahi, lalu seret ke posisi yang Anda inginkan",
+      "exportHistory": "Ekspor riwayat bacaan Anda di Pengaturan, di bawah \"Data Anda\""
+    }
   },
   "settings": {
     "groupHelp": "Bantuan",

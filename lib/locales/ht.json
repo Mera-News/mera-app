@@ -697,22 +697,25 @@
     "ageHours": "{{n}}è",
     "ageDays": "{{n}}j",
     "update": {
-      "availableTitle": "Mizajou pare",
-      "availableBody": "Redemare kounye a, oswa Mera ap mete l a jou nan pwochen fwa ou louvri l.",
-      "restart": "Redemare",
       "updatedTitle": "Mera fin mete a jou",
       "updatedBody": "Peze pou wè sa ki nouvo.",
       "notesTitle": "Sa ki nouvo",
       "notesEmpty": "Reparasyon ak amelyorasyon.",
-      "seeWhatsNew": "Gade sa ki nouvo",
-      "heldDraft": "Voye oswa efase sa ou te ekri, epi peze Redemare.",
-      "heldReply": "Mera ap pare pou redemare lè repons sa a fini.",
-      "heldBusy": "Fini sa ou ap fè, epi peze Redemare.",
       "storyGone": "Istwa sa a pa disponib ankò.",
       "publicationGone": "Piblikasyon sa a pa disponib ankò.",
       "notNow": "Pa kounye a"
     },
-    "rowUnreadA11y": "{{title}}, poko li, {{age}}"
+    "rowUnreadA11y": "{{title}}, poko li, {{age}}",
+    "whatsNew": {
+      "town": "Ajoute vil, bouk oswa vilaj ou nan Eksplore pou wè nouvèl lokal li",
+      "sides": "Eksplore gen de pati kounye a: Kote ak Piblikasyon",
+      "preferredFirst": "Piblikasyon ou make \"Abonen\" ak \"Prefere\" yo parèt an premye nan Eksplore, ak yon zetwal",
+      "storyFilter": "Filtre yon istwa w ap swiv selon peyi oswa piblikasyon",
+      "coverage": "Gade nan Eksplore konbyen piblikasyon ki pale sou yon istwa",
+      "tripStart": "Chwazi kilè pou nouvèl sou yon vwayaj oswa yon evènman k ap vini kòmanse parèt",
+      "moveTab": "Peze yon onglè nan Eksplore, kenbe l epi trennen l kote ou vle a",
+      "exportHistory": "Ekspòte istorik lekti ou nan Paramèt, anba Done ou yo"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "yon lòt lang",

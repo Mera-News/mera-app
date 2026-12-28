@@ -697,22 +697,25 @@
     "ageHours": "{{n}}o",
     "ageDays": "{{n}}d",
     "update": {
-      "availableTitle": "Përditësimi është gati",
-      "availableBody": "Rinis tani, ose Mera do të përditësohet herën tjetër që e hap.",
-      "restart": "Rinis",
       "updatedTitle": "Mera u përditësua",
       "updatedBody": "Prek për të parë çfarë është e re.",
       "notesTitle": "Çfarë është e re",
       "notesEmpty": "Rregullime dhe përmirësime.",
-      "seeWhatsNew": "Shiko çfarë është e re",
-      "heldDraft": "Dërgo ose pastro atë që ke shkruar, pastaj prek Rinis.",
-      "heldReply": "Mera do të jetë gati të rinisë kur të mbarojë kjo përgjigje.",
-      "heldBusy": "Mbaro atë që po bën, pastaj prek Rinis.",
       "storyGone": "Ajo histori nuk është më e disponueshme.",
       "publicationGone": "Ai publikim nuk është më i disponueshëm.",
       "notNow": "Jo tani"
     },
-    "rowUnreadA11y": "{{title}}, e palexuar, {{age}}"
+    "rowUnreadA11y": "{{title}}, e palexuar, {{age}}",
+    "whatsNew": {
+      "town": "Shto qytetin, qytezën ose fshatin tënd te Eksploro, për të parë lajmet lokale",
+      "sides": "Eksploro tani ka dy anë: Vende dhe Publikime",
+      "preferredFirst": "Publikimet e tua \"Me abonim\" dhe \"E preferuar\" shfaqen të parat te Eksploro, me një yll",
+      "storyFilter": "Filtro sipas shtetit ose publikimit një histori që e ndjek",
+      "coverage": "Shiko sa publikime e mbulojnë një histori te Eksploro",
+      "tripStart": "Zgjidh kur duhet të fillojnë lajmet për një udhëtim ose ngjarje që po vjen",
+      "moveTab": "Shtyp e mbaj një skedë te Eksploro dhe zvarrite aty ku e do",
+      "exportHistory": "Eksporto historikun e leximit nga Cilësimet, te \"Të dhënat e tua\""
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "një gjuhë tjetër",

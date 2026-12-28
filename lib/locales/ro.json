@@ -728,22 +728,25 @@
     "ageHours": "{{n}} h",
     "ageDays": "{{n}} z",
     "update": {
-      "availableTitle": "Actualizare gata",
-      "availableBody": "Repornește acum, sau Mera se va actualiza data viitoare când o deschizi.",
-      "restart": "Repornește",
       "updatedTitle": "Mera a fost actualizată",
       "updatedBody": "Atinge ca să vezi ce e nou.",
       "notesTitle": "Ce e nou",
       "notesEmpty": "Corecturi și îmbunătățiri.",
-      "seeWhatsNew": "Vezi ce e nou",
-      "heldDraft": "Trimite sau șterge ce ai scris, apoi atinge Repornește.",
-      "heldReply": "Mera va fi gata de repornire când se termină acest răspuns.",
-      "heldBusy": "Termină ce faci, apoi atinge Repornește.",
       "storyGone": "Povestea aceasta nu mai este disponibilă.",
       "publicationGone": "Publicația aceasta nu mai este disponibilă.",
       "notNow": "Nu acum"
     },
-    "rowUnreadA11y": "{{title}}, necitit, {{age}}"
+    "rowUnreadA11y": "{{title}}, necitit, {{age}}",
+    "whatsNew": {
+      "town": "Adaugă orașul, localitatea sau satul tău în Explorează ca să vezi știrile locale.",
+      "sides": "Explorează are acum două părți: Locuri și Publicații.",
+      "preferredFirst": "Publicațiile marcate „Abonat” sau „Preferat” apar primele în Explorează, cu o stea.",
+      "storyFilter": "Filtrează o poveste pe care o urmărești după țară sau publicație.",
+      "coverage": "Vezi în Explorează câte publicații acoperă o poveste.",
+      "tripStart": "Alege din ce dată să apară știrile despre o călătorie sau un eveniment care urmează.",
+      "moveTab": "Ține apăsat un tab din Explorează și trage-l unde vrei.",
+      "exportHistory": "Exportă istoricul de citire din Setări, de la secțiunea Datele tale."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "o altă limbă",

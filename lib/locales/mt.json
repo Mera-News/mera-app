@@ -790,22 +790,25 @@
     "ageHours": "{{n}}h",
     "ageDays": "{{n}}ġ",
     "update": {
-      "availableTitle": "Aġġornament lest",
-      "availableBody": "Erġa' ibda issa, jew Mera taġġorna l-ħin li jmiss li tiftaħha.",
-      "restart": "Erġa' ibda",
       "updatedTitle": "Mera ġiet aġġornata",
       "updatedBody": "Ikklikkja biex tara x'inhu ġdid.",
       "notesTitle": "X'inhu ġdid",
       "notesEmpty": "Korrezzjonijiet u titjib.",
-      "seeWhatsNew": "Ara x'inhu ġdid",
-      "heldDraft": "Ibgħat jew ħassar dak li ktibt, imbagħad ikklikkja Erġa' ibda.",
-      "heldReply": "Mera tkun lesta biex terġa' tibda meta din it-tweġiba tintemm.",
-      "heldBusy": "Lesti dak li qed tagħmel, imbagħad ikklikkja Erġa' ibda.",
       "storyGone": "Dik l-istorja m'għadhiex disponibbli.",
       "publicationGone": "Dik il-pubblikazzjoni m'għadhiex disponibbli.",
       "notNow": "Mhux issa"
     },
-    "rowUnreadA11y": "{{title}}, ma nqrax, {{age}}"
+    "rowUnreadA11y": "{{title}}, ma nqrax, {{age}}",
+    "whatsNew": {
+      "town": "Żid il-belt, il-belt żgħira jew ir-raħal tiegħek f'Esplora biex tara l-aħbarijiet lokali",
+      "sides": "F'Esplora issa hemm żewġ naħat: Postijiet u Pubblikazzjonijiet",
+      "preferredFirst": "Il-pubblikazzjonijiet tiegħek immarkati \"Abbonat\" u \"Preferut\" jidhru l-ewwel f'Esplora, bi stilla",
+      "storyFilter": "Iffiltra storja li qed issegwi skont il-pajjiż jew il-pubblikazzjoni",
+      "coverage": "Ara f'Esplora kemm-il pubblikazzjoni tkopri storja",
+      "tripStart": "Agħżel meta għandhom jibdew l-aħbarijiet dwar vjaġġ jew avveniment li ġej",
+      "moveTab": "Żomm tab magħfus f'Esplora u kaxkru fejn tridu",
+      "exportHistory": "Esporta l-kronoloġija tal-qari tiegħek f'Impostazzjonijiet, taħt \"Id-data tiegħek\""
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "lingwa oħra",

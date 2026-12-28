@@ -1251,22 +1251,25 @@
     "ageHours": "{{n}}小时",
     "ageDays": "{{n}}天",
     "update": {
-      "availableTitle": "更新已就绪",
-      "availableBody": "立即重启，或等你下次打开梅拉时自动更新。",
-      "restart": "重启",
       "updatedTitle": "梅拉已更新",
       "updatedBody": "点按查看新功能。",
       "notesTitle": "新功能",
       "notesEmpty": "问题修复和改进。",
-      "seeWhatsNew": "查看新内容",
-      "heldDraft": "发送或清除你输入的内容，然后点击重启。",
-      "heldReply": "这条回复结束后，梅拉即可重启。",
-      "heldBusy": "先完成当前操作，然后点击重启。",
       "storyGone": "该新闻已不再提供。",
       "publicationGone": "该媒体已不再提供。",
       "notNow": "暂不"
     },
-    "rowUnreadA11y": "{{title}}，未读，{{age}}"
+    "rowUnreadA11y": "{{title}}，未读，{{age}}",
+    "whatsNew": {
+      "town": "把你的城市、乡镇或村庄添加到探索，即可看到当地新闻",
+      "sides": "探索现在分为两部分：地点和媒体",
+      "preferredFirst": "你标为“已订阅”或“优先”的媒体会排在探索的最前面，并带有星标",
+      "storyFilter": "按国家或媒体筛选你关注的报道时间线",
+      "coverage": "在探索中查看有多少家媒体在报道同一件事",
+      "tripStart": "出行或参加活动前，可以选择相关新闻从哪天开始显示",
+      "moveTab": "在探索中长按标签页，然后将其拖到你想要的位置",
+      "exportHistory": "在设置中的“你的数据”下导出你的阅读记录"
+    }
   },
   "settings": {
     "groupHelp": "帮助",

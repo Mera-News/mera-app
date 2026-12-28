@@ -1254,22 +1254,25 @@
     "ageHours": "{{n}}g",
     "ageDays": "{{n}}ng",
     "update": {
-      "availableTitle": "Bản cập nhật đã sẵn sàng",
-      "availableBody": "Khởi động lại ngay, hoặc Mera sẽ tự cập nhật lần tới khi bạn mở ứng dụng.",
-      "restart": "Khởi động lại",
       "updatedTitle": "Mera đã được cập nhật",
       "updatedBody": "Nhấn để xem có gì mới.",
       "notesTitle": "Có gì mới",
       "notesEmpty": "Sửa lỗi và cải tiến.",
-      "seeWhatsNew": "Xem có gì mới",
-      "heldDraft": "Gửi hoặc xóa nội dung bạn đã nhập, rồi chạm Khởi động lại.",
-      "heldReply": "Mera sẽ sẵn sàng khởi động lại khi câu trả lời này kết thúc.",
-      "heldBusy": "Hoàn tất việc đang làm, rồi chạm Khởi động lại.",
       "storyGone": "Bài viết này không còn khả dụng.",
       "publicationGone": "Nguồn tin này không còn khả dụng.",
       "notNow": "Để sau"
     },
-    "rowUnreadA11y": "{{title}}, chưa đọc, {{age}}"
+    "rowUnreadA11y": "{{title}}, chưa đọc, {{age}}",
+    "whatsNew": {
+      "town": "Thêm thành phố, thị trấn hoặc làng của bạn vào Khám phá để xem tin tức địa phương",
+      "sides": "Khám phá giờ có hai phần: Địa điểm và Báo",
+      "preferredFirst": "Các báo có nhãn \"Đã đăng ký\" và \"Ưu tiên\" sẽ hiện lên đầu trong Khám phá, kèm một ngôi sao",
+      "storyFilter": "Lọc theo quốc gia hoặc báo trong câu chuyện bạn theo dõi",
+      "coverage": "Xem có bao nhiêu báo đưa tin cùng một câu chuyện trong Khám phá",
+      "tripStart": "Chọn ngày bắt đầu nhận tin tức về chuyến đi hoặc sự kiện sắp tới của bạn",
+      "moveTab": "Nhấn giữ một tab trong Khám phá rồi kéo đến vị trí bạn muốn",
+      "exportHistory": "Xuất lịch sử đọc trong Cài đặt, ở mục \"Dữ liệu của bạn\""
+    }
   },
   "settings": {
     "groupHelp": "Trợ giúp",

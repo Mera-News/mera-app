@@ -790,22 +790,25 @@
     "ageHours": "{{n}}u",
     "ageDays": "{{n}}l",
     "update": {
-      "availableTitle": "Nuashonrú réidh",
-      "availableBody": "Atosaigh anois, nó nuashonróidh Mera an chéad uair eile a osclaíonn tú é.",
-      "restart": "Atosaigh",
       "updatedTitle": "Nuashonraíodh Mera",
       "updatedBody": "Tapáil chun a fháil amach cad atá nua.",
       "notesTitle": "Cad atá nua",
       "notesEmpty": "Deisiúcháin agus feabhsuithe.",
-      "seeWhatsNew": "Féach ar an gcad atá nua",
-      "heldDraft": "Seol nó glan an méid a scríobh tú, ansin tapáil Atosaigh.",
-      "heldReply": "Beidh Mera réidh chun atosú nuair a chríochnaíonn an freagra seo.",
-      "heldBusy": "Críochnaigh an rud atá á dhéanamh agat, ansin tapáil Atosaigh.",
       "storyGone": "Níl an scéal sin ar fáil a thuilleadh.",
       "publicationGone": "Níl an foilseachán sin ar fáil a thuilleadh.",
       "notNow": "Ní anois"
     },
-    "rowUnreadA11y": "{{title}}, neamhléite, {{age}}"
+    "rowUnreadA11y": "{{title}}, neamhléite, {{age}}",
+    "whatsNew": {
+      "town": "Cuir do chathair, do bhaile nó do shráidbhaile leis an táb Iniúch chun an nuacht áitiúil ann a fheiceáil",
+      "sides": "Tá dhá thaobh ar an táb Iniúch anois: Áiteanna agus Foilseacháin",
+      "preferredFirst": "Sa táb Iniúch, tagann na foilseacháin atá marcáilte mar \"Síntiúsach\" nó \"Is fearr leat\" ar dtús, agus réalta leo",
+      "storyFilter": "Scag scéal a leanann tú de réir tíre nó foilseacháin",
+      "coverage": "Féach sa táb Iniúch cé mhéad foilseachán atá ag tuairisciú ar scéal",
+      "tripStart": "Roghnaigh cathain a thosóidh an nuacht faoi thuras nó imeacht atá romhat",
+      "moveTab": "Coinnigh do mhéar ar tháb in Iniúch agus tarraing é go dtí an áit is mian leat",
+      "exportHistory": "Easpórtáil do stair léitheoireachta sna Socruithe, faoi Do chuid sonraí"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "teanga eile",

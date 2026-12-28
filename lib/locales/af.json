@@ -697,22 +697,25 @@
     "ageHours": "{{n}}u",
     "ageDays": "{{n}}d",
     "update": {
-      "availableTitle": "Opdatering gereed",
-      "availableBody": "Herbegin nou, of Mera sal dit opdateer die volgende keer as jy dit oopmaak.",
-      "restart": "Herbegin",
       "updatedTitle": "Mera is opgedateer",
       "updatedBody": "Tik om te sien wat nuut is.",
       "notesTitle": "Wat is nuut",
       "notesEmpty": "Regstellings en verbeteringe.",
-      "seeWhatsNew": "Sien wat nuut is",
-      "heldDraft": "Stuur of vee uit wat jy getik het, en tik dan Herbegin.",
-      "heldReply": "Mera sal gereed wees om te herbegin wanneer hierdie antwoord klaar is.",
-      "heldBusy": "Maak klaar wat jy doen, en tik dan Herbegin.",
       "storyGone": "Daardie storie is nie meer beskikbaar nie.",
       "publicationGone": "Daardie publikasie is nie meer beskikbaar nie.",
       "notNow": "Nie nou nie"
     },
-    "rowUnreadA11y": "{{title}}, ongelees, {{age}}"
+    "rowUnreadA11y": "{{title}}, ongelees, {{age}}",
+    "whatsNew": {
+      "town": "Voeg jou stad, dorp of dorpie by Verken om die plaaslike nuus te sien",
+      "sides": "Verken het nou twee kante: Plekke en Publikasies",
+      "preferredFirst": "Jou publikasies wat as 'Ingeteken' of 'Voorkeur' gemerk is, verskyn eerste in Verken, met 'n ster",
+      "storyFilter": "Filtreer 'n verhaal wat jy volg volgens land of publikasie",
+      "coverage": "Sien in Verken hoeveel publikasies oor 'n verhaal berig",
+      "tripStart": "Kies wanneer nuus oor 'n komende reis of gebeurtenis moet begin",
+      "moveTab": "Druk en hou 'n oortjie in Verken vas en sleep dit waar jy dit wil hê",
+      "exportHistory": "Voer jou leesgeskiedenis uit in Instellings, onder 'Jou data'"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "'n ander taal",

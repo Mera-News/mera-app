@@ -670,22 +670,25 @@
     "ageHours": "{{n}}j",
     "ageDays": "{{n}}h",
     "update": {
-      "availableTitle": "Kemas kini sedia",
-      "availableBody": "Mulakan semula sekarang, atau Mera akan mengemas kini pada kali seterusnya anda membukanya.",
-      "restart": "Mulakan semula",
       "updatedTitle": "Mera telah dikemas kini",
       "updatedBody": "Ketik untuk lihat apa yang baharu.",
       "notesTitle": "Apa yang baharu",
       "notesEmpty": "Pembetulan dan penambahbaikan.",
-      "seeWhatsNew": "Lihat apa yang baharu",
-      "heldDraft": "Hantar atau kosongkan apa yang anda taip, kemudian ketik Mulakan semula.",
-      "heldReply": "Mera akan sedia untuk dimulakan semula apabila jawapan ini selesai.",
-      "heldBusy": "Selesaikan apa yang anda buat, kemudian ketik Mulakan semula.",
       "storyGone": "Cerita itu tidak lagi tersedia.",
       "publicationGone": "Penerbitan itu tidak lagi tersedia.",
       "notNow": "Bukan sekarang"
     },
-    "rowUnreadA11y": "{{title}}, belum dibaca, {{age}}"
+    "rowUnreadA11y": "{{title}}, belum dibaca, {{age}}",
+    "whatsNew": {
+      "town": "Tambah bandar, pekan atau kampung anda ke Teroka untuk melihat berita tempatannya.",
+      "sides": "Teroka kini ada dua bahagian: Tempat dan Penerbitan.",
+      "preferredFirst": "Penerbitan \"Dilanggan\" dan \"Diutamakan\" anda kini muncul dahulu dalam Teroka, dengan bintang.",
+      "storyFilter": "Tapis cerita yang anda ikuti mengikut negara atau penerbitan.",
+      "coverage": "Lihat berapa banyak penerbitan yang membuat liputan tentang sesuatu cerita dalam Teroka.",
+      "tripStart": "Pilih bila berita tentang perjalanan atau acara akan datang patut mula dipaparkan.",
+      "moveTab": "Tekan dan tahan tab dalam Teroka, kemudian seret ke tempat yang anda mahu.",
+      "exportHistory": "Eksport sejarah bacaan anda dalam Tetapan, di bawah Data anda."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "bahasa lain",

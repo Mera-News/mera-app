@@ -728,22 +728,25 @@
     "ageHours": "{{n}} h",
     "ageDays": "{{n}} d",
     "update": {
-      "availableTitle": "Ažuriranje spremno",
-      "availableBody": "Ponovno pokreni sada ili će se Mera ažurirati sljedeći put kad je otvoriš.",
-      "restart": "Ponovno pokreni",
       "updatedTitle": "Mera je ažurirana",
       "updatedBody": "Dodirni da vidiš što je novo.",
       "notesTitle": "Što je novo",
       "notesEmpty": "Popravci i poboljšanja.",
-      "seeWhatsNew": "Vidi što je novo",
-      "heldDraft": "Pošalji ili obriši što si upisao, pa dodirni Ponovno pokreni.",
-      "heldReply": "Mera će biti spremna za ponovno pokretanje kad završi ovaj odgovor.",
-      "heldBusy": "Završi što radiš, pa dodirni Ponovno pokreni.",
       "storyGone": "Ta priča više nije dostupna.",
       "publicationGone": "Taj izvor više nije dostupan.",
       "notNow": "Ne sada"
     },
-    "rowUnreadA11y": "{{title}}, nepročitano, {{age}}"
+    "rowUnreadA11y": "{{title}}, nepročitano, {{age}}",
+    "whatsNew": {
+      "town": "Dodajte svoj grad, mjesto ili selo kako biste vidjeli lokalne vijesti na kartici „Istraži“.",
+      "sides": "Kartica „Istraži“ sada ima dvije strane: „Mjesta“ i „Izvori“.",
+      "preferredFirst": "Vaši izvori označeni kao „Pretplaćeno“ i „Preferirano“ prikazuju se prvi na kartici „Istraži“, sa zvjezdicom.",
+      "storyFilter": "Filtrirajte priču koju pratite po zemlji ili izvoru.",
+      "coverage": "Na kartici „Istraži“ vidite koliko izvora izvještava o istoj priči.",
+      "tripStart": "Odaberite od kojeg datuma se vijesti o predstojećem putovanju ili događaju počinju prikazivati.",
+      "moveTab": "Dodirnite i zadržite karticu u „Istraži“ pa je povucite na željeno mjesto.",
+      "exportHistory": "Otvorite „Postavke“ i pod „Vaši podaci“ izvezite povijest čitanja."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "drugi jezik",

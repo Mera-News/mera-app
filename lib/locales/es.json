@@ -1312,22 +1312,25 @@
     "ageHours": "{{n}} h",
     "ageDays": "{{n}} d",
     "update": {
-      "availableTitle": "Actualización lista",
-      "availableBody": "Reinicia ahora o Mera se actualizará la próxima vez que la abras.",
-      "restart": "Reiniciar",
       "updatedTitle": "Mera se actualizó",
       "updatedBody": "Toca para ver las novedades.",
       "notesTitle": "Novedades",
       "notesEmpty": "Correcciones y mejoras.",
-      "seeWhatsNew": "Ver novedades",
-      "heldDraft": "Envía o borra lo que escribiste y luego toca Reiniciar.",
-      "heldReply": "Mera estará listo para reiniciarse cuando termine esta respuesta.",
-      "heldBusy": "Termina lo que estás haciendo y luego toca Reiniciar.",
       "storyGone": "Esa historia ya no está disponible.",
       "publicationGone": "Esa publicación ya no está disponible.",
       "notNow": "Ahora no"
     },
-    "rowUnreadA11y": "{{title}}, sin leer, {{age}}"
+    "rowUnreadA11y": "{{title}}, sin leer, {{age}}",
+    "whatsNew": {
+      "town": "Añade tu ciudad, pueblo o aldea en Explorar para ver sus noticias locales",
+      "sides": "Explorar ahora tiene dos partes: Lugares y Publicaciones",
+      "preferredFirst": "Tus publicaciones marcadas como «Suscrito» o «Preferida» aparecen primero en Explorar, con una estrella",
+      "storyFilter": "Filtra una historia que sigues por país o publicación",
+      "coverage": "Mira cuántas publicaciones cubren una historia en Explorar",
+      "tripStart": "Elige cuándo deben empezar las noticias sobre un viaje o evento próximo",
+      "moveTab": "Mantén pulsada una pestaña en Explorar y arrástrala donde quieras",
+      "exportHistory": "Exporta tu historial de lectura en Ajustes, en «Tus datos»"
+    }
   },
   "settings": {
     "groupHelp": "Ayuda",

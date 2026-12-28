@@ -1312,22 +1312,25 @@
     "ageHours": "{{n}} h",
     "ageDays": "{{n}} g",
     "update": {
-      "availableTitle": "Aggiornamento pronto",
-      "availableBody": "Riavvia ora, oppure Mera si aggiornerà la prossima volta che la apri.",
-      "restart": "Riavvia",
       "updatedTitle": "Mera è stato aggiornato",
       "updatedBody": "Tocca per vedere le novità.",
       "notesTitle": "Novità",
       "notesEmpty": "Correzioni e miglioramenti.",
-      "seeWhatsNew": "Scopri le novità",
-      "heldDraft": "Invia o cancella quello che hai scritto, poi tocca Riavvia.",
-      "heldReply": "Mera potrà riavviarsi quando questa risposta sarà finita.",
-      "heldBusy": "Termina quello che stai facendo, poi tocca Riavvia.",
       "storyGone": "Questa storia non è più disponibile.",
       "publicationGone": "Questa testata non è più disponibile.",
       "notNow": "Non ora"
     },
-    "rowUnreadA11y": "{{title}}, non letto, {{age}}"
+    "rowUnreadA11y": "{{title}}, non letto, {{age}}",
+    "whatsNew": {
+      "town": "Aggiungi la tua città, cittadina o paese a Esplora per vedere le notizie locali",
+      "sides": "Esplora ora ha due sezioni: Luoghi e Testate",
+      "preferredFirst": "Le tue testate «Abbonato» e «Preferita» compaiono per prime in Esplora, con una stella",
+      "storyFilter": "Filtra una storia che segui per paese o testata",
+      "coverage": "Vedi in Esplora quante testate coprono una storia",
+      "tripStart": "Scegli da quando devono iniziare le notizie su un prossimo viaggio o evento",
+      "moveTab": "Tieni premuta una scheda in Esplora e trascinala dove vuoi",
+      "exportHistory": "Esporta la cronologia di lettura in Impostazioni, alla voce «I tuoi dati»"
+    }
   },
   "settings": {
     "groupHelp": "Aiuto",

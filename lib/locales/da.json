@@ -697,22 +697,25 @@
     "ageHours": "{{n}} t",
     "ageDays": "{{n}} d",
     "update": {
-      "availableTitle": "Opdatering klar",
-      "availableBody": "Genstart nu, ellers opdaterer Mera næste gang du åbner den.",
-      "restart": "Genstart",
       "updatedTitle": "Mera er opdateret",
       "updatedBody": "Tryk for at se, hvad der er nyt.",
       "notesTitle": "Hvad er nyt",
       "notesEmpty": "Rettelser og forbedringer.",
-      "seeWhatsNew": "Se hvad der er nyt",
-      "heldDraft": "Send eller ryd det, du har skrevet, og tryk derefter på Genstart.",
-      "heldReply": "Mera er klar til at genstarte, når dette svar er færdigt.",
-      "heldBusy": "Afslut det, du laver, og tryk derefter på Genstart.",
       "storyGone": "Den historie er ikke længere tilgængelig.",
       "publicationGone": "Den publikation er ikke længere tilgængelig.",
       "notNow": "Ikke nu"
     },
-    "rowUnreadA11y": "{{title}}, ulæst, {{age}}"
+    "rowUnreadA11y": "{{title}}, ulæst, {{age}}",
+    "whatsNew": {
+      "town": "Tilføj din storby, by eller landsby til Udforsk for at se lokale nyheder",
+      "sides": "Udforsk har nu to sider: Steder og Medier",
+      "preferredFirst": "Medier, du har markeret som \"Abonneret\" eller \"Foretrukken\", vises først i Udforsk med en stjerne",
+      "storyFilter": "Filtrer en historie, du følger, efter land eller medie",
+      "coverage": "Se hvor mange medier der dækker en historie i Udforsk",
+      "tripStart": "Vælg, hvornår nyheder om en kommende rejse eller begivenhed skal begynde",
+      "moveTab": "Hold fingeren nede på en fane i Udforsk og træk den hen, hvor du vil have den",
+      "exportHistory": "Eksportér din læsehistorik i Indstillinger under Dine data"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "et andet sprog",

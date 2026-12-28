@@ -759,22 +759,25 @@
     "ageHours": "{{n}} val.",
     "ageDays": "{{n}} d.",
     "update": {
-      "availableTitle": "Atnaujinimas paruoštas",
-      "availableBody": "Paleiskite iš naujo dabar arba Mera atsinaujins kitą kartą, kai ją atidarysite.",
-      "restart": "Paleisti iš naujo",
       "updatedTitle": "Mera atnaujinta",
       "updatedBody": "Palietęs sužinok, kas naujo.",
       "notesTitle": "Kas naujo",
       "notesEmpty": "Pataisymai ir patobulinimai.",
-      "seeWhatsNew": "Peržiūrėti, kas naujo",
-      "heldDraft": "Išsiųskite arba išvalykite tai, ką parašėte, tada palieskite Paleisti iš naujo.",
-      "heldReply": "Mera bus pasirengusi paleisti iš naujo, kai baigsis šis atsakymas.",
-      "heldBusy": "Baikite, ką darote, tada palieskite Paleisti iš naujo.",
       "storyGone": "Ši istorija nebepasiekiama.",
       "publicationGone": "Šis leidinys nebepasiekiamas.",
       "notNow": "Ne dabar"
     },
-    "rowUnreadA11y": "{{title}}, neperskaityta, {{age}}"
+    "rowUnreadA11y": "{{title}}, neperskaityta, {{age}}",
+    "whatsNew": {
+      "town": "Pridėkite savo miestą, miestelį ar kaimą skiltyje „Naršyti“, kad matytumėte jo vietines naujienas.",
+      "sides": "Skiltis „Naršyti“ dabar turi dvi dalis: „Vietos“ ir „Leidiniai“.",
+      "preferredFirst": "Leidiniai, kuriuos pažymėjote „Prenumeruojama“ ar „Pageidaujama“, skiltyje „Naršyti“ rodomi pirmi, su žvaigžde.",
+      "storyFilter": "Filtruokite sekamą istoriją pagal šalį ar leidinį.",
+      "coverage": "Skiltyje „Naršyti“ pamatysite, kiek leidinių rašo apie tą pačią istoriją.",
+      "tripStart": "Pasirinkite, nuo kada turi būti rodomos naujienos apie artėjančią kelionę ar renginį.",
+      "moveTab": "Paspauskite ir palaikykite skirtuką skiltyje „Naršyti“, tada nuvilkite jį, kur norite.",
+      "exportHistory": "Eksportuokite savo skaitymo istoriją skiltyje „Nustatymai“, poskyryje „Jūsų duomenys“."
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "kita kalba",
