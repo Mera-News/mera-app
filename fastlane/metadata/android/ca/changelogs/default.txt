@@ -1,4 +1,6 @@
-• Afegeix el teu poble a Explora, al costat dels països i les publicacions
-• Mantén premuda una pestanya a Explora i arrossega-la a un lloc nou
+• Afegeix un poble a Explora, amb el seu país i sovint la seva regió
+• Explora té Llocs i Publicacions. Mantén premuda una pestanya per moure-la
+• Filtra una història que segueixes per país o publicació
 • Les pàgines web es tradueixen de manera més completa i fiable
 • Els suggeriments d'històries mentre escrius ara provenen de titulars reals
+• Una configuració inicial nova que et guia per les pantalles de l'app

@@ -1,4 +1,6 @@
-• Thêm thị trấn của bạn vào Khám phá, bên cạnh quốc gia và báo chí
-• Nhấn giữ một thẻ trong Khám phá, rồi kéo đến vị trí mới
+• Thêm một thị trấn vào Khám phá, kèm quốc gia và thường cả vùng
+• Khám phá có Địa điểm và Báo. Nhấn giữ một thẻ rồi kéo để di chuyển
+• Lọc tin trong một câu chuyện bạn theo dõi theo quốc gia hoặc báo
 • Trang web được dịch đầy đủ hơn và ổn định hơn
 • Gợi ý câu chuyện khi bạn đang gõ nay được lấy từ các tiêu đề tin thật
+• Thiết lập mới đưa bạn qua chính các màn hình của ứng dụng

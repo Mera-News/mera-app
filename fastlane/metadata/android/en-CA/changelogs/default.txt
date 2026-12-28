@@ -1,4 +1,6 @@
-• Add your town to Explore, next to countries and publications
-• Hold a tab in Explore and drag it to a new place
+• Add a town to Explore, with its country and often its region
+• Explore has Places and Publications. Hold a tab to move it
+• Filter a story you follow by country or publication
 • Web pages translate more fully and more reliably
 • Story suggestions as you type now come from real headlines
+• A new setup that takes you through the app's own screens

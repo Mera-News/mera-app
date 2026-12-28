@@ -1,4 +1,6 @@
-• Shto qytetin tënd te Eksploro, krahas shteteve dhe botimeve
-• Mbaj shtypur një skedë te Eksploro dhe zvarrite në një vend të ri
+• Shto një qytezë te Eksploro, me shtetin e saj dhe shpesh edhe rajonin
+• Eksploro ka Vende dhe Publikime. Mbaj shtypur një skedë për ta zhvendosur
+• Filtro një histori që ndjek sipas shtetit ose publikimit
 • Faqet e internetit përkthehen më plotësisht dhe në mënyrë më të besueshme
 • Sugjerimet për histori gjatë shkrimit tani vijnë nga tituj të vërtetë lajmesh
+• Konfigurim i ri që të çon nëpër ekranet e vetë aplikacionit

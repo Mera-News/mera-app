@@ -1,4 +1,6 @@
-• Aggiungi la tua città a Esplora, accanto a paesi e testate
-• Tieni premuta una scheda in Esplora e trascinala in una nuova posizione
+• Aggiungi una cittadina a Esplora, con il suo paese e spesso la sua regione
+• Esplora ha Luoghi e Testate. Tieni premuta una scheda per spostarla
+• Filtra una storia che segui per paese o testata
 • Le pagine web si traducono in modo più completo e affidabile
 • I suggerimenti per le storie mentre scrivi ora provengono da titoli reali
+• Una nuova configurazione iniziale che ti accompagna tra le schermate dell'app

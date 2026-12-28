@@ -1,4 +1,6 @@
-• Ajoutez votre ville à Explorer, à côté des pays et des publications
-• Maintenez un onglet dans Explorer et faites-le glisser vers un nouvel emplacement
+• Ajoutez une ville à Explorer, avec son pays et souvent sa région
+• Explorer contient Lieux et Publications. Maintenez un onglet pour le déplacer
+• Filtrez une actualité que vous suivez par pays ou par publication
 • Les pages web se traduisent de manière plus complète et plus fiable
 • Les suggestions d'actualités pendant que vous tapez proviennent désormais de vrais titres
+• Une nouvelle configuration vous guide à travers les écrans mêmes de l'application

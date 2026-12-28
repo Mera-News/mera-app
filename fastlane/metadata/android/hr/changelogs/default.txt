@@ -1,4 +1,6 @@
-• Dodaj svoj grad u Istraži, uz države i publikacije
-• Drži karticu u Istraži i povuci je na novo mjesto
+• Dodaj grad ili mjesto u Istraži, s njegovom državom i često regijom
+• Istraži ima Mjesta i Izvore. Drži karticu i povuci je na novo mjesto
+• Filtriraj priču koju pratiš po državi ili izvoru
 • Web stranice se prevode potpunije i pouzdanije
 • Prijedlozi priča dok tipkaš sada dolaze iz stvarnih naslova
+• Novo postavljanje koje te vodi kroz ekrane same aplikacije

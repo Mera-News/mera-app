@@ -1,4 +1,6 @@
-• Přidejte své město do sekce Prozkoumat vedle zemí a médií
-• Podržte záložku v sekci Prozkoumat a přetáhněte ji na nové místo
+• Přidejte město do sekce Prozkoumat spolu s jeho zemí a často i regionem
+• Prozkoumat má Místa a Zdroje. Podržte záložku a přetáhněte ji jinam
+• Filtrujte sledovaný příběh podle země nebo zdroje
 • Webové stránky se překládají úplněji a spolehlivěji
 • Návrhy příběhů při psaní nyní pocházejí ze skutečných titulků
+• Nové úvodní nastavení vás provede přímo obrazovkami aplikace

@@ -1,4 +1,6 @@
-• Add hozzá a városodat a Felfedezéshez, az országok és a kiadványok mellé
-• Tartsd lenyomva a Felfedezés egyik fülét, majd húzd új helyre
+• Adj hozzá várost a Felfedezéshez az országával és gyakran a régiójával együtt
+• A Felfedezésben Helyek és Kiadványok vannak. Tarts lenyomva egy fület, majd húzd új helyre
+• Egy követett történeten belül szűrhetsz ország vagy kiadvány szerint
 • A weboldalak fordítása teljesebb és megbízhatóbb
 • A történetekhez írás közben megjelenő javaslatok mostantól valódi hírcímekből származnak
+• Új kezdeti beállítás, amely az alkalmazás saját képernyőin vezet végig

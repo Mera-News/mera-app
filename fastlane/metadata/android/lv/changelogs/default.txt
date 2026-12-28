@@ -1,4 +1,6 @@
-• Pievienojiet savu pilsētu sadaļai Pārlūkot līdzās valstīm un izdevumiem
-• Turiet nospiestu cilni sadaļā Pārlūkot un velciet to uz jaunu vietu
+• Pievienojiet pilsētu sadaļai Pārlūkot kopā ar tās valsti un bieži arī reģionu
+• Sadaļā Pārlūkot ir Vietas un Izdevumi. Turiet nospiestu cilni, lai to pārvietotu
+• Filtrējiet stāstu, kuram sekojat, pēc valsts vai izdevuma
 • Tīmekļa lapas tiek tulkotas pilnīgāk un uzticamāk
 • Stāstu ieteikumi rakstīšanas laikā tagad tiek veidoti no īstiem virsrakstiem
+• Jauna sākotnējā iestatīšana, kas izved jūs cauri pašas lietotnes ekrāniem

@@ -1,4 +1,6 @@
-• Lägg till din stad i Utforska, bredvid länder och publikationer
-• Håll in en flik i Utforska och dra den till en ny plats
+• Lägg till en ort i Utforska, med dess land och ofta dess region
+• Utforska har Platser och Publikationer. Håll in en flik för att flytta den
+• Filtrera en berättelse du följer efter land eller publikation
 • Webbsidor översätts mer fullständigt och mer tillförlitligt
 • Förslag på berättelser när du skriver kommer nu från riktiga rubriker
+• En ny startguide som tar dig genom appens egna skärmar

@@ -1,4 +1,6 @@
-• Lisää kaupunkisi Tutustu-osioon maiden ja julkaisujen viereen
-• Paina Tutustu-osion välilehteä pitkään ja vedä se uuteen paikkaan
+• Lisää kaupunki tai kylä Tutustu-osioon, mukana sen maa ja usein myös alue
+• Tutustu-osiossa ovat Paikat ja Julkaisut. Paina välilehteä pitkään ja vedä se uuteen paikkaan
+• Suodata seuraamasi juttu maan tai julkaisun mukaan
 • Verkkosivut käännetään kattavammin ja luotettavammin
 • Kirjoittaessa näkyvät juttuehdotukset perustuvat nyt oikeisiin uutisotsikoihin
+• Uusi käyttöönotto vie sinut sovelluksen omien näkymien läpi

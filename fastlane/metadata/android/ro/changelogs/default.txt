@@ -1,4 +1,6 @@
-• Adaugă orașul tău în Explorează, lângă țări și publicații
-• Ține apăsată o filă din Explorează și trage-o într-un loc nou
+• Adaugă o localitate în Explorează, împreună cu țara și adesea regiunea
+• Explorează are Locuri și Publicații. Ține apăsată o filă ca s-o muți
+• Filtrează o poveste pe care o urmărești după țară sau publicație
 • Paginile web se traduc mai complet și mai fiabil
 • Sugestiile de povești care apar cât scrii vin acum din titluri de știri reale
+• O configurare nouă te ghidează prin ecranele aplicației

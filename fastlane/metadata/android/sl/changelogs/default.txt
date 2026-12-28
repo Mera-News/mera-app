@@ -1,4 +1,6 @@
-• V razdelek Raziskuj dodajte svoj kraj, poleg držav in publikacij
-• Pridržite zavihek v razdelku Raziskuj in ga povlecite na novo mesto
+• V razdelek Raziskuj dodajte kraj z njegovo državo in pogosto tudi regijo
+• V razdelku Raziskuj sta Kraji in Mediji. Pridržite zavihek, da ga premaknete
+• Zgodbo, ki ji sledite, filtrirajte po državi ali mediju
 • Spletne strani se prevajajo popolneje in zanesljiveje
 • Predlogi zgodb med tipkanjem zdaj izhajajo iz resničnih naslovov novic
+• Nova začetna nastavitev, ki vas vodi po dejanskih zaslonih aplikacije

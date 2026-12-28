@@ -1,4 +1,6 @@
-• Lisa oma linn jaotisse Avasta riikide ja väljaannete kõrvale
-• Hoia jaotises Avasta sakki all ja lohista see uude kohta
+• Lisa jaotisse Avasta linn koos selle riigi ja sageli ka piirkonnaga
+• Jaotises Avasta on Kohad ja Väljaanded. Hoia sakki all, et seda liigutada
+• Jälgitavat lugu saad nüüd filtreerida riigi või väljaande järgi
 • Veebilehed tõlgitakse täielikumalt ja usaldusväärsemalt
 • Lugude soovitused kirjutamise ajal pärinevad nüüd päris pealkirjadest
+• Uus algseadistus juhatab sind läbi rakenduse enda ekraanide

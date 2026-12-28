@@ -1,4 +1,6 @@
-• Adicione sua cidade em Explorar, ao lado de países e publicações
-• Segure uma aba em Explorar e arraste-a para um novo lugar
+• Adicione uma cidade em Explorar, com o país e, muitas vezes, a região
+• Explorar tem Lugares e Publicações. Segure uma aba para movê-la
+• Filtre uma História que você segue por país ou publicação
 • Páginas da web são traduzidas de forma mais completa e confiável
 • As sugestões de histórias enquanto você digita agora vêm de manchetes reais
+• Uma nova configuração inicial que leva você pelas telas do próprio app

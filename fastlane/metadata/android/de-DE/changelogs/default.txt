@@ -1,4 +1,6 @@
-• Füge deine Stadt unter Entdecken hinzu, neben Ländern und Medien
-• Halte einen Tab unter Entdecken gedrückt und ziehe ihn an eine neue Stelle
+• Füge einen Ort zu Entdecken hinzu, mit seinem Land und oft seiner Region
+• Entdecken hat Orte und Publikationen. Halte einen Tab gedrückt, um ihn zu verschieben
+• Filtere eine Geschichte, der du folgst, nach Land oder Publikation
 • Webseiten werden vollständiger und zuverlässiger übersetzt
 • Vorschläge für Geschichten, während du tippst, stammen jetzt aus echten Schlagzeilen
+• Eine neue Einrichtung, die dich durch die eigenen Bildschirme der App führt

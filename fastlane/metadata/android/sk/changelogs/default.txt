@@ -1,4 +1,6 @@
-• Pridajte svoje mesto do sekcie Objavovať vedľa krajín a publikácií
-• Podržte kartu v sekcii Objavovať a presuňte ju na nové miesto
+• Pridajte mesto do sekcie Objavovať spolu s jeho krajinou a často aj regiónom
+• Objavovať má Miesta a Médiá. Podržte kartu a presuňte ju
+• Príbeh, ktorý sledujete, môžete filtrovať podľa krajiny alebo média
 • Webové stránky sa prekladajú úplnejšie a spoľahlivejšie
 • Návrhy príbehov pri písaní teraz vychádzajú zo skutočných titulkov
+• Nové úvodné nastavenie, ktoré vás prevedie obrazovkami samotnej aplikácie

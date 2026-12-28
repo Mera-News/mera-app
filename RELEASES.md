@@ -51,6 +51,22 @@ the app version set to 1.3.8 for that build only, so its bundles differ from the
 
 ## Store builds
 
+### 1.5.2 (iOS build 124, Android versionCode 73)
+
+Built from the `release/1.5.2` branch. Changes since the 1.5.1 builds:
+
+- A new first setup on the app's own screens: one card asks each question over Explore, Stories, Profile and Notifications.
+- On the welcome page, the Mera Protocol line opens its rules.
+- Explore has two sides, Places and Publications. Publications you prefer or subscribe to come first.
+- Adding a town also adds its country and, in most places, its region. A town's tab shows its own news.
+- A followed story can be filtered by country and publication.
+- The Feed has no filter and lists no discarded stories. Each fact's page shows Suggested or Discarded stories.
+- On a fact's page, "Show me" is a choice of All, Medium and up, or High and up.
+- News search opens from Stories and loads every result as you scroll.
+- Export reading history is in Settings, under Your data, for everyone.
+- Better story suggestions while you type.
+- Layout and reliability fixes.
+
 ### 1.5.1 (iOS build 123, Android versionCode 72)
 
 Built from the `release/1.5.1` branch. Changes since the 1.5.0 builds:

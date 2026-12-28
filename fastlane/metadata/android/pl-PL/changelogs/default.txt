@@ -1,4 +1,6 @@
-• Dodaj swoje miasto do Odkrywaj, obok krajów i publikacji
-• Przytrzymaj kartę w Odkrywaj i przeciągnij ją w nowe miejsce
+• Dodaj miejscowość do Odkrywaj, wraz z jej krajem i często także regionem
+• Odkrywaj ma Miejsca i Portale. Przytrzymaj kartę, aby ją przesunąć
+• Filtruj obserwowaną historię według kraju lub portalu
 • Tłumaczenie stron internetowych jest teraz pełniejsze i bardziej niezawodne
 • Podpowiedzi historii podczas pisania pochodzą teraz z prawdziwych nagłówków
+• Nowa konfiguracja prowadzi cię przez prawdziwe ekrany aplikacji

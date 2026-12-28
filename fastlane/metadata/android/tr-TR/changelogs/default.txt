@@ -1,4 +1,6 @@
-• İlçeni Keşfet'e, ülkelerin ve yayınların yanına ekle
-• Keşfet'te bir sekmeyi basılı tutup yeni yerine sürükle
+• Keşfet'e ülkesi ve çoğu zaman bölgesiyle birlikte bir ilçe ekle
+• Keşfet'te Yerler ve Yayınlar var. Bir sekmeyi taşımak için basılı tut
+• Takip ettiğin bir haberi ülkeye veya yayına göre filtrele
 • Web sayfaları daha eksiksiz ve daha güvenilir şekilde çevriliyor
 • Yazarken çıkan haber önerileri artık gerçek haber başlıklarından geliyor
+• Seni uygulamanın kendi ekranlarında gezdiren yeni bir kurulum

@@ -1,4 +1,6 @@
-• Tilføj din by til Udforsk, ved siden af lande og medier
-• Hold en fane i Udforsk inde og træk den til et nyt sted
+• Tilføj en by til Udforsk, med dens land og ofte dens region
+• Udforsk har Steder og Medier. Hold en fane inde for at flytte den
+• Filtrer en historie, du følger, efter land eller medie
 • Websider oversættes mere fuldstændigt og mere pålideligt
 • Forslag til historier, mens du skriver, hentes nu fra rigtige overskrifter
+• En ny opsætning, der tager dig gennem appens egne skærme

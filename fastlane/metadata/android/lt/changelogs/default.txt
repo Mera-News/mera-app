@@ -1,4 +1,6 @@
-• Pridėkite savo miestą į skiltį Naršyti, šalia šalių ir leidinių
-• Skiltyje Naršyti nuspauskite ir palaikykite skirtuką, tada nuvilkite jį į naują vietą
+• Pridėkite miestą į skiltį Naršyti, kartu su jo šalimi ir dažnai regionu
+• Skiltyje Naršyti yra Vietos ir Leidiniai. Nuspauskite ir palaikykite skirtuką, kad jį perkeltumėte
+• Filtruokite sekamą istoriją pagal šalį ar leidinį
 • Tinklalapiai verčiami pilniau ir patikimiau
 • Istorijų pasiūlymai, rodomi jums rašant, dabar sudaromi pagal tikras antraštes
+• Nauja sąranka, kuri veda per pačios programėlės ekranus

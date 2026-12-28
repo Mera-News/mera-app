@@ -1,4 +1,6 @@
-• Legg til byen din i Utforsk, ved siden av land og medier
-• Hold inne en fane i Utforsk og dra den til et nytt sted
+• Legg til en by i Utforsk, med tilhørende land og ofte region
+• Utforsk har Steder og Publikasjoner. Hold inne en fane for å dra den til et nytt sted
+• Filtrer en sak du følger, etter land eller publikasjon
 • Nettsider oversettes mer fullstendig og pålitelig
 • Forslag til saker mens du skriver, kommer nå fra ekte overskrifter
+• Nytt oppsett som tar deg gjennom appens egne skjermer
