@@ -29,8 +29,7 @@ const ITEMS = [
 const TITLE_FROM = 2100;
 const ITEMS_FROM = [2600, 2800, 3000];
 
-/** `withAi` changes nothing any more: every reader can try the same six. */
-export default function EndingStep({ onStart }: { withAi: boolean; onStart: () => void }) {
+export default function EndingStep({ onStart }: { onStart: () => void }) {
     const { t } = useTranslation();
     const c = useColors();
     const dir = useOnboardingDirection();
@@ -88,7 +87,7 @@ export default function EndingStep({ onStart }: { withAi: boolean; onStart: () =
                     ))}
                 </View>
             </ScrollView>
-            <View style={[styles.button, { paddingBottom: insets.bottom + (small ? 16 : 46) }]}>
+            <View style={[styles.button, { paddingBottom: insets.bottom + 16 }]}>
                 <TrialButton testID="setup-ending-start" label={t('onboarding.v2.ending.start')} onPress={onStart} />
             </View>
         </View>

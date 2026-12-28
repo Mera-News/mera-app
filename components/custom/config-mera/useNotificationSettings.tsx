@@ -14,7 +14,8 @@ const AUTO_SAVE_DELAY_MS = 800;
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 interface UseNotificationSettingsOptions {
-    /** Setup's reminder question: no "enabled" message, it would only repeat the phone's own dialog. */
+    /** Setup's reminder question: no "enabled" message, it would only repeat the phone's own dialog, and a
+     *  failed read says nothing, since the wheel does not wait for it. */
     inSetup: boolean;
     toast: ReturnType<typeof useToast>;
 }
@@ -29,6 +30,10 @@ export function useNotificationSettings({ inSetup, toast }: UseNotificationSetti
     // The phone refused notifications for Mera: only phone settings can undo it.
     const [osRefused, setOsRefused] = useState(false);
     const [selectedHours, setSelectedHours] = useState<number[]>([]);
+
+    // Read by the load when it fails, which can be after the question has changed.
+    const inSetupRef = useRef(inSetup);
+    inSetupRef.current = inSetup;
 
     useEffect(() => {
         loadAllSettings();
@@ -60,6 +65,7 @@ export function useNotificationSettings({ inSetup, toast }: UseNotificationSetti
                 }
             }
         } catch {
+            if (inSetupRef.current) return;
             toast.show({
                 render: () => (
                     <MeraToast

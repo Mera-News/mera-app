@@ -12,7 +12,7 @@ import database from '@/lib/database';
 import { deleteSetting, getSetting } from '@/lib/database/services/setting-service';
 import { beginSetup, endSetup, setSetupHandlers, setSetupStep } from '@/lib/setup/setup-store';
 import { useUserStore } from '@/lib/stores/user-store';
-import { resetToastQueue } from '@/lib/toast/toast-queue';
+import { resetToastQueue, useToastQueue } from '@/lib/toast/toast-queue';
 import { FIXTURE_ACCOUNT, graphql, HttpResponse, initI18nEn, mockGql, mockGqlError, server, signInFixtureAccount } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 
@@ -80,6 +80,27 @@ it('shows the wheel with the switch off, and no chip for the server default', as
     expect(switchOn()).toBe(false);
     expect(screen.getByTestId('hour-picker-wheel')).toBeTruthy();
     expect(screen.queryAllByTestId(/^hour-picker-\d+$/)).toEqual([]);
+});
+
+it('shows the wheel at once, and says nothing when the server cannot be read', async () => {
+    let answer!: () => void;
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    let asked = 0;
+    server.use(
+        graphql.query('GetUserPersona', async () => {
+            asked++;
+            await held;
+            return HttpResponse.json({ errors: [{ message: 'down', extensions: { code: 'INTERNAL_SERVER_ERROR' } }] });
+        }),
+    );
+    await render(<NotificationSettingsScreen onBack={() => {}} />);
+    expect(screen.getByTestId('hour-picker-wheel')).toBeTruthy();
+    await waitFor(() => expect(asked).toBeGreaterThan(0));
+    await act(async () => {
+        answer();
+        await new Promise((r) => setTimeout(r, 100));
+    });
+    expect(useToastQueue.getState().entries).toEqual([]);
 });
 
 it('Save keeps the hour, asks the phone, turns notifications on and goes on once', async () => {

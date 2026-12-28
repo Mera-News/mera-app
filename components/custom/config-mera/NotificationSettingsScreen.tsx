@@ -62,7 +62,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
     const [picked, setPicked] = useState<number[] | null>(null);
     const latest = useRef<number[] | null>(null);
     const hours = !inSetup ? selectedHours : (picked ?? (notificationsEnabled ? selectedHours : []));
-    const band = useReportSetupBand(inSetup && !isLoading);
+    const band = useReportSetupBand(inSetup);
     const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
     const saving = useRef(false);
     useEffect(() => {
@@ -215,7 +215,8 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
                     <DrillDownHeader title={t('notifications.title')} onBack={onBack} />
                 </Box>
 
-                {isLoading ? (
+                {/* Setup's wheel does not wait for the server: offline it would wait for nothing. */}
+                {isLoading && !inSetup ? (
                     <VStack className="flex-1 justify-center items-center">
                         <Spinner size="large" />
                     </VStack>
