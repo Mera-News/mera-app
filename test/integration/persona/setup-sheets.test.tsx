@@ -5,7 +5,8 @@
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AccessibilityInfo } from 'react-native';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
@@ -231,6 +232,10 @@ describe('the fact sheet', () => {
         await find('chat-topics-card');
         expect(query('setup-card')).toBeNull();
         expect(query('sheet-fact-done')).toBeNull();
+        // The drawing's pill, with the card's text size.
+        const button = await find('sheet-fact-continue');
+        expect(StyleSheet.flatten(button.props.style).minHeight).toBe(52);
+        expect(StyleSheet.flatten(within(button).getByText('Continue', hidden).props.style)).toMatchObject({ fontSize: 17, lineHeight: 24 });
         expect(useAppSheet.getState().closing).toBe(false);
         await press('sheet-fact-continue');
         await closed();

@@ -57,7 +57,7 @@ export default function StepSheet({
 
     const ready = !!action?.enabled;
     const footer = !ready ? null : inSetup ? (
-        <SheetButton kind="fill" label={t('onboarding.v2.top.continue')} onPress={() => action.onPress()} testID={`${testID}-continue`} />
+        <SheetButton kind="fill" tall label={t('onboarding.v2.top.continue')} onPress={() => action.onPress()} testID={`${testID}-continue`} />
     ) : (
         <>
             <SheetButton kind="ghost" icon={action.cancelCloses ? undefined : 'back'} label={t('common.cancel')} onPress={() => action.onCancel?.()} testID={`${testID}-cancel`} />

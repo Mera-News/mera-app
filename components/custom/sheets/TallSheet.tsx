@@ -66,18 +66,20 @@ export default function TallSheet({ visible, onClose, onClosed, footer, footerTo
 }
 
 /** A footer pill: `fill` is the ink button, `ghost` the outlined one (the chat cards' buttons). `icon="back"`
- *  leads with a back chevron. */
+ *  leads with a back chevron. `tall` is setup's 52pt pill. */
 export function SheetButton({
     label,
     onPress,
     kind,
     icon,
+    tall,
     testID,
 }: {
     label: string;
     onPress: () => void;
     kind: 'fill' | 'ghost';
     icon?: 'back';
+    tall?: boolean;
     testID: string;
 }) {
     const styles = useStyles();
@@ -87,7 +89,7 @@ export function SheetButton({
         <Pressable
             onPress={onPress}
             accessibilityRole="button"
-            style={[styles.button, styles.buttonFlex, fill ? styles.buttonPrimary : styles.buttonSecondary, icon && styles.withIcon]}
+            style={[styles.button, styles.buttonFlex, fill ? styles.buttonPrimary : styles.buttonSecondary, icon && styles.withIcon, tall && styles.tall]}
             testID={testID}
         >
             {icon ? (
@@ -98,7 +100,7 @@ export function SheetButton({
                     color={fill ? colors.onAccent : colors.ink}
                 />
             ) : null}
-            <Text style={[styles.buttonLabel, fill ? styles.primaryLabel : styles.secondaryLabel]}>{label}</Text>
+            <Text style={[styles.buttonLabel, fill ? styles.primaryLabel : styles.secondaryLabel, tall && styles.tallLabel]}>{label}</Text>
         </Pressable>
     );
 }
@@ -111,6 +113,8 @@ const useStyles = themedStyles((c) =>
         footer: { flexDirection: 'row', gap: 10, paddingTop: 10, paddingHorizontal: SIDE },
         footerTop: { paddingTop: 12, paddingHorizontal: SIDE },
         footerShort: { paddingTop: 16, paddingHorizontal: 0 },
+        tall: { minHeight: 52 },
+        tallLabel: { fontSize: 17, lineHeight: 24 },
         withIcon: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 },
     }),
 );
