@@ -271,8 +271,9 @@ jest.doMock(require('path').join(__dirname, 'node_modules/react-native-reanimate
   initializeReanimatedModule: () => {},
 }));
 // The mock hands makeMutable's initial value back, so a clock made outside React had no `.value`.
-// Set on the mock itself, for the suites that build their own by spreading it.
-require('react-native-reanimated/mock').makeMutable = (value) => ({ value });
+// Set on the mock itself, for the suites that build their own by spreading it. In a factory: loading it here would load
+// React Native before a suite's own mocks of it are in place.
+jest.mock('react-native-reanimated/mock', () => Object.assign(jest.requireActual('react-native-reanimated/mock'), { makeMutable: (value) => ({ value }) }));
 jest.mock('react-native-reanimated', () => ({
   ...require('react-native-reanimated/mock'),
   useComposedEventHandler: () => () => {},
