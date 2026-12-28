@@ -1,28 +1,28 @@
 Mera mobile app
 Copyright 2025-2026 Mera Labs B.V.
 
-This product is distributed under the Mera Source-Available License, Version 1.0.
-See LICENSE.md for the full license text and TRADEMARK.md for trademark terms.
+This product is open source under the GNU Affero General Public License v3.0
+(AGPL-3.0-only). See LICENSE for the full license text, LICENSE-EXCEPTIONS.md
+for the additional permissions and TRADEMARK.md for trademark terms.
 
 ------------------------------------------------------------------------------
 mera-news-client
 ------------------------------------------------------------------------------
 
 The app's logic (data, scoring, chat and the model harnesses) comes from
-mera-news-client, Copyright 2025-2026 Mera Labs B.V., published under the
-PolyForm Shield License 1.0.0. Its source is at
+mera-news-client, Copyright 2025-2026 Mera Labs B.V. Its source is at
 https://github.com/Mera-News/mera-news-client. Mera Labs B.V. holds the
-copyright in it and includes it in this app under this app's license.
+copyright in it and includes it in this app under the AGPL-3.0-only. The commit
+this app pins still carries the PolyForm Shield License 1.0.0 file it was
+published with.
 
 ------------------------------------------------------------------------------
 Third-party notices
 ------------------------------------------------------------------------------
 
 This software depends on third-party open-source packages. The notices below
-cover license terms that require explicit acknowledgement or election. All
-other dependencies are distributed under permissive licenses (MIT, ISC,
-BSD-2-Clause, BSD-3-Clause) that require no additional notice beyond their
-own bundled license text in node_modules.
+cover license terms that require explicit acknowledgement or election. Other
+dependencies keep their own license texts in node_modules.
 
 libsecp256k1
   Bundled, unmodified, in modules/mera-x25519/ios/secp256k1 and compiled into the
@@ -32,6 +32,13 @@ libsecp256k1
 node-forge
   Licensed under "(BSD-3-Clause OR GPL-2.0)". This project elects to use
   node-forge under the BSD-3-Clause license.
+
+mera-news-browser / @duckduckgo/autoconsent
+  Both are bundled in the app under the Mozilla Public License 2.0.
+  mera-news-browser is Copyright 2026 Mera Labs B.V.
+  (https://github.com/Mera-News/mera-news-browser). autoconsent is by
+  DuckDuckGo (https://github.com/duckduckgo/autoconsent). The licence texts are
+  in the mera-news-browser package.
 
 Apache License 2.0 dependencies
   This project transitively depends on packages licensed under the Apache

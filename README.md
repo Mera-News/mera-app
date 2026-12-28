@@ -3,16 +3,16 @@
 [![App Store](https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/nl/app/mera-news/id6754119677)
 [![Google Play](https://img.shields.io/badge/Google%20Play-Download-414141?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.mera.news)
 
-[![License: Source-Available](https://img.shields.io/badge/License-Source--Available%20(not%20open%20source)-orange)](LICENSE.md)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue)](LICENSE)
 [![Platform: iOS & Android](https://img.shields.io/badge/Platform-iOS%20%26%20Android-lightgrey)]()
 
 ## What is Mera?
 
 Mera is a personalized news app for iOS and Android. It scores article relevance with an LLM that runs **either fully on-device or in a confidential cloud TEE**, with the inference path chosen per the user's settings. Both paths uphold the **Mera Protocol**: your profile and reading history stay on the device, and inference is only ever performed locally or inside an encrypted environment. News is fetched and personalized in real time against the Mera backend.
 
-This repository is **source-available, not open source**, published under the [Mera Source-Available License](LICENSE.md), which grants the right to read, compile, and run the software for study, security review, and evaluation, and does not grant production or commercial use. Copyright © 2025-2026 Mera Labs B.V. (KVK 42077437).
+This repository is open source under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only), with [additional permissions](LICENSE-EXCEPTIONS.md) for closed platform components and plugins. Copyright © 2025-2026 Mera Labs B.V. (KVK 42077437).
 
-> **Most of the app's logic and the news side of the backend are public.** The app's non-UI logic lives in [`mera-news-client`](https://github.com/Mera-News/mera-news-client), and the news server in [`mera-news-data-server`](https://github.com/Mera-News/mera-news-data-server), both source-available under PolyForm Shield 1.0.0. Anyone can run the news side themselves. Sign-in, accounts, billing and notifications stay private. See [What is public and what is private](#what-is-public-and-what-is-private).
+> **Most of the app's logic and the news side of the backend are public.** The app's non-UI logic lives in [`mera-news-client`](https://github.com/Mera-News/mera-news-client), and the news server in [`mera-news-data-server`](https://github.com/Mera-News/mera-news-data-server), both open source under AGPL-3.0-only. Anyone can run the news side themselves. Sign-in, accounts, billing and notifications stay private. See [What is public and what is private](#what-is-public-and-what-is-private).
 
 ## Architecture Overview
 
@@ -33,7 +33,7 @@ Mera is built on **Expo SDK 58 / React Native 0.88** with **React 19**. Key laye
   **Not end-to-end encrypted:** web search and fact-check search. The query text goes to Mera's server over a normal secure connection.
 - **Better Auth** handles accounts. You sign in with the phone itself (App Attest on iOS, Play Integrity on Android). There is no email, password, Apple or Google sign-in: each account is anonymous, with a placeholder address the server makes up. The server refuses to create an account with, or add, a real address, and Mera holds no email addresses. On Android the server stores only a keyed hash of the device id. Session tokens are kept in expo-secure-store. Google sign-in is used only to connect Google Drive for backups.
 - **Configurable backend**: all three service endpoints are set via environment variables, so the app can be pointed at any backend satisfying the contracts below. Note the caveat in [Backend Requirements](#backend-requirements-byo-backend): the auth and GraphQL endpoints need a Mera Labs deployment or your own implementation, because those services are private.
-- **`mera-inference-gateway`**: the E2EE inference relay, published as [`mera-inference-gateway`](https://github.com/Mera-News/mera-inference-gateway), source-available under PolyForm Shield 1.0.0.
+- **`mera-inference-gateway`**: the E2EE inference relay, published as [`mera-inference-gateway`](https://github.com/Mera-News/mera-inference-gateway), open source under AGPL-3.0-only.
 
 ## Prerequisites
 
@@ -127,7 +127,7 @@ The AI logic that builds the personalized feed (topic generation, relevance scor
 Publishing the client shows what the app *sends*. The news side of the backend is public too, so you
 can also read how news is fetched and served. The parts that know who you are stay private.
 
-**Public, source-available under PolyForm Shield 1.0.0** (free to self-host, not open source):
+**Public, open source under AGPL-3.0-only:**
 
 | Repository | What it is |
 |---|---|
@@ -136,10 +136,10 @@ can also read how news is fetched and served. The parts that know who you are st
 | [`mera-news-pod`](https://github.com/Mera-News/mera-news-pod) and [`mera-news-pod-plugins`](https://github.com/Mera-News/mera-news-pod-plugins) | A self-hosted host that runs the client for one person |
 | [`mera-inference-gateway`](https://github.com/Mera-News/mera-inference-gateway) | The encrypted inference relay |
 
-This repository is source-available under its own licence (see below).
+This repository is open source under the same licence, with additional permissions (see [Licence](#licence)).
 
 **Private:** sign-in, the app's GraphQL API that wraps the news server, billing, push notifications,
-account purge and the admin board. Mera's production runs the public news server's code inside these
+account purge, the admin board and story clustering. Mera's production runs the public news server's code inside these
 private services: ingest inside Mera's worker, retrieval inside the app API.
 
 **Self-hosting.** Anyone can run the news side themselves, as Mera News Self-Hosted on the Mera News
@@ -179,20 +179,25 @@ Stated here rather than omitted:
   Google Drive stay there.
 - **Prompt-injection hardening** in AI-processed content is ongoing.
 
-## License & Trademark
+## Licence
 
-**Source-available, not open source.** This repository is published under the
-[Mera Source-Available License](LICENSE.md), which grants a worldwide, royalty-free, revocable licence to
-access, read, download, compile, and run the software **for personal study, security review, auditing,
-and evaluation**. It does **not** grant production, commercial, or competing use. "Open source" has a
-specific meaning (an OSI-approved licence with the freedom to use and redistribute) and this licence
-does not meet it; see `LICENSE.md` for the exact grant and restrictions.
+Copyright Mera Labs B.V.
 
-Copyright © 2025-2026 Mera Labs B.V. (KVK 42077437). Rights not expressly granted are reserved.
+This code is open source under the GNU Affero General Public License v3.0 (AGPL-3.0-only). See `LICENSE`.
+
+In short: you may run it, change it, share it and sell it. If you distribute it, or let people use
+your changed version over a network, you must offer them its source code under the same licence.
+This summary is not the licence. The `LICENSE` file is.
+
+`LICENSE-EXCEPTIONS.md` adds permissions for closed platform components and plugins.
+
+Mera News and Mera Protocol are trademarks, and the licence does not cover them. See `TRADEMARK.md`.
+To use the code without sharing your own, see `COMMERCIAL.md`.
+To contribute, see `CONTRIBUTING.md`.
+
+Copyright © 2025-2026 Mera Labs B.V. (KVK 42077437).
 
 `"private": true` in `package.json` is intentional: it prevents accidental `npm publish`.
-
-See [TRADEMARK.md](TRADEMARK.md) for trademark restrictions.
 
 For licensing inquiries: contact@mera.news
 For security vulnerabilities: see [SECURITY.md](SECURITY.md)
