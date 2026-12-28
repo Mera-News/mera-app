@@ -16,8 +16,8 @@ import { isTight } from '../flow/tight';
 import { useKeyboardHeight } from '../flow/use-keyboard-up';
 import { SHEET_MAX_SCALE } from './BlankSentence';
 
-const ROW = 44;
-const MOST_ROWS = 6;
+const ROW = 46;
+const MOST_ROWS = 8;
 
 /** The question's frame, for `anchor`. */
 export function useAnchor(): [LayoutRectangle | null, (e: LayoutChangeEvent) => void] {
@@ -89,7 +89,7 @@ export function SuggestRow({
             accessibilityRole="button"
             accessibilityLabel={label}
             accessibilityState={checked ? { selected: true } : undefined}
-            style={[styles.row, { flexDirection: dir.row }]}
+            style={[styles.row, styles.ruled, { flexDirection: dir.row, borderBottomColor: colors.line }]}
             testID={testID}
         >
             <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" maxFontSizeMultiplier={SHEET_MAX_SCALE} style={styles.flag}>
@@ -98,7 +98,7 @@ export function SuggestRow({
             <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} numberOfLines={1} style={[styles.name, { color: colors.ink }, dir.text]}>
                 {children}
             </Text>
-            {checked ? <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={22} color={colors.ink} /> : null}
+            <MaterialIcons {...DECORATIVE_ICON_A11Y} name={checked ? 'check' : 'add'} size={22} color={checked ? colors.ink : colors.ink3} />
         </Pressable>
     );
 }
@@ -119,6 +119,7 @@ const styles = StyleSheet.create({
     over: { zIndex: 10, elevation: 10 },
     list: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 12 },
     row: { minHeight: ROW, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12 },
+    ruled: { marginHorizontal: 12, paddingHorizontal: 0, borderBottomWidth: StyleSheet.hairlineWidth },
     flag: { fontSize: 22, lineHeight: 33, width: 30, textAlign: 'center' },
     name: { flex: 1, fontSize: 17, lineHeight: 26, fontWeight: '500' },
     note: { flex: 1, fontSize: 14, lineHeight: 21 },

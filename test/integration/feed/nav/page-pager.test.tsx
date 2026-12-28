@@ -168,3 +168,23 @@ it('a tap and a finished swipe change the page at the same speed', async () => {
   await screen.rerender(pager(2));
   expect(mockDurations).toEqual([200, 200]);
 });
+
+it('closing the open last page leaves no panel for a page that is gone', async () => {
+  const row = (ids: string[], index: number) => (
+    <GestureHandlerRootView><PagePager
+      testID="pager"
+      index={index}
+      count={ids.length}
+      keep={[]}
+      enabled
+      keyOf={(i) => ids[i]}
+      renderPanel={() => null}
+      onIndexChange={changes}
+      progress={{ value: index } as never}
+    /></GestureHandlerRootView>
+  );
+  await render(row(['a', 'b', 'c'], 2));
+  await layout(400);
+  await screen.rerender(row(['a', 'b'], 1));
+  expect(screen.queryByTestId('pager-panel-undefined', { includeHiddenElements: true })).toBeNull();
+});

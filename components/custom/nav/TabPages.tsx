@@ -74,6 +74,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   group = '',
   settled,
   onPick,
+  endClear,
   top,
   removablePage,
   onRemovePage,
@@ -405,6 +406,8 @@ const TabPages: React.FC<TabPagesProps> = ({
             removable={canRemove ? removablePage : undefined}
             onLongPressPill={canRemove && !setupOn ? () => setRemoving(!adding) : undefined}
             dead={setupOn && tab !== 'world'}
+            crossInside={!!adding}
+            endClear={endClear}
             onRemovePill={onRemovePage}
             onReorder={onReorderPages}
           />

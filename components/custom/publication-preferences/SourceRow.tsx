@@ -47,7 +47,7 @@ export interface SourceRowProps {
     readonly onRemove?: (shownAs: string) => void;
     /** Opens the page. Absent (onboarding): a row tap stars it. */
     readonly onPress?: () => void;
-    /** It has a tab already: a check at the end. */
+    /** A row that adds a tab: a + at the end, a check once it has one. */
     readonly checked?: boolean;
     readonly testID: string;
     /** Show `rawName` as written: a name looked up for display is sent to the server. */
@@ -88,7 +88,7 @@ export default function SourceRow({
     onNotPreferred,
     onRemove,
     onPress,
-    checked = false,
+    checked,
     testID,
     maxScale,
 }: SourceRowProps) {
@@ -118,6 +118,8 @@ export default function SourceRow({
         title
     );
     const named = country ? `${shown}, ${country.name}` : shown;
+    // Inside the pressed area, so a tap on it adds too.
+    const mark = checked === undefined ? null : <MaterialIcons {...DECORATIVE_ICON_A11Y} name={checked ? 'check' : 'add'} size={ICON} color={checked ? c.ink : c.ink3} />;
 
     if (!onPress && onStar) {
         return (
@@ -150,8 +152,9 @@ export default function SourceRow({
             <View style={styles.flex}>
                 {onPress ? (
                     <>
-                        <View style={[styles.body, pressed ? { opacity: PRESSED_OPACITY } : null]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                            {name}
+                        <View style={[styles.body, mark ? [styles.marked, { flexDirection: dir.row }] : null, pressed ? { opacity: PRESSED_OPACITY } : null]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                            {mark ? <View style={styles.text}>{name}</View> : name}
+                            {mark}
                         </View>
                         <TapPressable
                             testID={testID}
@@ -216,7 +219,6 @@ export default function SourceRow({
                     <MaterialIcons name="close" size={ICON} color={c.ink2} />
                 </RowControl>
             ) : null}
-            {checked ? <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={ICON} color={c.ink} /> : null}
         </View>
     );
 }
@@ -225,6 +227,8 @@ const styles = StyleSheet.create({
     row: { minHeight: ROW, alignItems: 'center', justifyContent: 'space-between', gap: 4, borderBottomWidth: StyleSheet.hairlineWidth },
     flex: { flex: 1, alignSelf: 'stretch', justifyContent: 'center' },
     body: { paddingVertical: 12 },
+    marked: { alignItems: 'center', gap: 4 },
+    text: { flex: 1 },
     // 1.4 times the size: no script's marks are clipped.
     name: { flex: 1, fontSize: 20, lineHeight: 28, fontWeight: '600' },
     // Over the country line, the name keeps its own height.

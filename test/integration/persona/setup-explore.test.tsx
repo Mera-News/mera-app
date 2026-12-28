@@ -1,10 +1,12 @@
 // Setup's two Explore questions (Places, Publications) through the real WorldPages, TabPages, add field, place and
 // publication search and stored rows. Faked at the edges: the news lists, the requests (MSW), the feed sync a
 // saved country starts, and Reanimated (shared values kept across renders).
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
-import { BackHandler, Keyboard, Platform } from 'react-native';
+import { BackHandler, Dimensions, Keyboard, Platform, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { initialWindowMetrics } from 'react-native-safe-area-context';
 
 import { consumePendingPage } from '@/components/custom/nav/navigate-to-page';
 import type { ExplorePage } from '@/components/custom/explore/use-explore-pages';
@@ -18,6 +20,7 @@ import { addPlacePage } from '@/lib/explore/place-pages';
 import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
 import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
+import { reportTabBarTop } from '@/lib/navigation/tab-bar';
 import { resetPageOrders } from '@/lib/navigation/page-order';
 import { beginSetup, endSetup, reportSetupCardHeight, setSetupStep, useSetupBand, type SetupBand } from '@/lib/setup/setup-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
@@ -26,6 +29,13 @@ import { toastManager } from '@/lib/toast-manager';
 import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
 
+/** A tab's own insets; the window's are `initialWindowMetrics`. */
+let mockTabBottom = 0;
+jest.mock('react-native-safe-area-context', () => ({
+    ...require('react-native-safe-area-context/jest/mock').default,
+    useSafeAreaInsets: () => ({ top: 0, bottom: mockTabBottom, left: 0, right: 0 }),
+    initialWindowMetrics: { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 0, bottom: 0, left: 0, right: 0 } },
+}));
 jest.mock('react-native-reanimated', () => {
     const R = require('react');
     const shared = (value: unknown) => {
@@ -166,6 +176,7 @@ jest.setTimeout(30_000);
 beforeAll(initI18nEn);
 beforeEach(() => {
     band = null;
+    mockTabBottom = initialWindowMetrics!.insets.bottom = 0;
     failSearch = false;
     regions = [];
     resetPageOrders();
@@ -461,6 +472,74 @@ it('a failed search offers Try again, and what was typed is never logged or an i
     await screen.findByText("We don't have this publisher yet", undefined, { timeout: 5000 });
     expect(JSON.stringify(logs.flatMap((l) => l.mock.calls))).not.toContain('Qqmarker');
     expect(testIds()).not.toContain('Qqmarker');
+});
+
+const styleOf = (id: string) => StyleSheet.flatten(screen.getByTestId(id, hidden).props.style);
+const ADD = String.fromCodePoint(MaterialIcons.glyphMap.add as number);
+
+describe('as drawn', () => {
+    it('the list shows eight rows, each with a + and a line, and nothing of the empty page is behind it', async () => {
+        const ten = Array.from({ length: 10 }, (_, i) => publisher(`p${i}`, `Paper ${i}`));
+        server.use(
+            graphql.query('GetNewsPublishers', () =>
+                HttpResponse.json({ data: { newsPublishers: { __typename: 'NewsPublishersResponse', newsPublishers: ten, publishers: ten, pageInfo, itemCursors: [] } } }),
+            ),
+        );
+        await step('trust');
+        await open();
+        await screen.findByText('Paper 0');
+        expect(screen.queryByText('No publication selected', hidden)).toBeNull();
+        expect(screen.queryByTestId('explore-empty-mark', hidden)).toBeNull();
+        expect(styleOf('explore-add-list-scroll').maxHeight).toBe(8 * 46);
+        expect(within(screen.getByTestId('explore-add-list')).getAllByText(ADD, hidden)).toHaveLength(10);
+        expect(styleOf('explore-add-0')).toMatchObject({ minHeight: 46, marginHorizontal: 12, borderBottomWidth: StyleSheet.hairlineWidth });
+    });
+
+    it('a town row has a + too', async () => {
+        await open();
+        await waitFor(() => expect(field()).toBeTruthy());
+        await type('zzm');
+        await screen.findByTestId('explore-add-town-0');
+        expect(within(screen.getByTestId('explore-add-list')).getAllByText(ADD, hidden)).toHaveLength(1);
+    });
+
+    it('the field is in 16 regular, and the chips sit 5 under it', async () => {
+        await open();
+        await waitFor(() => expect(field()).toBeTruthy());
+        expect(StyleSheet.flatten(field()!.props.style)).toMatchObject({ fontSize: 16, fontWeight: '400', lineHeight: 23 });
+        expect(StyleSheet.flatten(screen.getByTestId('page-strip-scroll', hidden).parent!.props.style)).toMatchObject({ marginTop: 5, marginBottom: -5 });
+    });
+
+    it('while the tooltip shows, the chip row keeps its width free at the end', async () => {
+        await open();
+        await waitFor(() => expect(field()).toBeTruthy());
+        await pickCountry('belg', 'BE');
+        await waitFor(() => expect(styleOf('page-strip-pills').paddingEnd).toBe(14 + 162 + 14));
+        await press('page-pill-world');
+        expect(styleOf('page-strip-pills').paddingEnd).toBeUndefined();
+    });
+
+    it('with the field open a chip has its × inside, after the name', async () => {
+        await open();
+        await waitFor(() => expect(field()).toBeTruthy());
+        await pickCountry('belg', 'BE');
+        await press('explore-add');
+        expect(styleOf('page-pill-country:BE-remove')).toMatchObject({ width: 36, end: 0, top: 0, bottom: 0 });
+        expect(within(screen.getByTestId('page-pill-country:BE-chip', hidden)).getByText(String.fromCodePoint(MaterialIcons.glyphMap.close as number), hidden)).toBeTruthy();
+    });
+
+    it('with nothing selected the bright part ends 22 into the card', async () => {
+        mockTabBottom = 83;
+        initialWindowMetrics!.insets.bottom = 34;
+        const { height } = Dimensions.get('window');
+        reportTabBarTop(83, height);
+        await step('trust');
+        await open();
+        await screen.findByText('Alpha');
+        await focus();
+        await submit();
+        await waitFor(() => expect(band).toEqual({ top: 0, height: height - 83 - 12 - 180 + 22 }));
+    });
 });
 
 it('offline, then online: the names still come', async () => {

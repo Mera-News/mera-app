@@ -136,6 +136,10 @@ interface PageStripProps {
   readonly picture?: boolean;
   /** Setup: the segmented track and the title's side control are drawn only. The segmented side controls stay live. */
   readonly dead?: boolean;
+  /** Explore's add field is open: × is inside the chip, not a badge. */
+  readonly crossInside?: boolean;
+  /** Width kept free at the chip row's end (a tooltip covers it): the open chip is shown short of it. */
+  readonly endClear?: number;
 }
 
 const NO_DOT: PageDot = { visible: false };
@@ -160,6 +164,8 @@ interface PillProps {
   readonly removing?: boolean;
   /** × inside the chip; the chip also fades in and out and closes up. */
   readonly inline?: boolean;
+  /** × inside the chip while it is removable. */
+  readonly crossInside?: boolean;
   /** `inline`: how long after the row's change the chip comes in. */
   readonly delay?: number;
   /** How many chips before it never move. */
@@ -204,13 +210,14 @@ const Pill: React.FC<PillProps> = ({
   removing = false,
   inline = false,
   delay = 0,
+  crossInside = false,
   fixed,
   onMove,
   drag,
 }) => {
   const { t } = useTranslation();
   const motion = useMotionAllowed();
-  const inlineX = inline && !!onRemove;
+  const inlineX = (inline || crossInside) && !!onRemove;
   const held = drag === 'held';
   const tag = held ? 'held' : pageTag(pill.id, position);
   const useDot = pill.useDot ?? noDot;
@@ -288,7 +295,7 @@ const Pill: React.FC<PillProps> = ({
     else if (actionName === 'later') onMove?.(pill.id, 1);
     else if (actionName === 'remove') onRemove?.(pill.id);
   };
-  const showX = removing && !!onRemove;
+  const showX = removing && !!onRemove && !inlineX;
 
   const onFrame = (e: LayoutChangeEvent) => {
     const l = e.nativeEvent.layout;
@@ -386,6 +393,8 @@ const PageStrip: React.FC<PageStripProps> = ({
   inlineRemove = false,
   picture = false,
   dead = false,
+  crossInside = false,
+  endClear = 0,
 }) => {
   const { t } = useTranslation();
   const colors = useColors();
@@ -417,10 +426,10 @@ const PageStrip: React.FC<PageStripProps> = ({
   const contentWidth = useRef(0);
   const show = useCallback(
     (l: ChipFrame, animated = true) => {
-      const to = revealOffset(l.x, l.width, scrollX.value, viewport.value, contentWidth.current);
+      const to = revealOffset(l.x, l.width, scrollX.value, viewport.value - endClear, contentWidth.current);
       if (to !== null) scrollRef.current?.scrollTo({ x: to, animated });
     },
-    [scrollRef, scrollX, viewport],
+    [scrollRef, scrollX, viewport, endClear],
   );
   const reveal = useCallback(
     (id: PageId, animated?: boolean) => {
@@ -429,6 +438,7 @@ const PageStrip: React.FC<PageStripProps> = ({
     },
     [show],
   );
+  const clearedRef = useRef(0);
   // The chips that never move, at the row's start.
   const fixed = pages[0]?.fixed ? 1 : 0;
   const chipDrag = useChipDrag({ ids, fixed, onLift: onLongPressPill, onReorder, onDrop: show, scrollRef, scrollX, viewport, content });
@@ -450,6 +460,12 @@ const PageStrip: React.FC<PageStripProps> = ({
   // (Feed's three on an SE) read as a row that scrolls, not as a clipped word.
   // A tab fully in view never fades (chipOpacity).
   const fade = { scrollX, viewport };
+
+  // A row that comes back after an empty one starts at its beginning, and no scroll event says so.
+  const empty = !pages.length;
+  useEffect(() => {
+    if (empty) scrollX.value = 0;
+  }, [empty, scrollX]);
 
   useEffect(() => {
     activeRef.current = activeId;
@@ -489,6 +505,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         onRemove={onRemovePill && removable?.(id) ? onRemovePill : undefined}
         removing={removing}
         inline={inlineRemove}
+        crossInside={crossInside}
         delay={arriving.indexOf(id) * ARRIVE_STEP_MS}
         onMove={i < fixed ? undefined : onMove}
         fixed={fixed}
@@ -524,7 +541,7 @@ const PageStrip: React.FC<PageStripProps> = ({
     /* The row's own padding (not the scroller's), so each pill's layout x is its place in the scrolled content. */
     const row = (
       <View
-        style={[styles.pills, styles.chipGap, styles.rowPad]}
+        style={[styles.pills, styles.chipGap, styles.rowPad, endClear ? { paddingEnd: ROW_START + endClear } : null]}
         accessibilityRole={ROLES.row}
         onLayout={(e) => content.set(e.nativeEvent.layout.width)}
         testID="page-strip-pills"
@@ -542,7 +559,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         {top && drawn ? <View {...drawn}>{top}</View> : top}
         {/* No empty row: Publications with no tab starts its list right under the top row. */}
         {pills.length ? (
-        <View style={[styles.pillRow, styles.fullBleed]} pointerEvents="box-none">
+        <View style={[styles.pillRow, styles.fullBleed, top ? styles.underTop : null]} pointerEvents="box-none">
           <Animated.ScrollView
             ref={scrollRef}
             horizontal
@@ -559,6 +576,9 @@ const PageStrip: React.FC<PageStripProps> = ({
             }}
             onContentSizeChange={(w) => {
               contentWidth.current = w;
+              // The room kept at the end is there now, or gone again.
+              if (endClear || clearedRef.current) reveal(activeRef.current);
+              clearedRef.current = endClear;
             }}
             testID="page-strip-scroll"
           >
@@ -632,6 +652,8 @@ const styles = StyleSheet.create({
   sideSlot: { width: SIDE_SLOT, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   atEnd: { marginStart: 'auto' },
   fullBleed: { marginHorizontal: -HEADER_SIDE_PAD },
+  // 10pt from the field or switch to the chips; the header keeps its height.
+  underTop: { marginTop: HEADER_BOTTOM_PAD, marginBottom: -HEADER_BOTTOM_PAD },
   rowPad: { paddingHorizontal: ROW_START },
   trackSpace: { flex: 1, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   pills: { flexDirection: 'row', alignItems: 'center', gap: PILL_GAP },

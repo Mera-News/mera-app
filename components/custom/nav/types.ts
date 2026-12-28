@@ -69,6 +69,8 @@ export interface TabPagesProps {
   readonly settled?: boolean;
   /** The reader tapped or swiped to a page, or dragged the news while the page takes no touch itself. */
   readonly onPick?: () => void;
+  /** Explore: the width a tooltip covers at the chip row's end. */
+  readonly endClear?: number;
   /** Explore: the header's top row, over the chips. */
   readonly top?: React.ReactNode;
   /** Explore: chips a long press can remove (× on the chip). World never is. */

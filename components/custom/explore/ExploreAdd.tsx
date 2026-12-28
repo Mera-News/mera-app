@@ -282,10 +282,10 @@ function AddPublications(props: SideProps) {
 const styles = StyleSheet.create({
     // The switch's row, so nothing under it moves; the box lines up with the tabs.
     row: { flexDirection: 'row', alignItems: 'center', height: HEADER_TRACK_HEIGHT, marginHorizontal: CHIP_ROW_INSET - HEADER_SIDE_PAD },
-    box: { flex: 1, height: 46, borderRadius: 23, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingStart: 16, paddingEnd: 4 },
+    box: { flex: 1, height: 46, borderRadius: 23, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 8, paddingStart: 13, paddingEnd: 4 },
     // Always a lineHeight: iOS reuses text fields, and one that sets none draws its placeholder at the last
     // field's (setup's 45).
-    input: { flex: 1, fontSize: 17, lineHeight: 24, fontWeight: '600', paddingVertical: 0, paddingHorizontal: 0 },
+    input: { flex: 1, fontSize: 16, lineHeight: 23, fontWeight: '400', paddingVertical: 0, paddingHorizontal: 0 },
     clear: { width: 36, height: 44, alignItems: 'center', justifyContent: 'center' },
     done: { width: 44, height: 44, alignItems: 'flex-end', justifyContent: 'center', marginStart: 14 },
     check: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },

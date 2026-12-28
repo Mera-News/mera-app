@@ -2,7 +2,7 @@
 // mounted): its place is worked out from the new row's layout and width, never the old row's.
 import { act, fireEvent, render as bareRender, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import PageStrip from '@/components/custom/nav/PageStrip';
@@ -21,6 +21,7 @@ jest.mock('react-native-reanimated', () => {
         useComposedEventHandler: () => () => {},
         useSharedValue: (v: unknown) => R.useRef(shared(v)).current,
         useAnimatedRef: () => R.useRef(null),
+        useAnimatedScrollHandler: (h: any) => (e: any) => h.onScroll(e.nativeEvent),
         makeMutable: shared,
     };
 });
@@ -82,4 +83,31 @@ it('a row first drawn with a chip far along open shows it, and a later layout of
   await layOut(PLACES);
   await act(async () => void (await new Promise((r) => setTimeout(r, 50))));
   expect(scrollTo).toHaveBeenCalledTimes(1);
+});
+
+it('a row that comes back after an empty one is not faded by where the last one was scrolled', async () => {
+  const view = await bareRender(strip(PLACES, 'world'), { wrapper: GestureHandlerRootView });
+  await layOut(PLACES);
+  await fireEvent(screen.getByTestId('page-strip-scroll'), 'scroll', { nativeEvent: { contentOffset: { x: 250, y: 0 } } });
+  // Explore's Publications with no tab draws no row, and the next one starts at its beginning.
+  await view.rerender(strip([], 'world'));
+  await view.rerender(strip(PUBS, 'pub:1'));
+  await layOut(PUBS);
+  await view.rerender(strip(PUBS, 'pub:1'));
+  expect(StyleSheet.flatten(screen.getByTestId('page-pill-pub:1-frame').props.style).opacity).toBe(1);
+});
+
+it('with room kept at the end, the open last chip stops short of it', async () => {
+  const clear = 176;
+  await bareRender(
+    <PageStrip tabLabel="Explore" pages={PLACES.map((id) => ({ id, label: id }))} activeId="country:US" onSelect={jest.fn()} endClear={clear} />,
+    { wrapper: GestureHandlerRootView },
+  );
+  await act(async () => {
+    void fireEvent(screen.getByTestId('page-strip-scroll'), 'layout', box(0, ROW));
+    PLACES.forEach((id, i) => void fireEvent(screen.getByTestId(`page-pill-${id}-frame`), 'layout', box(at(i), WIDTH)));
+    void fireEvent(screen.getByTestId('page-strip-scroll'), 'contentSizeChange', contentOf(PLACES) + clear, 46);
+  });
+  await waitFor(() => expect(scrollTo).toHaveBeenCalled());
+  expect(scrollTo.mock.lastCall![0].x).toBe(at(4) + WIDTH + 14 - (ROW - clear));
 });

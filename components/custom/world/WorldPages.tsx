@@ -1,6 +1,6 @@
 import { AddField, AddList, queueWrite, useHasWords } from '@/components/custom/explore/ExploreAdd';
 import ExploreSides from '@/components/custom/explore/ExploreSides';
-import ExploreTip from '@/components/custom/explore/ExploreTip';
+import ExploreTip, { tipRoom } from '@/components/custom/explore/ExploreTip';
 import NoPublications from '@/components/custom/explore/NoPublications';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PageSortChip, { type ExploreSort } from '@/components/custom/explore/PageSortChip';
@@ -56,7 +56,9 @@ function useSetupBright(bright: 'field' | 'list' | 'page' | null) {
     const card = Math.max(0, useSetupCardRoom() - 24);
     // As TabPages and SetupCard place the header and the card.
     const headerTop = Math.max(insets.top, Platform.OS === 'ios' ? (initialWindowMetrics?.insets.top ?? 0) : 0);
-    const barTop = measured !== null && measured > insets.bottom ? measured : insets.bottom + TAB_BAR_HEIGHT;
+    // Inside a tab the insets already hold the bar, so only the window's own tell an early measure from it.
+    const bare = initialWindowMetrics?.insets.bottom ?? 0;
+    const barTop = measured !== null && measured > bare ? measured : bare + TAB_BAR_HEIGHT;
     const top = bright === 'page' ? 0 : headerTop;
     const band = !bright
         ? null
@@ -317,7 +319,7 @@ export function WorldPages() {
             if (pageId === NO_PUBLICATION_PAGE) {
                 // Before the tabs are read there is nothing to say about them.
                 if (!loaded) return null;
-                return <NoPublications active={active} headerHeight={header.headerHeight} bottomClearance={listEndClearance} onActive={markActive} />;
+                return <NoPublications bare={!!field} active={active} headerHeight={header.headerHeight} bottomClearance={listEndClearance} onActive={markActive} />;
             }
             const page = pages.find((p) => p.id === pageId);
             if (!page) return null;
@@ -394,7 +396,7 @@ export function WorldPages() {
                 />
             );
         },
-        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, latchCountryLatest, hasLatest, chosenSort, setupStep],
+        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, latchCountryLatest, hasLatest, chosenSort, setupStep, field],
     );
 
     const activeFacets = activeId ? pageFacets[activeId] : undefined;
@@ -414,6 +416,7 @@ export function WorldPages() {
                 group={side}
                 settled={loaded}
                 onPick={dropTip}
+                endClear={tip ? tipRoom(tip) : 0}
                 renderPage={renderPage}
                 top={
                     field ? (

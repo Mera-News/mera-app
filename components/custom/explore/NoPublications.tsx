@@ -14,9 +14,11 @@ interface Props {
     readonly headerHeight: number;
     readonly bottomClearance: number;
     readonly onActive: () => void;
+    /** The add field is open: its list is all there is to see. */
+    readonly bare: boolean;
 }
 
-export default function NoPublications({ active, headerHeight, bottomClearance, onActive }: Props) {
+export default function NoPublications({ active, headerHeight, bottomClearance, onActive, bare }: Props) {
     const { t } = useTranslation();
     const colors = useColors();
     // In setup the card lies over the page's lower part.
@@ -27,8 +29,12 @@ export default function NoPublications({ active, headerHeight, bottomClearance, 
     }, [active, onActive]);
     return (
         <View style={[styles.page, { paddingTop: headerHeight, paddingBottom: cardRoom ? bar + cardRoom : bottomClearance }]} testID="explore-no-publications">
-            <EmptyMark active={active} />
-            <Text style={[styles.words, { color: colors.ink }]}>{t('explore.noPublications')}</Text>
+            {bare ? null : (
+                <>
+                    <EmptyMark active={active} />
+                    <Text style={[styles.words, { color: colors.ink }]}>{t('explore.noPublications')}</Text>
+                </>
+            )}
         </View>
     );
 }

@@ -131,7 +131,8 @@ const PagePager: React.FC<PagePagerProps> = ({
     const slides = shown.key !== activeKey && !landing.current && !reduceMotion && width > 0 && !sliding.current;
     setShown({ index, key: activeKey, leaving: slides ? shown.index : -1 });
   } else if (shown.key !== activeKey) setShown({ ...shown, key: activeKey });
-  const leaving = shown.index === index ? shown.leaving : -1;
+  // A closed page has no panel to leave.
+  const leaving = shown.index === index && shown.leaving < count ? shown.leaving : -1;
 
   // What the UI thread reads mid-gesture. RNGH applies a NEW gesture's
   // callbacks asynchronously, so a pan built over render values (index,
