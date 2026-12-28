@@ -2411,7 +2411,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "B'mod deliberat mhux dwarek",
-            "body": "Explore hija l-uniku post fejn Mera ma tuża l-profil tiegħek. Hawn ebda ħaġa ma tiġi pponteġġjata għalik, m'hemm l-ebda raġuni, u ma titgħallem xejn minn dak li tiftaħ hawn. Hija biss dak li l-kmamar tal-aħbarijiet ta' kull pajjiż qed jagħtu l-ewwel prijorità. Il-pubblikazzjoni murija għal kull storja, u l-ordni, jiddependu mil-lingwa tiegħek u mill-punteġġ tal-qari.",
+            "body": "Explore hija l-uniku post fejn Mera ma tuża l-profil tiegħek. Hawn ebda ħaġa ma tiġi pponteġġjata għalik, m'hemm l-ebda raġuni, u ma titgħallem xejn minn dak li tiftaħ hawn. Hija biss dak li l-kmamar tal-aħbarijiet ta' kull pajjiż qed jagħtu l-ewwel prijorità. Il-pubblikazzjoni murija għal kull storja, u l-ordni, jiddependu mil-lingwa tiegħek u mill-punteġġ tal-qari. Jekk waħda mill-pubblikazzjonijiet preferuti tiegħek ikollha l-istorja, tara l-verżjoni tagħha.",
             "ask": "Għaliex Dinja mhijiex personalizzata?"
           },
           "the-chips": {
@@ -3132,7 +3132,7 @@
     },
     "explainer": {
       "window": "Il-bidla tal-ħin tgħid kemm lura tħares il-paġna: 6, 12, 24 jew 48 siegħa. Kull lista tgħodd biss l-artikli ppubblikati f'dik il-finestra.",
-      "justMath": "Matematika biss. L-ebda AI ma jordna din il-paġna. Kulħadd jara l-istess stejjer. Il-pubblikazzjoni murija għal kull wieħed, u l-ordni, jiddependu mil-lingwa tiegħek u mill-punteġġ tal-qari. Kull rapport ieħor hemm taħt Kopertura relatata."
+      "justMath": "Matematika biss. L-ebda AI ma jordna din il-paġna. Kulħadd jara l-istess stejjer. Il-pubblikazzjoni murija għal kull wieħed, u l-ordni, jiddependu mil-lingwa tiegħek u mill-punteġġ tal-qari. Jekk waħda mill-pubblikazzjonijiet preferuti tiegħek ikollha l-istorja, tara l-verżjoni tagħha. Kull rapport ieħor hemm taħt Kopertura relatata."
     }
   },
   "library": {

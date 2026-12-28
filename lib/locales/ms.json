@@ -2199,7 +2199,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Sengaja tidak tentang anda",
-            "body": "Explore ialah satu-satunya tempat Mera tidak menggunakan profil anda. Tiada apa di sini dinilai untuk anda, tiada sebab diberikan, dan tiada apa dipelajari daripada apa yang anda buka di sini. Hanya apa yang sedang diutamakan oleh bilik berita setiap negara. Penerbitan yang ditunjukkan untuk setiap cerita, dan susunannya, bergantung pada bahasa anda dan skor bacaan.",
+            "body": "Explore ialah satu-satunya tempat Mera tidak menggunakan profil anda. Tiada apa di sini dinilai untuk anda, tiada sebab diberikan, dan tiada apa dipelajari daripada apa yang anda buka di sini. Hanya apa yang sedang diutamakan oleh bilik berita setiap negara. Penerbitan yang ditunjukkan untuk setiap cerita, dan susunannya, bergantung pada bahasa anda dan skor bacaan. Jika salah satu penerbitan Diutamakan anda juga melaporkan cerita ini, anda akan melihat versi mereka.",
             "ask": "Mengapa Dunia tidak diperibadikan?"
           },
           "the-chips": {
@@ -2896,7 +2896,7 @@
     },
     "explainer": {
       "window": "Suis masa menetapkan sejauh mana halaman melihat ke belakang: 6, 12, 24 atau 48 jam. Setiap senarai hanya mengira artikel yang diterbitkan dalam tempoh itu.",
-      "justMath": "Hanya pengiraan. Tiada AI menyusun halaman ini. Semua orang melihat cerita yang sama. Penerbitan yang ditunjukkan untuk setiap cerita, dan susunannya, bergantung pada bahasa anda dan skor bacaan. Setiap laporan lain ada di bawah Liputan berkaitan."
+      "justMath": "Hanya pengiraan. Tiada AI menyusun halaman ini. Semua orang melihat cerita yang sama. Penerbitan yang ditunjukkan untuk setiap cerita, dan susunannya, bergantung pada bahasa anda dan skor bacaan. Jika salah satu penerbitan Diutamakan anda juga melaporkan cerita ini, anda akan melihat versi mereka. Setiap laporan lain ada di bawah Liputan berkaitan."
     }
   },
   "library": {

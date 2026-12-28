@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Qëllimisht pa përshtatje për ty",
-            "body": "Eksploro është e vetmja vend ku Mera nuk e përdor profilin tënd. Asgjë këtu nuk vlerësohet për ty, nuk ka arsye, dhe asgjë nuk mësohet nga ajo që hap këtu. Vetëm ajo që po nxjerrin redaksitë e çdo vendi në krye. Botimi i shfaqur për çdo histori, dhe renditja, varen nga gjuha jote dhe pikët e leximit.",
+            "body": "Eksploro është e vetmja vend ku Mera nuk e përdor profilin tënd. Asgjë këtu nuk vlerësohet për ty, nuk ka arsye, dhe asgjë nuk mësohet nga ajo që hap këtu. Vetëm ajo që po nxjerrin redaksitë e çdo vendi në krye. Botimi i shfaqur për çdo histori, dhe renditja, varen nga gjuha jote dhe pikët e leximit. Nëse një nga botimet e tua të preferuara e ka historinë, shfaqet versioni i tij.",
             "ask": "Pse Bota nuk është e personalizuar?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Ndërrimi i kohës përcakton sa prapa shikon faqja: 6, 12, 24 ose 48 orë. Çdo listë numëron vetëm artikujt e publikuar brenda kësaj periudhe.",
-      "justMath": "Thjesht matematikë. Asnjë AI nuk e rendit këtë faqe. Të gjithë shohin të njëjtat histori. Publikimi i shfaqur për secilën dhe radha varen nga gjuha jote dhe pikët e leximit. Çdo raportim tjetër është te Mbulimi i lidhur."
+      "justMath": "Thjesht matematikë. Asnjë AI nuk e rendit këtë faqe. Të gjithë shohin të njëjtat histori. Publikimi i shfaqur për secilën dhe radha varen nga gjuha jote dhe pikët e leximit. Nëse një nga publikimet e tua të preferuara e ka historinë, shfaqet versioni i tij. Çdo raportim tjetër është te Mbulimi i lidhur."
     }
   },
   "library": {

@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Sadyang hindi tungkol sa iyo",
-            "body": "Ang Explore ang tanging lugar kung saan hindi ginagamit ng Mera ang iyong profile. Walang minamarkahan para sa iyo dito, walang dahilan, at walang natututunan mula sa mga binubuksan mo rito. Ang ipinapakita lang ay kung ano ang pinangungunahan ng mga newsroom ng bawat bansa. Ang publikasyong nakalista sa bawat kuwento at ang ayos nito ay nakadepende sa iyong wika at sa marka ng pagbasa.",
+            "body": "Ang Explore ang tanging lugar kung saan hindi ginagamit ng Mera ang iyong profile. Walang minamarkahan para sa iyo dito, walang dahilan, at walang natututunan mula sa mga binubuksan mo rito. Ang ipinapakita lang ay kung ano ang pinangungunahan ng mga newsroom ng bawat bansa. Ang publikasyong nakalista sa bawat kuwento at ang ayos nito ay nakadepende sa iyong wika at sa marka ng pagbasa. Kung may ulat tungkol sa kuwento ang isa sa mga publikasyong minarkahan mong Gusto, ang bersyon nila ang makikita mo.",
             "ask": "Bakit hindi personalized ang Mundo?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Itinatakda ng pagpili ng oras kung gaano kalayo ang nakikita ng pahina: 6, 12, 24 o 48 oras. Binibilang lang ng bawat listahan ang mga artikulong nailathala sa loob ng saklaw na iyon.",
-      "justMath": "Matematika lang. Walang AI na nagra-rank sa pahinang ito. Pareho ang nakikita ng lahat na kuwento. Ang publikasyong ipinapakita para sa bawat isa, at ang pagkakasunod, ay nakadepende sa iyong wika at sa iskor sa pagbasa. Ang iba pang ulat ay nasa ilalim ng Kaugnay na saklaw."
+      "justMath": "Matematika lang. Walang AI na nagra-rank sa pahinang ito. Pareho ang nakikita ng lahat na kuwento. Ang publikasyong ipinapakita para sa bawat isa, at ang pagkakasunod, ay nakadepende sa iyong wika at sa iskor sa pagbasa. Kung may ulat tungkol sa kuwento ang isa sa mga publikasyong minarkahan mong Gusto, ang bersyon nila ang makikita mo. Ang iba pang ulat ay nasa ilalim ng Kaugnay na saklaw."
     }
   },
   "library": {

@@ -28,6 +28,14 @@ const TO_GQL_SORT: Record<RelatedSortMode, GqlRelatedSortMode> = {
     newest: GqlRelatedSortMode.Newest,
 };
 
+/** The reader's starred publications as the server takes them. Never log them. */
+export function publicationLists(ctx: UserGeoLanguageContext | null) {
+    return {
+        preferredPublications: Array.from(ctx?.preferredPublications ?? []),
+        subscribedPublications: Array.from(ctx?.subscribedPublications ?? []),
+    };
+}
+
 /**
  * Device context -> the anonymous wire input. `Set`s become arrays; a null
  * context sends nothing at all rather than an object of nulls, so the server
@@ -41,9 +49,8 @@ function toContextInput(
         homeCountryAlpha3: ctx.homeCountryAlpha3,
         otherCountriesAlpha3: ctx.otherCountriesAlpha3,
         appLanguageBase: ctx.appLanguageBase,
-        preferredPublications: Array.from(ctx.preferredPublications ?? []),
         preferredCountriesAlpha3: Array.from(ctx.preferredCountriesAlpha3 ?? []),
-        subscribedPublications: Array.from(ctx.subscribedPublications ?? []),
+        ...publicationLists(ctx),
     };
 }
 

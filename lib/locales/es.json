@@ -2170,7 +2170,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Deliberadamente no sobre ti",
-            "body": "Explorar es el único lugar donde Mera no usa tu perfil. Aquí nada se puntúa para ti, no hay motivos y no se aprende nada de lo que abres aquí. Solo muestra lo que están destacando las redacciones de cada país. La publicación que aparece en cada historia y el orden dependen de tu idioma y de la puntuación de lectura.",
+            "body": "Explorar es el único lugar donde Mera no usa tu perfil. Aquí nada se puntúa para ti, no hay motivos y no se aprende nada de lo que abres aquí. Solo muestra lo que están destacando las redacciones de cada país. La publicación que aparece en cada historia y el orden dependen de tu idioma y de la puntuación de lectura. Si una de tus publicaciones preferidas también tiene la historia, verás la suya.",
             "ask": "¿Por qué Mundo no está personalizado?"
           },
           "the-chips": {
@@ -3009,7 +3009,7 @@
     },
     "explainer": {
       "window": "El selector de tiempo define hasta dónde mira la página: 6, 12, 24 o 48 horas. Cada lista solo cuenta los artículos publicados dentro de ese intervalo.",
-      "justMath": "Solo matemáticas. Ninguna IA ordena esta página. Todos ven las mismas noticias. La publicación que se muestra para cada noticia y el orden dependen de tu idioma y de la puntuación de lectura. Todos los demás artículos sobre la misma noticia están en Cobertura relacionada."
+      "justMath": "Solo matemáticas. Ninguna IA ordena esta página. Todos ven las mismas noticias. La publicación que se muestra para cada noticia y el orden dependen de tu idioma y de la puntuación de lectura. Si una de tus publicaciones preferidas también tiene la noticia, verás la suya. Todos los demás artículos sobre la misma noticia están en Cobertura relacionada."
     }
   },
   "library": {

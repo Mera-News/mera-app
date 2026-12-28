@@ -1,3 +1,4 @@
+import { publicationLists } from '@/components/custom/news-detail/use-related-pagination';
 import ArticleService from '@/lib/article-service';
 import type { ExploreScope } from '@/lib/explore/scopes';
 import type { CanonicalTopicFacet, NewsArticle, TopHeadline } from '@/lib/generated/graphql-types';
@@ -5,6 +6,7 @@ import { useOpenArticle } from '@/lib/hooks/use-open-article';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import logger from '@/lib/logger';
 import { useIsConnected, useIsOnline } from '@/lib/stores/network-store';
+import { loadUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Animated, { useSharedValue } from 'react-native-reanimated';
 
@@ -16,8 +18,9 @@ const PAGE_SIZE = 10;
 export const HUNG_LOAD_MS = 15_000;
 
 /**
- * Append `next` to `previous`, dropping any headline whose article id is
- * already present (and any repeat WITHIN `next`).
+ * Append `next` to `previous`, dropping any headline whose article id or story
+ * id is already present (and any repeat WITHIN `next`). The story id matters
+ * because one story can come back under another publication's copy.
  *
  * `topHeadlinesForCountry` paginates by OFFSET into a materialized edition
  * (`encodeOffsetCursor` / `entries.slice(offset, offset + first)` in the
@@ -28,24 +31,23 @@ export const HUNG_LOAD_MS = 15_000;
  * render it once rather than to make the key unique — a key suffixed with the
  * index would silence the warning and leave the duplicate row on screen.
  *
- * Rows with no `_id` pass through untouched: `keyExtractor` falls back to
- * `article-${index}` for those, so collapsing them by their (empty) id would
- * merge genuinely different rows — the opposite mistake.
+ * Rows with no `_id` and no story id pass through untouched: `keyExtractor`
+ * falls back to `article-${index}` for those, so collapsing them by their
+ * (empty) id would merge genuinely different rows — the opposite mistake.
  */
 export function appendUniqueHeadlines(
     previous: readonly TopHeadline[],
     next: readonly TopHeadline[],
 ): TopHeadline[] {
-    const seen = new Set<string>();
-    for (const headline of previous) {
-        const id = headline.article?._id;
-        if (id) seen.add(id);
-    }
+    const keys = (headline: TopHeadline) =>
+        [headline.article?._id, headline.stableClusterId && `story:${headline.stableClusterId}`].filter(
+            (key): key is string => !!key,
+        );
+    const seen = new Set(previous.flatMap(keys));
     const additions = next.filter((headline) => {
-        const id = headline.article?._id;
-        if (!id) return true;
-        if (seen.has(id)) return false;
-        seen.add(id);
+        const own = keys(headline);
+        if (own.some((key) => seen.has(key))) return false;
+        own.forEach((key) => seen.add(key));
         return true;
     });
     return additions.length === 0 ? [...previous] : [...previous, ...additions];
@@ -111,7 +113,11 @@ export function useScopeArticleList({
     const loadFrom = useCallback(
         async (after?: string): Promise<{ rows: TopHeadline[]; cursor: string | null; more: boolean }> => {
             const fetchArg = scope.countryCodeAlpha3 ?? 'GLOBAL';
+            // Read per request, not subscribed to: the first page waits for them, and a star changed
+            // later shows from the next page or pull. A read that fails gives no lists.
+            const starred = publicationLists(await loadUserGeoLanguageContext());
             const page = await ArticleService.getWorldHeadlines(fetchArg, {
+                ...starred,
                 first: PAGE_SIZE,
                 after,
                 windowHours,

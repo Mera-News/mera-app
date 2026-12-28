@@ -134,6 +134,31 @@ describe('preview cards', () => {
   });
 });
 
+// The server may put a starred publication's copy in a story's place.
+it('a tap opens the copy the card shows, with the story id', async () => {
+  const [copy] = articlesForCountry(null).slice(5, 6);
+  server.use(
+    mockGql(/^GetWorldHeadlines/, () => ({
+      worldHeadlines: {
+        __typename: 'WorldHeadlinesResponse',
+        headlines: [
+          { __typename: 'TopHeadline', stableClusterId: 'story-a', clusterSize: 3, publisherCount: 2, article: newsArticle(copy, ctx) },
+        ],
+        pageInfo: { __typename: 'CursorPageInfo', hasNextPage: false, endCursor: null, pageSize: 10 },
+        editionBuiltAt: new Date(ctx.now).toISOString(),
+        facets: [],
+      },
+    })),
+  );
+  await render(<ScopeArticleList scope={WORLD} />);
+  const title = await waitFor(() => screen.getByText(newsArticle(copy, ctx).title_en as string, { includeHiddenElements: true }));
+  await fireEvent(title, 'pressIn', at(10, 10));
+  await fireEvent.press(title, at(11, 11));
+  await pastLookup();
+  expect(JSON.stringify(mockPush.mock.calls)).toContain(copy.id);
+  expect(JSON.stringify(mockPush.mock.calls)).toContain('story-a');
+});
+
 describe('how many publications carry the story', () => {
   it('is shown and spoken from 2 up, and left out at 1, 0 or missing', async () => {
     const list = articlesForCountry(null).slice(0, 4);
@@ -144,7 +169,8 @@ describe('how many publications carry the story', () => {
           __typename: 'WorldHeadlinesResponse',
           headlines: list.map((a, i) => ({
             __typename: 'TopHeadline',
-            stableClusterId: stableClusterId(a),
+            // Four stories: the list shows one card per story id.
+            stableClusterId: `story-${i}`,
             clusterSize: 30,
             publisherCount: counts[i],
             article: newsArticle(a, ctx),

@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tarkoituksella ei sinua koskevaa",
-            "body": "Tutustu on ainoa paikka, jossa Mera ei käytä profiiliasi. Mitään täällä ei pisteytetä sinulle, ei ole perusteluja, eikä täältä avattavista jutuista opita mitään. Näet vain, mitä kunkin maan toimitukset nostavat esiin. Kullekin jutulle näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä.",
+            "body": "Tutustu on ainoa paikka, jossa Mera ei käytä profiiliasi. Mitään täällä ei pisteytetä sinulle, ei ole perusteluja, eikä täältä avattavista jutuista opita mitään. Näet vain, mitä kunkin maan toimitukset nostavat esiin. Kullekin jutulle näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä. Jos juttu on myös jossakin suosikkijulkaisuistasi, näet sen version.",
             "ask": "Miksi Maailmaa ei personoida?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Aikavalinta määrää, kuinka pitkälle sivu katsoo taaksepäin: 6, 12, 24 tai 48 tuntia. Jokaiseen listaan lasketaan vain tuon aikavälin sisällä julkaistut jutut.",
-      "justMath": "Pelkkää laskentaa. Mikään tekoäly ei järjestä tätä sivua. Kaikki näkevät samat jutut. Kunkin näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä. Muut raportit löytyvät kohdasta Aiheeseen liittyvät uutiset."
+      "justMath": "Pelkkää laskentaa. Mikään tekoäly ei järjestä tätä sivua. Kaikki näkevät samat jutut. Kunkin näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä. Jos juttu on myös jossakin suosikkijulkaisuistasi, näet sen version. Muut raportit löytyvät kohdasta Aiheeseen liittyvät uutiset."
     }
   },
   "library": {

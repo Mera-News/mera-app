@@ -2357,7 +2357,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Úmyselne nie je o vás",
-            "body": "Explore je jediné miesto, kde Mera nepoužíva váš profil. Nič tu nie je hodnotené pre vás, nie sú tu žiadne dôvody a z toho, čo tu otvoríte, sa nič nevzdeláva. Len to, čím sa v každej krajine otvárajú redakcie. Publikácia zobrazená pri každom príbehu a poradie závisia od vášho jazyka a skóre čítania.",
+            "body": "Explore je jediné miesto, kde Mera nepoužíva váš profil. Nič tu nie je hodnotené pre vás, nie sú tu žiadne dôvody a z toho, čo tu otvoríte, sa nič nevzdeláva. Len to, čím sa v každej krajine otvárajú redakcie. Publikácia zobrazená pri každom príbehu a poradie závisia od vášho jazyka a skóre čítania. Ak o tomto príbehu informuje aj jedna z vašich uprednostňovaných publikácií, uvidíte jej verziu.",
             "ask": "Prečo Svet nie je prispôsobený?"
           },
           "the-chips": {
@@ -3072,7 +3072,7 @@
     },
     "explainer": {
       "window": "Prepínač času nastavuje, ako ďaleko do minulosti stránka sahá: 6, 12, 24 alebo 48 hodín. Každý zoznam počíta len články publikované v tomto období.",
-      "justMath": "Je to len výpočet. Túto stránku nerozhoduje žiadna AI. Všetci vidia rovnaké príbehy. Zdroj zobrazený pri každom a poradie závisia od vášho jazyka a skóre čítania. Každá ďalšia správa je v časti Súvisiace správy."
+      "justMath": "Je to len výpočet. Túto stránku nerozhoduje žiadna AI. Všetci vidia rovnaké príbehy. Zdroj zobrazený pri každom a poradie závisia od vášho jazyka a skóre čítania. Ak o tomto príbehu informuje aj jeden z vašich uprednostňovaných zdrojov, uvidíte jeho verziu. Každá ďalšia správa je v časti Súvisiace správy."
     }
   },
   "library": {

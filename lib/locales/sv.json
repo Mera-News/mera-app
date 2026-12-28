@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Medvetet inte om dig",
-            "body": "Utforska är det enda stället där Mera inte använder din profil. Inget här poängsätts för dig, det finns inga skäl och inget lärs av vad du öppnar här. Bara vad varje lands redaktioner lyfter fram. Vilken publikation som visas för varje berättelse, och ordningen, beror på ditt språk och läspoängen.",
+            "body": "Utforska är det enda stället där Mera inte använder din profil. Inget här poängsätts för dig, det finns inga skäl och inget lärs av vad du öppnar här. Bara vad varje lands redaktioner lyfter fram. Vilken publikation som visas för varje berättelse, och ordningen, beror på ditt språk och läspoängen. Om en av dina prioriterade publikationer också har berättelsen, visas dess version.",
             "ask": "Varför är Världen inte personlig?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Tidsväljaren anger hur långt tillbaka sidan tittar: 6, 12, 24 eller 48 timmar. Varje lista räknar bara artiklar som publicerats inom det intervallet.",
-      "justMath": "Bara matematik. Ingen AI rangordnar den här sidan. Alla ser samma nyheter. Publikationen som visas för varje, och ordningen, beror på ditt språk och läspoängen. Alla andra rapporter finns under Relaterad bevakning."
+      "justMath": "Bara matematik. Ingen AI rangordnar den här sidan. Alla ser samma nyheter. Publikationen som visas för varje, och ordningen, beror på ditt språk och läspoängen. Om en av dina prioriterade publikationer också har nyheten, visas dess version. Alla andra rapporter finns under Relaterad bevakning."
     }
   },
   "library": {

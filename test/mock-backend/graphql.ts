@@ -266,7 +266,8 @@ const worldHeadlines = (c: Ctx) => {
         },
     };
 };
-for (const name of ['GetWorldHeadlinesForReader', 'GetWorldHeadlinesCounted', 'GetWorldHeadlinesForLanguage', 'GetWorldHeadlines', 'GetHeadlineTitles']) ops.push({ kind: 'query', name, resolve: worldHeadlines });
+// The server picks a starred publication's copy; the mock ignores the lists.
+for (const name of ['GetWorldHeadlinesForPublications', 'GetWorldHeadlinesForReader', 'GetWorldHeadlinesCounted', 'GetWorldHeadlinesForLanguage', 'GetWorldHeadlines', 'GetHeadlineTitles']) ops.push({ kind: 'query', name, resolve: worldHeadlines });
 
 // The publisher's own articles (three per fixture outlet), newest first unless the
 // caller asks for TOP_HEADLINES, which ranks by story size.

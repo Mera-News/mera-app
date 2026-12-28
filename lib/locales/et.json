@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tahtlikult sinu kohta mitte",
-            "body": "Avasta on ainus koht, kus Mera ei kasuta sinu profiili. Siin ei hinnata midagi sinu jaoks, põhjuseid ei ole ja midagi ei õpita sellest, mida siin avad. Näed lihtsalt, millega iga riigi toimetused parasjagu esile tulevad. Iga loo juures kuvatav väljaanne ja järjekord sõltuvad sinu keelest ja lugemishinnangust.",
+            "body": "Avasta on ainus koht, kus Mera ei kasuta sinu profiili. Siin ei hinnata midagi sinu jaoks, põhjuseid ei ole ja midagi ei õpita sellest, mida siin avad. Näed lihtsalt, millega iga riigi toimetused parasjagu esile tulevad. Iga loo juures kuvatav väljaanne ja järjekord sõltuvad sinu keelest ja lugemishinnangust. Kui üks sinu eelistatud väljaannetest on sama loo ka kajastanud, näed selle väljaande versiooni.",
             "ask": "Miks Maailm pole isikupärastatud?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Ajavahetaja määrab, kui kaugele lehel vaadatakse: 6, 12, 24 või 48 tundi. Iga loend arvestab ainult selles aknas avaldatud artikleid.",
-      "justMath": "Lihtsalt matemaatika. Seda lehte ei järjesta ükski AI. Kõik näevad samu lugusid. Iga loo juures näidatav väljaanne ja järjekord sõltuvad sinu keelest ja loetavuse skoorist. Kõik muud raportid on jaotises Seotud kajastus."
+      "justMath": "Lihtsalt matemaatika. Seda lehte ei järjesta ükski AI. Kõik näevad samu lugusid. Iga loo juures näidatav väljaanne ja järjekord sõltuvad sinu keelest ja loetavuse skoorist. Kui üks sinu eelistatud väljaannetest on sama loo ka kajastanud, näed selle väljaande versiooni. Kõik muud raportid on jaotises Seotud kajastus."
     }
   },
   "library": {

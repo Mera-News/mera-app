@@ -2303,7 +2303,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Namjerno nije o tebi",
-            "body": "Istraži je jedino mjesto na kojem Mera ne koristi tvoj profil. Ovdje ništa nije ocijenjeno za tebe, nema razloga i ništa se ne uči iz onoga što ovdje otvoriš. Samo ono što redakcije u svakoj državi ističu. Izvor prikazan uz svaku priču i redoslijed ovise o tvom jeziku i ocjeni čitljivosti.",
+            "body": "Istraži je jedino mjesto na kojem Mera ne koristi tvoj profil. Ovdje ništa nije ocijenjeno za tebe, nema razloga i ništa se ne uči iz onoga što ovdje otvoriš. Samo ono što redakcije u svakoj državi ističu. Izvor prikazan uz svaku priču i redoslijed ovise o tvom jeziku i ocjeni čitljivosti. Ako neka od redakcija označenih kao Preferirano također objavi istu priču, vidiš njezinu verziju.",
             "ask": "Zašto Svijet nije personaliziran?"
           },
           "the-chips": {
@@ -3012,7 +3012,7 @@
     },
     "explainer": {
       "window": "Prekidač vremena određuje koliko unatrag stranica gleda: 6, 12, 24 ili 48 sati. Svaki popis računa samo članke objavljene u tom razdoblju.",
-      "justMath": "Samo računica. Nijedan AI sustav ne rangira ovu stranicu. Svi vide iste priče. Izvor koji se prikazuje za svaku i redoslijed ovise o tvom jeziku i ocjeni čitanja. Svi ostali izvještaji nalaze se pod Povezano izvještavanje."
+      "justMath": "Samo računica. Nijedan AI sustav ne rangira ovu stranicu. Svi vide iste priče. Izvor koji se prikazuje za svaku i redoslijed ovise o tvom jeziku i ocjeni čitanja. Ako neki izvor označen kao Preferirano ima istu priču, vidiš njegovu verziju. Svi ostali izvještaji nalaze se pod Povezano izvještavanje."
     }
   },
   "library": {

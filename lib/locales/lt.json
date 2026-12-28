@@ -2357,7 +2357,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tyčia ne apie jus",
-            "body": "Naršyti yra vienintelė vieta, kur Mera nenaudoja tavo profilio. Čia niekas nevertinama pagal tave, nėra priežasčių, ir nieko nemokomasi iš to, ką čia atidarai. Tik tai, ką kiekvienos šalies redakcijos rodo pirmiausia. Leidinys, rodomas kiekvienai istorijai, ir tvarka priklauso nuo tavo kalbos ir skaitymo įvertinimo.",
+            "body": "Naršyti yra vienintelė vieta, kur Mera nenaudoja tavo profilio. Čia niekas nevertinama pagal tave, nėra priežasčių, ir nieko nemokomasi iš to, ką čia atidarai. Tik tai, ką kiekvienos šalies redakcijos rodo pirmiausia. Leidinys, rodomas kiekvienai istorijai, ir tvarka priklauso nuo tavo kalbos ir skaitymo įvertinimo. Jei vienas iš tavo pageidaujamų leidinių taip pat rašo apie šią istoriją, matai jo versiją.",
             "ask": "Kodėl Pasaulis nepersonalizuotas?"
           },
           "the-chips": {
@@ -3072,7 +3072,7 @@
     },
     "explainer": {
       "window": "Laiko perjungiklis nustato, kiek atgal puslapis žiūri: 6, 12, 24 arba 48 valandas. Kiekviename sąraše skaičiuojami tik per tą laikotarpį paskelbti straipsniai.",
-      "justMath": "Tai tik skaičiavimai. Šio puslapio nerikiuoja jokia DI. Visi mato tas pačias istorijas. Kiekvienai rodoma publikacija ir tvarka priklauso nuo jūsų kalbos ir skaitymo įverčio. Visi kiti pranešimai yra skiltyje Susijusi aprėptis."
+      "justMath": "Tai tik skaičiavimai. Šio puslapio nerikiuoja jokia DI. Visi mato tas pačias istorijas. Kiekvienai rodoma publikacija ir tvarka priklauso nuo jūsų kalbos ir skaitymo įverčio. Jei viena iš jūsų pageidaujamų publikacijų taip pat rašo apie šią istoriją, matote tos publikacijos versiją. Visi kiti pranešimai yra skiltyje Susijusi aprėptis."
     }
   },
   "library": {

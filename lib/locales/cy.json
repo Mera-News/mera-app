@@ -2461,7 +2461,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Yn fwriadol nid amdanoch chi",
-            "body": "Archwilio yw'r unig le nad yw Mera yn defnyddio eich proffil. Does dim sgôr i chi yma, does dim rhesymau, ac nid oes dim yn cael ei ddysgu o'r hyn rydych chi'n ei agor yma. Dim ond beth mae ystafelloedd newyddion pob gwlad yn ei flaenoriaethu. Mae'r cyhoeddiad a ddangosir ar gyfer pob stori, a'r drefn, yn dibynnu ar eich iaith a'r sgôr darllen.",
+            "body": "Archwilio yw'r unig le nad yw Mera yn defnyddio eich proffil. Does dim sgôr i chi yma, does dim rhesymau, ac nid oes dim yn cael ei ddysgu o'r hyn rydych chi'n ei agor yma. Dim ond beth mae ystafelloedd newyddion pob gwlad yn ei flaenoriaethu. Mae'r cyhoeddiad a ddangosir ar gyfer pob stori, a'r drefn, yn dibynnu ar eich iaith a'r sgôr darllen. Os yw'r stori gan un o'ch cyhoeddiadau wedi'u ffafrio, byddwch chi'n gweld fersiwn y cyhoeddiad hwnnw.",
             "ask": "Pam nad yw'r Byd wedi'i bersonoli?"
           },
           "the-chips": {
@@ -3188,7 +3188,7 @@
     },
     "explainer": {
       "window": "Mae'r switsh amser yn gosod pa mor bell yn ôl mae'r dudalen yn edrych: 6, 12, 24 neu 48 awr. Mae pob rhestr ond yn cyfrif erthyglau a gyhoeddwyd o fewn y cyfnod hwnnw.",
-      "justMath": "Mathemateg yn unig. Dim AI sy'n rhestru'r dudalen hon. Mae pawb yn gweld yr un straeon. Mae'r cyhoeddiad a ddangosir ar gyfer pob un, a'r drefn, yn dibynnu ar eich iaith a'r sgôr darllen. Mae pob adroddiad arall o dan Sylw cysylltiedig."
+      "justMath": "Mathemateg yn unig. Dim AI sy'n rhestru'r dudalen hon. Mae pawb yn gweld yr un straeon. Mae'r cyhoeddiad a ddangosir ar gyfer pob un, a'r drefn, yn dibynnu ar eich iaith a'r sgôr darllen. Os yw'r stori gan un o'ch cyhoeddiadau wedi'u ffafrio, byddwch chi'n gweld fersiwn y cyhoeddiad hwnnw. Mae pob adroddiad arall o dan Sylw cysylltiedig."
     }
   },
   "library": {

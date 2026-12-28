@@ -2124,7 +2124,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Kasıtlı olarak seninle ilgili değil",
-            "body": "Keşfet'te Mera profilini kullanmaz. Burada senin için hiçbir şey puanlanmaz, gerekçe yoktur ve burada açtıklarından hiçbir şey öğrenilmez. Yalnızca her ülkenin haber merkezlerinin öne çıkardıkları gösterilir. Her haber için gösterilen yayın ve sıralama, dilinize ve okuma puanına bağlıdır.",
+            "body": "Keşfet'te Mera profilini kullanmaz. Burada senin için hiçbir şey puanlanmaz, gerekçe yoktur ve burada açtıklarından hiçbir şey öğrenilmez. Yalnızca her ülkenin haber merkezlerinin öne çıkardıkları gösterilir. Her haber için gösterilen yayın ve sıralama, dilinize ve okuma puanına bağlıdır. Tercih edilen yayınlarından biri de haberi verdiyse onun haberini görürsün.",
             "ask": "Dünya neden kişiselleştirilmiyor?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Zaman anahtarı sayfanın ne kadar geriye baktığını belirler: 6, 12, 24 ya da 48 saat. Her liste yalnızca o aralıkta yayımlanan makaleleri sayar.",
-      "justMath": "Sadece hesaplama. Bu sayfayı hiçbir yapay zeka sıralamaz. Herkes aynı haberleri görür. Her hikâye için gösterilen yayın ve sıralama, dilinize ve yayının okuma puanına bağlıdır. Aynı haberin diğer tüm yazıları “İlgili haberler” altında listelenir."
+      "justMath": "Sadece hesaplama. Bu sayfayı hiçbir yapay zeka sıralamaz. Herkes aynı haberleri görür. Her hikâye için gösterilen yayın ve sıralama, dilinize ve yayının okuma puanına bağlıdır. Tercih edilen yayınlarınızdan biri de haberi verdiyse onun haberini görürsünüz. Aynı haberin diğer tüm yazıları “İlgili haberler” altında listelenir."
     }
   },
   "library": {

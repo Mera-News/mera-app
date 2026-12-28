@@ -2303,7 +2303,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Deliberadament no sobre tu",
-            "body": "Explora és l'únic lloc on Mera no fa servir el teu perfil. Aquí res no es puntua per a tu, no hi ha motius i no s'aprèn de què obres aquí. Només mostra el que les redaccions de cada país estan destacant. La publicació que es mostra per a cada notícia, i l'ordre, depenen del teu idioma i de la puntuació de lectura.",
+            "body": "Explora és l'únic lloc on Mera no fa servir el teu perfil. Aquí res no es puntua per a tu, no hi ha motius i no s'aprèn de què obres aquí. Només mostra el que les redaccions de cada país estan destacant. La publicació que es mostra per a cada notícia, i l'ordre, depenen del teu idioma i de la puntuació de lectura. Si una de les publicacions que has marcat com a Preferit també té la notícia, veus la seva versió.",
             "ask": "Per què Món no és personalitzat?"
           },
           "the-chips": {
@@ -3012,7 +3012,7 @@
     },
     "explainer": {
       "window": "El selector de temps defineix fins a on mira la pàgina: 6, 12, 24 o 48 hores. Cada llista només compta articles publicats dins d'aquesta finestra.",
-      "justMath": "Només matemàtica. Cap IA ordena aquesta pàgina. Tothom veu les mateixes notícies. La publicació que es mostra per a cada una, i l'ordre, depenen del teu idioma i de la puntuació de lectura. La resta d'informes són a Cobertura relacionada."
+      "justMath": "Només matemàtica. Cap IA ordena aquesta pàgina. Tothom veu les mateixes notícies. La publicació que es mostra per a cada una, i l'ordre, depenen del teu idioma i de la puntuació de lectura. Si una de les publicacions que has marcat com a Preferit també té la notícia, veus la seva versió. La resta d'informes són a Cobertura relacionada."
     }
   },
   "library": {
