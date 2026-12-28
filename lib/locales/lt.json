@@ -228,7 +228,6 @@
     "processingOffline": "Esate neprisijungę. Naujienos pasirodys, kai vėl būsite prisijungę.",
     "forYouTitle": "Jums",
     "newStoriesBelowA11y": "Naujienos žemiau",
-    "noFactsBody": "Paspauskite Mera mygtuką ir papasakokite apie savo gyvenimą. Ji suras naujienas, kurios jus veikia.",
     "noteWait": "Palaukite, kol Mera parašys priežastį.",
     "opened": "Atidaryta",
     "statsSyncAnalysing_few": "Jums analizuojami {{formatted}} straipsniai,",
@@ -335,7 +334,6 @@
     "moreReports_few": "dar {{count}} pranešimai",
     "moreReports_many": "dar {{count}} pranešimų",
     "moreReports_other": "dar {{count}} pranešimų",
-    "homeChipHint": "Nurodykite Mera, kur gyvenate, kad pradėtumėte srautą.",
     "statsSyncStories_few": "{{formatted}} istorijos jums kol kas.",
     "statsSyncStories_many": "{{formatted}} istorijų jums kol kas.",
     "newStoriesPill_one": "{{count}} nauja istorija",
@@ -797,8 +795,6 @@
   "onboarding": {
     "stepOf": "{{current}} žingsnis iš {{total}}",
     "sourcesFind": "Rask leidinį",
-    "homeChip": "Gyvenu šalyje: {{country}}",
-    "homeChipThe": "Gyvenu šalyje: {{country}}",
     "v2": {
       "top": {
         "back": "Atgal",
@@ -3074,7 +3070,6 @@
     "tutorials1": "Pažiūrėkite, kaip veikia Mera, keliose trumpose skaidrėse"
   },
   "interests": {
-    "emptyTitle": "Mera dar nieko apie jus nežino",
     "learnAbout": "Sužinokite, kas įeina į jūsų profilį",
     "findingStories": "Mera ieško istorijų šiam faktui. Pirmosios pasirodys čia po kelių sekundžių."
   },
@@ -3382,7 +3377,6 @@
     "moveBottomLeft": "Perkelti į apatinį kairįjį kampą",
     "moveBottomRight": "Perkelti į apatinį dešinįjį kampą",
     "answerReady": "Mera, atsakymas paruoštas",
-    "tooltipNew": "Papasakokite Mera apie save",
     "working": "Mera dirba prie jūsų užklausos",
     "tooltipStories": "Paspauskite, kad sektumėte istoriją"
   },

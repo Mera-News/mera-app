@@ -220,7 +220,6 @@
     "processingOffline": "Þú ert án nettengingar. Fréttirnar þínar berast þegar þú tengist aftur.",
     "forYouTitle": "Fyrir þig",
     "newStoriesBelowA11y": "Nýjar fréttir fyrir neðan",
-    "noFactsBody": "Ýttu á Mera hnappinn og segðu frá lífi þínu. Mera finnur fréttirnar sem varða þig.",
     "noteWait": "Vinsamlegast bíddu á meðan Mera skrifar skýringuna.",
     "opened": "Opnað",
     "statsZeroFetched": "Mera gat ekki sótt neinar greinar enn. Appið heldur áfram að reyna. Ef þetta heldur áfram, hafðu samband við þjónustuverið.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} skýrsla í viðbót",
     "moreReports_other": "{{count}} skýrslur í viðbót",
-    "homeChipHint": "Segðu Mera hvar þú býrð til að hefja strauminn þinn.",
     "newStoriesPill_one": "{{count}} ný frétt",
     "newStoriesPill_other": "{{count}} nýjar fréttir",
     "newStoriesPillA11y_one": "Sýna {{count}} nýja frétt",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Skref {{current}} af {{total}}",
     "sourcesFind": "Finna miðil",
-    "homeChip": "Ég bý í {{country}}",
-    "homeChipThe": "Ég bý í {{country}}",
     "v2": {
       "top": {
         "back": "Til baka",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Sjáðu hvernig Mera virkar á nokkrum stuttum skyggnum"
   },
   "interests": {
-    "emptyTitle": "Mera veit ekkert um þig ennþá",
     "learnAbout": "Kynntu þér hvað fer í prófílinn þinn",
     "findingStories": "Mera er að finna fréttir um þetta atriði. Þær fyrstu birtast hér eftir nokkrar sekúndur."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Færa neðst til vinstri",
     "moveBottomRight": "Færa neðst til hægri",
     "answerReady": "Mera, svar er tilbúið",
-    "tooltipNew": "Segðu Mera frá þér",
     "working": "Mera vinnur að beiðni þinni",
     "tooltipStories": "Ýttu hér til að fylgjast með frétt"
   },

@@ -195,7 +195,6 @@
     "processingOffline": "أنت غير متصل. ستصلك قصصك عند عودة الاتصال.",
     "forYouTitle": "لك",
     "newStoriesBelowA11y": "قصص جديدة في الأسفل",
-    "noFactsBody": "اضغط على زر ميرا وأخبره عن حياتك. سيجد الأخبار التي تؤثر فيك.",
     "noteWait": "يرجى الانتظار حتى يكتب ميرا السبب.",
     "opened": "مفتوح",
     "statsSyncAnalysing_zero": "يجري تحليل {{formatted}} مقالة لك،",
@@ -321,7 +320,6 @@
     },
     "moreReports_one": "{{count}} تقرير آخر",
     "moreReports_other": "{{count}} تقريرًا آخر",
-    "homeChipHint": "أخبر ميرا أين تعيش لتبدأ خلاصتك.",
     "statsSyncStories_two": "{{formatted}} قصتان مختارتان لك حتى الآن.",
     "statsSyncStories_few": "{{formatted}} قصص مختارة لك حتى الآن.",
     "statsSyncStories_many": "{{formatted}} قصة مختارة لك حتى الآن.",
@@ -418,8 +416,6 @@
   "onboarding": {
     "stepOf": "الخطوة {{current}} من {{total}}",
     "sourcesFind": "ابحث عن منشور",
-    "homeChip": "أعيش في {{country}}",
-    "homeChipThe": "أعيش في {{country}}",
     "v2": {
       "top": {
         "back": "رجوع",
@@ -3190,7 +3186,6 @@
     "tutorials1": "شاهد كيف يعمل ميرا في بضع بطاقات قصيرة"
   },
   "interests": {
-    "emptyTitle": "ميرا لا يعرف عنك شيئًا بعد",
     "learnAbout": "تعرّف على ما يدخل ملفك الشخصي",
     "findingStories": "يبحث ميرا عن قصص لهذه الحقيقة. ستظهر الأولى هنا خلال ثوانٍ."
   },
@@ -3532,7 +3527,6 @@
     "moveBottomLeft": "نقل إلى أسفل اليسار",
     "moveBottomRight": "نقل إلى أسفل اليمين",
     "answerReady": "ميرا، الإجابة جاهزة",
-    "tooltipNew": "أخبر ميرا عنك",
     "working": "ميرا يعمل على طلبك",
     "tooltipStories": "اضغط عليّ لمتابعة قصة"
   },

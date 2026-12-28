@@ -220,7 +220,6 @@
     "processingOffline": "Vi estas senkonekta. Viaj novaĵoj alvenos kiam vi denove konektiĝos.",
     "forYouTitle": "Por vi",
     "newStoriesBelowA11y": "Novaj novaĵoj malsupre",
-    "noFactsBody": "Tuŝu la butonon Mera kaj rakontu al ĝi pri via vivo. Ĝi trovas la novaĵojn, kiuj koncernas vin.",
     "noteWait": "Bonvolu atendi, dum Mera skribas la kialon.",
     "opened": "Malfermita",
     "statsZeroFetched": "Mera ankoraŭ ne povis akiri iujn artikolojn. Ĝi daŭre provos. Se tio daŭre okazas, kontaktu subtenon.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} plia raporto",
     "moreReports_other": "{{count}} pliaj raportoj",
-    "homeChipHint": "Diru al Mera kie vi loĝas por komenci vian fluon.",
     "newStoriesPill_one": "{{count}} nova rakonto",
     "newStoriesPill_other": "{{count}} novaj rakontoj",
     "newStoriesPillA11y_one": "Montru {{count}} novan rakonton",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Paŝo {{current}} el {{total}}",
     "sourcesFind": "Trovi gazeton",
-    "homeChip": "Mi loĝas en {{country}}",
-    "homeChipThe": "Mi loĝas en {{country}}",
     "v2": {
       "top": {
         "back": "Reen",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Vidu kiel Mera funkcias en kelkaj mallongaj diapozitivoj"
   },
   "interests": {
-    "emptyTitle": "Mera ankoraŭ ne konas vin",
     "learnAbout": "Lernu, kio estas en via profilo",
     "findingStories": "Mera serĉas rakontojn pri ĉi tiu fakto. La unuaj aperas ĉi tie post kelkaj sekundoj."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Movi al malsupra maldekstra angulo",
     "moveBottomRight": "Movi al malsupra dekstra angulo",
     "answerReady": "Mera, respondo pretas",
-    "tooltipNew": "Rakontu al Mera pri vi",
     "working": "Mera laboras pri via peto",
     "tooltipStories": "Tuŝu min por sekvi rakonton"
   },

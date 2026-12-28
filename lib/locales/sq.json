@@ -220,7 +220,6 @@
     "processingOffline": "Je jashtë linje. Lajmet e tua arrijnë sapo të rilidhesh me internetin.",
     "forYouTitle": "Për ty",
     "newStoriesBelowA11y": "Lajme të reja më poshtë",
-    "noFactsBody": "Prek butonin Mera dhe më trego për jetën tënde. Ajo gjen lajmet që të prekin.",
     "noteWait": "Të lutem prit derisa Mera të shkruajë arsyen.",
     "opened": "Hapur",
     "statsZeroFetched": "Mera nuk arriti të marrë asnjë artikull ende. Do të vazhdojë të provojë. Nëse kjo ndodh vazhdimisht, kontakto mbështetjen.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} raport tjetër",
     "moreReports_other": "{{count}} raporte të tjera",
-    "homeChipHint": "Thuaji Mera ku jeton për të nisur feed-in tënd.",
     "newStoriesPill_one": "{{count}} lajm i ri",
     "newStoriesPill_other": "{{count}} lajme të reja",
     "newStoriesPillA11y_one": "Shfaq {{count}} lajm të ri",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Hapi {{current}} nga {{total}}",
     "sourcesFind": "Gjej një publikim",
-    "homeChip": "Jetoj në {{country}}",
-    "homeChipThe": "Jetoj në {{country}}",
     "v2": {
       "top": {
         "back": "Mbrapa",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Shiko si funksionon Mera në disa faqe të shkurtra"
   },
   "interests": {
-    "emptyTitle": "Mera ende nuk di asgjë për ty",
     "learnAbout": "Mëso çfarë përfshihet në profilin tënd",
     "findingStories": "Mera po kërkon histori për këtë fakt. Të parat shfaqen këtu brenda pak sekondash."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Zhvendos poshtë majtas",
     "moveBottomRight": "Zhvendos poshtë djathtas",
     "answerReady": "Mera, një përgjigje është gati",
-    "tooltipNew": "Trego Mera-s për veten",
     "working": "Mera po punon te kërkesa jote",
     "tooltipStories": "Prek për të ndjekur një histori"
   },

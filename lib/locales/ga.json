@@ -232,7 +232,6 @@
     "processingOffline": "Tá tú as líne. Tagann do scéalta chugat nuair a bheidh tú ar líne arís.",
     "forYouTitle": "Duitse",
     "newStoriesBelowA11y": "Scéalta nua thíos",
-    "noFactsBody": "Tapáil cnaipe Mera agus inis dó faoi do shaol. Aimsíonn sé an nuacht a bhfuil tionchar aici ort.",
     "noteWait": "Fan go fóill le do thoil, fad a scríobhann Mera an chúis.",
     "opened": "Oscailte",
     "statsSyncAnalysing_two": "Tá {{formatted}} alt á n-anailísiú duit,",
@@ -351,7 +350,6 @@
     "moreReports_few": "{{count}} tuairisc eile",
     "moreReports_many": "{{count}} tuairisc eile",
     "moreReports_other": "{{count}} tuairisc eile",
-    "homeChipHint": "Inis do Mera cá bhfuil tú i do chónaí chun do fhotha a thosú.",
     "statsSyncStories_two": "{{formatted}} scéal duit go dtí seo.",
     "statsSyncStories_few": "{{formatted}} scéal duit go dtí seo.",
     "statsSyncStories_many": "{{formatted}} scéal duit go dtí seo.",
@@ -828,8 +826,6 @@
   "onboarding": {
     "stepOf": "Céim {{current}} de {{total}}",
     "sourcesFind": "Aimsigh foilseachán",
-    "homeChip": "Tá mé i {{country}}",
-    "homeChipThe": "Tá mé sa {{country}}",
     "v2": {
       "top": {
         "back": "Ar ais",
@@ -3134,7 +3130,6 @@
     "tutorials1": "Féach conas a oibríonn Mera i roinnt sleamhnán gearr"
   },
   "interests": {
-    "emptyTitle": "Níl a fhios ag Mera fútsa fós",
     "learnAbout": "Foghlaim cad a chuirtear i do phróifíl",
     "findingStories": "Tá Mera ag aimsiú scéalta don fhíric seo. Beidh an chéad cheann acu le feiceáil anseo i gceann cúpla soicind."
   },
@@ -3459,7 +3454,6 @@
     "moveBottomLeft": "Bog go bun ar clé",
     "moveBottomRight": "Bog go bun ar dheis",
     "answerReady": "Mera, tá freagra réidh",
-    "tooltipNew": "Inis do Mera fút féin",
     "working": "Tá Mera ag obair ar do iarratas",
     "tooltipStories": "Tapáil mé chun scéal a leanúint"
   },

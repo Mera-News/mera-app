@@ -179,7 +179,6 @@
     "processingOffline": "Sei offline. Le tue storie arrivano appena torni online.",
     "forYouTitle": "Per te",
     "newStoriesBelowA11y": "Nuove storie qui sotto",
-    "noFactsBody": "Tocca il pulsante Mera e raccontami della tua vita. Trovo le notizie che ti riguardano.",
     "noteWait": "Attendi mentre Mera scrive il motivo.",
     "opened": "Aperto",
     "statsZeroFetched": "Mera non è ancora riuscita a recuperare nessun articolo. Continuerà a provare. Se succede ancora, contatta l'assistenza.",
@@ -270,7 +269,6 @@
     },
     "moreReports_one": "{{count}} altro servizio",
     "moreReports_other": "{{count}} altri servizi",
-    "homeChipHint": "Dì a Mera dove vivi per iniziare il tuo Feed.",
     "newStoriesPill_one": "{{count}} nuova notizia",
     "newStoriesPill_other": "{{count}} nuove notizie",
     "newStoriesPillA11y_one": "Mostra {{count}} nuova notizia",
@@ -356,8 +354,6 @@
   "onboarding": {
     "stepOf": "Passaggio {{current}} di {{total}}",
     "sourcesFind": "Trova una pubblicazione",
-    "homeChip": "Vivo in {{country}}",
-    "homeChipThe": "Vivo in {{country}}",
     "v2": {
       "top": {
         "back": "Indietro",
@@ -3011,7 +3007,6 @@
     "tutorials1": "Scopri come funziona Mera in poche brevi schede"
   },
   "interests": {
-    "emptyTitle": "Mera non sa ancora niente di te",
     "learnAbout": "Scopri cosa va nel tuo profilo",
     "findingStories": "Mera sta cercando storie per questo fatto. Le prime compaiono qui tra pochi secondi."
   },
@@ -3302,7 +3297,6 @@
     "moveBottomLeft": "Sposta in basso a sinistra",
     "moveBottomRight": "Sposta in basso a destra",
     "answerReady": "Mera, una risposta è pronta",
-    "tooltipNew": "Racconta a Mera di te",
     "working": "Mera sta lavorando alla tua richiesta",
     "tooltipStories": "Toccami per seguire una storia"
   },

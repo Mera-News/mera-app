@@ -228,7 +228,6 @@
     "processingOffline": "Вы афлайн. Вашы навіны з'явяцца, як толькі вы вернецеся ў сетку.",
     "forYouTitle": "Для вас",
     "newStoriesBelowA11y": "Новыя навіны ніжэй",
-    "noFactsBody": "Націсніце кнопку Мера і раскажыце пра сваё жыццё. Яна знойдзе навіны, якія вас тычацца.",
     "noteWait": "Калі ласка, пачакайце, пакуль Мера піша прычыну.",
     "opened": "Адкрыта",
     "statsSyncAnalysing_few": "{{formatted}} артыкулы аналізуюцца для вас,",
@@ -335,7 +334,6 @@
     "moreReports_few": "яшчэ {{count}} справаздачы",
     "moreReports_many": "яшчэ {{count}} справаздач",
     "moreReports_other": "яшчэ {{count}} справаздачы",
-    "homeChipHint": "Скажыце Мера, дзе вы жывяце, каб пачаць стужку.",
     "statsSyncStories_few": "{{formatted}} навіны для вас пакуль.",
     "statsSyncStories_many": "{{formatted}} навін для вас пакуль.",
     "newStoriesPill_one": "{{count}} новая навіна",
@@ -797,8 +795,6 @@
   "onboarding": {
     "stepOf": "Крок {{current}} з {{total}}",
     "sourcesFind": "Знайсці выданне",
-    "homeChip": "Я жыву ў {{country}}",
-    "homeChipThe": "Я жыву ў {{country}}",
     "v2": {
       "top": {
         "back": "Назад",
@@ -3074,7 +3070,6 @@
     "tutorials1": "Глядзіце, як працуе Мера, у некалькіх кароткіх слайдах"
   },
   "interests": {
-    "emptyTitle": "Мера пакуль нічога пра вас не ведае",
     "learnAbout": "Даведайцеся, што ўваходзіць у ваш профіль",
     "findingStories": "Мера шукае гісторыі па гэтым факце. Першыя з'явяцца тут за некалькі секунд."
   },
@@ -3382,7 +3377,6 @@
     "moveBottomLeft": "Перамясціць у ніжні левы кут",
     "moveBottomRight": "Перамясціць у ніжні правы кут",
     "answerReady": "Мера, адказ гатовы",
-    "tooltipNew": "Мера, раскажыце пра сябе",
     "working": "Мера працуе над вашым запытам",
     "tooltipStories": "Націсніце, каб сачыць за гісторыяй"
   },

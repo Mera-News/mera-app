@@ -220,7 +220,6 @@
     "processingOffline": "Offline vagy. A híreid akkor érkeznek meg, ha újra online leszel.",
     "forYouTitle": "Neked",
     "newStoriesBelowA11y": "Új hírek lent",
-    "noFactsBody": "Koppints a Mera gombra, és mesélj az életedről. Megkeresi a hireket, amelyek érintenek téged.",
     "noteWait": "Kérjük, várj, amíg Mera megírja az indoklást.",
     "opened": "Megnyitva",
     "statsZeroFetched": "Mera még egyetlen cikket sem tudott letölteni. Továbbra is próbálkozik. Ha ez tartósan így marad, keress minket az ügyfélszolgálaton.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} további jelentés",
     "moreReports_other": "{{count}} további jelentés",
-    "homeChipHint": "Mondd meg a Mera-nak, hol élsz, hogy elinduljon a hírfolyamod.",
     "newStoriesPill_one": "{{count}} új történet",
     "newStoriesPill_other": "{{count}} új történet",
     "newStoriesPillA11y_one": "{{count}} új történet megjelenítése",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "{{current}}. lépés a(z) {{total}}-ból",
     "sourcesFind": "Kiadvány keresése",
-    "homeChip": "Itt élek: {{country}}",
-    "homeChipThe": "Itt élek: {{country}}",
     "v2": {
       "top": {
         "back": "Vissza",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Nézd meg, hogyan működik a Mera pár rövid diával"
   },
   "interests": {
-    "emptyTitle": "A Mera még nem ismer téged",
     "learnAbout": "Tudd meg, mi kerül a profilodba",
     "findingStories": "A Mera történeteket keres ehhez a tényhez. Az első találatok néhány másodpercen belül megjelennek itt."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Mozgatás bal alsó sarokba",
     "moveBottomRight": "Mozgatás jobb alsó sarokba",
     "answerReady": "Mera, kész a válasz",
-    "tooltipNew": "Mera, mesélj magadról",
     "working": "Mera dolgozik a kéréseden",
     "tooltipStories": "Koppints ide, ha követni szeretnél egy történetet"
   },

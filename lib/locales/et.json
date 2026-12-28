@@ -220,7 +220,6 @@
     "processingOffline": "Oled võrgust väljas. Sinu lood saabuvad, kui oled jälle võrgus.",
     "forYouTitle": "Sinu jaoks",
     "newStoriesBelowA11y": "Uued lood allpool",
-    "noFactsBody": "Puuduta Mera nuppu ja räägi sellele oma elust. See leiab sinu jaoks uudised, mis sind mõjutavad.",
     "noteWait": "Palun oota, kuni Mera põhjendust kirjutab.",
     "opened": "Avatud",
     "statsZeroFetched": "Mera ei suutnud veel ühtegi artiklit tuua. See proovib edasi. Kui see kordub, võta ühendust toega.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "veel {{count}} aruanne",
     "moreReports_other": "veel {{count}} aruannet",
-    "homeChipHint": "Ütle Merale, kus elad, et voog käivitada.",
     "newStoriesPill_one": "{{count}} uus lugu",
     "newStoriesPill_other": "{{count}} uut lugu",
     "newStoriesPillA11y_one": "Näita {{count}} uut lugu",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Samm {{current}} / {{total}}",
     "sourcesFind": "Leia väljaanne",
-    "homeChip": "Elan riigis {{country}}",
-    "homeChipThe": "Elan riigis {{country}}",
     "v2": {
       "top": {
         "back": "Tagasi",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Vaata mõne lühikese slaidiga, kuidas Mera töötab"
   },
   "interests": {
-    "emptyTitle": "Mera ei tea sinust veel midagi",
     "learnAbout": "Vaata, mis su profiilis on",
     "findingStories": "Mera otsib selle fakti kohta lugusid. Esimesed ilmuvad siia mõne sekundi pärast."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Teisalda alla vasakule",
     "moveBottomRight": "Teisalda alla paremale",
     "answerReady": "Mera, vastus on valmis",
-    "tooltipNew": "Räägi Merale endast",
     "working": "Mera töötab sinu päringu kallal",
     "tooltipStories": "Puuduta, et jälgida lugu"
   },

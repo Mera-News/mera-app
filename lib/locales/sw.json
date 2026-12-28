@@ -220,7 +220,6 @@
     "processingOffline": "Huna mtandao. Habari zako zitafika ukirudi mtandaoni.",
     "forYouTitle": "Kwa ajili yako",
     "newStoriesBelowA11y": "Habari mpya chini",
-    "noFactsBody": "Gusa kitufe cha Mera na umwambie kuhusu maisha yako. Kitapata habari zinazokuhusu.",
     "noteWait": "Tafadhali subiri Mera iandike sababu.",
     "opened": "Imefunguliwa",
     "statsZeroFetched": "Mera bado haijaweza kupata makala yoyote. Itaendelea kujaribu. Hili likiendelea, wasiliana na huduma kwa wateja.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "Ripoti {{count}} zaidi",
     "moreReports_other": "Ripoti {{count}} zaidi",
-    "homeChipHint": "Mwambie Mera unapoishi ili kuanza mlisho wako.",
     "newStoriesPill_one": "Habari {{count}} mpya",
     "newStoriesPill_other": "Habari {{count}} mpya",
     "newStoriesPillA11y_one": "Onyesha habari {{count}} mpya",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Hatua {{current}} kati ya {{total}}",
     "sourcesFind": "Tafuta chapisho",
-    "homeChip": "Ninaishi {{country}}",
-    "homeChipThe": "Ninaishi {{country}}",
     "v2": {
       "top": {
         "back": "Rudi",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Ona jinsi Mera inavyofanya kazi kwenye slaidi chache fupi"
   },
   "interests": {
-    "emptyTitle": "Mera bado hakujui",
     "learnAbout": "Jifunze kinachoingia kwenye wasifu wako",
     "findingStories": "Mera inatafuta habari za ukweli huu. Za kwanza zitaonekana hapa ndani ya sekunde chache."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Hamisha chini kushoto",
     "moveBottomRight": "Hamisha chini kulia",
     "answerReady": "Mera, jibu liko tayari",
-    "tooltipNew": "Mwambie Mera kuhusu wewe",
     "working": "Mera inashughulikia ombi lako",
     "tooltipStories": "Bonyeza hapa ili kufuatilia hadithi"
   },

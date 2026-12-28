@@ -179,7 +179,6 @@
     "processingOffline": "Bạn đang ngoại tuyến. Các câu chuyện của bạn sẽ đến khi bạn có mạng trở lại.",
     "forYouTitle": "Dành cho bạn",
     "newStoriesBelowA11y": "Có câu chuyện mới bên dưới",
-    "noFactsBody": "Chạm vào nút Mera và kể cho Mera nghe về cuộc sống của bạn. Mera sẽ tìm các tin tức ảnh hưởng đến bạn.",
     "noteWait": "Vui lòng đợi trong khi Mera viết lý do.",
     "opened": "Đã mở",
     "statsZeroFetched": "Mera chưa thể tải bài viết nào. Mera sẽ tiếp tục thử. Nếu tình trạng này vẫn tiếp diễn, hãy liên hệ bộ phận hỗ trợ.",
@@ -254,7 +253,6 @@
     },
     "moreReports_one": "{{count}} bài viết khác",
     "moreReports_other": "{{count}} bài viết khác",
-    "homeChipHint": "Cho Mera biết bạn sống ở đâu để bắt đầu bảng tin của bạn.",
     "newStoriesPill_one": "{{count}} tin mới",
     "newStoriesPill_other": "{{count}} tin mới",
     "newStoriesPillA11y_one": "Hiển thị {{count}} tin mới",
@@ -328,8 +326,6 @@
   "onboarding": {
     "stepOf": "Bước {{current}} / {{total}}",
     "sourcesFind": "Tìm một nguồn",
-    "homeChip": "Tôi sống ở {{country}}",
-    "homeChipThe": "Tôi sống ở {{country}}",
     "v2": {
       "top": {
         "back": "Quay lại",
@@ -2926,7 +2922,6 @@
     "tutorials1": "Xem Mera hoạt động thế nào qua vài thẻ ngắn"
   },
   "interests": {
-    "emptyTitle": "Mera chưa biết gì về bạn",
     "learnAbout": "Tìm hiểu những gì thuộc về hồ sơ của bạn",
     "findingStories": "Mera đang tìm câu chuyện cho dữ kiện này. Những câu chuyện đầu tiên sẽ hiện ở đây trong vài giây."
   },
@@ -3199,7 +3194,6 @@
     "moveBottomLeft": "Chuyển đến góc dưới bên trái",
     "moveBottomRight": "Chuyển đến góc dưới bên phải",
     "answerReady": "Mera, đã có câu trả lời",
-    "tooltipNew": "Kể cho Mera về bạn",
     "working": "Mera đang xử lý yêu cầu của bạn",
     "tooltipStories": "Chạm vào tôi để theo dõi một câu chuyện"
   },

@@ -179,7 +179,6 @@
     "processingOffline": "Anda sedang offline. Cerita Anda akan datang setelah Anda online lagi.",
     "forYouTitle": "Untuk Anda",
     "newStoriesBelowA11y": "Cerita baru di bawah",
-    "noFactsBody": "Ketuk tombol Mera dan ceritakan tentang hidup Anda. Mera akan menemukan berita yang berdampak pada Anda.",
     "noteWait": "Mohon tunggu sementara Mera menulis alasannya.",
     "opened": "Dibuka",
     "statsZeroFetched": "Mera belum bisa mengambil artikel apa pun. Mera akan terus mencoba. Jika hal ini terus terjadi, hubungi dukungan.",
@@ -253,7 +252,6 @@
     },
     "moreReports_one": "{{count}} laporan lagi",
     "moreReports_other": "{{count}} laporan lagi",
-    "homeChipHint": "Beri tahu Mera tempat tinggal Anda untuk memulai feed Anda.",
     "newStoriesPill_one": "{{count}} berita baru",
     "newStoriesPill_other": "{{count}} berita baru",
     "newStoriesPillA11y_one": "Tampilkan {{count}} berita baru",
@@ -327,8 +325,6 @@
   "onboarding": {
     "stepOf": "Langkah {{current}} dari {{total}}",
     "sourcesFind": "Cari publikasi",
-    "homeChip": "Saya tinggal di {{country}}",
-    "homeChipThe": "Saya tinggal di {{country}}",
     "v2": {
       "top": {
         "back": "Kembali",
@@ -2923,7 +2919,6 @@
     "tutorials1": "Lihat cara kerja Mera dalam beberapa kartu singkat"
   },
   "interests": {
-    "emptyTitle": "Mera belum mengenal Anda",
     "learnAbout": "Pelajari apa yang masuk ke profil Anda",
     "findingStories": "Mera sedang mencari cerita untuk fakta ini. Yang pertama akan muncul di sini dalam beberapa detik."
   },
@@ -3196,7 +3191,6 @@
     "moveBottomLeft": "Pindahkan ke kiri bawah",
     "moveBottomRight": "Pindahkan ke kanan bawah",
     "answerReady": "Mera, jawaban sudah siap",
-    "tooltipNew": "Beri tahu Mera tentang Anda",
     "working": "Mera sedang mengerjakan permintaan Anda",
     "tooltipStories": "Ketuk saya untuk mengikuti cerita"
   },

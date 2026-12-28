@@ -228,7 +228,6 @@
     "processingOffline": "Jste offline. Zprávy se objeví, až se znovu připojíte.",
     "forYouTitle": "Pro vás",
     "newStoriesBelowA11y": "Nové zprávy níže",
-    "noFactsBody": "Klepněte na tlačítko Mera a řekněte jí něco o svém životě. Najde zprávy, které se vás týkají.",
     "noteWait": "Počkejte prosím, než Mera napíše důvod.",
     "opened": "Otevřeno",
     "statsSyncAnalysing_few": "{{formatted}} články se pro vás analyzují,",
@@ -335,7 +334,6 @@
     "moreReports_few": "{{count}} další zprávy",
     "moreReports_many": "{{count}} další zprávy",
     "moreReports_other": "{{count}} dalších zpráv",
-    "homeChipHint": "Řekněte Mera, kde bydlíte, a začněte si plnit zdroj.",
     "statsSyncStories_few": "{{formatted}} články pro vás zatím.",
     "statsSyncStories_many": "{{formatted}} článku pro vás zatím.",
     "newStoriesPill_one": "{{count}} nový článek",
@@ -797,8 +795,6 @@
   "onboarding": {
     "stepOf": "Krok {{current}} z {{total}}",
     "sourcesFind": "Najít zdroj",
-    "homeChip": "Bydlím v {{country}}",
-    "homeChipThe": "Bydlím v {{country}}",
     "v2": {
       "top": {
         "back": "Zpět",
@@ -3074,7 +3070,6 @@
     "tutorials1": "Podívejte se, jak Mera funguje, v několika krátkých snímcích"
   },
   "interests": {
-    "emptyTitle": "Mera o vás zatím nic neví",
     "learnAbout": "Zjistěte, co patří do vašeho profilu",
     "findingStories": "Mera hledá příběhy k tomuto faktu. První se zobrazí tady za pár sekund."
   },
@@ -3382,7 +3377,6 @@
     "moveBottomLeft": "Přesunout vlevo dolů",
     "moveBottomRight": "Přesunout vpravo dolů",
     "answerReady": "Mera, odpověď je připravena",
-    "tooltipNew": "Řekněte Mera něco o sobě",
     "working": "Mera pracuje na vašem požadavku",
     "tooltipStories": "Klepněte, chcete-li sledovat příběh"
   },

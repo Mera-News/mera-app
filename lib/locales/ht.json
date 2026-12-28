@@ -220,7 +220,6 @@
     "processingOffline": "Ou pa konekte. Istwa ou yo ap rive lè ou retounen sou entènèt.",
     "forYouTitle": "Pou ou",
     "newStoriesBelowA11y": "Nouvo istwa anba a",
-    "noFactsBody": "Peze bouton Mera a epi di li sou lavi ou. Li jwenn nouvèl ki afekte ou.",
     "noteWait": "Tanpri tann pandan Mera ap ekri rezon an.",
     "opened": "Louvri",
     "statsZeroFetched": "Mera pa t ka chaje okenn atik toujou. Li ap kontinye eseye. Si sa kontinye rive, kontakte sipò.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} lòt rapò",
     "moreReports_other": "{{count}} lòt rapò yo",
-    "homeChipHint": "Di Mera kote w ap viv pou kòmanse fil nouvèl ou an.",
     "newStoriesPill_one": "{{count}} nouvo istwa",
     "newStoriesPill_other": "{{count}} nouvo istwa yo",
     "newStoriesPillA11y_one": "Montre {{count}} nouvo istwa",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Etap {{current}} sou {{total}}",
     "sourcesFind": "Jwenn yon piblikasyon",
-    "homeChip": "Mwen rete nan {{country}}",
-    "homeChipThe": "Mwen rete nan {{country}}",
     "v2": {
       "top": {
         "back": "Retounen",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Gade kijan Mera mache nan kèk ti diapo"
   },
   "interests": {
-    "emptyTitle": "Mera pa konnen ou ankò",
     "learnAbout": "Aprann sa ki nan pwofil ou",
     "findingStories": "Mera ap chèche istwa pou fè sa a. Premye yo parèt isit la nan kèk segond."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Deplase anba agoch",
     "moveBottomRight": "Deplase anba adwat",
     "answerReady": "Mera, yon repons pare",
-    "tooltipNew": "Di Mera sou ou",
     "working": "Mera ap travay sou demann ou an",
     "tooltipStories": "Peze m pou swiv yon istwa"
   },

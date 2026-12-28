@@ -220,7 +220,6 @@
     "processingOffline": "Jy is aflyn. Jou stories kom sodra jy weer aanlyn is.",
     "forYouTitle": "Vir jou",
     "newStoriesBelowA11y": "Nuwe stories hieronder",
-    "noFactsBody": "Tik op die Mera-knoppie en vertel dit van jou lewe. Dit vind die nuus wat jou raak.",
     "noteWait": "Wag asseblief terwyl Mera die rede skryf.",
     "opened": "Oop",
     "statsZeroFetched": "Mera kon nog geen artikels haal nie. Dit sal aanhou probeer. As dit aanhou gebeur, kontak ondersteuning.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} meer verslag",
     "moreReports_other": "{{count}} meer verslae",
-    "homeChipHint": "Vertel Mera waar jy woon om jou Nuusvoer te begin.",
     "newStoriesPill_one": "{{count}} nuwe storie",
     "newStoriesPill_other": "{{count}} nuwe stories",
     "newStoriesPillA11y_one": "Wys {{count}} nuwe storie",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Stap {{current}} van {{total}}",
     "sourcesFind": "Vind 'n publikasie",
-    "homeChip": "Ek woon in {{country}}",
-    "homeChipThe": "Ek woon in die {{country}}",
     "v2": {
       "top": {
         "back": "Terug",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Sien hoe Mera werk in 'n paar kort skyfies"
   },
   "interests": {
-    "emptyTitle": "Mera weet nog nie iets van jou nie",
     "learnAbout": "Leer wat in jou profiel kom",
     "findingStories": "Mera soek berigte oor hierdie feit. Die eerste verskyn hier binne 'n paar sekondes."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Skuif na links onder",
     "moveBottomRight": "Skuif na regs onder",
     "answerReady": "Mera, 'n antwoord is gereed",
-    "tooltipNew": "Vertel Mera van jou",
     "working": "Mera werk aan jou versoek",
     "tooltipStories": "Tik my om 'n verhaal te volg"
   },

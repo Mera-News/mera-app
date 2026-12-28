@@ -220,7 +220,6 @@
     "processingOffline": "Olet offline-tilassa. Uutisesi saapuvat, kun yhteys palaa.",
     "forYouTitle": "Sinulle",
     "newStoriesBelowA11y": "Uudet uutiset alla",
-    "noFactsBody": "Napauta Mera-painiketta ja kerro elämästäsi. Se löytää sinuun vaikuttavat uutiset.",
     "noteWait": "Odota, kun Mera kirjoittaa perustelun.",
     "opened": "Avattu",
     "statsZeroFetched": "Mera ei ole vielä voinut hakea yhtään artikkelia. Se yrittää edelleen. Jos tämä toistuu, ota yhteyttä tukeen.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} raportti lisää",
     "moreReports_other": "{{count}} raporttia lisää",
-    "homeChipHint": "Kerro Meralle, missä asut, niin syötteesi alkaa.",
     "newStoriesPill_one": "{{count}} uusi juttu",
     "newStoriesPill_other": "{{count}} uutta juttua",
     "newStoriesPillA11y_one": "Näytä {{count}} uusi juttu",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Vaihe {{current}} / {{total}}",
     "sourcesFind": "Etsi julkaisu",
-    "homeChip": "Asun maassa {{country}}",
-    "homeChipThe": "Asun maassa {{country}}",
     "v2": {
       "top": {
         "back": "Takaisin",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Katso muutamalla lyhyellä diaesityksellä, miten Mera toimii"
   },
   "interests": {
-    "emptyTitle": "Mera ei vielä tiedä sinusta mitään",
     "learnAbout": "Lue, mitä profiiliisi kuuluu",
     "findingStories": "Mera etsii juttuja tälle asialle. Ensimmäiset ilmestyvät tänne muutamassa sekunnissa."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Siirrä vasempaan alakulmaan",
     "moveBottomRight": "Siirrä oikeaan alakulmaan",
     "answerReady": "Mera, vastaus on valmis",
-    "tooltipNew": "Kerro Meralle itsestäsi",
     "working": "Mera työstää pyyntöäsi",
     "tooltipStories": "Napauta minua seurataksesi juttua"
   },

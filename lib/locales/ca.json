@@ -224,7 +224,6 @@
     "processingOffline": "Estàs fora de línia. Les teves notícies arribaran quan tornis a tenir connexió.",
     "forYouTitle": "Per a tu",
     "newStoriesBelowA11y": "Notícies noves més avall",
-    "noFactsBody": "Toca el botó de Mera i explica-li com és la teva vida. Trobarà les notícies que t'afecten.",
     "noteWait": "Espera mentre Mera escriu el motiu.",
     "opened": "Obert",
     "statsSyncAnalysing_many": "s'estan analitzant {{formatted}} d'articles per a tu,",
@@ -319,7 +318,6 @@
     "moreReports_one": "{{count}} informe més",
     "moreReports_many": "{{count}} de reportatges més",
     "moreReports_other": "{{count}} informes més",
-    "homeChipHint": "Digues a Mera on vius per començar el teu feed.",
     "statsSyncStories_many": "{{formatted}} de notícies per a tu de moment.",
     "newStoriesPill_one": "{{count}} notícia nova",
     "newStoriesPill_many": "{{count}} de notícies noves",
@@ -766,8 +764,6 @@
   "onboarding": {
     "stepOf": "Pas {{current}} de {{total}}",
     "sourcesFind": "Troba una publicació",
-    "homeChip": "Visc a {{country}}",
-    "homeChipThe": "Visc a {{country}}",
     "v2": {
       "top": {
         "back": "Enrere",
@@ -3014,7 +3010,6 @@
     "tutorials1": "Mira com funciona Mera en unes quantes diapositives curtes"
   },
   "interests": {
-    "emptyTitle": "Mera encara no sap res de tu",
     "learnAbout": "Descobreix què hi ha al teu perfil",
     "findingStories": "Mera està buscant històries per aquest fet. Les primeres apareixeran aquí en uns segons."
   },
@@ -3305,7 +3300,6 @@
     "moveBottomLeft": "Mou a baix a l'esquerra",
     "moveBottomRight": "Mou a baix a la dreta",
     "answerReady": "Mera, ja hi ha una resposta",
-    "tooltipNew": "Explica a Mera sobre tu",
     "working": "Mera està treballant en la teva petició",
     "tooltipStories": "Toca'm per seguir una història"
   },

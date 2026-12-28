@@ -224,7 +224,6 @@
     "processingOffline": "אתה לא מחובר. הידיעות יגיעו אחרי שתתחבר שוב.",
     "forYouTitle": "בשבילך",
     "newStoriesBelowA11y": "ידיעות חדשות למטה",
-    "noFactsBody": "הקש על כפתור מירה וספר לה על החיים שלך. היא תמצא את החדשות שמשפיעות עליך.",
     "noteWait": "אנא המתן בזמן שמירה כותבת את הנימוק.",
     "opened": "נפתח",
     "statsSyncAnalysing_two": "{{formatted}} כתבות נותחות בשבילכם,",
@@ -319,7 +318,6 @@
     "moreReports_one": "{{count}} דיווח נוסף",
     "moreReports_two": "{{count}} דיווחים נוספים",
     "moreReports_other": "{{count}} דיווחים נוספים",
-    "homeChipHint": "ספר למירה איפה אתה גר כדי להתחיל את הפיד שלך.",
     "statsSyncStories_two": "{{formatted}} סיפורים בשבילך עד כה.",
     "newStoriesPill_one": "{{count}} סיפור חדש",
     "newStoriesPill_two": "{{count}} סיפורים חדשים",
@@ -766,8 +764,6 @@
   "onboarding": {
     "stepOf": "שלב {{current}} מתוך {{total}}",
     "sourcesFind": "מצא כלי תקשורת",
-    "homeChip": "אני גר ב{{country}}",
-    "homeChipThe": "אני גר ב{{country}}",
     "v2": {
       "top": {
         "back": "חזרה",
@@ -3014,7 +3010,6 @@
     "tutorials1": "ראה איך מירה עובדת בכמה שקופיות קצרות"
   },
   "interests": {
-    "emptyTitle": "מירה עדיין לא מכירה אותך",
     "learnAbout": "למד מה נכנס לפרופיל שלך",
     "findingStories": "מירה מחפשת כתבות על העובדה הזו. הראשונות יופיעו כאן בעוד כמה שניות."
   },
@@ -3305,7 +3300,6 @@
     "moveBottomLeft": "העבר לפינה הימנית התחתונה",
     "moveBottomRight": "העבר לפינה השמאלית התחתונה",
     "answerReady": "מירה, יש תשובה",
-    "tooltipNew": "ספר למירה עליך",
     "working": "מירה עובדת על הבקשה שלך",
     "tooltipStories": "הקש כאן כדי לעקוב אחרי סיפור"
   },

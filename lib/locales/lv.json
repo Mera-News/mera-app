@@ -224,7 +224,6 @@
     "processingOffline": "Tu esi bezsaistē. Tavas ziņas parādīsies, kad atkal būsi tiešsaistē.",
     "forYouTitle": "Tev",
     "newStoriesBelowA11y": "Jaunas ziņas zemāk",
-    "noFactsBody": "Pieskaries Mera pogai un pastāsti tai par savu dzīvi. Tā atrod ziņas, kas tevi ietekmē.",
     "noteWait": "Lūdzu, uzgaidi, kamēr Mera raksta iemeslu.",
     "opened": "Atvērts",
     "statsSyncAnalysing_zero": "{{formatted}} rakstu tiek analizēti tev,",
@@ -318,7 +317,6 @@
     "moreReports_zero": "{{count}} papildu ziņojumu",
     "moreReports_one": "{{count}} papildu ziņojums",
     "moreReports_other": "{{count}} papildu ziņojumi",
-    "homeChipHint": "Pasaki Mera, kur tu dzīvo, lai sāktu savu plūsmu.",
     "newStoriesPill_zero": "{{count}} jaunu stāstu",
     "newStoriesPill_one": "{{count}} jauns stāsts",
     "newStoriesPill_other": "{{count}} jauni stāsti",
@@ -762,8 +760,6 @@
   "onboarding": {
     "stepOf": "{{current}}. solis no {{total}}",
     "sourcesFind": "Atrast izdevumu",
-    "homeChip": "Es dzīvoju: {{country}}",
-    "homeChipThe": "Es dzīvoju: {{country}}",
     "v2": {
       "top": {
         "back": "Atpakaļ",
@@ -3010,7 +3006,6 @@
     "tutorials1": "Apskati, kā Mera darbojas dažos īsos slaidos"
   },
   "interests": {
-    "emptyTitle": "Mera par tevi vēl neko nezina",
     "learnAbout": "Uzzini, kas ietilpst tavā profilā",
     "findingStories": "Mera meklē stāstus šim faktam. Pirmie parādīsies šeit dažu sekunžu laikā."
   },
@@ -3301,7 +3296,6 @@
     "moveBottomLeft": "Pārvietot apakšā pa kreisi",
     "moveBottomRight": "Pārvietot apakšā pa labi",
     "answerReady": "Mera, atbilde ir gatava",
-    "tooltipNew": "Pastāsti Mera par sevi",
     "working": "Mera strādā pie tava pieprasījuma",
     "tooltipStories": "Pieskaries, lai sekotu stāstam"
   },

@@ -220,7 +220,6 @@
     "processingOffline": "Du är offline. Dina nyheter kommer när du är uppkopplad igen.",
     "forYouTitle": "För dig",
     "newStoriesBelowA11y": "Nya nyheter nedanför",
-    "noFactsBody": "Tryck på Mera-knappen och berätta om ditt liv. Då hittar den nyheterna som påverkar dig.",
     "noteWait": "Vänta medan Mera skriver skälet.",
     "opened": "Öppnad",
     "statsZeroFetched": "Mera kunde inte hämta några artiklar ännu. Den fortsätter att försöka. Om det här fortsätter, kontakta supporten.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} rapport till",
     "moreReports_other": "{{count}} rapporter till",
-    "homeChipHint": "Berätta för Mera var du bor för att starta ditt flöde.",
     "newStoriesPill_one": "{{count}} ny artikel",
     "newStoriesPill_other": "{{count}} nya artiklar",
     "newStoriesPillA11y_one": "Visa {{count}} ny artikel",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Steg {{current}} av {{total}}",
     "sourcesFind": "Hitta en publikation",
-    "homeChip": "Jag bor i {{country}}",
-    "homeChipThe": "Jag bor i {{country}}",
     "v2": {
       "top": {
         "back": "Tillbaka",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Se hur Mera fungerar på några korta bilder"
   },
   "interests": {
-    "emptyTitle": "Mera vet inget om dig än",
     "learnAbout": "Läs om vad som finns i din profil",
     "findingStories": "Mera letar efter berättelser om den här faktan. De första dyker upp här om några sekunder."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Flytta till nedre vänstra hörnet",
     "moveBottomRight": "Flytta till nedre högra hörnet",
     "answerReady": "Mera, ett svar är klart",
-    "tooltipNew": "Berätta för Mera om dig",
     "working": "Mera arbetar på din förfrågan",
     "tooltipStories": "Tryck här för att följa en berättelse"
   },

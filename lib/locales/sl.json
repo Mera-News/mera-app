@@ -228,7 +228,6 @@
     "processingOffline": "Brez povezave ste. Vaše zgodbe se prikažejo, ko se spet povežete.",
     "forYouTitle": "Zate",
     "newStoriesBelowA11y": "Nove zgodbe spodaj",
-    "noFactsBody": "Tapni gumb Mera in ji povej nekaj o svojem življenju. Poišče novice, ki vplivajo nate.",
     "noteWait": "Prosim, počakajte, medtem ko Mera piše razlog.",
     "opened": "Odprto",
     "statsSyncAnalysing_two": "{{formatted}} članka se analizirata za vas,",
@@ -335,7 +334,6 @@
     "moreReports_two": "{{count}} poročili več",
     "moreReports_few": "{{count}} poročila več",
     "moreReports_other": "{{count}} poročil več",
-    "homeChipHint": "Povejte Mera, kje živite, da zaženete svoj vir.",
     "statsSyncStories_two": "{{formatted}} zgodbi za vas doslej.",
     "statsSyncStories_few": "{{formatted}} zgodbe za vas doslej.",
     "newStoriesPill_one": "{{count}} nova zgodba",
@@ -797,8 +795,6 @@
   "onboarding": {
     "stepOf": "Korak {{current}} od {{total}}",
     "sourcesFind": "Poiščite medij",
-    "homeChip": "Živim v {{country}}",
-    "homeChipThe": "Živim v {{country}}",
     "v2": {
       "top": {
         "back": "Nazaj",
@@ -3074,7 +3070,6 @@
     "tutorials1": "Oglejte si, kako deluje Mera, v nekaj kratkih diapozitivih"
   },
   "interests": {
-    "emptyTitle": "Mera o vas še ne ve ničesar",
     "learnAbout": "Preberite, kaj je v vašem profilu",
     "findingStories": "Mera išče zgodbe za to dejstvo. Prve se prikažejo tukaj čez nekaj sekund."
   },
@@ -3382,7 +3377,6 @@
     "moveBottomLeft": "Premakni spodaj levo",
     "moveBottomRight": "Premakni spodaj desno",
     "answerReady": "Mera, odgovor je pripravljen",
-    "tooltipNew": "Povejte Mera o sebi",
     "working": "Mera dela na vaši zahtevi",
     "tooltipStories": "Tapnite me, če želite slediti zgodbi"
   },

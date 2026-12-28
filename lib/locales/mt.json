@@ -232,7 +232,6 @@
     "processingOffline": "Int offline. L-istejjer tiegħek jaslu ladarba terġa' tkun online.",
     "forYouTitle": "Għalik",
     "newStoriesBelowA11y": "Stejjer ġodda isfel",
-    "noFactsBody": "Ħu l-buttuna ta' Mera u għidilha dwar ħajtek. Hi ssib l-aħbarijiet li jaffettwawk.",
     "noteWait": "Jekk jogħġbok stenna sakemm Mera tikteb ir-raġuni.",
     "opened": "Miftuħ",
     "statsSyncAnalysing_two": "{{formatted}} artikli qed jiġu analizzati għalik,",
@@ -351,7 +350,6 @@
     "moreReports_few": "{{count}} rapporti oħra",
     "moreReports_many": "{{count}} rapport ieħor",
     "moreReports_other": "{{count}} rapporti oħra",
-    "homeChipHint": "Għid lil Mera fejn tgħix biex tibda l-feed tiegħek.",
     "statsSyncStories_two": "{{formatted}} storja għalik s'issa.",
     "statsSyncStories_few": "{{formatted}} stejjer għalik s'issa.",
     "statsSyncStories_many": "{{formatted}} storja għalik s'issa.",
@@ -828,8 +826,6 @@
   "onboarding": {
     "stepOf": "Pass {{current}} minn {{total}}",
     "sourcesFind": "Sib pubblikazzjoni",
-    "homeChip": "Ngħix f'{{country}}",
-    "homeChipThe": "Ngħix fil-{{country}}",
     "v2": {
       "top": {
         "back": "Lura",
@@ -3134,7 +3130,6 @@
     "tutorials1": "Ara kif jaħdem Mera f'ftit slides qosra"
   },
   "interests": {
-    "emptyTitle": "Mera għadu ma jafx dwarek",
     "learnAbout": "Itgħallem x jidħol fil-profil tiegħek",
     "findingStories": "Mera qed tfittex stejjer għal dan il-fatt. L-ewwel wħud jidhru hawn f'ftit sekondi."
   },
@@ -3459,7 +3454,6 @@
     "moveBottomLeft": "Mexxi fuq xellug isfel",
     "moveBottomRight": "Mexxi fuq lemin isfel",
     "answerReady": "Mera, it-tweġiba lesta",
-    "tooltipNew": "Għid lil Mera dwarek",
     "working": "Mera qed taħdem fuq it-talba tiegħek",
     "tooltipStories": "Ikklikkja hawn biex issegwi storja"
   },

@@ -220,7 +220,6 @@
     "processingOffline": "Offline ka. Darating ang mga balita mo kapag nakakonekta ka na ulit.",
     "forYouTitle": "Para sa iyo",
     "newStoriesBelowA11y": "May bagong balita sa ibaba",
-    "noFactsBody": "I-tap ang Mera button at ikuwento ang tungkol sa buhay mo. Hahanapin nito ang balitang nakaaapekto sa iyo.",
     "noteWait": "Pakihintay habang sinusulat ni Mera ang dahilan.",
     "opened": "Nabuksan",
     "statsZeroFetched": "Wala pang nakuhang artikulo si Mera. Patuloy itong susubok. Kung paulit-ulit ito, makipag-ugnayan sa support.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} pang ulat",
     "moreReports_other": "{{count}} pang ulat",
-    "homeChipHint": "Sabihin kay Mera kung saan ka nakatira para masimulan ang iyong feed.",
     "newStoriesPill_one": "{{count}} bagong kwento",
     "newStoriesPill_other": "{{count}} bagong kwento",
     "newStoriesPillA11y_one": "Ipakita ang {{count}} bagong kwento",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Hakbang {{current}} ng {{total}}",
     "sourcesFind": "Maghanap ng publikasyon",
-    "homeChip": "Nakatira ako sa {{country}}",
-    "homeChipThe": "Nakatira ako sa {{country}}",
     "v2": {
       "top": {
         "back": "Bumalik",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Tingnan kung paano gumagana ang Mera sa ilang maiikling slide"
   },
   "interests": {
-    "emptyTitle": "Hindi pa kilala ni Mera ang tungkol sa iyo",
     "learnAbout": "Alamin kung ano ang nasa profile mo",
     "findingStories": "Hinahanap ni Mera ang mga kuwento para sa paksang ito. Lalabas ang unang mga kuwento dito sa loob ng ilang segundo."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Ilipat sa kaliwang ibaba",
     "moveBottomRight": "Ilipat sa kanang ibaba",
     "answerReady": "Mera, handa na ang sagot",
-    "tooltipNew": "Sabihin kay Mera ang tungkol sa iyo",
     "working": "Ginagawa ni Mera ang hiling mo",
     "tooltipStories": "Pindutin ako para sundan ang isang kuwento"
   },

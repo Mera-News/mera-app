@@ -179,7 +179,6 @@
     "processingOffline": "Du bist offline. Deine Geschichten kommen, sobald du wieder online bist.",
     "forYouTitle": "Für dich",
     "newStoriesBelowA11y": "Neue Geschichten weiter unten",
-    "noFactsBody": "Tippe auf den Mera-Button und erzähl von deinem Leben. Mera findet die Nachrichten, die dich betreffen.",
     "noteWait": "Bitte warte, während Mera den Grund formuliert.",
     "opened": "Geöffnet",
     "statsZeroFetched": "Mera konnte noch keine Artikel laden. Mera versucht es weiter. Wenn das immer wieder passiert, wende dich an den Support.",
@@ -262,7 +261,6 @@
     },
     "moreReports_one": "{{count}} weiterer Bericht",
     "moreReports_other": "{{count}} weitere Berichte",
-    "homeChipHint": "Sag Mera, wo du wohnst, damit dein Feed startet.",
     "newStoriesPill_one": "{{count}} neue Meldung",
     "newStoriesPill_other": "{{count}} neue Meldungen",
     "newStoriesPillA11y_one": "{{count}} neue Meldung anzeigen",
@@ -338,8 +336,6 @@
   "onboarding": {
     "stepOf": "Schritt {{current}} von {{total}}",
     "sourcesFind": "Veröffentlichung suchen",
-    "homeChip": "Ich wohne in {{country}}",
-    "homeChipThe": "Ich wohne in {{country}}",
     "v2": {
       "top": {
         "back": "Zurück",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Sieh in ein paar kurzen Karten, wie Mera funktioniert"
   },
   "interests": {
-    "emptyTitle": "Mera weiß noch nichts über dich",
     "learnAbout": "Erfahre, was in dein Profil gehört",
     "findingStories": "Mera sucht Geschichten zu diesem Fakt. Die ersten erscheinen hier in ein paar Sekunden."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Nach links unten verschieben",
     "moveBottomRight": "Nach rechts unten verschieben",
     "answerReady": "Mera, eine Antwort ist bereit",
-    "tooltipNew": "Erzähl Mera von dir",
     "working": "Mera arbeitet an deiner Anfrage",
     "tooltipStories": "Tipp mich an, um einer Geschichte zu folgen"
   },

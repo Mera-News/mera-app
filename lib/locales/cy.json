@@ -236,7 +236,6 @@
     "processingOffline": "Rydych all-lein. Bydd eich straeon yn cyrraedd unwaith y byddwch yn ôl ar-lein.",
     "forYouTitle": "I chi",
     "newStoriesBelowA11y": "Straeon newydd isod",
-    "noFactsBody": "Tapiwch fotwm Mera a dywedwch wrtho am eich bywyd. Bydd yn dod o hyd i'r newyddion sy'n effeithio arnoch.",
     "noteWait": "Arhoswch, os gwelwch yn dda, tra bod Mera yn ysgrifennu'r rheswm.",
     "opened": "Agorwyd",
     "statsSyncAnalysing_zero": "{{formatted}} erthygl yn cael eu dadansoddi i chi,",
@@ -366,7 +365,6 @@
     "moreReports_few": "{{count}} adroddiad arall",
     "moreReports_many": "{{count}} adroddiad arall",
     "moreReports_other": "{{count}} adroddiad arall",
-    "homeChipHint": "Dywedwch wrth Mera ble rydych chi'n byw i ddechrau eich porthiant.",
     "statsSyncStories_two": "{{formatted}} stori i chi hyd yma.",
     "statsSyncStories_few": "{{formatted}} stori i chi hyd yma.",
     "statsSyncStories_many": "{{formatted}} stori i chi hyd yma.",
@@ -855,8 +853,6 @@
   "onboarding": {
     "stepOf": "Cam {{current}} o {{total}}",
     "sourcesFind": "Dod o hyd i gyhoeddiad",
-    "homeChip": "Rwy'n byw yn {{country}}",
-    "homeChipThe": "Rwy'n byw yn {{country}}",
     "v2": {
       "top": {
         "back": "Yn ôl",
@@ -3190,7 +3186,6 @@
     "tutorials1": "Gweld sut mae Mera yn gweithio mewn ychydig o sleidiau byr"
   },
   "interests": {
-    "emptyTitle": "Nid yw Mera yn eich adnabod eto",
     "learnAbout": "Dysgu beth sy'n mynd i'ch proffil",
     "findingStories": "Mae Mera yn chwilio am straeon ar gyfer y ffaith hon. Bydd y cyntaf yn ymddangos yma mewn ychydig eiliadau."
   },
@@ -3532,7 +3527,6 @@
     "moveBottomLeft": "Symud i'r chwith isaf",
     "moveBottomRight": "Symud i'r dde isaf",
     "answerReady": "Mera, mae ateb yn barod",
-    "tooltipNew": "Dywedwch wrth Mera amdanoch chi",
     "working": "Mae Mera yn gweithio ar eich cais",
     "tooltipStories": "Tapiwch fi i ddilyn stori"
   },

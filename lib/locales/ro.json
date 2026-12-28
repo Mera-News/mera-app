@@ -224,7 +224,6 @@
     "processingOffline": "Ești offline. Știrile tale ajung când revii online.",
     "forYouTitle": "Pentru tine",
     "newStoriesBelowA11y": "Știri noi mai jos",
-    "noFactsBody": "Atinge butonul Mera și spune-i despre viața ta. Găsește știrile care te afectează.",
     "noteWait": "Te rugăm să aștepți cât timp Mera scrie motivul.",
     "opened": "Deschis",
     "statsSyncAnalysing_few": "{{formatted}} articole sunt analizate pentru tine,",
@@ -319,7 +318,6 @@
     "moreReports_one": "{{count}} raport în plus",
     "moreReports_few": "{{count}} rapoarte în plus",
     "moreReports_other": "{{count}} de rapoarte în plus",
-    "homeChipHint": "Spune-i lui Mera unde locuiești ca să-ți pornești fluxul.",
     "statsSyncStories_few": "{{formatted}} știri pentru tine până acum.",
     "newStoriesPill_one": "{{count}} știre nouă",
     "newStoriesPill_few": "{{count}} știri noi",
@@ -766,8 +764,6 @@
   "onboarding": {
     "stepOf": "Pasul {{current}} din {{total}}",
     "sourcesFind": "Găsește o publicație",
-    "homeChip": "Locuiesc în {{country}}",
-    "homeChipThe": "Locuiesc în {{country}}",
     "v2": {
       "top": {
         "back": "Înapoi",
@@ -3014,7 +3010,6 @@
     "tutorials1": "Vezi cum funcționează Mera în câteva slide-uri scurte"
   },
   "interests": {
-    "emptyTitle": "Mera nu știe încă nimic despre tine",
     "learnAbout": "Află ce intră în profilul tău",
     "findingStories": "Mera caută povești pentru acest fapt. Primele apar aici în câteva secunde."
   },
@@ -3305,7 +3300,6 @@
     "moveBottomLeft": "Mută jos stânga",
     "moveBottomRight": "Mută jos dreapta",
     "answerReady": "Mera, un răspuns este gata",
-    "tooltipNew": "Spune-i lui Mera despre tine",
     "working": "Mera lucrează la cererea ta",
     "tooltipStories": "Atinge-mă ca să urmărești o poveste"
   },

@@ -179,7 +179,6 @@
     "processingOffline": "Çevrimdışısınız. Hikayeleriniz tekrar çevrimiçi olduğunuzda gelir.",
     "forYouTitle": "Sizin için",
     "newStoriesBelowA11y": "Aşağıda yeni haberler",
-    "noFactsBody": "Mera düğmesine dokunup hayatınızı anlatın. Sizi ilgilendiren haberleri Mera bulur.",
     "noteWait": "Mera nedenini yazarken lütfen bekleyin.",
     "opened": "Açıldı",
     "statsZeroFetched": "Mera henüz hiç makale getiremedi. Denemeye devam edecek. Bu durum sürerse destek ekibiyle iletişime geç.",
@@ -262,7 +261,6 @@
     },
     "moreReports_one": "{{count}} rapor daha",
     "moreReports_other": "{{count}} rapor daha",
-    "homeChipHint": "Akışını başlatmak için Mera'ya nerede yaşadığını söyle.",
     "newStoriesPill_one": "{{count}} yeni haber",
     "newStoriesPill_other": "{{count}} yeni haber",
     "newStoriesPillA11y_one": "{{count}} yeni haberi göster",
@@ -338,8 +336,6 @@
   "onboarding": {
     "stepOf": "Adım {{current}} / {{total}}",
     "sourcesFind": "Bir yayın bulun",
-    "homeChip": "{{country}} ülkesinde yaşıyorum",
-    "homeChipThe": "{{country}} bölgesinde yaşıyorum",
     "v2": {
       "top": {
         "back": "Geri",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Mera'nın nasıl çalıştığını birkaç kısa slaytta görün"
   },
   "interests": {
-    "emptyTitle": "Mera sizi henüz tanımıyor",
     "learnAbout": "Profilinize neyin gireceğini öğrenin",
     "findingStories": "Mera bu gerçek için haberler buluyor. İlk haberler birkaç saniye içinde burada görünür."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Sol alta taşı",
     "moveBottomRight": "Sağ alta taşı",
     "answerReady": "Mera, bir yanıt hazır",
-    "tooltipNew": "Mera’ya kendinizi anlatın",
     "working": "Mera isteğiniz üzerinde çalışıyor",
     "tooltipStories": "Bir hikayeyi takip etmek için bana dokunun"
   },

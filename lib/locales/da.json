@@ -220,7 +220,6 @@
     "processingOffline": "Du er offline. Dine historier kommer, når du er online igen.",
     "forYouTitle": "Til dig",
     "newStoriesBelowA11y": "Nye historier nedenfor",
-    "noFactsBody": "Tryk på Mera-knappen og fortæl om dit liv. Så finder den de nyheder, der påvirker dig.",
     "noteWait": "Vent venligst, mens Mera skriver begrundelsen.",
     "opened": "Åbnet",
     "statsZeroFetched": "Mera kunne ikke hente nogen artikler endnu. Den prøver igen. Hvis det bliver ved, så kontakt support.",
@@ -303,7 +302,6 @@
     },
     "moreReports_one": "{{count}} rapport mere",
     "moreReports_other": "{{count}} rapporter mere",
-    "homeChipHint": "Fortæl Mera, hvor du bor, for at starte dit feed.",
     "newStoriesPill_one": "{{count}} ny historie",
     "newStoriesPill_other": "{{count}} nye historier",
     "newStoriesPillA11y_one": "Vis {{count}} ny historie",
@@ -735,8 +733,6 @@
   "onboarding": {
     "stepOf": "Trin {{current}} af {{total}}",
     "sourcesFind": "Find en publikation",
-    "homeChip": "Jeg bor i {{country}}",
-    "homeChipThe": "Jeg bor i {{country}}",
     "v2": {
       "top": {
         "back": "Tilbage",
@@ -2954,7 +2950,6 @@
     "tutorials1": "Se hvordan Mera virker på få korte slides"
   },
   "interests": {
-    "emptyTitle": "Mera kender dig ikke endnu",
     "learnAbout": "Find ud af hvad der står i din profil",
     "findingStories": "Mera finder historier til denne fakta. De første dukker op her om et par sekunder."
   },
@@ -3228,7 +3223,6 @@
     "moveBottomLeft": "Flyt til nederst til venstre",
     "moveBottomRight": "Flyt til nederst til højre",
     "answerReady": "Mera, et svar er klar",
-    "tooltipNew": "Fortæl Mera om dig selv",
     "working": "Mera arbejder på din anmodning",
     "tooltipStories": "Tryk for at følge en historie"
   },
