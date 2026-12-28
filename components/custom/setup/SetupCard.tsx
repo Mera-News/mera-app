@@ -178,9 +178,10 @@ const styles = StyleSheet.create({
         transform: [{ rotate: '45deg' }],
     },
     // Line heights of 1.4 and over: no script is clipped. The Tight ones are the design's, for TALL's others.
-    line: { fontSize: 23, lineHeight: 33, fontWeight: '600' },
+    // Bold: the drawing's browser draws its semibold this heavy.
+    line: { fontSize: 23, lineHeight: 33, fontWeight: '700' },
     lineTight: { lineHeight: 30 },
-    asked: { fontSize: 20, lineHeight: 28, fontWeight: '600' },
+    asked: { fontSize: 20, lineHeight: 28, fontWeight: '700' },
     more: { fontSize: 17, lineHeight: 24 },
     moreTight: { lineHeight: 22 },
     button: { minHeight: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
