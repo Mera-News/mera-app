@@ -3534,7 +3534,7 @@
     "settings": {
       "title": "Brskalnik",
       "rowSubtitle": "Obvestila o piškotkih in podatki spletnih mest",
-      "keepNote": "Mera News ohrani prijave samo za spletna mesta, na katera se naročate ali jih imate raje. Ostala se počistijo, ko zaprete stran.",
+      "keepNote": "Mera News ohrani prijave za spletna mesta, na katera se naročate ali jih imate raje. Ostale se počistijo 7 dni po vašem zadnjem obisku.",
       "deleteAll": "Izbriši vse podatke spletnih mest",
       "deleteAllConfirm": "Izbrišem vse podatke spletnih mest? Odjavljeni boste iz vseh spletnih mest.",
       "deleteAllDone": "Vsi podatki spletnih mest izbrisani",

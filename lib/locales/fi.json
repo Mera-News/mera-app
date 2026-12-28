@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Selain",
       "rowSubtitle": "Evästebannerit ja sivuston tiedot",
-      "keepNote": "Mera News säilyttää kirjautumiset vain sivustoilla, jotka tilaat tai joita suosit. Muut tyhjennetään, kun suljet sivun.",
+      "keepNote": "Mera News säilyttää kirjautumiset sivustoilla, jotka tilaat tai joita suosit. Muut tyhjennetään 7 päivän kuluttua viimeisestä käynnistäsi.",
       "deleteAll": "Poista kaikki sivustojen tiedot",
       "deleteAllConfirm": "Poistetaanko kaikki sivustojen tiedot? Sinut kirjataan ulos jokaiselta sivustolta.",
       "deleteAllDone": "Kaikki sivustojen tiedot poistettu",

@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Brauser",
       "rowSubtitle": "Küpsiste teated ja saidi andmed",
-      "keepNote": "Mera News hoiab sisselogimisi alles ainult saitidel, mida tellid või eelistad. Teised kustuvad, kui sulged lehe.",
+      "keepNote": "Mera News hoiab sisselogimisi alles saitidel, mida tellid või eelistad. Teised kustuvad 7 päeva pärast sinu viimast külastust.",
       "deleteAll": "Kustuta kõik saidi andmed",
       "deleteAllConfirm": "Kustutada kõik saidi andmed? Sind logitakse välja igalt saidilt.",
       "deleteAllDone": "Kõik saidi andmed kustutati",

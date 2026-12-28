@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Nettleser",
       "rowSubtitle": "Informasjonskapselbannere og nettstedsdata",
-      "keepNote": "Mera News beholder innlogginger bare for nettsteder du abonnerer på eller foretrekker. Andre fjernes når du lukker siden.",
+      "keepNote": "Mera News beholder innlogginger for nettsteder du abonnerer på eller foretrekker. Andre fjernes 7 dager etter ditt siste besøk.",
       "deleteAll": "Slett all nettstedsdata",
       "deleteAllConfirm": "Slette all nettstedsdata? Du blir logget av alle nettsteder.",
       "deleteAllDone": "All nettstedsdata slettet",

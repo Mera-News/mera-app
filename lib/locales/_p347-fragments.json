@@ -1,0 +1,422 @@
+{
+  "en": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News keeps sign-ins for sites you subscribe to or prefer. Others are cleared 7 days after your last visit."
+      }
+    }
+  },
+  "af": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News hou aanmeldings vir webwerwe waarop jy ingeteken is of wat jy verkies. Ander word 7 dae ná jou laaste besoek uitgevee."
+      }
+    }
+  },
+  "ar": {
+    "browser": {
+      "settings": {
+        "keepNote": "يحتفظ ميرا نيوز بتسجيلات الدخول للمواقع التي تشترك فيها أو تفضّلها. تُمسح البقية بعد 7 أيام من آخر زيارة لك."
+      }
+    }
+  },
+  "be": {
+    "browser": {
+      "settings": {
+        "keepNote": "Мера Ньюз захоўвае ўваходы для сайтаў, на якія вы падпісаныя або якім аддаяце перавагу. Астатнія ачышчаюцца праз 7 дзён пасля вашага апошняга наведвання."
+      }
+    }
+  },
+  "bg": {
+    "browser": {
+      "settings": {
+        "keepNote": "Мера Нюз запазва влизанията за сайтовете, за които си абониран или които предпочиташ. Останалите се изчистват 7 дни след последното ти посещение."
+      }
+    }
+  },
+  "bn": {
+    "browser": {
+      "settings": {
+        "keepNote": "মেরা নিউজ আপনি সাবস্ক্রাইব করা বা পছন্দ করা সাইটগুলোর সাইন-ইন রাখে। অন্যগুলো আপনার শেষ ভিজিটের 7 দিন পর মুছে যায়।"
+      }
+    }
+  },
+  "ca": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News manté les sessions iniciades dels llocs a què estàs subscrit o que prefereixes. La resta s'esborren 7 dies després de la teva última visita."
+      }
+    }
+  },
+  "cs": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News si ponechá přihlášení u webů, které odebíráte nebo preferujete. Ostatní se smažou 7 dní po vaší poslední návštěvě."
+      }
+    }
+  },
+  "cy": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mae Mera News yn cadw mewngofnodi ar gyfer safleoedd rydych chi'n tanysgrifio iddyn nhw neu'n well ganddoch chi. Mae'r lleill yn cael eu clirio 7 diwrnod ar ôl eich ymweliad diwethaf."
+      }
+    }
+  },
+  "da": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News beholder logins for sites, du abonnerer på eller foretrækker. Andre ryddes 7 dage efter dit seneste besøg."
+      }
+    }
+  },
+  "de": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News behält Anmeldungen für Websites, die du abonniert hast oder bevorzugst. Bei allen anderen werden sie 7 Tage nach deinem letzten Besuch gelöscht."
+      }
+    }
+  },
+  "el": {
+    "browser": {
+      "settings": {
+        "keepNote": "Η Μέρα Νιουζ κρατά συνδέσεις για ιστότοπους όπου είσαι συνδρομητής ή που προτιμάς. Οι υπόλοιπες διαγράφονται 7 ημέρες μετά την τελευταία σου επίσκεψη."
+      }
+    }
+  },
+  "eo": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News konservas ensalutojn por retejoj, kiujn vi abonas aŭ preferas. Aliaj forigiĝas 7 tagojn post via lasta vizito."
+      }
+    }
+  },
+  "es": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News conserva los inicios de sesión de los sitios a los que estás suscrito o que prefieres. Los demás se borran 7 días después de tu última visita."
+      }
+    }
+  },
+  "et": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News hoiab sisselogimisi alles saitidel, mida tellid või eelistad. Teised kustuvad 7 päeva pärast sinu viimast külastust."
+      }
+    }
+  },
+  "fa": {
+    "browser": {
+      "settings": {
+        "keepNote": "میرا نیوز ورود به حساب را برای سایت‌هایی نگه می‌دارد که مشترکشان هستید یا ترجیحشان می‌دهید. بقیه 7 روز پس از آخرین بازدید شما پاک می‌شوند."
+      }
+    }
+  },
+  "fi": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News säilyttää kirjautumiset sivustoilla, jotka tilaat tai joita suosit. Muut tyhjennetään 7 päivän kuluttua viimeisestä käynnistäsi."
+      }
+    }
+  },
+  "fr": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News garde vos connexions pour les sites auxquels vous êtes abonné ou que vous préférez. Les autres sont effacées 7 jours après votre dernière visite."
+      }
+    }
+  },
+  "ga": {
+    "browser": {
+      "settings": {
+        "keepNote": "Coinníonn Mera News logáil isteach do shuímh a bhfuil tú liostáilte leo nó is fearr leat. Glantar na cinn eile 7 lá tar éis do chuairte deireanaí."
+      }
+    }
+  },
+  "gl": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News conserva as sesións para os sitios aos que estás subscrito ou que prefires. As demais bórranse 7 días despois da túa última visita."
+      }
+    }
+  },
+  "gu": {
+    "browser": {
+      "settings": {
+        "keepNote": "મેરા ન્યૂઝ તે સાઇટ્સ માટે સાઇન-ઇન રાખે છે જેને તમે સબ્સ્ક્રાઇબ કરો છો અથવા પસંદ કરો છો. બાકીનું તમારી છેલ્લી મુલાકાતના 7 દિવસ પછી સાફ થાય છે."
+      }
+    }
+  },
+  "he": {
+    "browser": {
+      "settings": {
+        "keepNote": "מירה ניוז שומרת כניסות לאתרים שאתה מנוי להם או מעדיף. כניסות לאתרים אחרים נמחקות 7 ימים אחרי הביקור האחרון שלך."
+      }
+    }
+  },
+  "hi": {
+    "browser": {
+      "settings": {
+        "keepNote": "मेरा न्यूज़ उन साइटों के साइन-इन रखता है जिनकी आप सदस्यता लेते हैं या जिन्हें आप पसंद करते हैं। बाकी आपकी पिछली विज़िट के 7 दिन बाद हटा दिए जाते हैं।"
+      }
+    }
+  },
+  "hr": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News zadržava prijave za stranice na koje si pretplaćen ili koje više voliš. Ostale se brišu 7 dana nakon tvog posljednjeg posjeta."
+      }
+    }
+  },
+  "ht": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News kenbe koneksyon ou pou sit ou abònen oswa ou pito. Lòt yo efase 7 jou apre dènye vizit ou."
+      }
+    }
+  },
+  "hu": {
+    "browser": {
+      "settings": {
+        "keepNote": "A Mera News megtartja a bejelentkezéseket azoknál az oldalaknál, ahol előfizettél, vagy amelyeket előnyben részesítesz. A többi az utolsó látogatásod után 7 nappal törlődik."
+      }
+    }
+  },
+  "id": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News menyimpan tanda masuk untuk situs yang Anda langgani atau pilih. Lainnya dihapus 7 hari setelah kunjungan terakhir Anda."
+      }
+    }
+  },
+  "is": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News geymir innskráningar fyrir síður sem þú ert áskrifandi að eða kýst. Hinar eru hreinsaðar 7 dögum eftir síðustu heimsókn þína."
+      }
+    }
+  },
+  "it": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News conserva gli accessi per i siti a cui sei abbonato o che preferisci. Gli altri vengono cancellati 7 giorni dopo la tua ultima visita."
+      }
+    }
+  },
+  "ja": {
+    "browser": {
+      "settings": {
+        "keepNote": "メラニュースは、購読中または優先しているサイトのログイン情報を残します。それ以外のサイトは、最後のアクセスから7日後に消去されます。"
+      }
+    }
+  },
+  "ka": {
+    "browser": {
+      "settings": {
+        "keepNote": "მერა ნიუზი შესვლებს ინახავს იმ საიტებისთვის, რომლებიც გამოწერილი გაქვთ ან რომლებსაც ანიჭებთ უპირატესობას. დანარჩენები იშლება თქვენი ბოლო ვიზიტიდან 7 დღის შემდეგ."
+      }
+    }
+  },
+  "kn": {
+    "browser": {
+      "settings": {
+        "keepNote": "ಮೇರಾ ನ್ಯೂಸ್ ನೀವು ಚಂದಾದಾರರಾಗಿರುವ ಅಥವಾ ಆದ್ಯತೆ ನೀಡುವ ಸೈಟ್‌ಗಳ ಸೈನ್-ಇನ್ ಉಳಿಸುತ್ತದೆ. ಇತರವುಗಳನ್ನು ನಿಮ್ಮ ಕೊನೆಯ ಭೇಟಿಯ 7 ದಿನಗಳ ನಂತರ ಅಳಿಸಲಾಗುತ್ತದೆ."
+      }
+    }
+  },
+  "ko": {
+    "browser": {
+      "settings": {
+        "keepNote": "메라 뉴스는 구독하거나 선호하는 사이트의 로그인을 유지해요. 다른 사이트는 마지막 방문 7일 후에 지워져요."
+      }
+    }
+  },
+  "lt": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News palieka prisijungimus svetainėms, kurias prenumeruojate arba renkatės. Kitų svetainių prisijungimai ištrinami praėjus 7 dienoms po paskutinio jūsų apsilankymo."
+      }
+    }
+  },
+  "lv": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News saglabā pierakstīšanos vietnēs, kuras abonē vai izvēlies. Pārējās tiek notīrītas 7 dienas pēc pēdējā apmeklējuma."
+      }
+    }
+  },
+  "mk": {
+    "browser": {
+      "settings": {
+        "keepNote": "Мера Њуз ги задржува најавите за сајтовите на кои имаш претплата или ги претпочиташ. Останатите се бришат 7 дена по твојата последна посета."
+      }
+    }
+  },
+  "mr": {
+    "browser": {
+      "settings": {
+        "keepNote": "मेरा न्यूज तुम्ही सबस्क्राइब केलेल्या किंवा प्राधान्य दिलेल्या साइटचे साइन-इन ठेवतं. इतर साइट्स तुमच्या शेवटच्या भेटीनंतर 7 दिवसांनी साफ होतात."
+      }
+    }
+  },
+  "ms": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News menyimpan log masuk untuk laman yang anda langgan atau lebih suka. Yang lain dipadam 7 hari selepas lawatan terakhir anda."
+      }
+    }
+  },
+  "mt": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News iżomm id-dħul għas-siti li int abbonat għalihom jew li tippreferi. L-oħrajn jitneħħew 7 ijiem wara l-aħħar żjara tiegħek."
+      }
+    }
+  },
+  "nl": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News bewaart inloggegevens voor sites waarop je geabonneerd bent of die je verkiest. Andere worden 7 dagen na je laatste bezoek gewist."
+      }
+    }
+  },
+  "no": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News beholder innlogginger for nettsteder du abonnerer på eller foretrekker. Andre fjernes 7 dager etter ditt siste besøk."
+      }
+    }
+  },
+  "pl": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News zachowuje logowania dla stron, które subskrybujesz lub wolisz. Reszta jest czyszczona po 7 dniach od Twojej ostatniej wizyty."
+      }
+    }
+  },
+  "pt-BR": {
+    "browser": {
+      "settings": {
+        "keepNote": "O Mera News mantém os logins para sites que você assina ou prefere. Os outros são apagados 7 dias depois da sua última visita."
+      }
+    }
+  },
+  "ro": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News păstrează autentificările pentru site-urile la care ești abonat sau pe care le preferi. Celelalte se șterg la 7 zile după ultima ta vizită."
+      }
+    }
+  },
+  "ru": {
+    "browser": {
+      "settings": {
+        "keepNote": "Мера Ньюс сохраняет вход для сайтов, на которые вы подписаны или которые вы выбрали. Остальные данные удаляются через 7 дней после вашего последнего посещения."
+      }
+    }
+  },
+  "sk": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News ponecháva prihlásenia pre stránky, ktoré odoberáte alebo uprednostňujete. Ostatné sa vymažú 7 dní po vašej poslednej návšteve."
+      }
+    }
+  },
+  "sl": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News ohrani prijave za spletna mesta, na katera se naročate ali jih imate raje. Ostale se počistijo 7 dni po vašem zadnjem obisku."
+      }
+    }
+  },
+  "sq": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News i mban hyrjet për faqet ku je abonuar ose që i preferon. Të tjerat fshihen 7 ditë pas vizitës sate të fundit."
+      }
+    }
+  },
+  "sv": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News behåller inloggningar för webbplatser du prenumererar på eller föredrar. Övriga rensas 7 dagar efter ditt senaste besök."
+      }
+    }
+  },
+  "sw": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News huhifadhi kuingia kwenye tovuti unazojisajili au unazopendelea. Nyingine hufutwa siku 7 baada ya ziara yako ya mwisho."
+      }
+    }
+  },
+  "ta": {
+    "browser": {
+      "settings": {
+        "keepNote": "மேரா நியூஸ் நீங்கள் சந்தா செலுத்தும் அல்லது விரும்பும் தளங்களுக்கான உள்நுழைவைத் தக்கவைக்கும். மற்றவை உங்கள் கடைசி வருகைக்கு 7 நாட்களுக்குப் பிறகு அழிக்கப்படும்."
+      }
+    }
+  },
+  "te": {
+    "browser": {
+      "settings": {
+        "keepNote": "మీరు సబ్‌స్క్రైబ్ చేసిన లేదా ఇష్టపడే సైట్‌లకు మేరా న్యూస్ సైన్-ఇన్‌లను ఉంచుతుంది. ఇతరవి మీ చివరి సందర్శన తర్వాత 7 రోజులకు తొలగించబడతాయి."
+      }
+    }
+  },
+  "th": {
+    "browser": {
+      "settings": {
+        "keepNote": "เมร่า นิวส์ เก็บการลงชื่อเข้าใช้ไว้สำหรับเว็บไซต์ที่คุณสมัครสมาชิกหรือเลือกไว้ เว็บไซต์อื่นจะถูกล้างหลังจากคุณเข้าชมครั้งล่าสุด 7 วัน"
+      }
+    }
+  },
+  "tl": {
+    "browser": {
+      "settings": {
+        "keepNote": "Itinatago ng Mera News ang mga sign-in para sa mga site na sini-subscribe mo o gusto mo. Ang iba ay mabubura 7 araw pagkatapos ng huli mong pagbisita."
+      }
+    }
+  },
+  "tr": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News, abone olduğun veya tercih ettiğin sitelerdeki oturumları saklar. Diğerleri son ziyaretinden 7 gün sonra silinir."
+      }
+    }
+  },
+  "uk": {
+    "browser": {
+      "settings": {
+        "keepNote": "Мера Ньюз зберігає входи для сайтів, на які ви підписані або яким віддаєте перевагу. Решта очищується через 7 днів після вашого останнього відвідування."
+      }
+    }
+  },
+  "ur": {
+    "browser": {
+      "settings": {
+        "keepNote": "میرا نیوز ان سائٹس کے سائن ان رکھتا ہے جن کو آپ سبسکرائب کرتے ہیں یا ترجیح دیتے ہیں۔ باقی سائٹس کا ڈیٹا آپ کے آخری وزٹ کے 7 دن بعد صاف ہو جاتا ہے۔"
+      }
+    }
+  },
+  "vi": {
+    "browser": {
+      "settings": {
+        "keepNote": "Mera News giữ đăng nhập cho các trang bạn đã đăng ký hoặc ưu tiên. Những trang khác sẽ bị xóa sau 7 ngày kể từ lần truy cập cuối của bạn."
+      }
+    }
+  },
+  "zh-CN": {
+    "browser": {
+      "settings": {
+        "keepNote": "梅拉新闻会为你订阅或偏好的网站保留登录状态。其他网站的数据会在你上次访问 7 天后清除。"
+      }
+    }
+  },
+  "zh-TW": {
+    "browser": {
+      "settings": {
+        "keepNote": "梅拉新聞會為你訂閱或偏好的網站保留登入狀態。其他網站的資料會在你上次造訪 7 天後清除。"
+      }
+    }
+  }
+}

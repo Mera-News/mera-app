@@ -3457,7 +3457,7 @@
     "settings": {
       "title": "Preglednik",
       "rowSubtitle": "Obavijesti o kolačićima i podaci stranica",
-      "keepNote": "Mera News zadržava prijave samo za stranice na koje si pretplaćen ili koje više voliš. Ostale se brišu kad zatvoriš stranicu.",
+      "keepNote": "Mera News zadržava prijave za stranice na koje si pretplaćen ili koje više voliš. Ostale se brišu 7 dana nakon tvog posljednjeg posjeta.",
       "deleteAll": "Izbriši sve podatke stranica",
       "deleteAllConfirm": "Izbrisati sve podatke stranica? Bit ćeš odjavljen sa svake stranice.",
       "deleteAllDone": "Svi podaci stranica izbrisani",

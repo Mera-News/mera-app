@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Browser",
       "rowSubtitle": "Cookiebannere og webstedsdata",
-      "keepNote": "Mera News beholder kun logins for sites, du abonnerer på eller foretrækker. Andre ryddes, når du lukker siden.",
+      "keepNote": "Mera News beholder logins for sites, du abonnerer på eller foretrækker. Andre ryddes 7 dage efter dit seneste besøg.",
       "deleteAll": "Slet alle webstedsdata",
       "deleteAllConfirm": "Slet alle webstedsdata? Du bliver logget ud af alle websteder.",
       "deleteAllDone": "Alle webstedsdata slettet",

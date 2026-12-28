@@ -3351,7 +3351,7 @@
     "settings": {
       "title": "Trình duyệt",
       "rowSubtitle": "Banner cookie và dữ liệu trang",
-      "keepNote": "Mera News chỉ giữ đăng nhập cho các trang bạn đã đăng ký hoặc ưu tiên. Những trang khác sẽ bị xóa khi bạn đóng trang.",
+      "keepNote": "Mera News giữ đăng nhập cho các trang bạn đã đăng ký hoặc ưu tiên. Những trang khác sẽ bị xóa sau 7 ngày kể từ lần truy cập cuối của bạn.",
       "deleteAll": "Xóa toàn bộ dữ liệu trang",
       "deleteAllConfirm": "Xóa toàn bộ dữ liệu trang? Bạn sẽ bị đăng xuất khỏi mọi trang.",
       "deleteAllDone": "Đã xóa toàn bộ dữ liệu trang",

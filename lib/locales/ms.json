@@ -3307,7 +3307,7 @@
     "settings": {
       "title": "Pelayar",
       "rowSubtitle": "Sepanduk kuki dan data laman",
-      "keepNote": "Mera News hanya menyimpan log masuk untuk laman yang anda langgan atau lebih suka. Yang lain dipadam apabila anda tutup halaman.",
+      "keepNote": "Mera News menyimpan log masuk untuk laman yang anda langgan atau lebih suka. Yang lain dipadam 7 hari selepas lawatan terakhir anda.",
       "deleteAll": "Padam semua data laman",
       "deleteAllConfirm": "Padam semua data laman? Anda akan log keluar daripada setiap laman.",
       "deleteAllDone": "Semua data laman dipadam",

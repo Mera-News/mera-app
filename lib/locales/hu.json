@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Böngésző",
       "rowSubtitle": "Sütibannerek és oldaladatok",
-      "keepNote": "A Mera News csak azoknál az oldalaknál tartja meg a bejelentkezéseket, ahol előfizettél vagy előnyben részesítesz. A többinél a bezárás után törlődnek.",
+      "keepNote": "A Mera News megtartja a bejelentkezéseket azoknál az oldalaknál, ahol előfizettél, vagy amelyeket előnyben részesítesz. A többi az utolsó látogatásod után 7 nappal törlődik.",
       "deleteAll": "Összes oldaladat törlése",
       "deleteAllConfirm": "Törlöd az összes oldaladatot? Minden oldalról ki leszel jelentkezve.",
       "deleteAllDone": "Minden oldaladat törölve",

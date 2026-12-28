@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Retumilo",
       "rowSubtitle": "Kuketaj avizoj kaj datumoj de retejoj",
-      "keepNote": "Mera News konservas ensalutojn nur por retejoj, kiujn vi abonas aŭ preferas. Aliaj forigiĝas kiam vi fermas la paĝon.",
+      "keepNote": "Mera News konservas ensalutojn por retejoj, kiujn vi abonas aŭ preferas. Aliaj forigiĝas 7 tagojn post via lasta vizito.",
       "deleteAll": "Forigi ĉiujn datumojn de retejoj",
       "deleteAllConfirm": "Ĉu forigi ĉiujn datumojn de retejoj? Vi elsalutos el ĉiuj retejoj.",
       "deleteAllDone": "Ĉiuj datumoj de retejoj forigitaj",

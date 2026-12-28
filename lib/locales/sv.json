@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Webbläsare",
       "rowSubtitle": "Cookie-banners och webbplatsdata",
-      "keepNote": "Mera News behåller bara inloggningar för webbplatser du prenumererar på eller föredrar. Övriga rensas när du stänger sidan.",
+      "keepNote": "Mera News behåller inloggningar för webbplatser du prenumererar på eller föredrar. Övriga rensas 7 dagar efter ditt senaste besök.",
       "deleteAll": "Ta bort all webbplatsdata",
       "deleteAllConfirm": "Ta bort all webbplatsdata? Du loggas ut från alla webbplatser.",
       "deleteAllDone": "All webbplatsdata borttagen",

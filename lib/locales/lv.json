@@ -3453,7 +3453,7 @@
     "settings": {
       "title": "Pārlūkprogramma",
       "rowSubtitle": "Sīkdatņu paziņojumi un vietņu dati",
-      "keepNote": "Mera News saglabā pierakstīšanos tikai vietnēs, kuras abonē vai izvēlies. Pārējie tiek notīrīti, kad aizver lapu.",
+      "keepNote": "Mera News saglabā pierakstīšanos vietnēs, kuras abonē vai izvēlies. Pārējās tiek notīrītas 7 dienas pēc pēdējā apmeklējuma.",
       "deleteAll": "Dzēst visus vietņu datus",
       "deleteAllConfirm": "Dzēst visus vietņu datus? Tu tiksi izrakstīts no katras vietnes.",
       "deleteAllDone": "Visi vietņu dati dzēsti",

@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Vafri",
       "rowSubtitle": "Vafrakökuborðar og gögn síðna",
-      "keepNote": "Mera News geymir innskráningar aðeins fyrir síður sem þú ert áskrifandi að eða kýst. Hinar eru hreinsaðar þegar þú lokar síðunni.",
+      "keepNote": "Mera News geymir innskráningar fyrir síður sem þú ert áskrifandi að eða kýst. Hinar eru hreinsaðar 7 dögum eftir síðustu heimsókn þína.",
       "deleteAll": "Eyða öllum gögnum síðna",
       "deleteAllConfirm": "Eyða öllum gögnum síðna? Þú verður skráð(ur) út af öllum síðum.",
       "deleteAllDone": "Öllum gögnum síðna eytt",

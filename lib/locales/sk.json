@@ -3534,7 +3534,7 @@
     "settings": {
       "title": "Prehliadač",
       "rowSubtitle": "Lišty s cookies a údaje stránok",
-      "keepNote": "Mera News ponecháva prihlásenia len pre stránky, ktoré odoberáte alebo uprednostňujete. Ostatné sa vymažú pri zatvorení stránky.",
+      "keepNote": "Mera News ponecháva prihlásenia pre stránky, ktoré odoberáte alebo uprednostňujete. Ostatné sa vymažú 7 dní po vašej poslednej návšteve.",
       "deleteAll": "Odstrániť všetky údaje stránok",
       "deleteAllConfirm": "Odstrániť všetky údaje stránok? Odhlási vás to zo všetkých stránok.",
       "deleteAllDone": "Všetky údaje stránok odstránené",

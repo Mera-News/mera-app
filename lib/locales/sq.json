@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Shfletuesi",
       "rowSubtitle": "Banderola cookies dhe të dhëna faqesh",
-      "keepNote": "Mera News i mban hyrjet vetëm për faqet ku je abonuar ose që i preferon. Të tjerat fshihen kur mbyll faqen.",
+      "keepNote": "Mera News i mban hyrjet për faqet ku je abonuar ose që i preferon. Të tjerat fshihen 7 ditë pas vizitës sate të fundit.",
       "deleteAll": "Fshi të gjitha të dhënat e faqeve",
       "deleteAllConfirm": "Të fshihen të gjitha të dhënat e faqeve? Do të dalësh nga llogaria në çdo faqe.",
       "deleteAllDone": "Të gjitha të dhënat e faqeve u fshinë",

@@ -3457,7 +3457,7 @@
     "settings": {
       "title": "Navegador",
       "rowSubtitle": "Avisos de galetes i dades dels llocs",
-      "keepNote": "Mera News només manté les sessions iniciades dels llocs a què estàs subscrit o que prefereixes. La resta s'esborren en tancar la pàgina.",
+      "keepNote": "Mera News manté les sessions iniciades dels llocs a què estàs subscrit o que prefereixes. La resta s'esborren 7 dies després de la teva última visita.",
       "deleteAll": "Esborra totes les dades dels llocs",
       "deleteAllConfirm": "Vols esborrar totes les dades dels llocs? Tancaràs la sessió de tots els llocs.",
       "deleteAllDone": "S'han esborrat totes les dades dels llocs",

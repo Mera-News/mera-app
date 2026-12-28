@@ -3534,7 +3534,7 @@
     "settings": {
       "title": "Prohlížeč",
       "rowSubtitle": "Lišty cookies a data webů",
-      "keepNote": "Mera News si přihlášení ponechá jen u webů, které odebíráte nebo preferujete. Ostatní se smažou po zavření stránky.",
+      "keepNote": "Mera News si ponechá přihlášení u webů, které odebíráte nebo preferujete. Ostatní se smažou 7 dní po vaší poslední návštěvě.",
       "deleteAll": "Smazat všechna data webů",
       "deleteAllConfirm": "Smazat všechna data webů? Budete odhlášeni ze všech webů.",
       "deleteAllDone": "Všechna data webů smazána",

@@ -3457,7 +3457,7 @@
     "settings": {
       "title": "Browser",
       "rowSubtitle": "Bannere pentru cookie-uri și datele site-urilor",
-      "keepNote": "Mera News păstrează autentificările doar pentru site-urile la care ești abonat sau pe care le preferi. Celelalte se șterg când închizi pagina.",
+      "keepNote": "Mera News păstrează autentificările pentru site-urile la care ești abonat sau pe care le preferi. Celelalte se șterg la 7 zile după ultima ta vizită.",
       "deleteAll": "Șterge toate datele site-urilor",
       "deleteAllConfirm": "Ștergi toate datele site-urilor? Vei fi deconectat de pe fiecare site.",
       "deleteAllDone": "Toate datele site-urilor au fost șterse",

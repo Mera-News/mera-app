@@ -3446,7 +3446,7 @@
     "settings": {
       "title": "Navegador",
       "rowSubtitle": "Avisos de cookies e datos dos sitios",
-      "keepNote": "Mera News conserva as sesións só para os sitios aos que estás subscrito ou que prefires. Os demais bórranse ao pechar a páxina.",
+      "keepNote": "Mera News conserva as sesións para os sitios aos que estás subscrito ou que prefires. As demais bórranse 7 días despois da túa última visita.",
       "deleteAll": "Eliminar todos os datos dos sitios",
       "deleteAllConfirm": "Eliminar todos os datos dos sitios? Pecharás a sesión en todos os sitios.",
       "deleteAllDone": "Eliminaronse todos os datos dos sitios",

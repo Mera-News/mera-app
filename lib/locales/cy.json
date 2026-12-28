@@ -3684,7 +3684,7 @@
     "settings": {
       "title": "Porwr",
       "rowSubtitle": "Baneri cwcis a data safleoedd",
-      "keepNote": "Mae Mera News ond yn cadw mewngofnodi ar gyfer safleoedd rydych chi'n tanysgrifio iddyn nhw neu'n well ganddoch chi. Mae eraill yn cael eu clirio pan fyddwch yn cau'r dudalen.",
+      "keepNote": "Mae Mera News yn cadw mewngofnodi ar gyfer safleoedd rydych chi'n tanysgrifio iddyn nhw neu'n well ganddoch chi. Mae'r lleill yn cael eu clirio 7 diwrnod ar ôl eich ymweliad diwethaf.",
       "deleteAll": "Dileu pob data safle",
       "deleteAllConfirm": "Dileu pob data safle? Byddwch yn cael eich allgofnodi o bob safle.",
       "deleteAllDone": "Dilewyd pob data safle",

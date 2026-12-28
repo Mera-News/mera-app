@@ -3380,7 +3380,7 @@
     "settings": {
       "title": "Browser",
       "rowSubtitle": "Mga cookie banner at data ng site",
-      "keepNote": "Itinatago lang ng Mera News ang mga sign-in para sa mga site na sini-subscribe mo o gusto mo. Ang iba ay mabubura kapag isinara mo ang pahina.",
+      "keepNote": "Itinatago ng Mera News ang mga sign-in para sa mga site na sini-subscribe mo o gusto mo. Ang iba ay mabubura 7 araw pagkatapos ng huli mong pagbisita.",
       "deleteAll": "Burahin ang lahat ng data ng site",
       "deleteAllConfirm": "Burahin ang lahat ng data ng site? Mao-sign out ka sa bawat site.",
       "deleteAllDone": "Nabura na ang lahat ng data ng site",

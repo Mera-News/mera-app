@@ -3534,7 +3534,7 @@
     "settings": {
       "title": "Naršyklė",
       "rowSubtitle": "Slapukų langai ir svetainių duomenys",
-      "keepNote": "Mera News palieka prisijungimus tik svetainėms, kurias prenumeruojate arba renkatės. Kitais atvejais jie ištrinami, kai uždarote puslapį.",
+      "keepNote": "Mera News palieka prisijungimus svetainėms, kurias prenumeruojate arba renkatės. Kitų svetainių prisijungimai ištrinami praėjus 7 dienoms po paskutinio jūsų apsilankymo.",
       "deleteAll": "Ištrinti visus svetainių duomenis",
       "deleteAllConfirm": "Ištrinti visus svetainių duomenis? Būsite atjungti nuo visų svetainių.",
       "deleteAllDone": "Visi svetainių duomenys ištrinti",
