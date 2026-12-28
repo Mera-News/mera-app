@@ -97,13 +97,16 @@ export default function SourcesList({ query, items }: { readonly query: string; 
         () => (trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
         [trimmed, appLanguage],
     );
-    // The reader's own publications also match by the name on screen, which the server does not search.
+    // The reader's own publications also match by the name on screen, which the server does not search. One
+    // the server did return stays a hit: a star must not move the row from under the finger.
     const shownNames = usePublicationDisplayStore((s) => s.names);
     const needle = trimmed.toLowerCase();
-    const mine = trimmed.length < MIN_QUERY_LENGTH ? [] : items.flatMap((i) =>
-        i.kind === 'publisher' && [i.rawName, shownNames[i.rawName] ?? ''].some((n) => n.toLowerCase().includes(needle)) ? [i] : [],
+    const own = items.flatMap((i) => (i.kind === 'publisher' ? [i] : []));
+    const mine = trimmed.length < MIN_QUERY_LENGTH ? [] : own.filter(
+        (i) =>
+            !results.some((hit) => i.publisherId === hit._id || i.rawName === hit.name) &&
+            [i.rawName, shownNames[i.rawName] ?? ''].some((n) => n.toLowerCase().includes(needle)),
     );
-    const hits = results.filter((hit) => !mine.some((m) => m.publisherId === hit._id || m.rawName === hit.name));
     const help = <InheritedStarHelp country={prefs.helpCountry} onClose={prefs.closeHelp} />;
 
     const publisherRow = (p: { publisherId: string | null; key: string; rawName: string; countryCode: string | null; sourceNames?: readonly string[] }, testID: string) => (
@@ -168,8 +171,17 @@ export default function SourcesList({ query, items }: { readonly query: string; 
                         <SourceRow key={c.alpha3} rawName={c.name} onPress={() => openCountry(c.alpha3)} testID={`sources-country-${c.alpha3}`} />
                     ))}
                     {mine.map((item) => publisherRow(item, item.testID))}
-                    {hits.map((hit) =>
-                        publisherRow({ publisherId: hit._id, key: hit._id, rawName: hit.name, countryCode: hit.country_code }, `sources-hit-${hit._id}`),
+                    {results.map((hit) =>
+                        publisherRow(
+                            {
+                                publisherId: hit._id,
+                                key: hit._id,
+                                rawName: hit.name,
+                                countryCode: hit.country_code,
+                                sourceNames: own.find((i) => i.publisherId === hit._id)?.sourceNames,
+                            },
+                            `sources-hit-${hit._id}`,
+                        ),
                     )}
                 </View>
             )}
