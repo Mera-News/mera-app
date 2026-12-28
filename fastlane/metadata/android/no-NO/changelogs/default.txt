@@ -1,6 +1,7 @@
-• Legg til en by i Utforsk, med tilhørende land og ofte region
-• Utforsk har Steder og Publikasjoner. Hold inne en fane for å dra den til et nytt sted
-• Filtrer en sak du følger, etter land eller publikasjon
-• Nettsider oversettes mer fullstendig og pålitelig
-• Forslag til saker mens du skriver, kommer nå fra ekte overskrifter
-• Nytt oppsett som tar deg gjennom appens egne skjermer
+• Sorter feeden etter prioritet eller nyeste først
+• Navn på publikasjoner vises nå på ditt språk, med det originale navnet ett trykk unna
+• Søk etter steder og publikasjoner i din egen skrift
+• Sorter sakene til et faktum, eller vis bare det Mera har forkastet
+• Filtrer en sak du følger etter språk
+• Et tydeligere førstegangsoppsett og nye bevegelige tegn som viser hva Mera gjør
+• Appen og motoren bak den er nå åpen kildekode

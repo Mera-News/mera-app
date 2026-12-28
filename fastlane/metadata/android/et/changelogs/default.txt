@@ -1,6 +1,7 @@
-• Lisa jaotisse Avasta linn koos selle riigi ja sageli ka piirkonnaga
-• Jaotises Avasta on Kohad ja Väljaanded. Hoia sakki all, et seda liigutada
-• Jälgitavat lugu saad nüüd filtreerida riigi või väljaande järgi
-• Veebilehed tõlgitakse täielikumalt ja usaldusväärsemalt
-• Lugude soovitused kirjutamise ajal pärinevad nüüd päris pealkirjadest
-• Uus algseadistus juhatab sind läbi rakenduse enda ekraanide
+• Sorteeri voog prioriteedi järgi või uuemad enne
+• Väljaannete nimed kuvatakse nüüd sinu keeles, algne nimi on ühe puudutusega kättesaadav
+• Otsi kohti ja väljaandeid oma kirjasüsteemis
+• Sorteeri faktiga seotud lugusid või näita ainult seda, mille Mera kõrvale jättis
+• Filtreeri jälgitud lugu keele järgi
+• Selgem esmane seadistus ja uued animatsioonid, mis näitavad, mida Mera teeb
+• Mera News rakendus ja selle taga olev mootor on nüüd avatud lähtekoodiga

@@ -1,6 +1,7 @@
-• Aggiungi una cittadina a Esplora, con il suo paese e spesso la sua regione
-• Esplora ha Luoghi e Testate. Tieni premuta una scheda per spostarla
-• Filtra una storia che segui per paese o testata
-• Le pagine web si traducono in modo più completo e affidabile
-• I suggerimenti per le storie mentre scrivi ora provengono da titoli reali
-• Una nuova configurazione iniziale che ti accompagna tra le schermate dell'app
+• Ordina le notizie per priorità o dalle più recenti
+• I nomi delle testate ora appaiono nella tua lingua, con il nome originale a un tocco di distanza
+• Cerca luoghi e testate nella tua scrittura
+• Ordina le storie di un fatto, o mostra solo quelle scartate da Mera
+• Filtra una storia che segui per lingua
+• Una configurazione iniziale più chiara e nuove animazioni che mostrano cosa fa Mera
+• L'app Mera News e il motore che c'è dietro sono ora open source

@@ -1,6 +1,7 @@
-• Shto një qytezë te Eksploro, me shtetin e saj dhe shpesh edhe rajonin
-• Eksploro ka Vende dhe Publikime. Mbaj shtypur një skedë për ta zhvendosur
-• Filtro një histori që ndjek sipas shtetit ose publikimit
-• Faqet e internetit përkthehen më plotësisht dhe në mënyrë më të besueshme
-• Sugjerimet për histori gjatë shkrimit tani vijnë nga tituj të vërtetë lajmesh
-• Konfigurim i ri që të çon nëpër ekranet e vetë aplikacionit
+• Rendit Lajmet sipas prioritetit ose me më të rejat në fillim
+• Emrat e publikimeve tani shfaqen në gjuhën tënde, emri origjinal është një prekje larg
+• Kërko vende dhe publikime me shkrimin tënd
+• Rendit historitë e faktit ose shfaq vetëm ato që Mera hodhi poshtë
+• Filtro sipas gjuhës një histori që e ndjek
+• Një konfigurim i parë më i qartë dhe animacione të reja që tregojnë çfarë po bën Mera
+• Aplikacioni dhe motori pas tij janë tani me burim të hapur

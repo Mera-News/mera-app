@@ -51,6 +51,23 @@ the app version set to 1.3.8 for that build only, so its bundles differ from the
 
 ## Store builds
 
+### 1.5.3 (iOS build 127, Android versionCode 76)
+
+Built from the `v153` branch. Changes since the 1.5.2 builds:
+
+- Publication names show in the reader's language, with View original on every screen that has them.
+- Places and publications are found when typed in another script.
+- The Feed sorts by Mera's pick, by priority or newest first; nothing on screen moves with the last two.
+- A fact's page sorts its stories and has a switch for the discarded ones.
+- A followed story can be filtered by language.
+- Setup: a Back button, highlights that say what to tap, a Feed step, several reminder times, and stories to follow even with no country.
+- Four small moving signs say what Mera is doing, on facts, cards, the Feed and chat.
+- An empty Feed says why it is empty and leads to Profile.
+- Sites opened in the app keep their data for 7 days after the last visit.
+- The page's own language wins over a guess, and the translate button opens its message.
+- Smaller tidy-up messages with skip and check.
+- The app is licensed under AGPL-3.0.
+
 ### 1.5.2 (iOS build 125, Android versionCode 74)
 
 Built from the `release/1.5.2` branch. Changes since the 1.5.1 builds:

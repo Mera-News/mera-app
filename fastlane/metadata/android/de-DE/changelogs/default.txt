@@ -1,6 +1,7 @@
-• Füge einen Ort zu Entdecken hinzu, mit seinem Land und oft seiner Region
-• Entdecken hat Orte und Publikationen. Halte einen Tab gedrückt, um ihn zu verschieben
-• Filtere eine Geschichte, der du folgst, nach Land oder Publikation
-• Webseiten werden vollständiger und zuverlässiger übersetzt
-• Vorschläge für Geschichten, während du tippst, stammen jetzt aus echten Schlagzeilen
-• Eine neue Einrichtung, die dich durch die eigenen Bildschirme der App führt
+• Sortiere Nachrichten nach Priorität oder neueste zuerst
+• Publikationsnamen erscheinen jetzt in deiner Sprache, der Originalname ist einen Tipp entfernt
+• Suche nach Orten und Publikationen in deiner Schrift
+• Sortiere Geschichten eines Fakts oder zeige nur, was Mera aussortiert hat
+• Filtere eine Geschichte, der du folgst, nach Sprache
+• Klarere Ersteinrichtung und neue bewegte Zeichen, die zeigen, was Mera tut
+• Die Mera News App und die Engine dahinter sind jetzt Open Source

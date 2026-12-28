@@ -1,6 +1,7 @@
-• Adj hozzá várost a Felfedezéshez az országával és gyakran a régiójával együtt
-• A Felfedezésben Helyek és Kiadványok vannak. Tarts lenyomva egy fület, majd húzd új helyre
-• Egy követett történeten belül szűrhetsz ország vagy kiadvány szerint
-• A weboldalak fordítása teljesebb és megbízhatóbb
-• A történetekhez írás közben megjelenő javaslatok mostantól valódi hírcímekből származnak
-• Új kezdeti beállítás, amely az alkalmazás saját képernyőin vezet végig
+• Rendezd a hírfolyamot prioritás szerint vagy a legújabbakkal elöl
+• A kiadványok nevei a te nyelveden jelennek meg, az eredeti név pedig egy koppintásra
+• Helyeket és kiadványokat a saját írásoddal keress
+• Rendezd a tény történeteit, vagy mutasd csak azokat, amelyeket Mera elvetett
+• Szűrd a követett történetet nyelv szerint
+• Tisztább első beállítás, és új mozgó jelek, amelyek megmutatják, mit csinál Mera
+• A Mera News alkalmazás és a mögötte álló motor mostantól nyílt forráskódú

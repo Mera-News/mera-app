@@ -1,6 +1,7 @@
-• Thêm một thị trấn vào Khám phá, kèm quốc gia và thường cả vùng
-• Khám phá có Địa điểm và Báo. Nhấn giữ một thẻ rồi kéo để di chuyển
-• Lọc tin trong một câu chuyện bạn theo dõi theo quốc gia hoặc báo
-• Trang web được dịch đầy đủ hơn và ổn định hơn
-• Gợi ý câu chuyện khi bạn đang gõ nay được lấy từ các tiêu đề tin thật
-• Thiết lập mới đưa bạn qua chính các màn hình của ứng dụng
+• Sắp xếp Bảng tin theo mức ưu tiên hoặc mới nhất trước
+• Tên báo giờ hiển thị bằng ngôn ngữ của bạn, tên gốc chỉ cách một chạm
+• Tìm địa điểm và báo bằng hệ chữ viết của bạn
+• Sắp xếp các câu chuyện của một dữ kiện, hoặc chỉ hiển thị những gì Mera đã loại
+• Lọc câu chuyện bạn theo dõi theo ngôn ngữ
+• Thiết lập ban đầu rõ ràng hơn và các hiệu ứng chuyển động mới cho thấy Mera đang làm gì
+• Ứng dụng và bộ máy phía sau giờ là mã nguồn mở

@@ -1,6 +1,7 @@
-• Añade una localidad a Explorar, con su país y a menudo su región
-• Explorar tiene Lugares y Publicaciones. Mantén pulsada una pestaña para moverla
-• Filtra una historia que sigues por país o publicación
-• Las páginas web se traducen de forma más completa y fiable
-• Las sugerencias de historias mientras escribes ahora provienen de titulares reales
-• Una nueva configuración inicial que te guía por las propias pantallas de la app
+• Ordena tus Noticias por prioridad o por lo más reciente primero
+• Los nombres de las publicaciones ahora aparecen en tu idioma, con el nombre original a un toque
+• Busca lugares y publicaciones con tu propio alfabeto
+• Ordena las historias de un hecho, o muestra solo lo que Mera descartó
+• Filtra una historia que sigues por idioma
+• Configuración inicial más clara y nuevas animaciones que muestran qué está haciendo Mera
+• La app Mera News y su motor son ahora de código abierto

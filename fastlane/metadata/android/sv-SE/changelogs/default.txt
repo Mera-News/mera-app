@@ -1,6 +1,7 @@
-• Lägg till en ort i Utforska, med dess land och ofta dess region
-• Utforska har Platser och Publikationer. Håll in en flik för att flytta den
-• Filtrera en berättelse du följer efter land eller publikation
-• Webbsidor översätts mer fullständigt och mer tillförlitligt
-• Förslag på berättelser när du skriver kommer nu från riktiga rubriker
-• En ny startguide som tar dig genom appens egna skärmar
+• Sortera ditt Flöde efter prioritet eller nyast först
+• Publikationsnamn visas nu på ditt språk, med originalnamnet ett tryck bort
+• Sök efter platser och publikationer med ditt eget alfabet
+• Sortera berättelserna i ett faktum eller visa bara det Mera kasserade
+• Filtrera en berättelse du följer efter språk
+• En tydligare första inställning och nya små animationer som visar vad Mera gör
+• Appen och motorn bakom den är nu öppen källkod

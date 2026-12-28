@@ -1,6 +1,7 @@
-• Voeg een plaats toe aan Verkennen, met het land en vaak de regio
-• Verkennen heeft Plaatsen en Media. Houd een tabblad ingedrukt om het te verplaatsen
-• Filter een verhaal dat je volgt op land of medium
-• Webpagina's worden completer en betrouwbaarder vertaald
-• Suggesties voor verhalen terwijl je typt komen nu uit echte koppen
-• Een nieuwe startprocedure die je door de schermen van de app zelf leidt
+• Sorteer je feed op prioriteit of nieuwste eerst
+• Namen van media verschijnen nu in jouw taal, met de oorspronkelijke naam één tik verder
+• Zoek plaatsen en media in je eigen schrift
+• Sorteer de verhalen van een feit, of toon alleen wat Mera heeft afgewezen
+• Filter een verhaal dat je volgt op taal
+• Een duidelijkere eerste installatie en nieuwe bewegende signalen die laten zien wat Mera doet
+• De app en de engine erachter zijn nu open source

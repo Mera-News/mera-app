@@ -1,6 +1,7 @@
-• Přidejte město do sekce Prozkoumat spolu s jeho zemí a často i regionem
-• Prozkoumat má Místa a Zdroje. Podržte záložku a přetáhněte ji jinam
-• Filtrujte sledovaný příběh podle země nebo zdroje
-• Webové stránky se překládají úplněji a spolehlivěji
-• Návrhy příběhů při psaní nyní pocházejí ze skutečných titulků
-• Nové úvodní nastavení vás provede přímo obrazovkami aplikace
+• Řaďte Kanál podle priority nebo od nejnovějších
+• Názvy zdrojů se nyní zobrazují ve vašem jazyce, původní název je o jedno klepnutí dál
+• Hledejte místa a zdroje ve svém vlastním písmu
+• Seřaďte příběhy k faktu, nebo zobrazte jen to, co Mera vyřadila
+• Filtrujte sledovaný příběh podle jazyka
+• Jednodušší první nastavení a nové pohyblivé značky, které ukazují, co Mera dělá
+• Aplikace Mera News a jádro za ní nyní mají otevřený zdrojový kód

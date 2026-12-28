@@ -1,6 +1,7 @@
-• Keşfet'e ülkesi ve çoğu zaman bölgesiyle birlikte bir ilçe ekle
-• Keşfet'te Yerler ve Yayınlar var. Bir sekmeyi taşımak için basılı tut
-• Takip ettiğin bir haberi ülkeye veya yayına göre filtrele
-• Web sayfaları daha eksiksiz ve daha güvenilir şekilde çevriliyor
-• Yazarken çıkan haber önerileri artık gerçek haber başlıklarından geliyor
-• Seni uygulamanın kendi ekranlarında gezdiren yeni bir kurulum
+• Akışını önceliğe göre ya da en yeniler önce sırala
+• Yayın adları artık kendi dilinde görünüyor, özgün ad ise tek dokunuş uzakta
+• Yerleri ve yayınları kendi alfabenle ara
+• Bir bilginin haberlerini sırala ya da yalnızca Mera'nın elediklerini gör
+• Takip ettiğin bir haberi dile göre filtrele
+• Daha net bir ilk kurulum ve Mera'nın ne yaptığını gösteren yeni küçük hareketli simgeler
+• Uygulama ve arkasındaki motor artık açık kaynaktır

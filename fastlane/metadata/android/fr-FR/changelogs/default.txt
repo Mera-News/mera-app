@@ -1,6 +1,7 @@
-• Ajoutez une ville à Explorer, avec son pays et souvent sa région
-• Explorer contient Lieux et Publications. Maintenez un onglet pour le déplacer
-• Filtrez une actualité que vous suivez par pays ou par publication
-• Les pages web se traduisent de manière plus complète et plus fiable
-• Les suggestions d'actualités pendant que vous tapez proviennent désormais de vrais titres
-• Une nouvelle configuration vous guide à travers les écrans mêmes de l'application
+• Triez votre fil d'actu par priorité ou par les plus récents
+• Les noms des publications s'affichent dans votre langue, l'original à un toucher
+• Cherchez des lieux et des publications dans votre propre écriture
+• Triez les actualités d'un fait, ou affichez seulement celles écartées par Mera
+• Filtrez une actualité que vous suivez par langue
+• Une configuration plus claire et de nouvelles animations montrant ce que fait Mera
+• L'application et son moteur sont désormais open source

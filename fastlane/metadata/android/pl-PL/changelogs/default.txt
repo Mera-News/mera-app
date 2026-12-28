@@ -1,6 +1,7 @@
-• Dodaj miejscowość do Odkrywaj, wraz z jej krajem i często także regionem
-• Odkrywaj ma Miejsca i Portale. Przytrzymaj kartę, aby ją przesunąć
-• Filtruj obserwowaną historię według kraju lub portalu
-• Tłumaczenie stron internetowych jest teraz pełniejsze i bardziej niezawodne
-• Podpowiedzi historii podczas pisania pochodzą teraz z prawdziwych nagłówków
-• Nowa konfiguracja prowadzi cię przez prawdziwe ekrany aplikacji
+• Sortuj strumień według priorytetu lub od najnowszych
+• Nazwy portali pojawiają się teraz w Twoim języku, a oryginalna nazwa jest o jedno dotknięcie dalej
+• Szukaj miejsc i portali w swoim własnym piśmie
+• Sortuj historie dotyczące faktu albo pokaż tylko to, co odrzuciła Mera
+• Filtruj śledzoną historię według języka
+• Czytelniejsza pierwsza konfiguracja i nowe ruchome znaki pokazujące, co robi Mera
+• Aplikacja i silnik, który ją napędza, mają teraz otwarty kod źródłowy

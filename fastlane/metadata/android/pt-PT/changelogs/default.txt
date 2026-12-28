@@ -1,6 +1,7 @@
-• Adiciona uma localidade a Explorar, com o país e, muitas vezes, a região
-• Explorar tem Lugares e Publicações. Mantém um separador premido para o mover
-• Filtra uma História que segues por país ou publicação
-• As páginas web são traduzidas de forma mais completa e fiável
-• As sugestões de histórias enquanto escreves agora vêm de manchetes reais
-• Uma nova configuração inicial que te leva pelos ecrãs da própria app
+• Ordena o Feed por prioridade ou pelas mais recentes primeiro
+• Nomes das publicações agora na tua língua, com o nome original a um toque de distância
+• Pesquisa lugares e publicações na tua própria escrita
+• Ordena as histórias de um facto, ou mostra só o que a Mera descartou
+• Filtra uma história que acompanhas por idioma
+• Configuração inicial mais clara e novos sinais animados que mostram o que a Mera faz
+• A aplicação e o motor por trás dela são agora de código aberto

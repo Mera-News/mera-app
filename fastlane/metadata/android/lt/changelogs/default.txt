@@ -1,6 +1,7 @@
-• Pridėkite miestą į skiltį Naršyti, kartu su jo šalimi ir dažnai regionu
-• Skiltyje Naršyti yra Vietos ir Leidiniai. Nuspauskite ir palaikykite skirtuką, kad jį perkeltumėte
-• Filtruokite sekamą istoriją pagal šalį ar leidinį
-• Tinklalapiai verčiami pilniau ir patikimiau
-• Istorijų pasiūlymai, rodomi jums rašant, dabar sudaromi pagal tikras antraštes
-• Nauja sąranka, kuri veda per pačios programėlės ekranus
+• Rikiuokite srautą pagal prioritetą arba naujausius pirmiausia
+• Leidinių pavadinimai dabar rodomi jūsų kalba, o originalų galite pamatyti vienu palietimu
+• Ieškokite vietų ir leidinių savo rašmenimis
+• Rikiuokite faktų istorijas arba rodykite tik tai, ką atmetė Mera
+• Filtruokite sekamą istoriją pagal kalbą
+• Aiškesnė pirmoji sąranka ir nauji judantys ženklai, rodantys, ką daro Mera
+• Programa ir ją veikiantis variklis dabar yra atvirojo kodo

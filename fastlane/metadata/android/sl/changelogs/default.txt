@@ -1,6 +1,7 @@
-• V razdelek Raziskuj dodajte kraj z njegovo državo in pogosto tudi regijo
-• V razdelku Raziskuj sta Kraji in Mediji. Pridržite zavihek, da ga premaknete
-• Zgodbo, ki ji sledite, filtrirajte po državi ali mediju
-• Spletne strani se prevajajo popolneje in zanesljiveje
-• Predlogi zgodb med tipkanjem zdaj izhajajo iz resničnih naslovov novic
-• Nova začetna nastavitev, ki vas vodi po dejanskih zaslonih aplikacije
+• Razvrstite Vir po prednosti ali najprej najnovejše
+• Imena medijev so zdaj v vašem jeziku, izvirno ime pa je en dotik stran
+• Iščite kraje in medije v svoji pisavi
+• Razvrstite zgodbe o dejstvu ali pokažite samo tisto, kar je Mera zavrgla
+• Filtrirajte zgodbo, ki jo spremljate, po jeziku
+• Jasnejša prva nastavitev in nove animacije, ki kažejo, kaj dela Mera
+• Aplikacija in mehanizem za njo sta zdaj odprtokodna

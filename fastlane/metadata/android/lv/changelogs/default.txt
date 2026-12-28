@@ -1,6 +1,7 @@
-• Pievienojiet pilsētu sadaļai Pārlūkot kopā ar tās valsti un bieži arī reģionu
-• Sadaļā Pārlūkot ir Vietas un Izdevumi. Turiet nospiestu cilni, lai to pārvietotu
-• Filtrējiet stāstu, kuram sekojat, pēc valsts vai izdevuma
-• Tīmekļa lapas tiek tulkotas pilnīgāk un uzticamāk
-• Stāstu ieteikumi rakstīšanas laikā tagad tiek veidoti no īstiem virsrakstiem
-• Jauna sākotnējā iestatīšana, kas izved jūs cauri pašas lietotnes ekrāniem
+• Kārtot plūsmu pēc prioritātes vai jaunākie vispirms
+• Izdevumu nosaukumi tagad redzami tavā valodā, un oriģinālo nosaukumu var atvērt ar vienu pieskārienu
+• Meklē vietas un izdevumus savā rakstībā
+• Kārtot fakta stāstus vai rādīt tikai to, ko Mera atmeta
+• Filtrēt sekotu stāstu pēc valodas
+• Skaidrāka sākotnējā iestatīšana un jauni kustīgi signāli, kas parāda, ko dara Mera
+• Lietotne un tai pamatā esošais dzinējs tagad ir atvērtā koda

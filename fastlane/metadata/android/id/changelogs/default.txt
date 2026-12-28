@@ -1,6 +1,7 @@
-• Tambahkan kota ke Jelajahi, dengan negara dan sering kali wilayahnya
-• Jelajahi punya Tempat dan Media. Tahan sebuah tab untuk memindahkannya
-• Filter cerita yang Anda ikuti berdasarkan negara atau media
-• Halaman web diterjemahkan lebih lengkap dan lebih andal
-• Saran cerita saat Anda mengetik kini berasal dari judul berita sungguhan
-• Penyiapan baru memandu Anda melalui layar asli aplikasi
+• Urutkan Umpan Anda berdasarkan prioritas atau terbaru dulu
+• Nama media tampil dalam bahasa Anda, dengan nama asli satu ketukan jauhnya
+• Cari tempat dan media dalam aksara Anda sendiri
+• Urutkan cerita dari sebuah fakta, atau tampilkan hanya yang dibuang Mera
+• Saring cerita yang Anda ikuti berdasarkan bahasa
+• Pengaturan awal lebih jelas dan animasi baru yang menunjukkan apa yang dilakukan Mera
+• Aplikasi Mera News dan mesin di baliknya kini bersifat sumber terbuka

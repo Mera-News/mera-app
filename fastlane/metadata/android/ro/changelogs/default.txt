@@ -1,6 +1,7 @@
-• Adaugă o localitate în Explorează, împreună cu țara și adesea regiunea
-• Explorează are Locuri și Publicații. Ține apăsată o filă ca s-o muți
-• Filtrează o poveste pe care o urmărești după țară sau publicație
-• Paginile web se traduc mai complet și mai fiabil
-• Sugestiile de povești care apar cât scrii vin acum din titluri de știri reale
-• O configurare nouă te ghidează prin ecranele aplicației
+• Sortează fluxul după prioritate sau cele mai noi primele
+• Numele publicațiilor apar acum în limba ta, iar numele original este la o atingere distanță
+• Caută locuri și publicații în propria ta scriere
+• Sortează poveștile unui fapt sau arată doar ce a eliminat Mera
+• Filtrează o poveste pe care o urmărești după limbă
+• O configurare inițială mai clară și semne animate noi care arată ce face Mera
+• Aplicația și motorul din spatele ei sunt acum open source
