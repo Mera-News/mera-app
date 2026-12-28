@@ -81,7 +81,8 @@ export const COLORS: Record<ThemeMode, ThemeColors> = {
     // rules, the progress edge, the emergency chip's fill), never as text:
     // it reads 3.3:1 on the dark surface. The "accent" fill is the ink button.
     // Status colours (positive, warning, info, negative) are their own palette,
-    // text-safe on base and surface; a status is never drawn in crimson.
+    // text-safe on base and surface; a status is never drawn in crimson,
+    // but for setup's card at "are you sure" (owner).
     dark: {
         // VS Code Dark Modern (owner): the editor's #1F1F1F ground, widgets and inputs lighter than it,
         // #CCCCCC text with #9D9D9D descriptions, #3C3C3C input borders.

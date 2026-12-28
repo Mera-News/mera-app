@@ -4,9 +4,22 @@ import { act, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
+let mockKeyboard = 0;
+jest.mock('@/components/custom/onboarding/flow/use-keyboard-up', () => ({ useKeyboardHeight: () => mockKeyboard }));
+
 import SetupFocus, { coverPath } from '@/components/custom/setup/SetupFocus';
 import { reportTabBarTop } from '@/lib/navigation/tab-bar';
-import { beginSetup, endSetup, reportSetupHole, setSetupBubble, setSetupStep, type SetupHole, type SetupStep } from '@/lib/setup/setup-store';
+import {
+    beginSetup,
+    endSetup,
+    reportSetupHole,
+    setSetupAsked,
+    setSetupBubble,
+    setSetupStep,
+    useSetupAsked,
+    type SetupHole,
+    type SetupStep,
+} from '@/lib/setup/setup-store';
 import { initI18nEn } from '@/test/helpers';
 
 const hidden = { includeHiddenElements: true };
@@ -22,6 +35,7 @@ const begin = (step: SetupStep) => {
 
 beforeAll(initI18nEn);
 beforeEach(() => {
+    mockKeyboard = 0;
     reportTabBarTop(83, 1334);
     begin('live');
 });
@@ -102,5 +116,37 @@ describe('the bubble', () => {
         const view = await render(focus({ step }));
         await view.rerender(focus({ step, added: 1 }));
         expect(bubble()).toBeNull();
+    });
+});
+
+describe('"are you sure"', () => {
+    const seen = { asked: false };
+    const Asked = () => {
+        const asked = useSetupAsked();
+        React.useLayoutEffect(() => {
+            seen.asked = asked;
+        });
+        return null;
+    };
+    const both = (props: Partial<React.ComponentProps<typeof SetupFocus>> = {}) => (
+        <>
+            {focus({ step: 'follow', ...props })}
+            <Asked />
+        </>
+    );
+
+    it('is taken back when a sheet opens or a field gets the keyboard', async () => {
+        await act(async () => begin('follow'));
+        const view = await render(both());
+        await act(async () => setSetupAsked(true));
+        expect(seen.asked).toBe(true);
+        await view.rerender(both({ sheet: true }));
+        expect(seen.asked).toBe(false);
+        // Asked again on the sheet's own card.
+        await act(async () => setSetupAsked(true));
+        expect(seen.asked).toBe(true);
+        mockKeyboard = 300;
+        await view.rerender(both({ sheet: true }));
+        expect(seen.asked).toBe(false);
     });
 });

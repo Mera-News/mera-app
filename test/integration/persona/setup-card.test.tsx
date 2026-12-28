@@ -1,6 +1,6 @@
 // The question card sits at one place over a screen and in a sheet, and a sheet's card keeps the words it
 // opened with.
-import { render, screen } from '@testing-library/react-native';
+import { act, render, screen } from '@testing-library/react-native';
 import i18next from 'i18next';
 import React from 'react';
 import { AccessibilityInfo, Dimensions, ScrollView, StyleSheet } from 'react-native';
@@ -10,8 +10,10 @@ jest.mock('@/components/custom/setup/use-setup-added', () => ({ useSetupAdded: (
 
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import SetupCard from '@/components/custom/setup/SetupCard';
-import { beginSetup, endSetup, setSetupStep } from '@/lib/setup/setup-store';
-import { initI18nEn } from '@/test/helpers';
+import { beginSetup, endSetup, setSetupAsked, setSetupStep } from '@/lib/setup/setup-store';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { COLORS } from '@/lib/theme/tokens';
+import { initI18nEn, useFakeClock } from '@/test/helpers';
 
 const style = () => StyleSheet.flatten(screen.getByTestId('setup-card').props.style);
 const line = () => screen.getByTestId('setup-card-line').props.children as string;
@@ -107,4 +109,71 @@ it('takes a new question to the screen reader, and reads new words out on iPhone
     await view.rerender(<SetupCard />);
     expect(say).toHaveBeenCalledWith(line());
     expect(focus).toHaveBeenCalledTimes(1);
+});
+
+describe('its light', () => {
+    const hidden = { includeHiddenElements: true } as const;
+    const tones = () => ['blue', 'green', 'crimson'].filter((c) => screen.queryByTestId(`setup-card-glow-${c}`, hidden));
+    const fill = () => StyleSheet.flatten(screen.getByTestId(`setup-card-fill-${tones().at(-1)}`, hidden).props.style).backgroundColor;
+    const check = () => screen.queryByTestId('setup-card-check', hidden);
+
+    it('goes blue, green, blue, crimson, green; the check is only with green', async () => {
+        useFakeClock('2026-12-28T12:00:00Z');
+        const view = await render(<SetupCard />);
+        const show = async (added: number) => {
+            mockAdded = added;
+            await view.rerender(<SetupCard />);
+        };
+        const settle = () => act(() => jest.advanceTimersByTimeAsync(200));
+        expect(tones()).toEqual(['blue']);
+        expect(check()).toBeNull();
+
+        await show(1);
+        // The new colour lies over the old one until it has faded in.
+        expect(tones()).toEqual(['blue', 'green']);
+        await settle();
+        expect(tones()).toEqual(['green']);
+        expect(fill()).toBe(COLORS.dark.positive);
+        expect(check()).not.toBeNull();
+
+        await show(0);
+        await settle();
+        expect(tones()).toEqual(['blue']);
+        expect(check()).toBeNull();
+
+        await act(async () => setSetupAsked(true));
+        await settle();
+        expect(tones()).toEqual(['crimson']);
+        expect(fill()).toBe(COLORS.dark.accentMark);
+
+        await show(1);
+        await settle();
+        expect(tones()).toEqual(['green']);
+    });
+
+    it('stays blue in a sheet, which keeps the count it opened with', async () => {
+        const view = await render(<SetupCard inSheet />);
+        mockAdded = 1;
+        await view.rerender(<SetupCard inSheet />);
+        expect(tones()).toEqual(['blue']);
+    });
+});
+
+describe('how far', () => {
+    const at = () =>
+        (StyleSheet.flatten(screen.getByTestId('setup-card-fill', { includeHiddenElements: true }).props.style).transform as { translateX: number }[])[0].translateX;
+
+    afterEach(() => act(async () => useAppLanguageStore.setState({ appLanguage: 'en' })));
+
+    it('fills one part per question, from the reading side', async () => {
+        const width = Dimensions.get('window').width - 70;
+        const view = await render(<SetupCard />);
+        const [, page, pages] = /Step (\d) of (\d)/.exec(screen.getByLabelText(/^Step/).props.accessibilityLabel)!.map(Number);
+        expect(at()).toBeCloseTo((page / pages - 1) * width);
+        await act(async () => useAppLanguageStore.setState({ appLanguage: 'ar' }));
+        await view.rerender(<SetupCard />);
+        expect(at()).toBeCloseTo((1 - page / pages) * width);
+        await act(async () => setSetupStep('notifications'));
+        expect(at()).toBeCloseTo(0);
+    });
 });

@@ -1,9 +1,12 @@
-// Setup's question card: the dots, one question and Continue. The host draws it over the screen, and a sheet
-// in its own window.
+// Setup's question card: how far, one question and Continue. Its light says how the question went: blue while it
+// is open, green once something is added, crimson at "are you sure". The host draws it over the screen, and a
+// sheet in its own window.
+import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import Animated, { Easing, FadeIn, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
@@ -11,12 +14,14 @@ import { dotCount, dotNumber } from '@/components/custom/onboarding/flow/onboard
 import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { Appear } from '@/components/ui/appear';
+import { useMotionAllowed } from '@/lib/motion-gate';
 import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
 import { continueSetup, reportSetupCardHeight, useSetupAsked, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
+import { useSetupLook, type SetupTone } from './setup-look';
 import { useSetupAdded } from './use-setup-added';
 
 const WORDS = {
@@ -33,13 +38,57 @@ const WORDS = {
 /** The tab the card's arrow points at once something is added; on the Feed question at once. */
 const TAB_OF: Partial<Record<SetupStep, TabId>> = { live: 'world', trust: 'world', follow: 'stories', facts: 'feed', feed: 'feed', notifications: 'you' };
 
+const FADE_MS = 200;
 const GAP = 12;
 const SIDE = 14;
+const PAD = 20;
 const ARROW = 14;
 /** Anything past Latin, Greek and Cyrillic: a script that needs the taller lines. */
 const TALL = /[^\u0000-\u052F\u2000-\u206F]/;
 /** iOS's bar floats this far in from the sides; Android's spans the window. */
 const BAR_INSET = Platform.OS === 'ios' ? 20 : 0;
+
+/** Draws `tone`; a new one is laid over the old, fades in, and then the old one goes. */
+function Tones({ tone, children }: { tone: SetupTone; children: (tone: SetupTone) => React.ReactNode }) {
+    const motion = useMotionAllowed();
+    const [layers, setLayers] = useState([{ key: 0, tone }]);
+    const top = layers[layers.length - 1];
+    if (top.tone !== tone) setLayers([top, { key: top.key + 1, tone }]);
+    useEffect(() => {
+        if (layers.length === 1) return undefined;
+        const timer = setTimeout(() => setLayers((l) => l.slice(-1)), FADE_MS);
+        return () => clearTimeout(timer);
+    }, [layers]);
+    return (motion ? layers : layers.slice(-1)).map((layer) => (
+        <Animated.View
+            key={layer.key}
+            entering={layer.key ? FadeIn.duration(FADE_MS).easing(Easing.linear) : undefined}
+            style={[StyleSheet.absoluteFill, styles.untouched]}
+        >
+            {children(layer.tone)}
+        </Animated.View>
+    ));
+}
+
+/** The questions done and this one, filled from the reading side. */
+function Bar({ done, tone, rtl }: { done: number; tone: SetupTone; rtl: boolean }) {
+    const colors = useColors();
+    const { ink } = useSetupLook();
+    const width = useWindowDimensions().width - 2 * (SIDE + PAD + 1);
+    const away = (1 - done) * width * (rtl ? 1 : -1);
+    const x = useSharedValue(away);
+    useEffect(() => {
+        x.set(withTiming(away, { duration: FADE_MS }));
+    }, [x, away]);
+    const moved = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }));
+    return (
+        <View style={[styles.track, { backgroundColor: colors.line }]}>
+            <Animated.View style={[styles.fill, moved]} testID="setup-card-fill">
+                <Tones tone={tone}>{(c) => <View style={[styles.fill, { backgroundColor: ink[c] }]} testID={`setup-card-fill-${c}`} />}</Tones>
+            </Animated.View>
+        </View>
+    );
+}
 
 /** Reads the store and the counts itself. At one place from the window's bottom, so it goes in a view that
  *  fills the window: over a screen, or with `inSheet` in a sheet's window. */
@@ -48,8 +97,9 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
     const colors = useColors();
     const dir = useOnboardingDirection();
     const insets = useSafeAreaInsets();
-    const { width, height } = useWindowDimensions();
-    // The design's border and coming dots on dark, where the hairline token is too faint.
+    const { width, height, fontScale } = useWindowDimensions();
+    const { ink, glow } = useSetupLook();
+    // The design's border on dark, where the hairline token is too faint.
     const edge = useThemeMode() === 'light' ? colors.line : '#555555';
     const step = useSetupStep();
     const live = useSetupAdded(step);
@@ -72,6 +122,7 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
               : asked && words.skip
                 ? t(words.skip)
                 : t(words.ask).replace('{blank}', '').trim();
+    const tone: SetupTone = added && words?.added ? 'green' : asked && words?.skip ? 'crimson' : 'blue';
     const shown = step !== null && added !== null && keyboard === 0;
     const tight = !TALL.test(line);
     const scroller = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -111,22 +162,12 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
             onLayout={inSheet ? undefined : (e) => reportSetupCardHeight(e.nativeEvent.layout.height)}
             testID="setup-card"
         >
+            <Tones tone={tone}>
+                {(c) => <View style={[styles.glow, { boxShadow: glow(c === 'blue' ? 'asking' : 'said', c) }]} testID={`setup-card-glow-${c}`} />}
+            </Tones>
             {page ? (
-                <View
-                    style={[styles.dots, { flexDirection: dir.row }]}
-                    accessible
-                    accessibilityLabel={t('onboarding.v2.top.step', { current: page, total: pages })}
-                >
-                    {Array.from({ length: pages }, (_, i) => (
-                        <View
-                            key={i}
-                            style={[
-                                styles.dot,
-                                i + 1 === page && styles.current,
-                                { backgroundColor: i + 1 === page ? colors.ink : i + 1 < page ? colors.ink3 : edge },
-                            ]}
-                        />
-                    ))}
+                <View style={styles.progress} accessible accessibilityLabel={t('onboarding.v2.top.step', { current: page, total: pages })}>
+                    <Bar done={page / pages} tone={tone} rtl={dir.rtl} />
                 </View>
             ) : null}
             {/* At large text the card grows upwards, then its words scroll. */}
@@ -136,9 +177,23 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                 contentContainerStyle={[styles.words, step === 'notifications' && styles.shorter]}
                 accessibilityLiveRegion="polite"
             >
-                <Text ref={said} maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[asked && !added ? styles.asked : [styles.line, tight && styles.lineTight], { color: colors.ink }, dir.text]} testID="setup-card-line">
-                    {line}
-                </Text>
+                <View style={[styles.said, { flexDirection: dir.row }]}>
+                    {tone === 'green' ? (
+                        // Beside the first line, whatever the text size. The words already say it.
+                        <Animated.View
+                            entering={FadeIn.duration(FADE_MS).easing(Easing.linear)}
+                            style={[styles.check, { height: (tight ? styles.lineTight : styles.line).lineHeight * Math.min(fontScale, SHEET_MAX_SCALE) }]}
+                            accessibilityElementsHidden
+                            importantForAccessibility="no-hide-descendants"
+                            testID="setup-card-check"
+                        >
+                            <MaterialIcons name="check-circle" size={24} color={ink.green} allowFontScaling={false} />
+                        </Animated.View>
+                    ) : null}
+                    <Text ref={said} maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[asked && !added ? styles.asked : [styles.line, tight && styles.lineTight], styles.wrap, { color: colors.ink }, dir.text]} testID="setup-card-line">
+                        {line}
+                    </Text>
+                </View>
                 {step === 'facts' && !asked && !added ? (
                     <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.more, tight && styles.moreTight, { color: colors.ink2 }, dir.text]}>{t('onboarding.v2.card.profileMore')}</Text>
                 ) : null}
@@ -162,13 +217,19 @@ const styles = StyleSheet.create({
         right: SIDE,
         borderWidth: 1,
         borderRadius: 22,
-        paddingHorizontal: 20,
+        paddingHorizontal: PAD,
         paddingTop: 16,
         paddingBottom: 16,
     },
-    dots: { gap: 6 },
-    dot: { width: 6, height: 6, borderRadius: 3 },
-    current: { width: 18 },
+    untouched: { pointerEvents: 'none' },
+    // Over the card's own border: the light starts at its outer edge.
+    glow: { position: 'absolute', top: -1, bottom: -1, left: -1, right: -1, borderRadius: 22 },
+    progress: { height: 6, justifyContent: 'center' },
+    track: { height: 4, borderRadius: 2, overflow: 'hidden' },
+    fill: { height: 4, borderRadius: 2 },
+    said: { gap: 8 },
+    check: { justifyContent: 'center' },
+    wrap: { flex: 1 },
     scroll: { flexGrow: 0, marginVertical: 12 },
     words: { minHeight: 84, justifyContent: 'center', gap: 4 },
     shorter: { minHeight: 72 },

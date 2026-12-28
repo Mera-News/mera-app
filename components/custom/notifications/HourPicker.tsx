@@ -8,6 +8,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { setSetupAsked } from '@/lib/setup/setup-store';
 import { formatClockTime } from '@/lib/subscription/clock-time';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -55,6 +56,12 @@ export default function HourPicker({ hours, onChange, onSave, inSetup = false }:
     onSave?.();
   };
 
+  const turn = (hour: number) => {
+    // An hour chosen takes setup's "are you sure" back.
+    if (inSetup) setSetupAsked(false);
+    setWheelHour(hour);
+  };
+
   const add = () => {
     setWheelOpen(true);
     setSelected(null);
@@ -84,7 +91,7 @@ export default function HourPicker({ hours, onChange, onSave, inSetup = false }:
           <SetupSpot name="wheel" level={inSetup && (wheelHour === null ? 'next' : null)} r={16}>
             <HourWheel
               hour={wheelHour}
-              onChange={setWheelHour}
+              onChange={turn}
               format={format}
               label={t('onboarding.v2.notify.hour')}
               testID="hour-picker-wheel"

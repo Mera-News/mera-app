@@ -13,7 +13,7 @@ import { PENDING_HOURS_SETTING_KEY } from '@/components/custom/onboarding/pendin
 import SetupCard from '@/components/custom/setup/SetupCard';
 import database from '@/lib/database';
 import { deleteSetting, getSetting } from '@/lib/database/services/setting-service';
-import { beginSetup, endSetup, setSetupStep } from '@/lib/setup/setup-store';
+import { beginSetup, endSetup, setSetupAsked, setSetupStep } from '@/lib/setup/setup-store';
 import { COLORS } from '@/lib/theme/tokens';
 import { useUserStore } from '@/lib/stores/user-store';
 import { resetToastQueue, useToastQueue } from '@/lib/toast/toast-queue';
@@ -277,6 +277,14 @@ it('removing the last time clears the row, brings the question back and opens th
     await waitFor(async () => expect(await pending()).toBeNull());
     await waitFor(() => expect(line()).toBe(ASK));
     expect(saveOff()).toBe(true);
+});
+
+it('an hour chosen after "are you sure" brings the question back', async () => {
+    await openWithCard();
+    await act(async () => setSetupAsked(true));
+    expect(line()).not.toBe(ASK);
+    await press('hour-picker-wheel-8');
+    expect(line()).toBe(ASK);
 });
 
 it('opens the wheel and Save first, then each time and "+ Add", and measures again when the content moves', async () => {

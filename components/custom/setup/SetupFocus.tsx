@@ -7,8 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { HEADER_HEIGHT } from '@/components/custom/nav/PageStrip';
+import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
 import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
-import { setSetupBubble, useSetupBubble, useSetupHoles, type SetupHole, type SetupStep } from '@/lib/setup/setup-store';
+import { setSetupAsked, setSetupBubble, useSetupBubble, useSetupHoles, type SetupHole, type SetupStep } from '@/lib/setup/setup-store';
 
 import SetupBubble, { hasBubble } from './SetupBubble';
 
@@ -66,6 +67,12 @@ export default function SetupFocus({ step, added, sheet }: SetupFocusProps) {
             setSetupBubble(step);
         }
     }, [step, added]);
+
+    // A pick begun after "are you sure" takes that question back.
+    const typing = useKeyboardHeight() > 0;
+    useEffect(() => {
+        if (typing || sheet) setSetupAsked(false);
+    }, [typing, sheet]);
 
     const top = bubble === 'follow' ? (follow ? follow.y + follow.h + BUBBLE_GAP : null) : insets.top + HEADER_HEIGHT;
     return (
