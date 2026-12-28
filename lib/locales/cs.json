@@ -2357,7 +2357,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Záměrně ne podle tebe",
-            "body": "Průzkum je jediné místo, kde Mera nepoužívá váš profil. Nic tady pro vás nehodnotí, neuvádí důvody a z toho, co tu otevřete, se nic neučí. Jen to, čím jsou v každé zemi zpravodajské redakce otevírány. Zdroj zobrazený u každé zprávy a pořadí závisí na vašem jazyce a čtenářském skóre.",
+            "body": "Průzkum je jediné místo, kde Mera nepoužívá váš profil. Nic tady pro vás nehodnotí, neuvádí důvody a z toho, co tu otevřete, se nic neučí. Jen to, čím jsou v každé zemi zpravodajské redakce otevírány. Zdroj zobrazený u každé zprávy a pořadí závisí na vašem jazyce a čtenářském skóre. Pokud má některý ze zdrojů označených jako Upřednostňováno také danou zprávu, uvidíte jeho verzi.",
             "ask": "Proč Svět není personalizovaný?"
           },
           "the-chips": {
@@ -3072,7 +3072,7 @@
     },
     "explainer": {
       "window": "Přepínač času nastavuje, jak daleko stránka sahá: 6, 12, 24 nebo 48 hodin. Každý seznam počítá jen články publikované v daném období.",
-      "justMath": "Jen matematika. Tuto stránku neřadí žádná AI. Všichni vidí stejné příběhy. Zobrazená publikace u každého příběhu i pořadí závisí na vašem jazyce a skóre čtení. Každý další přehled najdete v sekci Související zpravodajství."
+      "justMath": "Jen matematika. Tuto stránku neřadí žádná AI. Všichni vidí stejné příběhy. Zobrazená publikace u každého příběhu i pořadí závisí na vašem jazyce a skóre čtení. Pokud má některá z publikací označených jako Upřednostňováno také daný příběh, uvidíte její verzi. Každý další přehled najdete v sekci Související zpravodajství."
     }
   },
   "library": {

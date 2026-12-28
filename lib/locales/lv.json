@@ -2299,7 +2299,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tīši nav par jums",
-            "body": "Izpēte ir vienīgā vieta, kur Mera neizmanto tavu profilu. Šeit nekas netiek vērtēts tavā vārdā, nav iemeslu, un nekas netiek mācīts no tā, ko šeit atver. Tiek rādīts tikai tas, ar ko katras valsts redakcijas šobrīd sāk. Publikācija, kas redzama katram stāstam, un secība ir atkarīga no tavas valodas un lasīšanas vērtējuma.",
+            "body": "Izpēte ir vienīgā vieta, kur Mera neizmanto tavu profilu. Šeit nekas netiek vērtēts tavā vārdā, nav iemeslu, un nekas netiek mācīts no tā, ko šeit atver. Tiek rādīts tikai tas, ar ko katras valsts redakcijas šobrīd sāk. Publikācija, kas redzama katram stāstam, un secība ir atkarīga no tavas valodas un lasīšanas vērtējuma. Ja par stāstu raksta kāda no tavām iecienītajām publikācijām, tu redzi tās versiju.",
             "ask": "Kāpēc Pasaule nav personalizēta?"
           },
           "the-chips": {
@@ -3008,7 +3008,7 @@
     },
     "explainer": {
       "window": "Laika pārslēgs nosaka, cik tālu atpakaļ lapa skatās: 6, 12, 24 vai 48 stundas. Katrā sarakstā tiek skaitīti tikai raksti, kas publicēti šajā logā.",
-      "justMath": "Tikai matemātika. Šo lapu nekārto neviens AI. Visi redz vienus un tos pašus stāstus. Katram rakstam parādītā publikācija un secība ir atkarīga no tavas valodas un lasīšanas rādītāja. Visi citi pārskati atrodas sadaļā Saistītie raksti."
+      "justMath": "Tikai matemātika. Šo lapu nekārto neviens AI. Visi redz vienus un tos pašus stāstus. Katram rakstam parādītā publikācija un secība ir atkarīga no tavas valodas un lasīšanas rādītāja. Ja par stāstu raksta kāda no tavām iecienītajām publikācijām, tu redzi tās versiju. Visi citi pārskati atrodas sadaļā Saistītie raksti."
     }
   },
   "library": {

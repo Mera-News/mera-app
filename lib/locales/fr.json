@@ -2170,7 +2170,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Délibérément pas à votre sujet",
-            "body": "Explorer est le seul endroit où Mera n'utilise pas votre profil. Rien ici n'est noté pour vous, il n'y a aucune raison affichée, et rien n'est appris de ce que vous ouvrez ici. Vous voyez seulement ce que les rédactions de chaque pays mettent en avant. La publication affichée pour chaque sujet et l'ordre dépendent de votre langue et du score de lecture.",
+            "body": "Explorer est le seul endroit où Mera n'utilise pas votre profil. Rien ici n'est noté pour vous, il n'y a aucune raison affichée, et rien n'est appris de ce que vous ouvrez ici. Vous voyez seulement ce que les rédactions de chaque pays mettent en avant. La publication affichée pour chaque sujet et l'ordre dépendent de votre langue et du score de lecture. Si l'une de vos publications préférées couvre aussi le sujet, vous voyez sa version.",
             "ask": "Pourquoi Monde n'est-il pas personnalisé ?"
           },
           "the-chips": {
@@ -3009,7 +3009,7 @@
     },
     "explainer": {
       "window": "Le sélecteur de temps définit la profondeur de la page : 6, 12, 24 ou 48 heures. Chaque liste ne compte que les articles publiés dans cette fenêtre.",
-      "justMath": "Juste du calcul. Aucune IA ne classe cette page. Chaque lecteur voit les mêmes actualités. La publication affichée pour chaque actualité, et l'ordre, dépendent de votre langue et du score de lecture. Tous les autres reportages se trouvent sous « Articles connexes »."
+      "justMath": "Juste du calcul. Aucune IA ne classe cette page. Chaque lecteur voit les mêmes actualités. La publication affichée pour chaque actualité, et l'ordre, dépendent de votre langue et du score de lecture. Si l'une de vos publications préférées couvre aussi l'actualité, vous voyez sa version. Tous les autres reportages se trouvent sous « Articles connexes »."
     }
   },
   "library": {

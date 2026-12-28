@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Intence ne pri vi",
-            "body": "Esplori estas la sola loko, kie Mera ne uzas vian profilon. Nenio ĉi tie estas poentita por vi, ne estas kialoj, kaj nenio estas lernita el tio, kion vi malfermas ĉi tie. Nur tio, kion la redakcioj de ĉiu lando ĉefigas. La publikaĵo montrata por ĉiu rakonto kaj la ordo dependas de via lingvo kaj la legopoento.",
+            "body": "Esplori estas la sola loko, kie Mera ne uzas vian profilon. Nenio ĉi tie estas poentita por vi, ne estas kialoj, kaj nenio estas lernita el tio, kion vi malfermas ĉi tie. Nur tio, kion la redakcioj de ĉiu lando ĉefigas. La publikaĵo montrata por ĉiu rakonto kaj la ordo dependas de via lingvo kaj la legopoento. Se unu el viaj preferataj publikaĵoj ankaŭ raportas la rakonton, vi vidas ĝian version.",
             "ask": "Kial Mondo ne estas persone adaptita?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "La tempoŝaltilo agordas, kiom malantaŭen la paĝo rigardas: 6, 12, 24 aŭ 48 horojn. Ĉiu listo kalkulas nur artikolojn publikigitajn ene de tiu fenestro.",
-      "justMath": "Nur matematiko. Neniu AI rangigas ĉi tiun paĝon. Ĉiuj vidas la samajn rakontojn. La publikaĵo montrita por ĉiu, kaj la ordo, dependas de via lingvo kaj de la legopoentaro. Ĉiu alia raporto estas sub Rilataj kovroj."
+      "justMath": "Nur matematiko. Neniu AI rangigas ĉi tiun paĝon. Ĉiuj vidas la samajn rakontojn. La publikaĵo montrita por ĉiu, kaj la ordo, dependas de via lingvo kaj de la legopoentaro. Se unu el viaj preferataj publikaĵoj ankaŭ raportas la rakonton, vi vidas ĝian version. Ĉiu alia raporto estas sub Rilataj kovroj."
     }
   },
   "library": {

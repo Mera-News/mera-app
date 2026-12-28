@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Med vilje ikke om deg",
-            "body": "Utforsk er det ene stedet Mera ikke bruker profilen din. Ingenting her blir vurdert for deg, det finnes ingen begrunnelser, og ingenting læres av det du åpner her. Bare hva hvert lands redaksjoner har på forsiden. Publikasjonen som vises for hver sak, og rekkefølgen, avhenger av språket ditt og lesescoren.",
+            "body": "Utforsk er det ene stedet Mera ikke bruker profilen din. Ingenting her blir vurdert for deg, det finnes ingen begrunnelser, og ingenting læres av det du åpner her. Bare hva hvert lands redaksjoner har på forsiden. Publikasjonen som vises for hver sak, og rekkefølgen, avhenger av språket ditt og lesescoren. Hvis en av publikasjonene du har merket som Foretrukket også dekker saken, ser du deres versjon.",
             "ask": "Hvorfor er ikke Verden tilpasset?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Tidsbryteren angir hvor langt tilbake siden ser: 6, 12, 24 eller 48 timer. Hver liste teller bare artikler publisert innenfor dette tidsrommet.",
-      "justMath": "Bare matematikk. Ingen KI rangerer denne siden. Alle ser de samme sakene. Hvilken publikasjon som vises for hver, og rekkefølgen, avhenger av språket ditt og lesbarhetspoengene. Alle andre rapporter finner du under Relatert dekning."
+      "justMath": "Bare matematikk. Ingen KI rangerer denne siden. Alle ser de samme sakene. Hvilken publikasjon som vises for hver, og rekkefølgen, avhenger av språket ditt og lesbarhetspoengene. Hvis en av publikasjonene du har merket som Foretrukket også dekker saken, ser du deres versjon. Alle andre rapporter finner du under Relatert dekning."
     }
   },
   "library": {

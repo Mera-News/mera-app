@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Opsetlik nie oor jou nie",
-            "body": "Verken is die een plek waar Mera nie jou profiel gebruik nie. Niks hier word vir jou gemeet nie, daar is geen redes nie, en niks word geleer uit wat jy hier oopmaak nie. Net waarmee elke land se nuusredaksies die pad aanvoer. Die publikasie wat by elke verhaal getoon word, en die volgorde, hang af van jou taal en die leesgetal.",
+            "body": "Verken is die een plek waar Mera nie jou profiel gebruik nie. Niks hier word vir jou gemeet nie, daar is geen redes nie, en niks word geleer uit wat jy hier oopmaak nie. Net waarmee elke land se nuusredaksies die pad aanvoer. Die publikasie wat by elke verhaal getoon word, en die volgorde, hang af van jou taal en die leesgetal. As een van jou voorkeurpublikasies die verhaal ook het, sien jy hulle weergawe.",
             "ask": "Waarom is Wêreld nie gepersonaliseer nie?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Die tydskakelaar stel hoe ver terug die bladsy kyk: 6, 12, 24 of 48 uur. Elke lys tel net artikels wat binne daardie venster gepubliseer is.",
-      "justMath": "Net wiskunde. Geen KI rangskik hierdie bladsy nie. Almal sien dieselfde verhale. Die publikasie wat vir elk gewys word, en die volgorde, hang af van jou taal en die leespunt. Elke ander verslag is onder Verwante dekking."
+      "justMath": "Net wiskunde. Geen KI rangskik hierdie bladsy nie. Almal sien dieselfde verhale. Die publikasie wat vir elk gewys word, en die volgorde, hang af van jou taal en die leespunt. As een van jou voorkeurpublikasies die verhaal ook het, sien jy hulle weergawe. Elke ander verslag is onder Verwante dekking."
     }
   },
   "library": {

@@ -2357,7 +2357,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Namenoma ni o vas",
-            "body": "Raziskovanje je edino mesto, kjer Mera ne uporablja vašega profila. Tukaj se za vas nič ne ocenjuje, ni razlogov in ničesar se ne uči iz tega, kar tukaj odprete. Gre le za to, s čim so uredništva posamezne države na vrhu. Medij, prikazan pri vsaki zgodbi, in vrstni red sta odvisna od vašega jezika in ocene branja.",
+            "body": "Raziskovanje je edino mesto, kjer Mera ne uporablja vašega profila. Tukaj se za vas nič ne ocenjuje, ni razlogov in ničesar se ne uči iz tega, kar tukaj odprete. Gre le za to, s čim so uredništva posamezne države na vrhu. Medij, prikazan pri vsaki zgodbi, in vrstni red sta odvisna od vašega jezika in ocene branja. Če ima kateri od vaših medijev z oznako Prednostno tudi to zgodbo, vidite njegovo različico.",
             "ask": "Zakaj Svet ni prilagojen?"
           },
           "the-chips": {
@@ -3072,7 +3072,7 @@
     },
     "explainer": {
       "window": "Preklopnik časa določa, kako daleč nazaj stran gleda: 6, 12, 24 ali 48 ur. Vsak seznam šteje le članke, objavljene v tem oknu.",
-      "justMath": "Gre zgolj za računanje. Nobena umetna inteligenca ne razvršča te strani. Vsi vidijo iste zgodbe. Prikazana publikacija za vsako in vrstni red sta odvisna od vašega jezika in ocene branja. Vsa druga poročila so pod Sorodno poročanje."
+      "justMath": "Gre zgolj za računanje. Nobena umetna inteligenca ne razvršča te strani. Vsi vidijo iste zgodbe. Prikazana publikacija za vsako in vrstni red sta odvisna od vašega jezika in ocene branja. Če ima katera od publikacij, označenih kot Prednostno, tudi to zgodbo, se prikaže njena različica. Vsa druga poročila so pod Sorodno poročanje."
     }
   },
   "library": {

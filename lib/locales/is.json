@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Viljandi ekki um þig",
-            "body": "Kanna er eini staðurinn þar sem Mera notar ekki prófílinn þinn. Ekkert hér er metið fyrir þig, engar ástæður eru gefnar og ekkert er lært af því sem þú opnar hér. Aðeins það sem fréttamiðlar hvers lands eru að leggja áherslu á. Útgefandinn sem birtist fyrir hverja frétt og röðin ráðast af tungumálinu þínu og lestrarstiginu.",
+            "body": "Kanna er eini staðurinn þar sem Mera notar ekki prófílinn þinn. Ekkert hér er metið fyrir þig, engar ástæður eru gefnar og ekkert er lært af því sem þú opnar hér. Aðeins það sem fréttamiðlar hvers lands eru að leggja áherslu á. Útgefandinn sem birtist fyrir hverja frétt og röðin ráðast af tungumálinu þínu og lestrarstiginu. Ef einn af útgefendunum sem eru í uppáhaldi hjá þér er einnig með fréttina, sérðu útgáfu hans.",
             "ask": "Af hverju er Heimurinn ekki sérsniðinn?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Tímarofinn stillir hversu langt aftur síðan nær: 6, 12, 24 eða 48 klukkustundir. Hver listi telur aðeins greinar sem birtust innan þess tímabils.",
-      "justMath": "Bara reikningur. Engin gervigreind raðar þessari síðu. Allir sjá sömu fréttirnar. Útgáfan sem sýnd er fyrir hverja og röðin fara eftir tungumáli þínu og lestrareinkunn. Allar aðrar skýrslur eru undir Tengd umfjöllun."
+      "justMath": "Bara reikningur. Engin gervigreind raðar þessari síðu. Allir sjá sömu fréttirnar. Útgáfan sem sýnd er fyrir hverja og röðin fara eftir tungumáli þínu og lestrareinkunn. Ef einn af útgefendunum sem eru í uppáhaldi hjá þér er einnig með fréttina, sérðu útgáfu hans. Allar aðrar skýrslur eru undir Tengd umfjöllun."
     }
   },
   "library": {

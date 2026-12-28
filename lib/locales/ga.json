@@ -2411,7 +2411,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "D'aon ghnó, ní baineann sé leat",
-            "body": "Is é Explore an t-aon áit nach n-úsáideann Mera do phróifíl. Ní scóráiltear aon rud anseo duit, níl aon chúiseanna ann, agus ní fhoghlaimítear aon rud ón méid a osclaíonn tú anseo. Is é seo an rud atá á thabhairt chun cinn ag seomraí nuachta gach tíre. Ag brath ar do theanga agus ar an scór léitheoireachta a thaispeántar an foilsitheoir do gach scéal, agus an t-ord freisin.",
+            "body": "Is é Explore an t-aon áit nach n-úsáideann Mera do phróifíl. Ní scóráiltear aon rud anseo duit, níl aon chúiseanna ann, agus ní fhoghlaimítear aon rud ón méid a osclaíonn tú anseo. Is é seo an rud atá á thabhairt chun cinn ag seomraí nuachta gach tíre. Ag brath ar do theanga agus ar an scór léitheoireachta a thaispeántar an foilsitheoir do gach scéal, agus an t-ord freisin. Má bhíonn an scéal ag ceann de na foilsitheoirí is fearr leat, is é leagan an fhoilsitheora sin a fheiceann tú.",
             "ask": "Cén fáth nach bhfuil An Domhan pearsantaithe?"
           },
           "the-chips": {
@@ -3132,7 +3132,7 @@
     },
     "explainer": {
       "window": "Socraíonn an lasc ama cé chomh fada siar a fhéachann an leathanach: 6, 12, 24 nó 48 uair an chloig. Ní chuntar ach altanna a foilsíodh laistigh den fhuinneog sin i ngach liosta.",
-      "justMath": "Matamaitic amháin. Ní rangaíonn AI an leathanach seo. Feiceann gach duine na scéalta céanna. Braitheann an foilsitheoir a thaispeántar do gach ceann, agus an t-ordú, ar do theanga agus ar do scór léitheoireachta. Tá gach tuarascáil eile faoi Clúdach gaolmhar."
+      "justMath": "Matamaitic amháin. Ní rangaíonn AI an leathanach seo. Feiceann gach duine na scéalta céanna. Braitheann an foilsitheoir a thaispeántar do gach ceann, agus an t-ordú, ar do theanga agus ar do scór léitheoireachta. Má bhíonn an scéal ag ceann de na foilsitheoirí is fearr leat, is é leagan an fhoilsitheora sin a fheiceann tú. Tá gach tuarascáil eile faoi Clúdach gaolmhar."
     }
   },
   "library": {

@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Entansyonèlman pa sou ou",
-            "body": "Explore se sèl kote Mera pa itilize pwofil ou. Pa gen anyen isit la ki nòte pou ou, pa gen rezon, epi pa gen anyen ki aprann nan sa ou louvri isit la. Se sèlman sa redaksyon chak peyi ap mete devan. Piblikasyon ki montre pou chak istwa, ak lòd yo, depann de lang ou ak nòt lekti a.",
+            "body": "Explore se sèl kote Mera pa itilize pwofil ou. Pa gen anyen isit la ki nòte pou ou, pa gen rezon, epi pa gen anyen ki aprann nan sa ou louvri isit la. Se sèlman sa redaksyon chak peyi ap mete devan. Piblikasyon ki montre pou chak istwa, ak lòd yo, depann de lang ou ak nòt lekti a. Si youn nan piblikasyon prefere ou yo gen istwa a, se vèsyon pa li a ou wè.",
             "ask": "Poukisa Mond lan pa pèsonalize?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Bouton tan an fikse konbien lontan paj la gade dèyè: 6, 12, 24 oswa 48 è. Chak lis konte sèlman atik ki pibliye andedan fenèt sa a.",
-      "justMath": "Se matematik sèlman. Pa gen IA ki klase paj sa a. Tout moun wè menm istwa yo. Piblikasyon ki parèt pou chak, ak lòd la, depann de lang ou ak nòt lekti a. Tout lòt rapò anba Kouvèti ki gen rapò."
+      "justMath": "Se matematik sèlman. Pa gen IA ki klase paj sa a. Tout moun wè menm istwa yo. Piblikasyon ki parèt pou chak, ak lòd la, depann de lang ou ak nòt lekti a. Si youn nan piblikasyon prefere ou yo gen istwa a, se vèsyon pa li a ou wè. Tout lòt rapò anba Kouvèti ki gen rapò."
     }
   },
   "library": {

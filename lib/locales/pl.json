@@ -2232,7 +2232,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Celowo nie o Tobie",
-            "body": "Odkrywaj to jedyne miejsce, w którym Mera nie korzysta z Twojego profilu. Nic tu nie jest oceniane pod Ciebie, nie ma powodów i nic nie jest uczone na podstawie tego, co tu otworzysz. Pokazuje tylko, o czym piszą redakcje w każdym kraju. Publikacja przy każdej historii i kolejność zależą od Twojego języka i wyniku czytelności.",
+            "body": "Odkrywaj to jedyne miejsce, w którym Mera nie korzysta z Twojego profilu. Nic tu nie jest oceniane pod Ciebie, nie ma powodów i nic nie jest uczone na podstawie tego, co tu otworzysz. Pokazuje tylko, o czym piszą redakcje w każdym kraju. Publikacja przy każdej historii i kolejność zależą od Twojego języka i wyniku czytelności. Jeśli jedna z Twoich preferowanych publikacji ma tę historię, zobaczysz jej wersję.",
             "ask": "Dlaczego Świat nie jest spersonalizowany?"
           },
           "the-chips": {
@@ -3082,7 +3082,7 @@
     },
     "explainer": {
       "window": "Przełącznik czasu ustawia, jak daleko wstecz patrzy strona: 6, 12, 24 lub 48 godzin. Każda lista liczy tylko artykuły opublikowane w tym oknie.",
-      "justMath": "Po prostu matematyka. Żadna AI nie układa tej strony. Wszyscy widzą te same historie. Wydawca pokazany przy każdej historii oraz kolejność historii zależą od Twojego języka i wyniku czytelności na telefonie. Każdy inny raport znajdziesz w sekcji Powiązane doniesienia."
+      "justMath": "Po prostu matematyka. Żadna AI nie układa tej strony. Wszyscy widzą te same historie. Wydawca pokazany przy każdej historii oraz kolejność historii zależą od Twojego języka i wyniku czytelności na telefonie. Jeśli jeden z Twoich preferowanych wydawców ma tę historię, zobaczysz jego wersję. Każdy inny raport znajdziesz w sekcji Powiązane doniesienia."
     }
   },
   "library": {

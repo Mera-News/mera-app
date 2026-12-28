@@ -2124,7 +2124,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Absichtlich nicht über dir",
-            "body": "Explore ist der einzige Ort, an dem Mera dein Profil nicht nutzt. Hier wird nichts für dich bewertet, es gibt keine Begründungen, und aus dem, was du hier öffnest, wird nichts gelernt. Es zeigt nur, womit die Redaktionen jedes Landes aufmachen. Welche Publikation zu jeder Meldung angezeigt wird und in welcher Reihenfolge, hängt von deiner Sprache und dem Lesewert ab.",
+            "body": "Explore ist der einzige Ort, an dem Mera dein Profil nicht nutzt. Hier wird nichts für dich bewertet, es gibt keine Begründungen, und aus dem, was du hier öffnest, wird nichts gelernt. Es zeigt nur, womit die Redaktionen jedes Landes aufmachen. Welche Publikation zu jeder Meldung angezeigt wird und in welcher Reihenfolge, hängt von deiner Sprache und dem Lesewert ab. Wenn eine deiner bevorzugten Publikationen die Meldung auch bringt, siehst du ihre Version.",
             "ask": "Warum ist Welt nicht personalisiert?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Der Zeitschalter legt fest, wie weit die Seite zurückschaut: 6, 12, 24 oder 48 Stunden. Jede Liste zählt nur Artikel, die innerhalb dieses Zeitraums erschienen sind.",
-      "justMath": "Reine Mathematik. Keine KI sortiert diese Seite. Alle sehen dieselben Geschichten. Welcher Herausgeber pro Geschichte angezeigt wird und die Reihenfolge hängen von deiner Sprache und dem Telefon-Lesewert ab. Alle anderen Berichte findest du unter „Ähnliche Berichte“."
+      "justMath": "Reine Mathematik. Keine KI sortiert diese Seite. Alle sehen dieselben Geschichten. Welcher Herausgeber pro Geschichte angezeigt wird und die Reihenfolge hängen von deiner Sprache und dem Telefon-Lesewert ab. Wenn einer deiner bevorzugten Herausgeber die Geschichte auch hat, siehst du seine Version. Alle anderen Berichte findest du unter „Ähnliche Berichte“."
     }
   },
   "library": {

@@ -2249,7 +2249,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Med vilje ikke om dig",
-            "body": "Udforsk er det eneste sted, hvor Mera ikke bruger din profil. Intet her bliver vurderet for dig, der er ingen begrundelser, og intet lærs af det, du åbner her. Det er bare, hvad hvert lands redaktioner har på forsiden. Hvilken avis der vises for hver historie, og rækkefølgen, afhænger af dit sprog og læsescoren.",
+            "body": "Udforsk er det eneste sted, hvor Mera ikke bruger din profil. Intet her bliver vurderet for dig, der er ingen begrundelser, og intet lærs af det, du åbner her. Det er bare, hvad hvert lands redaktioner har på forsiden. Hvilken avis der vises for hver historie, og rækkefølgen, afhænger af dit sprog og læsescoren. Hvis en avis, du har markeret som Foretrukken, også har historien, ser du avisens version.",
             "ask": "Hvorfor er Verden ikke personaliseret?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "Tidsvælgeren angiver hvor langt tilbage siden kigger: 6, 12, 24 eller 48 timer. Hver liste tæller kun artikler, der er udgivet inden for det tidsrum.",
-      "justMath": "Kun matematik. Ingen AI rangerer denne side. Alle ser de samme historier. Udgivelsen der vises for hver, og rækkefølgen, afhænger af dit sprog og læsbarhedsscoren. Alle andre rapporter findes under Relateret dækning."
+      "justMath": "Kun matematik. Ingen AI rangerer denne side. Alle ser de samme historier. Udgivelsen der vises for hver, og rækkefølgen, afhænger af dit sprog og læsbarhedsscoren. Hvis en udgivelse, der er markeret som Foretrukken, også har historien, vises udgivelsens version. Alle andre rapporter findes under Relateret dækning."
     }
   },
   "library": {

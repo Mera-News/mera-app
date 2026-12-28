@@ -2170,7 +2170,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Deliberatamente non su di te",
-            "body": "Esplora è l'unico posto dove Mera non usa il tuo profilo. Qui nulla viene valutato per te, non ci sono motivi e nulla viene appreso da ciò che apri qui. Vedi solo ciò che le redazioni di ogni paese mettono in primo piano, e la testata mostrata per ogni notizia e l'ordine dipendono dalla tua lingua e dal punteggio di lettura.",
+            "body": "Esplora è l'unico posto dove Mera non usa il tuo profilo. Qui nulla viene valutato per te, non ci sono motivi e nulla viene appreso da ciò che apri qui. Vedi solo ciò che le redazioni di ogni paese mettono in primo piano, e la testata mostrata per ogni notizia e l'ordine dipendono dalla tua lingua e dal punteggio di lettura. Se una delle testate che hai segnato come Preferita riporta la notizia, vedi la sua versione.",
             "ask": "Perché Mondo non è personalizzato?"
           },
           "the-chips": {
@@ -3009,7 +3009,7 @@
     },
     "explainer": {
       "window": "Il selettore del tempo stabilisce quanto indietro guarda la pagina: 6, 12, 24 o 48 ore. Ogni elenco conta solo gli articoli pubblicati entro quella finestra.",
-      "justMath": "Solo matematica. Nessuna IA classifica questa pagina. Tutti vedono le stesse notizie. La testata mostrata per ogni storia e l'ordine dipendono dalla tua lingua e dal punteggio di lettura da telefono. Ogni altro articolo si trova in «Copertura correlata»."
+      "justMath": "Solo matematica. Nessuna IA classifica questa pagina. Tutti vedono le stesse notizie. La testata mostrata per ogni storia e l'ordine dipendono dalla tua lingua e dal punteggio di lettura da telefono. Se una delle testate che hai segnato come Preferita riporta la storia, vedi la sua versione. Ogni altro articolo si trova in «Copertura correlata»."
     }
   },
   "library": {

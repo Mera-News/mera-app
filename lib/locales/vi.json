@@ -2097,7 +2097,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Cố ý không về bạn",
-            "body": "Khám phá là nơi duy nhất Mera không dùng hồ sơ của bạn. Không có gì ở đây được chấm điểm cho bạn, không có lý do đi kèm, và không có gì được học từ những gì bạn mở ở đây. Chỉ là những gì các tòa soạn của mỗi quốc gia đang đưa lên đầu. Nguồn tin hiển thị cho mỗi câu chuyện, và thứ tự, phụ thuộc vào ngôn ngữ và điểm đọc của bạn.",
+            "body": "Khám phá là nơi duy nhất Mera không dùng hồ sơ của bạn. Không có gì ở đây được chấm điểm cho bạn, không có lý do đi kèm, và không có gì được học từ những gì bạn mở ở đây. Chỉ là những gì các tòa soạn của mỗi quốc gia đang đưa lên đầu. Nguồn tin hiển thị cho mỗi câu chuyện, và thứ tự, phụ thuộc vào ngôn ngữ và điểm đọc của bạn. Nếu một trong các tòa soạn Ưu tiên của bạn cũng có câu chuyện này, bạn sẽ thấy bản của họ.",
             "ask": "Vì sao Thế giới không được cá nhân hóa?"
           },
           "the-chips": {
@@ -2924,7 +2924,7 @@
     },
     "explainer": {
       "window": "Công tắc thời gian quyết định trang này nhìn lại bao xa: 6, 12, 24 hoặc 48 giờ. Mỗi danh sách chỉ đếm các bài được đăng trong khoảng thời gian đó.",
-      "justMath": "Chỉ là phép tính. Không có AI nào xếp hạng trang này. Mọi người đều thấy cùng những tin tức. Tờ báo hiển thị cho mỗi tin, và thứ tự, phụ thuộc vào ngôn ngữ của bạn và điểm đọc trên điện thoại. Mọi bài báo khác nằm trong mục “Đưa tin liên quan”."
+      "justMath": "Chỉ là phép tính. Không có AI nào xếp hạng trang này. Mọi người đều thấy cùng những tin tức. Tờ báo hiển thị cho mỗi tin, và thứ tự, phụ thuộc vào ngôn ngữ của bạn và điểm đọc trên điện thoại. Nếu một trong các tờ báo Ưu tiên của bạn cũng đưa tin này, bạn sẽ thấy bản của họ. Mọi bài báo khác nằm trong mục “Đưa tin liên quan”."
     }
   },
   "library": {

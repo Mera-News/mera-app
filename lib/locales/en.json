@@ -2256,7 +2256,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Deliberately not about you",
-            "body": "Explore is the one place Mera does not use your profile. Nothing here is scored for you, there are no reasons, and nothing is learned from what you open here. Just what each country's newsrooms are leading with. The publication shown for each story, and the order, depend on your language and the reading score.",
+            "body": "Explore is the one place Mera does not use your profile. Nothing here is scored for you, there are no reasons, and nothing is learned from what you open here. Just what each country's newsrooms are leading with. The publication shown for each story, and the order, depend on your language and the reading score. If one of your preferred publications has the story, you see theirs.",
             "ask": "Why is World not personalised?"
           },
           "the-chips": {
@@ -2955,7 +2955,7 @@
     },
     "explainer": {
       "window": "The time switch sets how far back the page looks: 6, 12, 24 or 48 hours. Each list only counts articles published inside that window.",
-      "justMath": "Just math. No AI ranks this page. Everyone sees the same stories. The publication shown for each, and the order, depend on your language and the reading score. Every other report is under Related coverage."
+      "justMath": "Just math. No AI ranks this page. Everyone sees the same stories. The publication shown for each, and the order, depend on your language and the reading score. If one of your preferred publications has the story, you see theirs. Every other report is under Related coverage."
     }
   },
   "library": {

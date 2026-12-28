@@ -2303,7 +2303,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Intenționat fără personalizare",
-            "body": "Explorare este singurul loc unde Mera nu folosește profilul tău. Nimic de aici nu este evaluat pentru tine, nu există motive, și nimic nu se învață din ce deschizi aici. Doar ce scot în frunte redacțiile fiecărei țări. Publicația afișată pentru fiecare poveste și ordinea depind de limba ta și de scorul de lectură.",
+            "body": "Explorare este singurul loc unde Mera nu folosește profilul tău. Nimic de aici nu este evaluat pentru tine, nu există motive, și nimic nu se învață din ce deschizi aici. Doar ce scot în frunte redacțiile fiecărei țări. Publicația afișată pentru fiecare poveste și ordinea depind de limba ta și de scorul de lectură. Dacă una dintre publicațiile tale preferate are și ea povestea, vezi versiunea ei.",
             "ask": "De ce Lumea nu este personalizată?"
           },
           "the-chips": {
@@ -3012,7 +3012,7 @@
     },
     "explainer": {
       "window": "Comutatorul de timp stabilește cât de în urmă se uită pagina: 6, 12, 24 sau 48 de ore. Fiecare listă numără doar articolele publicate în acel interval.",
-      "justMath": "Doar calcul. Niciun AI nu clasează această pagină. Toată lumea vede aceleași povești. Publicația afișată pentru fiecare și ordinea depind de limba ta și de scorul de citire. Orice alt raport se află la Acoperire conexă."
+      "justMath": "Doar calcul. Niciun AI nu clasează această pagină. Toată lumea vede aceleași povești. Publicația afișată pentru fiecare și ordinea depind de limba ta și de scorul de citire. Dacă una dintre publicațiile tale preferate are și ea povestea, vezi versiunea ei. Orice alt raport se află la Acoperire conexă."
     }
   },
   "library": {

@@ -2094,7 +2094,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Sengaja bukan tentang Anda",
-            "body": "Jelajah adalah satu-satunya tempat Mera tidak memakai profil kamu. Tidak ada yang dinilai untuk kamu di sini, tidak ada alasan, dan tidak ada yang dipelajari dari apa yang kamu buka di sini. Yang tampil hanya apa yang sedang ditonjolkan redaksi di tiap negara. Publikasi yang ditampilkan untuk tiap berita dan urutannya bergantung pada bahasa kamu dan skor membaca.",
+            "body": "Jelajah adalah satu-satunya tempat Mera tidak memakai profil kamu. Tidak ada yang dinilai untuk kamu di sini, tidak ada alasan, dan tidak ada yang dipelajari dari apa yang kamu buka di sini. Yang tampil hanya apa yang sedang ditonjolkan redaksi di tiap negara. Publikasi yang ditampilkan untuk tiap berita dan urutannya bergantung pada bahasa kamu dan skor membaca. Jika salah satu publikasi yang kamu tandai Diutamakan juga memuat berita ini, kamu melihat versi publikasi tersebut.",
             "ask": "Mengapa Dunia tidak dipersonalisasi?"
           },
           "the-chips": {
@@ -2921,7 +2921,7 @@
     },
     "explainer": {
       "window": "Tombol waktu menentukan seberapa jauh halaman melihat ke belakang: 6, 12, 24 atau 48 jam. Setiap daftar hanya menghitung artikel yang terbit dalam rentang itu.",
-      "justMath": "Hanya hitungan. Tidak ada AI yang mengurutkan halaman ini. Semua pembaca melihat cerita yang sama. Publikasi yang ditampilkan untuk setiap cerita, dan urutannya, bergantung pada bahasa Anda dan skor membaca ponsel. Setiap laporan lain ada di bawah Liputan terkait."
+      "justMath": "Hanya hitungan. Tidak ada AI yang mengurutkan halaman ini. Semua pembaca melihat cerita yang sama. Publikasi yang ditampilkan untuk setiap cerita, dan urutannya, bergantung pada bahasa Anda dan skor membaca ponsel. Jika salah satu publikasi yang Anda tandai Diutamakan juga memuat cerita ini, Anda melihat versi publikasi tersebut. Setiap laporan lain ada di bawah Liputan terkait."
     }
   },
   "library": {

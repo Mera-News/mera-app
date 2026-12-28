@@ -2124,7 +2124,7 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Opzettelijk niet over jou",
-            "body": "Explore is de enige plek waar Mera je profiel niet gebruikt. Hier wordt niets voor jou beoordeeld, er zijn geen redenen en er wordt niets geleerd van wat je hier opent. Je ziet alleen wat de redacties in elk land vooropzetten. De publicatie bij elk verhaal en de volgorde hangen af van je taal en de leesscore.",
+            "body": "Explore is de enige plek waar Mera je profiel niet gebruikt. Hier wordt niets voor jou beoordeeld, er zijn geen redenen en er wordt niets geleerd van wat je hier opent. Je ziet alleen wat de redacties in elk land vooropzetten. De publicatie bij elk verhaal en de volgorde hangen af van je taal en de leesscore. Als een van de publicaties die je als Voorkeur hebt gemarkeerd ook over het verhaal schrijft, zie je die versie.",
             "ask": "Waarom is Wereld niet gepersonaliseerd?"
           },
           "the-chips": {
@@ -2952,7 +2952,7 @@
     },
     "explainer": {
       "window": "De tijdschakelaar bepaalt hoe ver de pagina terugkijkt: 6, 12, 24 of 48 uur. Elke lijst telt alleen artikelen die binnen dat venster zijn gepubliceerd.",
-      "justMath": "Gewoon rekenwerk. Geen AI rangschikt deze pagina. Iedereen ziet dezelfde verhalen. De uitgever die bij elk verhaal wordt getoond en de volgorde hangen af van je taal en de leesscore. Elk ander bericht staat onder Gerelateerde berichtgeving."
+      "justMath": "Gewoon rekenwerk. Geen AI rangschikt deze pagina. Iedereen ziet dezelfde verhalen. De uitgever die bij elk verhaal wordt getoond en de volgorde hangen af van je taal en de leesscore. Als een van de uitgevers die je als Voorkeur hebt gemarkeerd het verhaal ook brengt, zie je die versie. Elk ander bericht staat onder Gerelateerde berichtgeving."
     }
   },
   "library": {
