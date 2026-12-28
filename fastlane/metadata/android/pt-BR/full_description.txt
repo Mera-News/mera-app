@@ -16,7 +16,7 @@ MERA AI: O MERA LÊ AS NOTÍCIAS PARA VOCÊ
 Milhares de histórias surgem a cada hora. Conte ao Mera sobre seu trabalho, sua casa, sua família e seus interesses, e ele encontra notícias do mundo todo, lê e entrega um feed Para você ordenado pelo quanto cada história pode afetar você.
 
 • Veja por que uma história pode importar e com quais dos seus fatos ela combina, antes de abrir
-• Abra Descartados pelo Mera para ver as histórias que o Mera leu e deixou de lado
+• Abra Descartadas na página de um Fato para ver as histórias que o Mera leu e deixou de lado
 • Defina a prioridade de cada fato e tema, escolha as fontes que você prefere e exclua os temas que não quer ver
 • Converse com o Mera para entender uma história, buscar contexto na web ou atualizar seu perfil
 • O Mera AI roda criptografado na Nuvem privada, feito para que a Mera Labs não possa ler, e seu plano define quanto o Mera lê por dia

@@ -16,7 +16,7 @@ MERA AI: MERA LUKEE UUTISET PUOLESTASI
 Joka tunti ilmestyy tuhansia juttuja. Kerro Meralle työstäsi, kodistasi, perheestäsi ja kiinnostuksistasi, niin se etsii uutisia eri puolilta maailmaa, lukee ne ja tarjoaa sinulle Sinulle-syötteen, joka on järjestetty sen mukaan, kuinka paljon kukin juttu voi vaikuttaa sinuun.
 
 • Näe ennen avaamista, miksi juttu voi olla tärkeä ja mitä tietojasi se vastaa
-• Avaa Meran hylkäämät ja katso jutut, jotka Mera luki ja jätti syrjään
+• Avaa faktan sivulta Hylätyt ja katso jutut, jotka Mera luki ja jätti syrjään
 • Aseta jokaisen tiedon ja aiheen tärkeys, valitse suosimasi lähteet ja sulje pois aiheet, joita et halua
 • Keskustele Meran kanssa ymmärtääksesi juttua, hae verkosta taustatietoa tai päivitä profiiliasi
 • Mera AI toimii Yksityisessä pilvessä salattuna, rakennettuna niin, ettei Mera Labs voi lukea sitä, ja tilauksesi määrää, kuinka paljon Mera lukee päivässä

@@ -16,7 +16,7 @@ MERA AI: MERA ĐỌC TIN CHO BẠN
 Hàng nghìn câu chuyện xuất hiện mỗi giờ. Hãy kể cho Mera về công việc, nhà ở, gia đình và mối quan tâm của bạn, Mera sẽ tìm tin từ khắp thế giới, đọc và mang đến cho bạn bảng tin “Dành cho bạn”, được sắp xếp theo mức độ mỗi câu chuyện có thể ảnh hưởng đến bạn.
 
 • Xem vì sao một câu chuyện có thể quan trọng và khớp với dữ kiện nào của bạn, trước khi mở
-• Mở “Mera đã loại bỏ” để xem những câu chuyện Mera đã đọc và gác lại
+• Mở “Đã loại” trên trang của một Dữ kiện để xem những câu chuyện Mera đã đọc và gác lại
 • Đặt mức ưu tiên cho từng dữ kiện và chủ đề, chọn nguồn bạn ưa thích và loại trừ những chủ đề bạn không muốn xem
 • Trò chuyện với Mera để hiểu một câu chuyện, tìm thêm bối cảnh trên web hoặc cập nhật hồ sơ của bạn
 • Mera AI chạy mã hóa trong Đám mây riêng, được thiết kế để Mera Labs không thể đọc được, và gói của bạn quyết định Mera đọc bao nhiêu mỗi ngày

@@ -16,7 +16,7 @@ MERA AI: MERA LEEST HET NIEUWS VOOR JE
 Elk uur verschijnen duizenden verhalen. Vertel Mera over je werk, thuis, familie en interesses, en het vindt nieuws van over de hele wereld, leest het en geeft je een Voor jou-feed, gesorteerd op hoeveel invloed elk verhaal op je kan hebben.
 
 • Zie waarom een verhaal belangrijk kan zijn en bij welke van jouw feiten het past, nog voordat je het opent
-• Open Afgewezen door Mera om de verhalen te zien die Mera las en opzijlegde
+• Open Weggelaten op de pagina van een feit om de verhalen te zien die Mera las en opzijlegde
 • Stel de prioriteit van elk feit en onderwerp in, kies de bronnen die je voorkeur hebben en sluit onderwerpen uit die je niet wilt zien
 • Chat met Mera om een verhaal te begrijpen, op het web naar context te zoeken of je profiel bij te werken
 • Mera AI draait versleuteld in Privécloud, zo gebouwd dat Mera Labs niet kan meelezen, en je plan bepaalt hoeveel Mera per dag leest

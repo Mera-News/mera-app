@@ -16,7 +16,7 @@ MERA AI: MERA MEMBACA BERITA UNTUK ANDA
 Ribuan cerita muncul setiap jam. Ceritakan kepada Mera tentang pekerjaan, rumah, keluarga, dan minat Anda, lalu Mera menemukan berita dari seluruh dunia, membacanya, dan memberi Anda feed Untuk Anda yang diurutkan menurut seberapa besar setiap cerita mungkin berdampak pada Anda.
 
 • Lihat mengapa sebuah cerita mungkin penting dan fakta Anda mana yang cocok, sebelum membukanya
-• Buka Dibuang oleh Mera untuk melihat cerita yang dibaca Mera lalu disisihkan
+• Buka Dibuang di halaman sebuah fakta untuk melihat cerita yang dibaca Mera lalu disisihkan
 • Atur prioritas setiap fakta dan topik, pilih sumber yang Anda sukai, dan kecualikan topik yang tidak Anda inginkan
 • Mengobrol dengan Mera untuk memahami cerita, mencari konteks di web, atau memperbarui profil Anda
 • Mera AI berjalan terenkripsi di Cloud pribadi, dirancang agar Mera Labs tidak dapat membacanya, dan paket Anda menentukan seberapa banyak yang dibaca Mera setiap hari

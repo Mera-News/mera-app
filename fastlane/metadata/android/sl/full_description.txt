@@ -16,7 +16,7 @@ MERA AI: MERA BERE NOVICE ZA VAS
 Vsako uro se pojavi na tisoče zgodb. Povejte Meri o svojem delu, domu, družini in zanimanjih, pa bo poiskala novice z vsega sveta, jih prebrala in vam pripravila vir Zate, razvrščen glede na to, koliko bi lahko posamezna zgodba vplivala na vas.
 
 • Še preden zgodbo odprete, preverite, zakaj je morda pomembna in s katerimi vašimi podatki se ujema
-• Odprite razdelek Mera je zavrgla in si oglejte zgodbe, ki jih je Mera prebrala in dala na stran
+• Na strani dejstva odprite Zavrženo in si oglejte zgodbe, ki jih je Mera prebrala in dala na stran
 • Določite prednost vsakega podatka in teme, izberite želene vire in izključite neželene teme
 • Klepetajte z Mero, da bolje razumete zgodbo, poiščete ozadje na spletu ali posodobite svoj profil
 • Mera AI v Zasebnem oblaku deluje šifrirano in je zasnovan tako, da Mera Labs vsebine ne more brati, vaš paket pa določa, koliko Mera prebere vsak dan

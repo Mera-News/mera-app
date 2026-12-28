@@ -16,7 +16,7 @@ MERA IA: MERA LE AS NOTICIAS POR TI
 Cada hora aparecen miles de historias. Fálalle a Mera do teu traballo, o teu fogar, a túa familia e os teus intereses, e atopará noticias de todo o mundo, leraas e ofrecerache unha sección Para ti ordenada segundo canto pode afectarte cada historia.
 
 • Antes de abrir unha historia, mira por que pode importar e con cales dos teus datos coincide
-• Abre Descartado por Mera para ver as historias que Mera leu e deixou de lado
+• Abre Descartadas na páxina dun dato para ver as historias que Mera leu e deixou de lado
 • Define a prioridade de cada dato e tema, escolle as fontes que prefiras e exclúe os temas que non queiras
 • Conversa con Mera para entender unha historia, buscar máis contexto na web ou actualizar o teu perfil
 • Mera IA funciona cifrada na Nube privada, deseñada para que Mera Labs non poida lela, e o teu plan determina canto le Mera cada día

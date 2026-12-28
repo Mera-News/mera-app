@@ -16,7 +16,7 @@ MERA AI: MERA LÆSER NYHEDERNE FOR DIG
 Tusindvis af historier dukker op hver time. Fortæl Mera om dit arbejde, hjem, din familie og dine interesser, så finder den nyheder fra hele verden, læser dem og giver dig et Til dig-feed, der er sorteret efter, hvor meget hver historie kan påvirke dig.
 
 • Se, hvorfor en historie kan være vigtig, og hvilke af dine forhold den matcher, før du åbner den
-• Åbn Kasseret af Mera for at se de historier, Mera læste og lagde til side
+• Åbn Kasserede på et faktums side for at se de historier, Mera læste og lagde til side
 • Angiv prioriteten for hvert forhold og emne, vælg de kilder, du foretrækker, og udeluk emner, du ikke vil se
 • Chat med Mera for at forstå en historie, søge på nettet efter kontekst eller opdatere din profil
 • Mera AI kører krypteret i Privat sky, bygget så Mera Labs ikke kan læse det, og dit abonnement bestemmer, hvor meget Mera læser hver dag

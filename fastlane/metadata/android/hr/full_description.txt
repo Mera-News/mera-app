@@ -16,7 +16,7 @@ MERA AI: MERA ČITA VIJESTI ZA TEBE
 Svakog sata pojavljuju se tisuće priča. Reci Meri nešto o svom poslu, domu, obitelji i interesima, a ona pronalazi vijesti iz cijelog svijeta, čita ih i daje ti feed Za tebe, poredan prema tome koliko bi svaka priča mogla utjecati na tebe.
 
 • Vidi zašto priča može biti važna i s kojim se tvojim podacima podudara, prije nego što je otvoriš
-• Otvori Odbacila Mera i vidi priče koje je Mera pročitala i stavila na stranu
+• Otvori Odbačeno na stranici činjenice i vidi priče koje je Mera pročitala i stavila na stranu
 • Postavi prioritet svake činjenice i teme, odaberi izvore koje preferiraš i isključi teme koje ne želiš
 • Razgovaraj s Merom kako bi razumio priču, pretražio web za kontekst ili ažurirao svoj profil
 • Mera AI radi šifrirano u Privatnom oblaku, izgrađenom tako da ga Mera Labs ne može čitati, a tvoj plan određuje koliko Mera čita svaki dan

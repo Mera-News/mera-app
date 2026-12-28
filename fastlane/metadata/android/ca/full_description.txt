@@ -16,7 +16,7 @@ MERA IA: MERA LLEGEIX LES NOTÍCIES PER TU
 Cada hora apareixen milers de notícies. Parla a Mera de la teva feina, casa, família i interessos, i trobarà notícies d'arreu del món, les llegirà i et donarà un canal Per a tu ordenat segons quant et pot afectar cada notícia.
 
 • Veu per què una notícia pot importar-te i amb quines de les teves dades coincideix, abans d'obrir-la
-• Obre Descartats per Mera per veure les notícies que Mera ha llegit i ha deixat de banda
+• Obre Descartades a la pàgina d'un fet per veure les notícies que Mera ha llegit i ha deixat de banda
 • Defineix la prioritat de cada dada i tema, tria les fonts que prefereixes i exclou els temes que no vulguis
 • Xateja amb Mera per entendre una notícia, cercar context al web o actualitzar el teu perfil
 • Mera IA s'executa xifrada al Núvol privat, dissenyada perquè Mera Labs no la pugui llegir, i el teu pla determina quant llegeix Mera cada dia

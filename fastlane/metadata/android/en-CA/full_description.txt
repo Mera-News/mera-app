@@ -16,7 +16,7 @@ MERA AI: MERA READS THE NEWS FOR YOU
 Thousands of stories appear every hour. Tell Mera about your work, home, family and interests, and it finds news from around the world, reads it, and gives you a For you feed sorted by how much each story may affect you.
 
 • See why a story may matter and which of your facts it matches, before you open it
-• Open Discarded by Mera to see the stories Mera read and set aside
+• Open Discarded on a fact's page to see the stories Mera read and set aside
 • Set the priority of every fact and topic, choose the sources you prefer and exclude topics you don't want
 • Chat with Mera to understand a story, search the web for context or update your profile
 • Mera AI runs encrypted in Private cloud, built so Mera Labs can't read it, and your plan sets how much Mera reads each day

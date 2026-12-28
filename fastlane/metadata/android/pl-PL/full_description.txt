@@ -16,7 +16,7 @@ MERA AI: MERA CZYTA WIADOMOŚCI ZA CIEBIE
 Co godzinę pojawiają się tysiące historii. Opowiedz Merze o swojej pracy, domu, rodzinie i zainteresowaniach, a ona znajdzie wiadomości z całego świata, przeczyta je i przygotuje kanał „Dla Ciebie”, uporządkowany według tego, jak bardzo każda historia może Cię dotyczyć.
 
 • Zanim otworzysz historię, zobacz, dlaczego może być ważna i do których Twoich faktów pasuje
-• Otwórz „Odrzucone przez Merę”, aby zobaczyć historie, które Mera przeczytała i odłożyła
+• Otwórz „Pominięte” na stronie faktu, aby zobaczyć historie, które Mera przeczytała i odłożyła
 • Ustawiaj priorytet każdego faktu i tematu, wybieraj preferowane źródła i wykluczaj niechciane tematy
 • Rozmawiaj z Merą, aby zrozumieć historię, poszukać kontekstu w internecie lub zaktualizować swój profil
 • Mera AI działa zaszyfrowana w Prywatnej chmurze, tak że Mera Labs nie może odczytać przetwarzanych danych, a Twój plan określa, ile Mera czyta każdego dnia

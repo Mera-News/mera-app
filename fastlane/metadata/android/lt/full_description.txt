@@ -16,7 +16,7 @@ MERA DI: MERA SKAITO NAUJIENAS UŽ TAVE
 Kas valandą pasirodo tūkstančiai naujienų. Papasakok Mera apie savo darbą, namus, šeimą ir pomėgius, o ji suras naujienas iš viso pasaulio, jas perskaitys ir pateiks tau srautą „Jums“, surikiuotą pagal tai, kiek kiekviena naujiena gali tave paveikti.
 
 • Prieš atidarydamas naujieną, pamatyk, kodėl ji gali būti svarbi ir kuriuos tavo faktus ji atitinka
-• Atidaryk „Mera atmetė“ ir pamatyk naujienas, kurias Mera perskaitė ir atidėjo į šalį
+• Atidaryk fakto puslapyje „Atmestos“ ir pamatyk naujienas, kurias Mera perskaitė ir atidėjo į šalį
 • Nustatyk kiekvieno fakto ir temos prioritetą, pasirink norimus šaltinius ir pašalink nepageidaujamas temas
 • Kalbėkis su Mera, kad suprastum naujieną, rastum konteksto žiniatinklyje ar atnaujintum profilį
 • Mera DI veikia šifruotai aplinkoje „Privatus debesis“, sukurtoje taip, kad Mera Labs negalėtų to skaityti, o tavo planas nustato, kiek Mera perskaito kasdien

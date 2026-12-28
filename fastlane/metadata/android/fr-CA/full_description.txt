@@ -16,7 +16,7 @@ MERA AI : MERA LIT L'ACTUALITÉ POUR VOUS
 Des milliers de nouvelles paraissent chaque heure. Parlez à Mera de votre travail, de votre chez-vous, de votre famille et de vos intérêts : il trouve des actualités du monde entier, les lit et vous propose un fil Pour vous trié selon l'effet que chaque nouvelle pourrait avoir sur vous.
 
 • Voyez pourquoi une nouvelle peut compter et à quels faits de votre profil elle correspond, avant de l'ouvrir
-• Ouvrez Écarté par Mera pour voir les nouvelles que Mera a lues et mises de côté
+• Ouvrez Écartées sur la page d'un fait pour voir les nouvelles que Mera a lues et mises de côté
 • Réglez la priorité de chaque fait et sujet, choisissez vos sources préférées et excluez les sujets dont vous ne voulez pas
 • Clavardez avec Mera pour comprendre une nouvelle, chercher du contexte sur le Web ou mettre à jour votre profil
 • Mera AI fonctionne de façon chiffrée dans le Cloud privé, conçu pour que Mera Labs ne puisse pas le lire, et votre forfait détermine la quantité que Mera lit chaque jour
