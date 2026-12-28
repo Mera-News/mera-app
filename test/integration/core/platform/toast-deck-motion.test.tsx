@@ -354,6 +354,42 @@ describe('a notified toast', () => {
     });
 });
 
+// Owner: a notice is one small row, a skip and a check, never a second line of buttons.
+describe('the notice toast with an action', () => {
+    const notice = async (button: { label: string; onPress: () => void; undoes?: boolean }) => {
+        toastManager.setToastInstance(toastApi);
+        toastManager.showNoticeToast({ title: 'Tidy up your profile?', body: 'Mera found 1 clean-up.', type: 'hygiene', button });
+        await render(<ToastDeck />);
+        await layoutFront();
+    };
+
+    it('draws its title beside a skip and a check, speaks the rest, and runs the action on the check', async () => {
+        const review = jest.fn();
+        await notice({ label: 'Review', onPress: review });
+        expect(screen.queryByTestId('mera-toast-actions')).toBeNull();
+        expect(screen.queryByText('Mera found 1 clean-up.')).toBeNull();
+        expect(screen.getByLabelText('Tidy up your profile? Mera found 1 clean-up.')).toBeTruthy();
+        expect(screen.getByTestId('notified-toast-skip').props.accessibilityLabel).toBe('Skip');
+        expect(screen.getByTestId('notified-toast-button').props.accessibilityLabel).toBe('Review');
+        await fireEvent.press(screen.getByTestId('notified-toast-button'));
+        expect(review).toHaveBeenCalledTimes(1);
+        expect(ids()).toEqual([]);
+    });
+
+    it('skip closes it and runs nothing', async () => {
+        const review = jest.fn();
+        await notice({ label: 'Review', onPress: review });
+        await fireEvent.press(screen.getByTestId('notified-toast-skip'));
+        expect(review).not.toHaveBeenCalled();
+        expect(ids()).toEqual([]);
+    });
+
+    it('an action that takes the notice back keeps the line that names what comes back', async () => {
+        await notice({ label: 'Add it back', onPress: jest.fn(), undoes: true });
+        expect(screen.getByText('Mera found 1 clean-up.')).toBeTruthy();
+    });
+});
+
 describe('the undo swap', () => {
     it('shows the undone face in place with the built-in fade in, no hand-written timing', async () => {
         await render(

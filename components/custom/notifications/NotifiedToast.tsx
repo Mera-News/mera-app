@@ -3,7 +3,7 @@ import { FADE_OUT } from '@/components/custom/toast/deck-motion';
 import { markExited } from '@/components/custom/toast/exited-cards';
 import { APPEAR } from '@/components/ui/appear/tokens';
 import { useIsToastFront } from '@/components/ui/toast';
-import type { LucideIcon } from 'lucide-react-native';
+import { Check, Undo2, X, type LucideIcon } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
@@ -29,8 +29,17 @@ export interface NotifiedToastProps {
     toastId?: string;
     /** Screen reader on: no timed exit; it leaves only when dismissed. */
     persistent?: boolean;
-    /** The notice's one button (its row's first action), when it has one. */
-    button?: { readonly label: string; readonly onPress: () => void };
+    /**
+     * The notice's one action (its row's first), when it has one: a check beside a skip, or the undo arrow
+     * when the action takes back what the notice says (a check there would read as "fine").
+     */
+    button?: {
+        readonly label: string;
+        readonly onPress: () => void;
+        readonly undoes?: boolean;
+        readonly skipLabel: string;
+        readonly onSkip: () => void;
+    };
     /** false: no fade of its own; the deck's default exit closes it. */
     fly?: boolean;
 }
@@ -75,8 +84,23 @@ const NotifiedToast: React.FC<NotifiedToastProps> = ({
                 tone={tone}
                 icon={icon}
                 title={title}
-                body={body || undefined}
-                actions={button ? [{ label: button.label, onPress: button.onPress, primary: true, testID: 'notified-toast-button' }] : []}
+                // Beside the buttons only the title is drawn; what an undo brings back stays named.
+                body={(!button || button.undoes) && body ? body : undefined}
+                announcement={body ? `${title}${/[?!.।؟？。]$/.test(title) ? '' : '.'} ${body}` : title}
+                actions={
+                    button
+                        ? [
+                              { label: button.skipLabel, icon: X, onPress: button.onSkip, testID: 'notified-toast-skip' },
+                              {
+                                  label: button.label,
+                                  icon: button.undoes ? Undo2 : Check,
+                                  onPress: button.onPress,
+                                  primary: true,
+                                  testID: 'notified-toast-button',
+                              },
+                          ]
+                        : []
+                }
             />
         </Animated.View>
     );

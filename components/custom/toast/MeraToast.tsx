@@ -31,6 +31,8 @@ export interface ToastActionSpec {
     onPress: () => void;
     /** A filled pill; the rest are outlined. Ignored for the inline text action. */
     primary?: boolean;
+    /** Draws a round button with this glyph, `label` spoken only. When every action has one, they sit in the text's row. */
+    icon?: LucideIcon;
     testID?: string;
 }
 
@@ -58,6 +60,8 @@ const SIDE_GUTTER = 16;
 /** The minimum tap frame, each way. */
 const TARGET_PT = 44;
 const PILL_HEIGHT = 36;
+/** What a 44pt target leaves around its 36pt circle, taken back so the circles sit close and flush right. */
+const ROUND_INSET = (TARGET_PT - PILL_HEIGHT) / 2;
 const BADGE = 32;
 
 /** The toast's width on a window this wide. */
@@ -136,9 +140,11 @@ export default function MeraToast({
     }, [spoken, isFront]);
 
     const shown = actions.slice(0, 2);
+    // Glyph actions: one centred row, the round buttons at its end.
+    const rounds = shown.length > 0 && shown.every((a) => a.icon) ? shown : [];
     // Title only with at most one action: one centred row, the action inline at its end.
-    const compact = !body && shown.length <= 1;
-    const inline = compact ? shown[0] : undefined;
+    const compact = rounds.length > 0 || (!body && shown.length <= 1);
+    const inline = compact && rounds.length === 0 ? shown[0] : undefined;
     const pills = compact ? [] : [...shown.filter((a) => !a.primary), ...shown.filter((a) => a.primary)];
 
     return (
@@ -172,7 +178,7 @@ export default function MeraToast({
                         gap: 12,
                         alignItems: compact ? 'center' : 'flex-start',
                         // Only an inline action needs the 44pt row; title alone is the 32pt badge (54 tall card).
-                        minHeight: inline ? TARGET_PT : undefined,
+                        minHeight: inline || rounds.length > 0 ? TARGET_PT : undefined,
                     }}
                 >
                     <ToneBadge tone={tone} icon={icon} />
@@ -187,7 +193,7 @@ export default function MeraToast({
                             {title}
                         </Text>
                         {body ? (
-                            <Text numberOfLines={3} style={{ color: c.ink2, fontSize: 14, lineHeight: 20 }}>
+                            <Text numberOfLines={rounds.length > 0 ? 2 : 3} style={{ color: c.ink2, fontSize: 14, lineHeight: 20 }}>
                                 {body}
                             </Text>
                         ) : null}
@@ -218,6 +224,36 @@ export default function MeraToast({
                                 {inline.label}
                             </Text>
                         </Pressable>
+                    ) : null}
+                    {rounds.length > 0 ? (
+                        <View style={{ flexDirection: 'row', marginRight: -ROUND_INSET }}>
+                            {rounds.map(({ label, onPress, primary, icon: Glyph, testID }) => (
+                                <Pressable
+                                    key={label}
+                                    testID={testID}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={label}
+                                    onPress={onPress}
+                                    style={{ width: TARGET_PT, height: TARGET_PT, alignItems: 'center', justifyContent: 'center' }}
+                                >
+                                    <View
+                                        testID={testID ? `${testID}-round` : undefined}
+                                        style={{
+                                            width: PILL_HEIGHT,
+                                            height: PILL_HEIGHT,
+                                            borderRadius: PILL_HEIGHT / 2,
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            borderWidth: primary ? 0 : 1,
+                                            borderColor: tint(c.ink, 0.18),
+                                            backgroundColor: primary ? c.accent : tint(c.ink, 0.06),
+                                        }}
+                                    >
+                                        {Glyph ? <Glyph size={18} color={primary ? c.onAccent : c.ink} strokeWidth={2.25} /> : null}
+                                    </View>
+                                </Pressable>
+                            ))}
+                        </View>
                     ) : null}
                 </View>
                 {pills.length > 0 ? (

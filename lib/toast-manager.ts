@@ -67,6 +67,8 @@ type ToastFunction = {
 export const UNDONE_HOLD_MS = 1400;
 /** How long the Undo toast waits for an undo in flight before its own timer may end it. */
 const UNDO_PENDING_MS = 10000;
+/** Row actions that take back what the notice says. */
+const UNDOING_ACTIONS: ReadonlySet<string> = new Set(['add-fact-back', 'restore-ended-facts']);
 
 // Toasts that stay when the app language changes (the switch's own messages, a card written
 // in a language on purpose). Everything else is closed: its text was resolved in the old one.
@@ -369,6 +371,7 @@ class ToastManager {
                 row && first
                     ? {
                           label: this.resolveI18n(first.labelKey ?? first.label ?? first.id),
+                          undoes: UNDOING_ACTIONS.has(first.id),
                           onPress: () => {
                               // eslint-disable-next-line @typescript-eslint/no-require-imports
                               const actions = require('@/components/custom/notifications/notification-actions');
@@ -391,7 +394,7 @@ class ToastManager {
         body?: string;
         type: string;
         context?: Record<string, unknown> | null;
-        button?: { label: string; onPress: () => void };
+        button?: { label: string; onPress: () => void; undoes?: boolean };
         fly?: boolean;
     }) {
         if (!this.toastInstance) {
@@ -417,8 +420,13 @@ class ToastManager {
         const button = opts.button
             ? {
                   label: opts.button.label,
+                  undoes: opts.button.undoes,
                   onPress: () => {
                       opts.button!.onPress();
+                      if (toastId) this.toastInstance?.close(toastId);
+                  },
+                  skipLabel: this.resolveI18n('tutorials.skip'),
+                  onSkip: () => {
                       if (toastId) this.toastInstance?.close(toastId);
                   },
               }
