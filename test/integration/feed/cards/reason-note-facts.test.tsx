@@ -4,6 +4,7 @@
 import { act, render } from '@testing-library/react-native';
 import React from 'react';
 import ReasonNote from '@/components/custom/cards/ReasonNote';
+import { translationCacheKey, useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { initI18nEn } from '@/test/helpers';
 
 const mockFacts = jest.fn();
@@ -44,4 +45,16 @@ describe('ReasonNote waiting for a reason', () => {
         await view.rerender(note(true));
         expect(view.getByTestId('glyph-pen-moving', { includeHiddenElements: true })).toBeTruthy();
     });
+});
+
+it('a row without a reason names its facts in the reader\'s language', async () => {
+    mockFacts.mockResolvedValue([{ statement: 'Lives in Jabalpur' }]);
+    useAppLanguageStore.setState({
+        appLanguage: 'hi',
+        cache: new Map([[translationCacheKey('Lives In Jabalpur', null), 'जाबलपुर में रहते हैं']]),
+    });
+    const view = await render(<ReasonNote relevance={0.1} reason="" pendingMode="failed" topicIds={['t-1']} testID="note" />);
+    await act(async () => {});
+    expect(view.getByTestId('note-facts')).toHaveTextContent('जाबलपुर में रहते हैं');
+    await act(async () => useAppLanguageStore.setState({ appLanguage: 'en', cache: new Map() }));
 });

@@ -244,9 +244,15 @@ const FactsNote: React.FC<{
             </HStack>
             <View style={NOTE_BODY_STYLE} testID={testID ? `${testID}-body` : undefined}>
                 {line ? (
-                    <Text size={NOTE_TOKEN} bold style={{ color: note.ink, marginTop: 4 }} testID={testID ? `${testID}-facts` : undefined}>
-                        {line}
-                    </Text>
+                    <View testID={testID ? `${testID}-facts` : undefined}>
+                        <TranslatableDynamic
+                            text={line}
+                            size={NOTE_TOKEN}
+                            bold
+                            style={{ color: note.ink, marginTop: 4 }}
+                            failedGlyph="decorative"
+                        />
+                    </View>
                 ) : null}
                 {state === 'paused' && heldLine ? (
                     <Text size={NOTE_TOKEN} style={{ color: note.ink, marginTop: 4 }} testID={testID ? `${testID}-held` : undefined}>
