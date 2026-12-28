@@ -2,7 +2,7 @@
 // The items only name things, so none is a button. The page starts at the top of the screen, so the light
 // runs under the status bar. Nothing here tracks who sees or taps it.
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, findNodeHandle, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -48,38 +48,66 @@ export default function EndingStep({ onStart }: { onStart: () => void }) {
         return () => clearTimeout(timer);
     }, [motion]);
 
+    // The page as drawn, unless it runs under Start reading (a small phone with large text or long words):
+    // first the space above the items closes and their columns widen, then their labels stop growing.
+    // Each height that does not fit takes one step more. What still does not fit scrolls.
+    const [viewHeight, setViewHeight] = useState(0);
+    const [contentHeight, setContentHeight] = useState(0);
+    const [fit, setFit] = useState({ step: 0, at: 0 });
+    if (viewHeight && contentHeight > viewHeight + 1 && contentHeight !== fit.at && fit.step < 2) {
+        setFit({ step: fit.step + 1, at: contentHeight });
+    }
+    const tight = fit.step > 0;
+
     const small = height < 800;
     const middle = small ? 136 : 188.5;
-    const cell = Math.floor((width - 56) / 3);
+    const edge = tight ? 12 : 20;
+    const gap = tight ? 4 : 8;
+    const cell = Math.floor((width - 2 * edge - 2 * gap) / 3);
     const scale = { maxFontSizeMultiplier: SHEET_MAX_SCALE };
 
     return (
         <View style={styles.fill}>
-            <ScrollView style={styles.fill} testID="onboarding-ending">
+            <ScrollView
+                style={styles.fill}
+                testID="onboarding-ending"
+                onLayout={(e) => setViewHeight(e.nativeEvent.layout.height)}
+                onContentSizeChange={(_width, h) => setContentHeight(h)}
+            >
                 {/* The field first, the check over it once the page has begun. */}
                 {(['field', 'check'] as const).map((part) => (
                     <Cue key={part} clock={clock} from={part === 'field' ? 150 : 1350} style={styles.light}>
                         <SetupLightStill width={width} middle={middle} part={part} />
                     </Cue>
                 ))}
-                <View style={[styles.head, { paddingTop: small ? 260 : 326 }]} testID="setup-ending-head">
+                <View style={[styles.head, { paddingTop: (small ? 260 : 326) - (tight ? 44 : 0) }]} testID="setup-ending-head">
                     <Cue clock={clock} from={TITLE_FROM}>
                         <Text {...scale} ref={title} accessibilityRole="header" style={[styles.title, { color: c.ink }]}>
                             {t('onboarding.v2.ending.title')}
                         </Text>
                     </Cue>
-                    <Cue clock={clock} from={TITLE_FROM} style={styles.tryOnce}>
-                        <Text {...scale} style={[styles.tryOnceText, { color: c.ink }]}>
-                            {t('onboarding.v2.ending.tryOnce')}
-                        </Text>
+                    <Cue clock={clock} from={TITLE_FROM}>
+                        <View testID="setup-ending-try" style={{ marginTop: tight ? 16 : 61 }}>
+                            <Text {...scale} style={[styles.tryOnceText, { color: c.ink }]}>
+                                {t('onboarding.v2.ending.tryOnce')}
+                            </Text>
+                        </View>
                     </Cue>
                 </View>
-                <View style={[styles.grid, { flexDirection: dir.row, marginTop: small ? 22 : 36, rowGap: small ? 18 : 30 }]}>
+                <View
+                    style={[styles.grid, {
+                        flexDirection: dir.row,
+                        marginTop: tight ? 8 : small ? 22 : 36,
+                        rowGap: tight ? 8 : small ? 18 : 30,
+                        columnGap: gap,
+                        paddingHorizontal: edge,
+                    }]}
+                >
                     {ITEMS.map(({ id, icon, label }, i) => (
                         <Cue key={id} clock={clock} from={ITEMS_FROM[i % 3]}>
                             <View accessible style={[styles.item, { width: cell, gap: small ? 8 : 10 }]} testID={`setup-ending-item-${id}`}>
                                 <MaterialIcons {...DECORATIVE_ICON_A11Y} name={icon} size={28} color={c.ink} />
-                                <Text {...scale} style={[styles.name, { color: c.ink }]}>
+                                <Text maxFontSizeMultiplier={fit.step > 1 ? 1 : SHEET_MAX_SCALE} style={[styles.name, { color: c.ink }]}>
                                     {t(label)}
                                 </Text>
                             </View>
@@ -99,9 +127,8 @@ const styles = StyleSheet.create({
     light: { position: 'absolute', top: 0, left: 0 },
     head: { paddingHorizontal: 20 },
     title: { fontSize: 32, lineHeight: 45, fontWeight: '700', textAlign: 'center' },
-    tryOnce: { marginTop: 61 },
     tryOnceText: { fontSize: 17, lineHeight: 24, fontWeight: '600', textAlign: 'center' },
-    grid: { flexWrap: 'wrap', columnGap: 8, paddingHorizontal: 20, paddingBottom: 8 },
+    grid: { flexWrap: 'wrap', paddingBottom: 8 },
     item: { alignItems: 'center' },
     name: { fontSize: 14.5, lineHeight: 21, fontWeight: '600', textAlign: 'center' },
     button: { paddingHorizontal: 20, paddingTop: 8 },

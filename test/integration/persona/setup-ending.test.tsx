@@ -63,6 +63,26 @@ it.each([
     expect(styleOf('setup-ending-head').paddingTop).toBe(title);
 });
 
+// A small phone with large text or a long language: the labels must not end up under Start reading.
+it('keeps the drawing while the page fits, then closes the space above, then stops growing the labels', async () => {
+    Dimensions.set({ window: { width: 375, height: 667, scale: 2, fontScale: 1.4 } });
+    await render(<EndingStep onStart={jest.fn()} />);
+    const page = () => screen.getByTestId('onboarding-ending');
+    const tall = (height: number) => fireEvent(page(), 'contentSizeChange', 375, height);
+    const space = () => [styleOf('setup-ending-head').paddingTop, styleOf('setup-ending-try').marginTop];
+    const grows = () => screen.getByText(i18n.t(ITEMS.export)).props.maxFontSizeMultiplier;
+    await fireEvent(page(), 'layout', { nativeEvent: { layout: { height: 591 } } });
+
+    await tall(580);
+    expect([...space(), grows()]).toEqual([260, 61, 1.4]);
+    await tall(656);
+    expect([...space(), grows()]).toEqual([216, 16, 1.4]);
+    await tall(610);
+    expect([...space(), grows()]).toEqual([216, 16, 1]);
+    // The other words keep their size.
+    expect(screen.getByRole('header').props.maxFontSizeMultiplier).toBe(1.4);
+});
+
 it('with Reduce Motion is finished on the first frame, and every part reads the clock itself', async () => {
     const spy = jest.spyOn(Reanimated, 'useAnimatedStyle');
     const timing = jest.spyOn(Reanimated, 'withTiming');
