@@ -26,6 +26,8 @@ beforeEach(() => {
   jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
 });
 
+// Not awaited inside the act: the row's handler waits for the dialog's answer.
+const press = (testID: string) => act(async () => void fireEvent.press(screen.getByTestId(testID)));
 const confirm = async (yes: boolean) => {
   await act(async () => settleDialog(useDialogQueue.getState().queue[0].id, yes));
 };
@@ -33,20 +35,29 @@ const confirm = async (yes: boolean) => {
 it('lists sites with their cookie choice or kept sign-ins, and deletes one after asking', async () => {
   await setSetting('browser_cookie_site_modes', '{"a.com":"accept"}');
   await setSetting('browser_kept_sites', '{"b.org":["b"]}');
+  await setSetting('browser_site_visits', '{"c.net":{"at":1,"names":[]}}');
   await render(<BrowserSettingsScreen onBack={() => {}} />);
 
   expect((await screen.findByTestId('browser-site-a.com')).props.accessibilityLabel).toContain('Accept all cookies');
   expect(screen.getByTestId('browser-site-b.org').props.accessibilityLabel).toContain('Sign-ins kept');
+  // Visited and not starred: its data is there, but its sign-ins are not kept for good.
+  expect(screen.getByTestId('browser-site-c.net').props.accessibilityLabel).toBe('c.net');
 
-  fireEvent.press(screen.getByTestId('browser-site-b.org'));
+  await press('browser-site-b.org');
   await confirm(false);
   expect(mockWipeSite).not.toHaveBeenCalled();
 
-  fireEvent.press(screen.getByTestId('browser-site-b.org'));
+  await press('browser-site-b.org');
   await confirm(true);
   await waitFor(() => expect(screen.queryByTestId('browser-site-b.org')).toBeNull());
   expect(mockWipeSite).toHaveBeenCalledWith('b.org');
   expect(await getSetting('browser_kept_sites')).toBe('{}');
   expect(toastManager.showInfo).toHaveBeenCalledWith('Site data deleted');
   expect(screen.getByTestId('browser-site-a.com')).toBeTruthy();
+
+  await press('browser-site-c.net');
+  await confirm(true);
+  await waitFor(() => expect(screen.queryByTestId('browser-site-c.net')).toBeNull());
+  expect(mockWipeSite).toHaveBeenCalledWith('c.net');
+  expect(await getSetting('browser_site_visits')).toBe('{}');
 }, 20_000); // the first render of the screen in a fresh process loads the browser settings graph

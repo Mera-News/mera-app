@@ -340,7 +340,8 @@ describe('BrowserScreen', () => {
     await mount();
     fireEvent.press(screen.getByTestId('browser-more'));
     expect(await screen.findByTestId('browser-menu-delete')).toBeTruthy();
-    expect(screen.getByTestId('browser-menu-storage').props.children).toBe('Cleared when you close this page');
+    expect(screen.getByTestId('browser-menu-storage').props.children).toBe('Mera News keeps sign-ins for sites you subscribe to or prefer. Others are cleared 7 days after your last visit.');
+    expect(viewProps().container).toEqual({ kind: 'site', key: 'pub.com' });
     expect(screen.queryByTestId('browser-menu-translation')).toBeNull();
   });
 

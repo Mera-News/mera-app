@@ -7,11 +7,11 @@ import { useStarredPublicationsStore } from '@/components/custom/cards/starred-p
 import { normPublicationName } from '@/lib/algorithms/geo-language-priority';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { pageLanguageOptions, type LanguageOption } from '@/lib/browser/language-options';
-import { chooseContainer, clearResume, loadKeptSites, loadSiteModes, saveResume, saveSiteMode, settleOnClose } from '@/lib/browser/browser-state';
+import { chooseContainer, clearResume, dropVisit, loadKeptSites, loadSiteModes, saveResume, saveSiteMode, settleOnClose, type SiteKind } from '@/lib/browser/browser-state';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { askTarget, neverOpens, type AskTarget } from '@/lib/browser/external-target';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
-import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
+import type { CookieMode } from '@/lib/browser/site-keep';
 import { PAGE_CRASHED } from '@/lib/browser/browser-faults';
 import { useEffectiveTranslationMode } from '@/lib/browser/effective-mode';
 import { reportBrowserFault } from '@/lib/browser/report-fault';
@@ -87,7 +87,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const effectiveMode = useEffectiveTranslationMode();
   const cloud = effectiveMode === 'hybrid';
 
-  const [setup, setSetup] = useState<{ container: Container; kind: KeepKind; consent: CookieMode; override: CookieMode | null; keptBy?: string | null } | null>(null);
+  const [setup, setSetup] = useState<{ container: Container; kind: SiteKind; consent: CookieMode; override: CookieMode | null; keptBy?: string | null } | null>(null);
   const [nav, setNav] = useState({ url: p.url, canGoBack: false, canGoForward: false });
   const [startUrl, setStartUrl] = useState(p.url);
   // Load progress while the view's first page is not drawn yet; null once it is. Set again on a remount.
@@ -295,9 +295,10 @@ export function useBrowserScreen(p: BrowserParams) {
       const kind = latest.current.setup?.kind;
       void (async () => {
         try {
-          if (kind) await settleOnClose({ siteKey, publicationName: p.publicationName, starred: useStarredPublicationsStore.getState().names, kind });
+          await settleOnClose({ siteKey, publicationName: p.publicationName, starred: useStarredPublicationsStore.getState().names, kind }).catch(() => {});
           if (wipeOnClose.current) {
             await wipeSite(siteKey);
+            await dropVisit(siteKey);
             toastManager.showSuccess(t('browser.menu.siteDataDeleted'), '');
           }
         } finally {
@@ -541,7 +542,7 @@ export function useBrowserScreen(p: BrowserParams) {
     ? t('browser.menu.shared')
     : setup?.kind === 'kept' && keptName
       ? t(subscribed ? 'browser.menu.keptSubscribed' : 'browser.menu.keptPreferred', { publication: keptShown })
-      : t('browser.menu.cleared');
+      : t(setup?.kind === 'ephemeral' ? 'browser.menu.cleared' : 'browser.settings.keepNote');
 
   // The chip: only once the page's language is known, and never on a phone that cannot translate.
   const translatedTo = tstate && (tstate.state === 'done' || tstate.state === 'translating' || tstate.state === 'refining') ? tstate.target : null;

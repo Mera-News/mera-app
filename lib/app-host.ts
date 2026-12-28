@@ -92,6 +92,7 @@ async function resetAppState(): Promise<void> {
   await require('@/lib/subscription/trial').scheduleTrialNotice(null);
   require('@/lib/stores/startup-tab-store').useStartupTabStore.getState().reset();
   require('@/lib/stores/browser-settings-store').useBrowserSettingsStore.getState().reset();
+  require('@/lib/browser/browser-state').resetSiteVisits();
   // Page orders: the rows went with the database, so the memory copy and the memoised load go too,
   // or the next account opens tabs in this one's order.
   require('@/lib/navigation/page-order').resetPageOrders();
