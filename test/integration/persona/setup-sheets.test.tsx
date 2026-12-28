@@ -268,6 +268,34 @@ describe('the fact sheet', () => {
         await waitFor(async () => expect(await statements()).toEqual(['Zebra keeps bees']), { timeout: 3000 });
     });
 
+    const pullDownOnReading = async (words: string) => {
+        mockClean.mockImplementation(() => new Promise(() => undefined));
+        await openFact();
+        await handIn(words);
+        await find('setup-facts-waiting');
+        await press('sheet-fact-scrim');
+        await closed();
+    };
+    const keys = async () => (await getFacts()).map((f) => [f.statement, f.questionnaireAttribute || null]).sort();
+
+    it('pulled down while Mera reads a home, it is saved as the home', async () => {
+        await pullDownOnReading('I live in Amsterdam');
+        await waitFor(async () => expect(await keys()).toEqual([['I live in Amsterdam', CANONICAL_LOCATION_KEY]]), { timeout: 3000 });
+    });
+
+    it('pulled down on a second home, the first one stays and the words are an ordinary fact', async () => {
+        await addFact('Lives in Alphaville', {}, { attribute: CANONICAL_LOCATION_KEY });
+        await pullDownOnReading('I live in Betatown');
+        await waitFor(
+            async () =>
+                expect(await keys()).toEqual([
+                    ['I live in Betatown', null],
+                    ['Lives in Alphaville', CANONICAL_LOCATION_KEY],
+                ]),
+            { timeout: 3000 },
+        );
+    });
+
     it('"Did you mean" saves the reading the reader takes', async () => {
         await addFact('Rows on Sundays');
         reads('Keeps bees', { skillId: 'topics/hobby' });

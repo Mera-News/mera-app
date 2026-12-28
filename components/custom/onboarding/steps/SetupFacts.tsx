@@ -44,6 +44,15 @@ const FINDING_WAIT_MS = 8_000;
 
 type Saved = { id: string; skillId?: string };
 
+/** A save and the home it would replace, both read at the save's turn. */
+async function atTurn(r: FactReadings, statement: string, typed: string) {
+    const before = await getFacts();
+    const commit = factCommit(r, statement);
+    const stored = before.map((f) => ({ id: f.id, statement: f.statement, attribute: f.questionnaireAttribute ?? null }));
+    const homeId = commit.questionnaire ? factChoiceFor(statement, stored, { typed, skillId: commit.skillId }).replacesFactId : null;
+    return { before, commit, home: before.find((f) => f.id === homeId) };
+}
+
 export default function SetupFacts({ counts, onDone }: Pick<StepProps, 'counts' | 'onDone'>) {
     // The fact records mutate in place: the compiler would cache what it drew the first time.
     'use no memo';
@@ -192,19 +201,10 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
         saving.current = true;
         try {
             const { wasFirst, commit, savedFacts } = await inHomeQueue(async () => {
-                // What it replaces, and whether it is the first, are read at the save's turn.
-                const before = await getFacts();
-                const commit = factCommit(r, statement);
+                const { before, commit, home } = await atTurn(r, statement, text);
+                // Only the home the reading named, or the country's own: nothing goes unasked.
                 if (commit.questionnaire) {
-                    const stored = before.map((f) => ({ id: f.id, statement: f.statement, attribute: f.questionnaireAttribute ?? null }));
-                    const { replacesFactId } = factChoiceFor(statement, stored, { typed: text, skillId: commit.skillId });
-                    const home = before.find((f) => f.id === replacesFactId);
-                    // Only the home the reading named, or the country's own: nothing goes unasked.
-                    const goes =
-                        home &&
-                        (home.id === r.landing.replacesFactId ||
-                            isCountryStepFact({ statement: home.statement, questionnaireAttribute: home.questionnaireAttribute }, country));
-                    commit.replaces = goes ? home.id : undefined;
+                    commit.replaces = home && (home.id === r.landing.replacesFactId || isCountryStepFact(home, country)) ? home.id : undefined;
                 }
                 return { wasFirst: before.length === 0, commit, ...(await commitFactChoices([commit])) };
             });
@@ -246,16 +246,24 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
     });
 
     // Pulled down while Mera reads: the words are saved as written, so the card still lands on Profile.
-    const unread = useRef('');
+    const unread = useRef<{ readings: FactReadings; text: string; country: string | null } | null>(null);
     useEffect(() => {
-        unread.current = waiting ? text : '';
+        unread.current = waiting ? { readings, text, country } : null;
     });
     useEffect(
         () => () => {
+            const left = unread.current;
             // Setup ending (a wipe) also takes this page away: nothing is written then.
-            if (!unread.current || saving.current || !isSetupOn()) return;
-            const statement = sentenceCase(unread.current);
-            void inHomeQueue(() => commitFactChoices([{ statement }])).catch(() => logger.warn('[onboarding] fact not saved'));
+            if (!left || saving.current || !isSetupOn()) return;
+            void inHomeQueue(async () => {
+                const { commit, home } = await atTurn(left.readings, left.readings.saveAs, left.text);
+                // Nobody can be asked any more: a home on file stays, and the words are an ordinary fact.
+                if (home && !isCountryStepFact(home, left.country)) {
+                    delete commit.questionnaire;
+                    delete commit.replaces;
+                }
+                return commitFactChoices([commit]);
+            }).catch(() => logger.warn('[onboarding] fact not saved'));
         },
         [],
     );
