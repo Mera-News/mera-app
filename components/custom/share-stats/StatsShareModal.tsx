@@ -15,6 +15,7 @@
 // dynamic). Publication names only leave the phone through Most opened.
 
 import { useRestartHold } from '@/lib/app-restart';
+import { OriginalToggle, OriginalViewContext, useOriginalView } from '@/components/custom/original-view/OriginalView';
 import { captureAndShare } from '@/components/custom/share-stats/capture-and-share';
 import { CARD_PALETTES, CardPaletteContext } from '@/components/custom/share-stats/card-theme';
 import { hostSizeForScale } from '@/components/custom/share-stats/card-shell';
@@ -78,6 +79,8 @@ const StatsShareModal: React.FC<Props> = ({ open, onClose, groups, stats, box })
     const { t } = useTranslation();
     const c = useColors();
     const corner = useMeraCorner();
+    // Off again when the preview closes. The exported picture is drawn under it too.
+    const view = useOriginalView(open);
     const { width: screenW, height: screenH } = useWindowDimensions();
     const [background, setBackground] = useState<Background>('dark');
     const [index, setIndex] = useState(0);
@@ -169,6 +172,7 @@ const StatsShareModal: React.FC<Props> = ({ open, onClose, groups, stats, box })
 
     return (
         <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
+            <OriginalViewContext.Provider value={view}>
             <Pressable
                 style={[StyleSheet.absoluteFill, { backgroundColor: c.scrim }]}
                 onPress={onClose}
@@ -278,6 +282,7 @@ const StatsShareModal: React.FC<Props> = ({ open, onClose, groups, stats, box })
                         accessibilityLabel={t('shareStats.preview.title')}
                         testID="stats-share-background"
                     />
+                    <OriginalToggle compact />
                     <Pressable
                         onPress={share}
                         disabled={capturing !== null}
@@ -304,6 +309,7 @@ const StatsShareModal: React.FC<Props> = ({ open, onClose, groups, stats, box })
                 ) : null}
                 </View>
             </View>
+            </OriginalViewContext.Provider>
         </Modal>
     );
 };

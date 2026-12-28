@@ -4,6 +4,7 @@
 
 import TapPressable from '@/components/custom/cards/TapPressable';
 import TabPages from '@/components/custom/nav/TabPages';
+import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import { useReportSetupBand } from '@/components/custom/setup/use-setup-band';
 import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
@@ -30,14 +31,23 @@ export function StoriesPages() {
     [],
   );
   return (
+    <OriginalViewScope>
     <TabPages
       tab="stories"
       pages={pills}
       title={title}
-      trailing={<FollowStoryButton />}
+      trailing={
+        <View style={styles.trailing}>
+          <View style={styles.follow}>
+            <FollowStoryButton />
+          </View>
+          <OriginalToggle compact />
+        </View>
+      }
       renderPage={renderPage}
       testID="stories-pages"
     />
+    </OriginalViewScope>
   );
 }
 
@@ -73,6 +83,8 @@ function FollowStoryButton() {
 }
 
 const styles = StyleSheet.create({
+  trailing: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
+  follow: { flexShrink: 1 },
   tap: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
   pill: {
     flexDirection: 'row',

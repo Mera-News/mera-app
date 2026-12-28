@@ -284,7 +284,8 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
     <TranslatableDynamic
       text={displayTitle}
       originalText={pick?.originalText}
-      originalLanguage={pick?.originalLanguage}
+      viewOriginal={titleOriginal}
+      originalLanguage={pick?.originalLanguage ?? sourceLanguage ?? languageCode}
       textLanguage={pick?.textLanguage}
       size="md"
       // No ``: 20px on 16px type (1.25) is a Latin-sized

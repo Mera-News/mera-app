@@ -13,6 +13,7 @@ import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { SourceFlag } from '@/components/custom/SourceFlag';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
 import { useDisplayPublication, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useColors } from '@/lib/theme/tokens';
 import { getLanguageName, getNativeLanguageName } from '@/lib/translation-service';
@@ -37,7 +38,7 @@ const languageName = (code: string, appLanguage: string) => getLocalizedLanguage
 export function useFilterNames({ country, language, publication }: TimelineFilter): string {
     const { i18n } = useTranslation();
     const countryName = useCountryName();
-    const publicationName = useDisplayPublication(publication?.trim());
+    const publicationName = usePublicationName(publication?.trim() ?? '');
     return [country && countryName(country), language && languageName(language, i18n.language), publicationName].filter(Boolean).join(', ');
 }
 

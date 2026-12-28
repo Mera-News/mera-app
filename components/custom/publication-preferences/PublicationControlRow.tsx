@@ -2,7 +2,7 @@ import TapPressable from '@/components/custom/cards/TapPressable';
 import { HelpModal } from '@/components/ui/help-modal';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
@@ -88,7 +88,7 @@ const PublicationControlRow: React.FC<PublicationControlRowProps> = ({
 }) => {
     const { t } = useTranslation();
     const c = useColors();
-    const shown = useDisplayPublication(rawName.trim()) || rawName;
+    const shown = usePublicationName(rawName.trim()) || rawName;
     const [pressed, setPressed] = useState(false);
     const line = inheritedFrom ? t('publicationPage.includedWith', { country: inheritedFrom }) : subtitle;
     const bodyLabel = [shown, line, subscribed ? t('publicationPage.subscribed') : null].filter(Boolean).join(', ');

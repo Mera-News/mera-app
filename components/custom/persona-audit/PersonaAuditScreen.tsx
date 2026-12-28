@@ -1,4 +1,5 @@
 import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-panel/DrillDownHeader';
+import { OriginalToggle, OriginalViewContext, useOriginalView, usePublicationNames } from '@/components/custom/original-view/OriginalView';
 import { Group, GroupLabel } from '@/components/custom/you/rows';
 import { Appear } from '@/components/ui/appear';
 import { Pressable } from '@/components/ui/pressable';
@@ -7,7 +8,6 @@ import { Text } from '@/components/ui/text';
 import type PersonaChangeLogModel from '@/lib/database/models/PersonaChangeLog';
 import { getChangeTargets, observeRecent, revertChange, type ChangeTarget } from '@/lib/database/services/persona-change-log-service';
 import { ACTION_NAMES } from '@/lib/news-harness/persona-management/action-names';
-import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { showDialog } from '@/lib/dialog';
 import { hapticLight } from '@/lib/haptics';
 import logger from '@/lib/logger';
@@ -66,7 +66,13 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
     const [isLoading, setIsLoading] = useState(true);
     const [revertingId, setRevertingId] = useState<string | null>(null);
     const [targets, setTargets] = useState<ReadonlyMap<string, ChangeTarget>>(new Map());
-    const displayNames = usePublicationDisplayStore((s) => s.names);
+    const view = useOriginalView();
+    // Publication rows key by name, so they read in the app language (or as published).
+    const publicationNames = useMemo(
+        () => rows.flatMap((r) => (r.actionType === ACTION_NAMES.SET_PUBLICATION_PREF && targetIdOf(r) ? [targetIdOf(r)] : [])),
+        [rows],
+    );
+    const publicationNameOf = usePublicationNames(publicationNames, view);
 
     // Reactive newest-first log. revertChange flips `reverted` and appends a
     // `revert_change` row, both of which arrive through this same subscription.
@@ -79,17 +85,15 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
     }, []);
 
     // What the rows' target ids name (topics, facts, filters, places), re-read
-    // whenever the list changes. Publication rows key by name instead: ask the
-    // display store for each, so they read in the app language.
+    // whenever the list changes. Publication rows key by name instead.
     useEffect(() => {
         let live = true;
         const ids: string[] = [];
         for (const row of rows) {
             // A row with no readable target renders as its action label.
             const id = targetIdOf(row);
-            if (!id) continue;
-            if (row.actionType === ACTION_NAMES.SET_PUBLICATION_PREF) usePublicationDisplayStore.getState().request(id);
-            else ids.push(id);
+            if (!id || row.actionType === ACTION_NAMES.SET_PUBLICATION_PREF) continue;
+            ids.push(id);
         }
         getChangeTargets(ids)
             .then((next) => live && setTargets(next))
@@ -102,10 +106,10 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
     const ctx: ChangeContext = useMemo(
         () => ({
             targets,
-            publication: (name) => displayNames[name] ?? name,
+            publication: publicationNameOf,
             rowsById: new Map(rows.map((r) => [r.id, r])),
         }),
-        [targets, displayNames, rows],
+        [targets, publicationNameOf, rows],
     );
 
     const days: Day[] = useMemo(() => {
@@ -207,8 +211,9 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
     );
 
     return (
+        <OriginalViewContext.Provider value={view}>
         <View style={{ flex: 1 }}>
-            <DrillDownHeader title={t('personaAudit.title')} onBack={onBack} />
+            <DrillDownHeader title={t('personaAudit.title')} onBack={onBack} rightAction={<OriginalToggle />} />
             {isLoading ? (
                 <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
                     <Spinner size="large" />
@@ -229,6 +234,7 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
                 </Appear>
             )}
         </View>
+        </OriginalViewContext.Provider>
     );
 };
 

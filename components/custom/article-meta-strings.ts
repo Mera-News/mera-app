@@ -6,7 +6,7 @@ import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { useTimeTickValue } from '@/lib/time-tick';
 import { formatTimeAgo } from '@/lib/algorithms/time-ago';
 import { useTranslation } from 'react-i18next';
-import { useShownPublication } from '@/lib/stores/publication-display-store';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
 
 export interface ArticleMetaStrings {
     /** The publication as the reader should SEE it: its display name in the
@@ -38,7 +38,7 @@ export function useArticleMetaStrings(
     const age = useTimeTickValue((now) =>
         formatTimeAgo(t, pubDate ?? '', { now, emptyLabel, absoluteAfterDays: 7, locale: appLanguage }),
     );
-    const publication = useShownPublication((publicationName ?? '').trim(), originalName);
+    const publication = usePublicationName((publicationName ?? '').trim(), originalName);
     return {
         publication,
         age,

@@ -10,7 +10,7 @@ import { navigateToTabScreen } from '@/components/custom/nav/navigate-to-page';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { getVisitCountForPublication } from '@/lib/database/services/publication-visit-service';
-import { useShownPublication } from '@/lib/stores/publication-display-store';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -31,7 +31,7 @@ const PublicationVisitBadge: React.FC<Props> = ({ publicationName, countryCode, 
     const [count, setCount] = useState<number | null>(null);
     const [tooltipOpen, setTooltipOpen] = useState(false);
     // Display only; the visit count below is looked up by the raw name.
-    const publicationShown = useShownPublication((publicationName ?? '').trim(), originalName);
+    const publicationShown = usePublicationName((publicationName ?? '').trim(), originalName);
 
     useEffect(() => {
         const name = (publicationName ?? '').trim();

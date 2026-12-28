@@ -7,6 +7,7 @@
 
 import TapPressable from '@/components/custom/cards/TapPressable';
 import { ActivityScreen, shareActivityText } from '@/components/custom/library/activity-ui';
+import { OriginalViewContext, useOriginalView, usePublicationNames } from '@/components/custom/original-view/OriginalView';
 import { useReadingLog } from '@/components/custom/library/use-reading-log';
 import { SourceFlag } from '@/components/custom/SourceFlag';
 import { Box } from '@/components/ui/box';
@@ -18,11 +19,10 @@ import type { VisitedArticle } from '@/lib/database/services/publication-visit-s
 import { articleHref } from '@/lib/navigation/article-href';
 import { peakDayCount, type DayRead } from '@/lib/stats/reading-stats';
 import { calendarDaysAgo, formatDayMonth } from '@/lib/stats/visited-publications';
-import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useColors } from '@/lib/theme/tokens';
 import type { TFunction } from 'i18next';
 import { Link } from 'expo-router';
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -115,9 +115,11 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
     const c = useColors();
     const locale = i18n?.language;
     const log = useReadingLog({ language, initialDay });
-    const displayNames = usePublicationDisplayStore((s) => s.names);
+    const view = useOriginalView();
+    const names = useMemo(() => log.all.map((v) => v.publicationName), [log.all]);
+    const nameOf = usePublicationNames(names, view);
     const languageName = language ? (getLocalizedLanguageName(language, locale) ?? language.toUpperCase()) : null;
-    const pub = useCallback((v: VisitedArticle) => displayNames[v.publicationName] ?? v.publicationName, [displayNames]);
+    const pub = useCallback((v: VisitedArticle) => nameOf(v.publicationName), [nameOf]);
     const headline = (v: VisitedArticle) => v.titleOriginal ?? v.titleEn ?? '';
     const time = (v: VisitedArticle) => safeDate(v.visitedAt, locale, { hour: '2-digit', minute: '2-digit' }, true);
     const dayLabel = log.day ? dayHeading(t, dayMs(log.day), locale) : null;
@@ -158,6 +160,7 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
     );
 
     return (
+        <OriginalViewContext.Provider value={view}>
         <ActivityScreen
             title={t('library.activity.logTitle')}
             onBack={onBack}
@@ -167,7 +170,7 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
             headerExtra={headerExtra}
             testID="reading-log"
             data={log.rows as VisitedArticle[]}
-            extraData={displayNames}
+            extraData={nameOf}
             keyExtractor={(v: VisitedArticle, i: number) => `${v.articleId ?? v.articleUrl ?? i}`}
             renderItem={({ item, index }) => {
                 const when = log.day ? time(item) : `${formatDayMonth(item.visitedAt, locale)}, ${time(item)}`;
@@ -213,6 +216,7 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
                 ) : undefined
             }
         />
+        </OriginalViewContext.Provider>
     );
 };
 

@@ -10,6 +10,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
+import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
 import { useColors } from '@/lib/theme/tokens';
 import { useReportRestoredScreen } from '@/lib/navigation/use-restore-state';
@@ -425,6 +426,7 @@ const PublicationPage: React.FC<PublicationPageProps> = ({ publisherId, rawName,
                 titleContent={<View />}
                 onBack={onBack}
                 backTestID="publication-back"
+                rightAction={<OriginalToggle />}
             />
             <View style={{ flex: 1 }}>
             <FlatList
@@ -467,4 +469,11 @@ const styles = StyleSheet.create({
     supportButton: { minHeight: 44, paddingHorizontal: 16, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 });
 
-export default PublicationPage;
+/** With its own View original state, off again once the reader leaves. */
+const PublicationPageWithOriginal: React.FC<React.ComponentProps<typeof PublicationPage>> = (props) => (
+    <OriginalViewScope>
+        <PublicationPage {...props} />
+    </OriginalViewScope>
+);
+
+export default PublicationPageWithOriginal;

@@ -14,6 +14,7 @@ import i18n from '@/lib/i18n';
 import { cleanParams, ROOT_ROUTES } from '@/lib/navigation/resume-spot-core';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
+import { useOriginalPublicationStore, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useSectionVisitsStore } from '@/lib/stores/section-visits-store';
 import { openChoiceMenu } from '@/test/integration/feed/nav/choice-menu-support';
 import { resetReadHold, setReadHold } from '@/lib/subscription/read-hold';
@@ -194,6 +195,16 @@ it('a headline section link lands on the Feed', async () => {
   mockParams = { factId: 'headline-global', statement: 'Top headlines' };
   await show(<InterestRoute />);
   expect(screen.getByTestId('redirect')).toHaveTextContent('feed');
+});
+
+it('View original beside the menu names a story\'s publication as it names itself', async () => {
+  usePublicationDisplayStore.setState({ names: { 'Paper a': 'Paper a, Shown' } });
+  useOriginalPublicationStore.setState({ names: { 'Paper a': 'Paper a, Own' } });
+  await setRows([row('a', 5)]);
+  await open();
+  await act(async () => void fireEvent.press(screen.getByTestId('original-toggle')));
+  expect(screen.getAllByText(/Paper a, Own/, { includeHiddenElements: true }).length).toBeGreaterThan(0);
+  expect(screen.queryByText(/Paper a, Shown/, { includeHiddenElements: true })).toBeNull();
 });
 
 it('shows a long fact whole in the header', async () => {

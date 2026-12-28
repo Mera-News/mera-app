@@ -14,6 +14,7 @@ import TapPressable from '@/components/custom/cards/TapPressable';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
 import { ActivityScreen, countryLabel, shareActivityText } from '@/components/custom/library/activity-ui';
 import { useHistory } from '@/components/custom/library/use-history';
+import { OriginalViewContext, useOriginalView, usePublicationName, usePublicationNames } from '@/components/custom/original-view/OriginalView';
 import { openPublicationPage } from '@/components/custom/publication-page/open-publication-page';
 import { SourceFlag } from '@/components/custom/SourceFlag';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
@@ -23,10 +24,9 @@ import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import type { VisitedPublication } from '@/lib/database/services/publication-visit-service';
 import { calendarDaysAgo, formatDayMonth } from '@/lib/stats/visited-publications';
-import { useDisplayPublication, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { I18nManager, type ListRenderItem, RefreshControl, StyleSheet, View } from 'react-native';
 
@@ -55,7 +55,7 @@ const TableRow: React.FC<{
 }> = ({ item, first, last, locale, onOpen }) => {
     const { t } = useTranslation();
     const c = useColors();
-    const name = useDisplayPublication(item.publicationName);
+    const name = usePublicationName(item.publicationName);
     const lastRead = lastReadLabel(t, item.lastVisitedAt, locale);
     return (
         <TapPressable
@@ -102,7 +102,10 @@ const HistoryScreen: React.FC<Props> = ({ country, onBack }) => {
     const { t, i18n } = useTranslation();
     const c = useColors();
     const { items, loading, reload } = useHistory(country);
-    const displayNames = usePublicationDisplayStore((s) => s.names);
+    const view = useOriginalView();
+    const names = useMemo(() => items.map((i) => i.publicationName), [items]);
+    // Every row's name, drawn or not: the text share names them all.
+    const nameOf = usePublicationNames(names, view);
     const [refreshing, setRefreshing] = useState(false);
 
     const onRefresh = useCallback(async () => {
@@ -122,9 +125,9 @@ const HistoryScreen: React.FC<Props> = ({ country, onBack }) => {
         void shareActivityText(
             t,
             t('shareStats.card.windowLine', { label }),
-            items.map((i) => `${displayNames[i.publicationName] ?? i.publicationName}: ${t('library.activity.visits', { count: i.visitCount })}`),
+            items.map((i) => `${nameOf(i.publicationName)}: ${t('library.activity.visits', { count: i.visitCount })}`),
         );
-    }, [country, items, displayNames, t]);
+    }, [country, items, nameOf, t]);
 
     const renderItem: ListRenderItem<VisitedPublication> = useCallback(
         ({ item, index }) => <TableRow item={item} first={index === 0} last={index === items.length - 1} locale={i18n?.language} onOpen={open} />,
@@ -165,6 +168,7 @@ const HistoryScreen: React.FC<Props> = ({ country, onBack }) => {
     );
 
     return (
+        <OriginalViewContext.Provider value={view}>
         <ActivityScreen
             title={t('publicationPage.history')}
             onBack={onBack}
@@ -205,6 +209,7 @@ const HistoryScreen: React.FC<Props> = ({ country, onBack }) => {
             }
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={c.accent} colors={[c.accent]} />}
         />
+        </OriginalViewContext.Provider>
     );
 };
 

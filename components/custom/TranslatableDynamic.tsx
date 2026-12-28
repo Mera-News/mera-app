@@ -1,4 +1,5 @@
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import { OriginalViewContext, useReportTranslated } from '@/components/custom/original-view/OriginalView';
 import { usePageActiveSource } from '@/components/custom/nav/page-active';
 import { Appear } from '@/components/ui/appear';
 import { Heading } from '@/components/ui/heading';
@@ -91,6 +92,8 @@ interface TranslatableProps {
      * screen (detail) variant where there is space for it.
      */
     readonly showToggle?: boolean;
+    /** What the screen's View original shows, where it is not `originalText` (a card whose title stands in in English). */
+    readonly viewOriginal?: string;
     /**
      * Fired (in an effect, never during render) whenever the effective
      * displayed text changes — covers the Show original/Show translation toggle
@@ -397,6 +400,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     originalText,
     originalLanguage,
     textLanguage,
+    viewOriginal,
     as = 'text',
     size = 'md',
     className,
@@ -427,7 +431,12 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     // text on the detail screen (only when `showToggle` is set).
     const [localShowOriginal, setLocalShowOriginal] = useState(false);
 
-    const effectiveShowOriginal = showToggle && localShowOriginal;
+    // The screen's View original (OriginalView).
+    const view = useContext(OriginalViewContext);
+    const published = viewOriginal ?? originalText;
+    const screenOriginal = !!view?.on && !!published;
+
+    const effectiveShowOriginal = screenOriginal || (showToggle && localShowOriginal);
 
     // If the original is already in the target language, don't translate —
     // just show the original.
@@ -721,8 +730,9 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     const translated = wantsTranslation && cachedTranslation != null;
     if (showingOriginal) {
         // User asked for the original, or it's already in their language.
-        displayText = originalText ?? text;
-        displayedLanguage = originalText ? originalLanguageCanonical : 'en';
+        const shownOriginal = screenOriginal ? published : originalText;
+        displayText = shownOriginal ?? text;
+        displayedLanguage = shownOriginal ? originalLanguageCanonical : 'en';
     } else if (translated) {
         displayText = cachedTranslation;
         displayedLanguage = appLanguage;
@@ -736,6 +746,8 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         displayedLanguage = originalText ? originalLanguageCanonical : 'en';
     }
     displayText = stripUnkTokens(displayText);
+
+    useReportTranslated(!!published && !originalIsTargetLang && (screenOriginal || displayText !== stripUnkTokens(published)));
 
     // A cached translation always wins over an earlier failure.
     const failed = wantsTranslation && !translated && (textFailed || translationBlocked);

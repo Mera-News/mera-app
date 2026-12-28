@@ -2,7 +2,7 @@ import TapPressable from '@/components/custom/cards/TapPressable';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { useColors } from '@/lib/theme/tokens';
@@ -40,7 +40,7 @@ const PublicationListRow: React.FC<PublicationListRowProps> = ({
     testID,
 }) => {
     const colors = useColors();
-    const shown = useDisplayPublication(rawName.trim()) || rawName;
+    const shown = usePublicationName(rawName.trim()) || rawName;
     const [pressed, setPressed] = useState(false);
 
     const label = [shown, subtitle].filter(Boolean).join(', ');

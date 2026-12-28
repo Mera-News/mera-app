@@ -10,7 +10,7 @@
 // No "articles analysed by AI": no device-local record of it exists and one
 // may not be created (reading-stats-source.ts carries why).
 
-import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
 import { FlagGrid, HeatGrid, ProportionBar } from '@/components/custom/share-stats/card-charts';
 import { SHELL_METRICS, type as textType } from '@/components/custom/share-stats/card-shell';
 import { useCardInk } from '@/components/custom/share-stats/card-theme';
@@ -112,9 +112,9 @@ function FigureLine({ figure, line, variant, k }: { figure: string; line?: strin
 
 const StatFigure: React.FC<Props> = ({ id, stats, variant, k = 1 }) => {
   // The three most opened publications, as the reader sees them.
-  const firstName = useDisplayPublication(stats.topPublications?.[0]?.publicationName ?? '');
-  const secondName = useDisplayPublication(stats.topPublications?.[1]?.publicationName ?? '');
-  const thirdName = useDisplayPublication(stats.topPublications?.[2]?.publicationName ?? '');
+  const firstName = usePublicationName(stats.topPublications?.[0]?.publicationName ?? '');
+  const secondName = usePublicationName(stats.topPublications?.[1]?.publicationName ?? '');
+  const thirdName = usePublicationName(stats.topPublications?.[2]?.publicationName ?? '');
   const { t, i18n } = useTranslation();
   const s = SIZES[variant];
   const ck = variant === 'packed' ? k * PACKED_CHART_SCALE : k;

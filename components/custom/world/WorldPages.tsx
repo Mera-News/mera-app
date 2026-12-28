@@ -10,6 +10,7 @@ import { useExplorePages, type ExplorePage } from '@/components/custom/explore/u
 import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
 import { consumePendingPage, peekPendingPage, usePendingPageRequest } from '@/components/custom/nav/navigate-to-page';
 import TabPages, { HEADER_HEIGHT } from '@/components/custom/nav/TabPages';
+import { OriginalToggle, OriginalViewContext, useOriginalView, usePublicationNames } from '@/components/custom/original-view/OriginalView';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import { removeSetupPlace, removeSetupPublication } from '@/components/custom/onboarding/flow/setup-answers';
 import { removeExplorePageWithUndo } from '@/components/custom/publication-preferences/follow-publication';
@@ -32,7 +33,6 @@ import { ArticleService } from '@/lib/article-service';
 import { effectivePick, topicLabel } from '@/lib/explore/topic-filter';
 import type { CanonicalTopic, CanonicalTopicFacet } from '@/lib/generated/graphql-types';
 import { PLACE_TABS_ENABLED, WORLD_TOPIC_PILL_ENABLED } from '@/lib/config/feature-gates';
-import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useIsOnline } from '@/lib/stores/network-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
@@ -175,20 +175,18 @@ export function WorldPages() {
         if (latched) setPick(null);
     }, [latched]);
 
-    // Display sites show the display name; the store re-renders this on a landed name. Writes keep rawName.
-    const displayNames = usePublicationDisplayStore((s) => s.names);
-    const requestDisplay = usePublicationDisplayStore((s) => s.request);
-    useEffect(() => {
-        for (const p of pages) if (p.kind === 'publication') requestDisplay(p.pub.rawName);
-    }, [pages, requestDisplay]);
+    // Display sites show the display name (the publication's own under View original). Writes keep rawName.
+    const view = useOriginalView();
+    const rawNames = useMemo(() => pages.flatMap((p) => (p.kind === 'publication' ? [p.pub.rawName] : [])), [pages]);
+    const publicationNameOf = usePublicationNames(rawNames, view);
     const places = useMemo(() => pages.flatMap((p) => (p.kind === 'place' ? [p.place] : [])), [pages]);
     const pageLabel = useCallback(
         (p: ExplorePage) => {
-            if (p.kind === 'publication') return displayNames[p.pub.rawName] ?? p.pub.rawName;
+            if (p.kind === 'publication') return publicationNameOf(p.pub.rawName);
             if (p.kind === 'place') return placeName(p.place, places, t);
             return p.kind === 'world' ? t(PAGE_META.world.labelKey) : countryPillLabel(p.world.scope, appLanguage);
         },
-        [t, displayNames, appLanguage, places],
+        [t, publicationNameOf, appLanguage, places],
     );
     // Two town or region tabs of one name are read and removed with what they lie in.
     const twinName = useCallback(
@@ -409,9 +407,10 @@ export function WorldPages() {
         online && !latched && topics.length > 0 && (!!pick || !!activeFacets?.some((f) => f.count > 0));
 
     return (
-        <>
+        <OriginalViewContext.Provider value={view}>
             <TabPages
                 tab="world"
+                trailing={<OriginalToggle compact style={styles.originalToggle} />}
                 pages={sidePills}
                 group={side}
                 settled={loaded}
@@ -453,11 +452,12 @@ export function WorldPages() {
             {showPill ? <WorldTopicPill topics={topics} facets={activeFacets ?? []} pick={pick} onPick={setPick} /> : null}
             {tip ? <ExploreTip side={tip} /> : null}
             {resting ? <View style={styles.rest} onStartShouldSetResponder={() => true} testID="explore-add-rest" /> : null}
-        </>
+        </OriginalViewContext.Provider>
     );
 }
 
 const styles = StyleSheet.create({
+    originalToggle: { marginEnd: 8 },
     // Over the header too: the add button is back under a second tap.
     rest: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, zIndex: 20, elevation: 20 },
 });

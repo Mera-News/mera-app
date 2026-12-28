@@ -4,7 +4,8 @@ import type { NewsArticle } from '@/lib/generated/graphql-types';
 import { useOpenArticle } from '@/lib/hooks/use-open-article';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { useOriginalPublicationNamesStore } from '@/lib/stores/original-publication-names-store';
-import { displayPublicationName, useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
+import { displayPublicationName } from '@/lib/stores/publication-display-store';
 import { calendarDaysAgo, formatDayMonth } from '@/lib/stats/visited-publications';
 import { toastManager } from '@/lib/toast-manager';
 import { router } from 'expo-router';
@@ -88,7 +89,7 @@ export function usePublicationPage({
 
     // Display: the profile's name in the app language, else the display-store
     // name for the raw key. Every write and lookup keeps the RAW names.
-    const shownFromStore = useDisplayPublication((profile?.name ?? rawName ?? '').trim());
+    const shownFromStore = usePublicationName((profile?.name ?? rawName ?? '').trim());
     // The profile's name is in the app language, so it gives way to original names.
     const originalNames = useOriginalPublicationNamesStore((s) => s.originalNames);
     const displayName = (originalNames ? '' : profile?.displayName?.trim()) || shownFromStore || profile?.name || rawName || '';

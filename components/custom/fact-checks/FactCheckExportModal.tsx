@@ -15,7 +15,7 @@ import {
 import type { FactCheckRow } from '@/lib/fact-check/fact-check-types';
 import { exportDay } from '@/lib/saved-articles-export';
 import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface FactCheckExportModalProps {
@@ -34,6 +34,13 @@ const FactCheckExportModal: React.FC<FactCheckExportModalProps> = ({ isOpen, onC
 
     const names = usePublicationDisplayStore((s) => s.names);
     const shownName = useCallback((name: string) => names[name] ?? name, [names]);
+    // Every row's name, drawn by the list behind or not.
+    useEffect(() => {
+        for (const item of items) {
+            const name = (item.payload as FactCheckRow | null)?.publicationName?.trim();
+            if (name) usePublicationDisplayStore.getState().request(name);
+        }
+    }, [items]);
 
     const rows = useMemo<ExportWizardRow[]>(
         () =>

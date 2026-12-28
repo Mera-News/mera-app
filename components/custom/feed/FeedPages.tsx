@@ -20,6 +20,7 @@ import { buildFeedList } from '@/lib/stores/feed-list-selector';
 import { useForYouSuggestions } from '@/lib/stores/selectors';
 import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useIsFocused } from 'expo-router';
+import { OriginalToggle, OriginalViewContext, useOriginalView } from '@/components/custom/original-view/OriginalView';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -86,22 +87,27 @@ export function FeedPages() {
   // (it fades out with the swipe to Profile).
   const feedIndex = Math.max(0, pills.findIndex((p) => p.id === 'feed'));
   const headerEdge = useMemo(() => <FeedHeaderProgress pageIndex={feedIndex} />, [feedIndex]);
+  const view = useOriginalView();
 
   if (meraAi === 'off') return <LockedForYou />;
   if (meraAi === 'unknown') return <LockedLoading />;
 
   return (
+    <OriginalViewContext.Provider value={view}>
     <View style={{ flex: 1 }}>
       <TabPages
         tab="feed"
         pages={pills}
         renderPage={renderPage}
         headerEdge={headerEdge}
+        // Only while there is something to switch: a side slot narrows the track.
+        trailing={view.available || view.on ? <OriginalToggle compact /> : undefined}
         // Not `fullWidth`: a centred track only as wide as its names (owner). In long languages
         // the icons go first, then the names shrink, then scroll.
         testID="feed-pages"
       />
     </View>
+    </OriginalViewContext.Provider>
   );
 }
 

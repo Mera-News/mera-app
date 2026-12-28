@@ -17,7 +17,7 @@ import { useOnboardingDirection } from '@/components/custom/onboarding/flow/dire
 import { shownRegion } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
-import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { usePublicationName } from '@/components/custom/original-view/OriginalView';
 import { useColors } from '@/lib/theme/tokens';
 
 import { localizedCountryName } from './country-search';
@@ -95,7 +95,7 @@ export default function SourceRow({
     const { t } = useTranslation();
     const c = useColors();
     const dir = useOnboardingDirection();
-    const shown = useDisplayPublication(verbatim ? '' : rawName.trim()) || rawName;
+    const shown = usePublicationName(verbatim ? '' : rawName.trim()) || rawName;
     const [pressed, setPressed] = useState(false);
     const lit = starred || !!inheritedFrom;
     const starIcon = (
