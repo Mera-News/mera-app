@@ -215,7 +215,6 @@
       "upgradeTitle_many": "{{formatted}} articles que Mera n'a pas lus"
     },
     "show": {
-      "unread": "Non lu par Mera",
       "emptyUnread": "Mera a lu tout ce qui se trouve ici."
     },
     "readHold": {
@@ -295,7 +294,12 @@
     "moreReports_many": "{{count}} autres reportages",
     "newStoriesPill_many": "{{count}} nouveaux articles",
     "newStoriesPillA11y_many": "Afficher {{count}} nouveaux articles",
-    "similarArticles_many": "{{count}} articles similaires"
+    "similarArticles_many": "{{count}} articles similaires",
+    "sortMera": "Sélection de Mera",
+    "noProfile": {
+      "line": "Vous ne recevrez pas d'actualités ici tant que vous n'aurez pas créé votre profil.",
+      "button": "Créer votre profil"
+    }
   },
   "relevance": {
     "emergency": "Urgence",
@@ -370,7 +374,8 @@
         "sentence": "Suivre une histoire",
         "field": "Une histoire à suivre",
         "pickOne": "Choisissez celui que vous voulez dire.",
-        "saveFailed": "Impossible de suivre ce sujet. Essayez-en un autre."
+        "saveFailed": "Impossible de suivre ce sujet. Essayez-en un autre.",
+        "hint": "Suivez une élection, une équipe ou une tempête, et les nouveaux articles à ce sujet se regroupent au même endroit."
       },
       "facts": {
         "suggestedByMera": "Suggéré par Mera",
@@ -1340,7 +1345,13 @@
       "coverage": "Voyez combien de publications couvrent une actualité dans Explorer",
       "tripStart": "Choisissez la date à partir de laquelle les actualités sur un prochain voyage ou événement apparaissent",
       "moveTab": "Maintenez un onglet d'Explorer enfoncé, puis faites-le glisser où vous voulez",
-      "exportHistory": "Exportez votre historique de lecture dans Paramètres, sous Vos données"
+      "exportHistory": "Exportez votre historique de lecture dans Paramètres, sous Vos données",
+      "feedSort": "Triez votre fil d'actu par priorité ou par les plus récents",
+      "names": "Les noms des publications apparaissent maintenant dans votre langue, et le nom d'origine est à un toucher",
+      "searchScript": "Cherchez des lieux et des publications dans votre propre écriture",
+      "factSort": "Triez les actualités d'un fait, ou affichez seulement celles écartées par Mera",
+      "storyLanguage": "Filtrez une actualité que vous suivez par langue",
+      "siteData": "Les sites que vous ouvrez dans l'app mémorisent vos choix pendant 7 jours"
     }
   },
   "settings": {
@@ -1649,9 +1660,7 @@
       "title": "Fait",
       "topicsTab": "Sujets",
       "filterAll": "Toutes",
-      "filterSuggested": "Suggérées",
       "filterDiscarded": "Écartées",
-      "filterA11y": "Afficher les histoires : {{filter}}",
       "discardedEmpty": "Rien n'a encore été écarté de votre fil pour ce fait.",
       "deleteTopicA11y": "Supprimer {{topic}}",
       "deleteTopicTitle": "Supprimer le sujet ?",
@@ -1660,7 +1669,8 @@
       "feedLevelMedium": "Moyen et plus",
       "feedLevelHigh": "Élevé et plus",
       "showMe": "Afficher",
-      "storyCount_many": "{{count}} histoires"
+      "storyCount_many": "{{count}} histoires",
+      "sortPriority": "Par priorité"
     }
   },
   "optimisationPlan": {

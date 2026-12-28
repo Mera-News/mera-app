@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Profesia legas {{count}} fojojn pli ĉiutage."
     },
     "show": {
-      "unread": "Ne legitaj de Mera",
       "emptyUnread": "Mera legis ĉion ĉi tie."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Plibonigado de la traduko",
     "statsArticles_one": "{{formatted}} el ili estas por vi,",
     "statsArticles_other": "{{formatted}} el ili estas por vi,",
-    "statsArticles_zero": "ankoraŭ neniu el ili estas por vi,"
+    "statsArticles_zero": "ankoraŭ neniu el ili estas por vi,",
+    "sortMera": "Elektita de Mera",
+    "noProfile": {
+      "line": "Vi ne ricevos novaĵojn ĉi tie, ĝis vi kreos vian profilon.",
+      "button": "Krei vian profilon"
+    }
   },
   "relevance": {
     "emergency": "Krizo",
@@ -714,7 +718,13 @@
       "coverage": "Vidu en \"Esplori\", kiom da gazetoj raportas pri rakonto",
       "tripStart": "Elektu, kiam novaĵoj pri venonta vojaĝo aŭ evento komencu aperi",
       "moveTab": "Tenu langeton en \"Esplori\" kaj trenu ĝin tien, kie vi volas",
-      "exportHistory": "Eksportu vian legohistorion en \"Agordoj\", sub \"Viaj datumoj\""
+      "exportHistory": "Eksportu vian legohistorion en \"Agordoj\", sub \"Viaj datumoj\"",
+      "feedSort": "Ordigu vian Fluon laŭ prioritato aŭ plej novaj unue",
+      "names": "Nomoj de gazetoj nun aperas en via lingvo, kun la originala nomo unu tuŝo for",
+      "searchScript": "Serĉu lokojn kaj gazetojn en via propra skribsistemo",
+      "factSort": "Ordigu la rakontojn de fakto, aŭ montru nur tion, kion Mera forigis",
+      "storyLanguage": "Filtru rakonton, kiun vi sekvas, laŭ lingvo",
+      "siteData": "Retejoj, kiujn vi malfermas en la aplikaĵo, memoras viajn elektojn dum 7 tagoj"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Sekvi rakonton",
         "field": "Temo por sekvi",
         "pickOne": "Elektu la unu, kiun vi celas.",
-        "saveFailed": "Ne eblis sekvi tion. Provu alian."
+        "saveFailed": "Ne eblis sekvi tion. Provu alian.",
+        "hint": "Sekvu balotadon, teamon aŭ ŝtormon, kaj novaj artikoloj pri ĝi kolektiĝos en unu loko."
       },
       "facts": {
         "suggestedByMera": "Proponite de Mera",
@@ -1845,9 +1856,7 @@
       "title": "Fakto",
       "topicsTab": "Temoj",
       "filterAll": "Ĉiuj",
-      "filterSuggested": "Sugestitaj",
       "filterDiscarded": "Forĵetitaj",
-      "filterA11y": "Montru rakontojn {{filter}}",
       "discardedEmpty": "Ankoraŭ nenio lasita ekster via fluo por ĉi tiu fakto.",
       "deleteTopicA11y": "Forigi {{topic}}",
       "deleteTopicTitle": "Ĉu forigi temon?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera administras temojn",
       "feedLevelMedium": "Meza kaj pli alta",
       "feedLevelHigh": "Alta kaj pli alta",
-      "showMe": "Montru al mi"
+      "showMe": "Montru al mi",
+      "sortPriority": "Laŭ prioritato"
     }
   },
   "optimisationPlan": {

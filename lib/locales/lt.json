@@ -267,7 +267,6 @@
       "upgradeBodyIndividual_other": "Professional skaito {{count}} kartų daugiau kasdien."
     },
     "show": {
-      "unread": "Mera neperskaitė",
       "emptyUnread": "Mera čia viską yra perskaičiusi."
     },
     "readHold": {
@@ -360,7 +359,12 @@
     "statsArticles_few": "{{formatted}} skirti jums,",
     "statsArticles_many": "{{formatted}} skirta jums,",
     "statsArticles_other": "{{formatted}} skirta jums,",
-    "statsArticles_zero": "kol kas nė vienas neskirtas jums,"
+    "statsArticles_zero": "kol kas nė vienas neskirtas jums,",
+    "sortMera": "Parinko Mera",
+    "noProfile": {
+      "line": "Kol nesusikursite profilio, naujienų čia negausite.",
+      "button": "Susikurti profilį"
+    }
   },
   "relevance": {
     "emergency": "Skubu",
@@ -776,7 +780,13 @@
       "coverage": "Skiltyje „Naršyti“ pamatysite, kiek leidinių rašo apie tą pačią istoriją",
       "tripStart": "Pasirinkite, nuo kada turi būti rodomos naujienos apie artėjančią kelionę ar renginį",
       "moveTab": "Paspauskite ir palaikykite skirtuką skiltyje „Naršyti“, tada nuvilkite jį, kur norite",
-      "exportHistory": "Eksportuokite savo skaitymo istoriją skiltyje „Nustatymai“, poskyryje „Jūsų duomenys“"
+      "exportHistory": "Eksportuokite savo skaitymo istoriją skiltyje „Nustatymai“, poskyryje „Jūsų duomenys“",
+      "feedSort": "Rikiuokite srautą pagal prioritetą arba naujausius pirmiausia",
+      "names": "Leidinių pavadinimai dabar rodomi jūsų kalba, o originalų galite pamatyti vienu palietimu",
+      "searchScript": "Ieškokite vietų ir leidinių savo rašmenimis",
+      "factSort": "Rikiuokite faktų istorijas arba rodykite tik tai, ką atmetė Mera",
+      "storyLanguage": "Filtruokite sekamą istoriją pagal kalbą",
+      "siteData": "Programoje atidarytos svetainės prisimena jūsų pasirinkimus 7 dienas"
     }
   },
   "clusterDetail": {
@@ -805,7 +815,8 @@
         "sentence": "Sekti istoriją",
         "field": "Istorija, kurią sekti",
         "pickOne": "Pasirinkite tą, kurį turite omenyje.",
-        "saveFailed": "Nepavyko to sekti. Bandykite kitą."
+        "saveFailed": "Nepavyko to sekti. Bandykite kitą.",
+        "hint": "Sekite rinkimus, komandą ar audrą, ir nauji straipsniai apie tai susirinks vienoje vietoje."
       },
       "facts": {
         "suggestedByMera": "Mera siūlo",
@@ -1951,9 +1962,7 @@
       "title": "Faktas",
       "topicsTab": "Temos",
       "filterAll": "Visos",
-      "filterSuggested": "Siūlomos",
       "filterDiscarded": "Atmestos",
-      "filterA11y": "Rodyti {{filter}} naujienas",
       "discardedEmpty": "Dėl šio fakto kol kas nieko nepaslėpta nuo jūsų srauto.",
       "deleteTopicA11y": "Ištrinti: {{topic}}",
       "deleteTopicTitle": "Ištrinti temą?",
@@ -1961,7 +1970,8 @@
       "topicsAuto": "Mera tvarko temas",
       "feedLevelMedium": "Bent vidutinės",
       "feedLevelHigh": "Bent aukštos",
-      "showMe": "Rodyti man"
+      "showMe": "Rodyti man",
+      "sortPriority": "Pagal prioritetą"
     }
   },
   "optimisationPlan": {

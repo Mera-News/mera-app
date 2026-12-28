@@ -208,7 +208,6 @@
       "upgradeBodyIndividual_other": "Profesyonel her gün {{count}} kat daha fazla okur."
     },
     "show": {
-      "unread": "Mera okumadı",
       "emptyUnread": "Mera buradaki her şeyi okudu."
     },
     "readHold": {
@@ -277,7 +276,12 @@
     "improvingTranslation": "Çeviri iyileştiriliyor",
     "statsArticles_one": "{{formatted}} tanesi sana göre,",
     "statsArticles_other": "{{formatted}} tanesi sana göre,",
-    "statsArticles_zero": "henüz hiçbiri sana göre değil,"
+    "statsArticles_zero": "henüz hiçbiri sana göre değil,",
+    "sortMera": "Mera'nın seçimi",
+    "noProfile": {
+      "line": "Profilini oluşturana kadar burada haber görmeyeceksin.",
+      "button": "Profilini oluştur"
+    }
   },
   "relevance": {
     "emergency": "Acil",
@@ -352,7 +356,8 @@
         "sentence": "Bir hikayeyi takip et",
         "field": "Takip edilecek bir haber",
         "pickOne": "Kastettiğini seç.",
-        "saveFailed": "Bunu takip edemedik. Başka bir haberi dene."
+        "saveFailed": "Bunu takip edemedik. Başka bir haberi dene.",
+        "hint": "Bir seçimi, bir takımı ya da bir fırtınayı takip et, bununla ilgili yeni haberler tek yerde toplansın."
       },
       "facts": {
         "suggestedByMera": "Mera'nın önerisi",
@@ -1302,7 +1307,13 @@
       "coverage": "Bir haberi kaç yayının ele aldığını Keşfet sekmesinde görün",
       "tripStart": "Yaklaşan bir seyahat veya etkinlikle ilgili haberlerin ne zaman gelmeye başlayacağını seçin",
       "moveTab": "Keşfet ekranındaki bir sekmeyi basılı tutup istediğiniz yere sürükleyin",
-      "exportHistory": "Okuma geçmişinizi “Ayarlar” ekranındaki “Verileriniz” başlığından dışa aktarın"
+      "exportHistory": "Okuma geçmişinizi “Ayarlar” ekranındaki “Verileriniz” başlığından dışa aktarın",
+      "feedSort": "Akışını önceliğe göre ya da en yeniler önce sırala",
+      "names": "Yayın adları artık kendi dilinde görünüyor, özgün ad ise tek dokunuş uzakta",
+      "searchScript": "Yerleri ve yayınları kendi alfabenle ara",
+      "factSort": "Bir bilginin haberlerini sırala ya da yalnızca Mera'nın elediklerini gör",
+      "storyLanguage": "Takip ettiğin bir haberi dile göre filtrele",
+      "siteData": "Uygulamada açtığın siteler seçimlerini 7 gün hatırlar"
     }
   },
   "settings": {
@@ -1604,9 +1615,7 @@
       "title": "Bilgi",
       "topicsTab": "Konular",
       "filterAll": "Tümü",
-      "filterSuggested": "Önerilen",
       "filterDiscarded": "Dışarıda bırakılan",
-      "filterA11y": "Haberleri göster: {{filter}}",
       "discardedEmpty": "Bu bilgi için akışınızın dışında bırakılan bir şey henüz yok.",
       "deleteTopicA11y": "{{topic}} sil",
       "deleteTopicTitle": "Konu silinsin mi?",
@@ -1614,7 +1623,8 @@
       "topicsAuto": "Mera konuları yönetir",
       "feedLevelMedium": "Orta ve üzeri",
       "feedLevelHigh": "Yüksek ve üzeri",
-      "showMe": "Göster"
+      "showMe": "Göster",
+      "sortPriority": "Önceliğe göre"
     }
   },
   "optimisationPlan": {

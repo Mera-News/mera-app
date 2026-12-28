@@ -258,7 +258,6 @@
       "upgradeBodyIndividual_other": "Professional llegeix {{count}} vegades més cada dia."
     },
     "show": {
-      "unread": "No llegits per Mera",
       "emptyUnread": "Mera ha llegit tot el que hi ha aquí."
     },
     "readHold": {
@@ -339,7 +338,12 @@
     "statsArticles_one": "{{formatted}} és per a tu,",
     "statsArticles_many": "{{formatted}} són per a tu,",
     "statsArticles_other": "{{formatted}} són per a tu,",
-    "statsArticles_zero": "encara no n'hi ha cap per a tu,"
+    "statsArticles_zero": "encara no n'hi ha cap per a tu,",
+    "sortMera": "Triades per Mera",
+    "noProfile": {
+      "line": "No rebràs notícies aquí fins que creïs el teu perfil.",
+      "button": "Crea el teu perfil"
+    }
   },
   "relevance": {
     "emergency": "Emergència",
@@ -745,7 +749,13 @@
       "coverage": "Mira quantes publicacions cobreixen una mateixa història a Explora",
       "tripStart": "Tria a partir de quan han de començar les notícies sobre un proper viatge o esdeveniment",
       "moveTab": "Mantén premuda una pestanya a Explora i arrossega-la on vulguis",
-      "exportHistory": "Exporta el teu historial de lectura a Configuració, dins de Les teves dades"
+      "exportHistory": "Exporta el teu historial de lectura a Configuració, dins de Les teves dades",
+      "feedSort": "Ordena el teu Fil per prioritat o per més recents primer",
+      "names": "Els noms de les publicacions ara apareixen en la teva llengua, amb el nom original a un toc",
+      "searchScript": "Cerca llocs i publicacions en la teva pròpia escriptura",
+      "factSort": "Ordena les històries d'un fet, o mostra només el que Mera ha descartat",
+      "storyLanguage": "Filtra una història que segueixes per idioma",
+      "siteData": "Els llocs que obres a l'app recorden les teves preferències durant 7 dies"
     }
   },
   "clusterDetail": {
@@ -774,7 +784,8 @@
         "sentence": "Segueix una història",
         "field": "Una notícia per seguir",
         "pickOne": "Tria la que vols dir.",
-        "saveFailed": "No s'ha pogut seguir. Prova-ho amb una altra."
+        "saveFailed": "No s'ha pogut seguir. Prova-ho amb una altra.",
+        "hint": "Segueix unes eleccions, un equip o una tempesta, i els articles nous sobre això s'agrupen en un sol lloc."
       },
       "facts": {
         "suggestedByMera": "Suggerit per Mera",
@@ -1898,9 +1909,7 @@
       "title": "Fet",
       "topicsTab": "Temes",
       "filterAll": "Totes",
-      "filterSuggested": "Suggerides",
       "filterDiscarded": "Descartades",
-      "filterA11y": "Mostra les notícies {{filter}}",
       "discardedEmpty": "De moment, no hi ha res deixat fora del teu feed per a aquest fet.",
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Vols eliminar el tema?",
@@ -1908,7 +1917,8 @@
       "topicsAuto": "Mera gestiona els temes",
       "feedLevelMedium": "Mitjana o superior",
       "feedLevelHigh": "Alta o superior",
-      "showMe": "Mostra'm"
+      "showMe": "Mostra'm",
+      "sortPriority": "Per prioritat"
     }
   },
   "optimisationPlan": {

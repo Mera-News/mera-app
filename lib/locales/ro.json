@@ -258,7 +258,6 @@
       "upgradeBodyIndividual_other": "Professional citește de {{count}} ori mai mult în fiecare zi."
     },
     "show": {
-      "unread": "Necitite de Mera",
       "emptyUnread": "Mera a citit tot ce este aici."
     },
     "readHold": {
@@ -339,7 +338,12 @@
     "statsArticles_one": "{{formatted}} este pentru tine,",
     "statsArticles_few": "{{formatted}} sunt pentru tine,",
     "statsArticles_other": "{{formatted}} sunt pentru tine,",
-    "statsArticles_zero": "niciunul nu este pentru tine deocamdată,"
+    "statsArticles_zero": "niciunul nu este pentru tine deocamdată,",
+    "sortMera": "Alese de Mera",
+    "noProfile": {
+      "line": "Nu vei primi știri aici până nu îți creezi profilul.",
+      "button": "Creează-ți profilul"
+    }
   },
   "relevance": {
     "emergency": "Urgență",
@@ -745,7 +749,13 @@
       "coverage": "Vezi în Explorează câte publicații acoperă o poveste",
       "tripStart": "Alege din ce dată să apară știrile despre o călătorie sau un eveniment care urmează",
       "moveTab": "Ține apăsat un tab din Explorează și trage-l unde vrei",
-      "exportHistory": "Exportă istoricul de citire din Setări, de la secțiunea Datele tale"
+      "exportHistory": "Exportă istoricul de citire din Setări, de la secțiunea Datele tale",
+      "feedSort": "Sortează fluxul după prioritate sau cele mai noi primele",
+      "names": "Numele publicațiilor apar acum în limba ta, iar numele original este la o atingere distanță",
+      "searchScript": "Caută locuri și publicații în propria ta scriere",
+      "factSort": "Sortează poveștile unui fapt sau arată doar ce a eliminat Mera",
+      "storyLanguage": "Filtrează o poveste pe care o urmărești după limbă",
+      "siteData": "Site-urile deschise în aplicație își țin minte alegerile timp de 7 zile"
     }
   },
   "clusterDetail": {
@@ -774,7 +784,8 @@
         "sentence": "Urmărește o poveste",
         "field": "O poveste de urmărit",
         "pickOne": "Alege-o pe cea la care te referi.",
-        "saveFailed": "Nu am putut urmări asta. Încearcă altceva."
+        "saveFailed": "Nu am putut urmări asta. Încearcă altceva.",
+        "hint": "Urmărește alegerile, o echipă sau o furtună, iar articolele noi despre ele se adună într-un singur loc."
       },
       "facts": {
         "suggestedByMera": "Sugerat de Mera",
@@ -1898,9 +1909,7 @@
       "title": "Fapt",
       "topicsTab": "Subiecte",
       "filterAll": "Toate",
-      "filterSuggested": "Sugerate",
       "filterDiscarded": "Eliminate",
-      "filterA11y": "Arată știrile {{filter}}",
       "discardedEmpty": "Nimic lăsat afară din flux pentru acest fapt încă.",
       "deleteTopicA11y": "Șterge {{topic}}",
       "deleteTopicTitle": "Ștergi subiectul?",
@@ -1908,7 +1917,8 @@
       "topicsAuto": "Mera gestionează subiectele",
       "feedLevelMedium": "Medie și peste",
       "feedLevelHigh": "Ridicată și peste",
-      "showMe": "Arată-mi"
+      "showMe": "Arată-mi",
+      "sortPriority": "După prioritate"
     }
   },
   "optimisationPlan": {

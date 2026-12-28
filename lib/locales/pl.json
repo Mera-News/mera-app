@@ -226,7 +226,6 @@
       "upgradeBodyIndividual_other": "Profesjonalny czyta każdego dnia {{count}} razy więcej."
     },
     "show": {
-      "unread": "Mera nie przeczytała",
       "emptyUnread": "Mera przeczytała tutaj wszystko."
     },
     "readHold": {
@@ -329,7 +328,12 @@
     "newStoriesPill_few": "{{count}} nowości",
     "newStoriesPill_many": "{{count}} nowości",
     "newStoriesPillA11y_few": "Pokaż {{count}} nowości",
-    "newStoriesPillA11y_many": "Pokaż {{count}} nowości"
+    "newStoriesPillA11y_many": "Pokaż {{count}} nowości",
+    "sortMera": "Wybór Mery",
+    "noProfile": {
+      "line": "Nie zobaczysz tu wiadomości, dopóki nie utworzysz swojego profilu.",
+      "button": "Utwórz profil"
+    }
   },
   "relevance": {
     "emergency": "Pilne",
@@ -404,7 +408,8 @@
         "sentence": "Śledź historię",
         "field": "Historia do śledzenia",
         "pickOne": "Wybierz tę, którą masz na myśli.",
-        "saveFailed": "Nie udało się tego śledzić. Spróbuj inną."
+        "saveFailed": "Nie udało się tego śledzić. Spróbuj inną.",
+        "hint": "Śledź wybory, drużynę albo burzę, a nowe artykuły o nich zbiorą się w jednym miejscu."
       },
       "facts": {
         "suggestedByMera": "Podpowiedź Mery",
@@ -1394,7 +1399,13 @@
       "coverage": "Zobacz w sekcji „Odkrywaj”, ile portali relacjonuje daną historię",
       "tripStart": "Wybierz, od kiedy mają pojawiać się wiadomości o nadchodzącej podróży lub wydarzeniu",
       "moveTab": "Przytrzymaj kartę w „Odkrywaj” i przeciągnij ją tam, gdzie chcesz",
-      "exportHistory": "Historię czytania wyeksportujesz na ekranie „Ustawienia”, w sekcji „Twoje dane”"
+      "exportHistory": "Historię czytania wyeksportujesz na ekranie „Ustawienia”, w sekcji „Twoje dane”",
+      "feedSort": "Sortuj strumień według priorytetu lub od najnowszych",
+      "names": "Nazwy portali pojawiają się teraz w Twoim języku, a oryginalna nazwa jest o jedno dotknięcie dalej",
+      "searchScript": "Szukaj miejsc i portali w swoim własnym piśmie",
+      "factSort": "Sortuj historie dotyczące faktu albo pokaż tylko to, co odrzuciła Mera",
+      "storyLanguage": "Filtruj śledzoną historię według języka",
+      "siteData": "Strony otwierane w aplikacji pamiętają Twoje wybory przez 7 dni"
     }
   },
   "settings": {
@@ -1712,9 +1723,7 @@
       "title": "Fakt",
       "topicsTab": "Tematy",
       "filterAll": "Wszystkie",
-      "filterSuggested": "Polecane",
       "filterDiscarded": "Pominięte",
-      "filterA11y": "Pokaż historie: {{filter}}",
       "discardedEmpty": "Na razie nic z Twojego feedu nie zostało pominięte dla tego faktu.",
       "deleteTopicA11y": "Usuń {{topic}}",
       "deleteTopicTitle": "Usunąć temat?",
@@ -1722,7 +1731,8 @@
       "topicsAuto": "Mera zarządza tematami",
       "feedLevelMedium": "Średnia i wyżej",
       "feedLevelHigh": "Wysoka i wyżej",
-      "showMe": "Pokaż mi"
+      "showMe": "Pokaż mi",
+      "sortPriority": "Według priorytetu"
     }
   },
   "optimisationPlan": {

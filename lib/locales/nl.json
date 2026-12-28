@@ -208,7 +208,6 @@
       "upgradeBodyIndividual_other": "Professioneel leest elke dag {{count}} keer meer."
     },
     "show": {
-      "unread": "Ongelezen door Mera",
       "emptyUnread": "Mera heeft hier alles gelezen."
     },
     "readHold": {
@@ -277,7 +276,12 @@
     "improvingTranslation": "Vertaling wordt verbeterd",
     "statsArticles_one": "{{formatted}} is voor je,",
     "statsArticles_other": "{{formatted}} zijn voor je,",
-    "statsArticles_zero": "nog geen enkele is voor je,"
+    "statsArticles_zero": "nog geen enkele is voor je,",
+    "sortMera": "Gekozen door Mera",
+    "noProfile": {
+      "line": "Je krijgt hier pas nieuws als je je profiel hebt gemaakt.",
+      "button": "Maak je profiel"
+    }
   },
   "relevance": {
     "emergency": "Noodgeval",
@@ -352,7 +356,8 @@
         "sentence": "Een verhaal volgen",
         "field": "Een verhaal om te volgen",
         "pickOne": "Kies degene die je bedoelt.",
-        "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal."
+        "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal.",
+        "hint": "Volg een verkiezing, een team of een storm, en nieuwe artikelen erover verzamelen zich op één plek."
       },
       "facts": {
         "suggestedByMera": "Voorgesteld door Mera",
@@ -1302,7 +1307,13 @@
       "coverage": "Zie in Verkennen hoeveel media over een verhaal berichten",
       "tripStart": "Kies vanaf wanneer je nieuws wilt zien over een geplande reis of een gepland evenement",
       "moveTab": "Houd een tabblad in Verkennen ingedrukt en sleep het naar de plek die je wilt",
-      "exportHistory": "Exporteer je leesgeschiedenis in Instellingen, onder Je gegevens"
+      "exportHistory": "Exporteer je leesgeschiedenis in Instellingen, onder Je gegevens",
+      "feedSort": "Sorteer je feed op prioriteit of nieuwste eerst",
+      "names": "Namen van media verschijnen nu in jouw taal, met de oorspronkelijke naam één tik verder",
+      "searchScript": "Zoek plaatsen en media in je eigen schrift",
+      "factSort": "Sorteer de verhalen van een feit, of toon alleen wat Mera heeft afgewezen",
+      "storyLanguage": "Filter een verhaal dat je volgt op taal",
+      "siteData": "Sites die je in de app opent, onthouden je keuzes 7 dagen"
     }
   },
   "settings": {
@@ -1604,9 +1615,7 @@
       "title": "Feit",
       "topicsTab": "Onderwerpen",
       "filterAll": "Alle",
-      "filterSuggested": "Voorgesteld",
       "filterDiscarded": "Weggelaten",
-      "filterA11y": "Verhalen tonen: {{filter}}",
       "discardedEmpty": "Voor dit feit is nog niets uit je feed weggelaten.",
       "deleteTopicA11y": "{{topic}} verwijderen",
       "deleteTopicTitle": "Onderwerp verwijderen?",
@@ -1614,7 +1623,8 @@
       "topicsAuto": "Mera beheert onderwerpen",
       "feedLevelMedium": "Mid en hoger",
       "feedLevelHigh": "Hoog en hoger",
-      "showMe": "Toon"
+      "showMe": "Toon",
+      "sortPriority": "Op prioriteit"
     }
   },
   "optimisationPlan": {

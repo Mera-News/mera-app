@@ -276,7 +276,6 @@
       "upgradeBodyIndividual_other": "Professjonali jaqra {{count}} darba aktar kuljum."
     },
     "show": {
-      "unread": "Mera ma qrathiex",
       "emptyUnread": "Mera qrat kollox hawn."
     },
     "readHold": {
@@ -381,7 +380,12 @@
     "statsArticles_few": "{{formatted}} huma għalik,",
     "statsArticles_many": "{{formatted}} huma għalik,",
     "statsArticles_other": "{{formatted}} huma għalik,",
-    "statsArticles_zero": "għad m'hemm xejn għalik,"
+    "statsArticles_zero": "għad m'hemm xejn għalik,",
+    "sortMera": "Magħżul minn Mera",
+    "noProfile": {
+      "line": "Mhux se tirċievi aħbarijiet hawn qabel ma toħloq il-profil tiegħek.",
+      "button": "Oħloq il-profil tiegħek"
+    }
   },
   "relevance": {
     "emergency": "Emerġenza",
@@ -807,7 +811,13 @@
       "coverage": "Ara f'Esplora kemm-il pubblikazzjoni tkopri storja",
       "tripStart": "Agħżel meta għandhom jibdew l-aħbarijiet dwar vjaġġ jew avveniment li ġej",
       "moveTab": "Żomm tab magħfus f'Esplora u kaxkru fejn tridu",
-      "exportHistory": "Esporta l-kronoloġija tal-qari tiegħek f'Impostazzjonijiet, taħt \"Id-data tiegħek\""
+      "exportHistory": "Esporta l-kronoloġija tal-qari tiegħek f'Impostazzjonijiet, taħt \"Id-data tiegħek\"",
+      "feedSort": "Ordna l-Feed tiegħek skont il-prijorità jew l-aktar ġdid l-ewwel",
+      "names": "L-ismijiet tal-pubblikazzjonijiet issa jidhru bil-lingwa tiegħek, u l-isem oriġinali jidher b'tektika waħda",
+      "searchScript": "Fittex postijiet u pubblikazzjonijiet fl-alfabett tiegħek stess",
+      "factSort": "Ordna l-istejjer ta' fatt, jew uri biss dawk li Mera ċaħdet",
+      "storyLanguage": "Iffiltra storja li qed issegwi skont il-lingwa",
+      "siteData": "Is-siti li tiftaħ fl-app jiftakru l-għażliet tiegħek għal 7 ijiem"
     }
   },
   "clusterDetail": {
@@ -836,7 +846,8 @@
         "sentence": "Segwi storja",
         "field": "Storja biex tissegwi",
         "pickOne": "Agħżel dik li tfisser.",
-        "saveFailed": "Ma rnexxiex nissegwi dik. Ipprova oħra."
+        "saveFailed": "Ma rnexxiex nissegwi dik. Ipprova oħra.",
+        "hint": "Segwi elezzjoni, tim jew maltemp, u artikli ġodda dwaru jinġabru f'post wieħed."
       },
       "facts": {
         "suggestedByMera": "Issuġġerit minn Mera",
@@ -2004,9 +2015,7 @@
       "title": "Fatt",
       "topicsTab": "Suġġetti",
       "filterAll": "Kollha",
-      "filterSuggested": "Issuġġeriti",
       "filterDiscarded": "Miċħuda",
-      "filterA11y": "Uri l-istejjer {{filter}}",
       "discardedEmpty": "Għadu ma hemm xejn maħrġ mill-feed tiegħek għal dan il-fatt.",
       "deleteTopicA11y": "Ħassar {{topic}}",
       "deleteTopicTitle": "Titħassar is-suġġett?",
@@ -2014,7 +2023,8 @@
       "topicsAuto": "Mera jimmaniġġja s-suġġetti",
       "feedLevelMedium": "Medju u ogħla",
       "feedLevelHigh": "Għoli u ogħla",
-      "showMe": "Uri lili"
+      "showMe": "Uri lili",
+      "sortPriority": "Skont il-prijorità"
     }
   },
   "optimisationPlan": {

@@ -205,7 +205,6 @@
       "upgradeBodyIndividual_other": "Profesional membaca {{count}} kali lebih banyak setiap hari."
     },
     "show": {
-      "unread": "Belum dibaca Mera",
       "emptyUnread": "Mera sudah membaca semua di sini."
     },
     "readHold": {
@@ -266,7 +265,12 @@
     },
     "improvingTranslation": "Menyempurnakan terjemahan",
     "statsArticles_other": "{{formatted}} untuk Anda,",
-    "statsArticles_zero": "belum ada yang untuk Anda,"
+    "statsArticles_zero": "belum ada yang untuk Anda,",
+    "sortMera": "Dipilih Mera",
+    "noProfile": {
+      "line": "Anda tidak akan menerima berita di sini sebelum membuat profil.",
+      "button": "Buat profil Anda"
+    }
   },
   "relevance": {
     "emergency": "Darurat",
@@ -341,7 +345,8 @@
         "sentence": "Ikuti cerita",
         "field": "Cerita yang ingin diikuti",
         "pickOne": "Pilih yang Anda maksud.",
-        "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain."
+        "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain.",
+        "hint": "Ikuti pemilu, tim, atau badai, dan artikel baru tentangnya akan berkumpul di satu tempat."
       },
       "facts": {
         "suggestedByMera": "Disarankan oleh Mera",
@@ -1277,7 +1282,13 @@
       "coverage": "Lihat berapa banyak media yang memberitakan sebuah cerita di Jelajahi",
       "tripStart": "Pilih kapan berita tentang perjalanan atau acara mendatang mulai muncul",
       "moveTab": "Tekan dan tahan tab di Jelajahi, lalu seret ke posisi yang Anda inginkan",
-      "exportHistory": "Ekspor riwayat bacaan Anda di Pengaturan, di bawah \"Data Anda\""
+      "exportHistory": "Ekspor riwayat bacaan Anda di Pengaturan, di bawah \"Data Anda\"",
+      "feedSort": "Urutkan Umpan Anda berdasarkan prioritas atau terbaru dulu",
+      "names": "Nama media kini muncul dalam bahasa Anda, dengan nama asli hanya satu ketukan jauhnya",
+      "searchScript": "Cari tempat dan media dalam aksara Anda sendiri",
+      "factSort": "Urutkan cerita dari sebuah fakta, atau tampilkan hanya yang dibuang Mera",
+      "storyLanguage": "Saring cerita yang Anda ikuti berdasarkan bahasa",
+      "siteData": "Situs yang Anda buka di aplikasi mengingat pilihan Anda selama 7 hari"
     }
   },
   "settings": {
@@ -1574,9 +1585,7 @@
       "title": "Fakta",
       "topicsTab": "Topik",
       "filterAll": "Semua",
-      "filterSuggested": "Disarankan",
       "filterDiscarded": "Dibuang",
-      "filterA11y": "Tampilkan cerita: {{filter}}",
       "discardedEmpty": "Belum ada yang disingkirkan dari feed Anda untuk fakta ini.",
       "deleteTopicA11y": "Hapus {{topic}}",
       "deleteTopicTitle": "Hapus topik?",
@@ -1584,7 +1593,8 @@
       "topicsAuto": "Mera mengelola topik",
       "feedLevelMedium": "Minimal sedang",
       "feedLevelHigh": "Minimal tinggi",
-      "showMe": "Tampilkan"
+      "showMe": "Tampilkan",
+      "sortPriority": "Berdasarkan prioritas"
     }
   },
   "optimisationPlan": {

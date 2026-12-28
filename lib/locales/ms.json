@@ -242,7 +242,6 @@
       "upgradeBodyIndividual_other": "Professional membaca {{count}} kali lebih banyak setiap hari."
     },
     "show": {
-      "unread": "Belum Mera baca",
       "emptyUnread": "Mera telah membaca semua di sini."
     },
     "readHold": {
@@ -300,7 +299,12 @@
     },
     "improvingTranslation": "Menambah baik terjemahan",
     "statsArticles_other": "{{formatted}} sesuai untuk anda,",
-    "statsArticles_zero": "belum ada yang sesuai untuk anda,"
+    "statsArticles_zero": "belum ada yang sesuai untuk anda,",
+    "sortMera": "Pilihan Mera",
+    "noProfile": {
+      "line": "Anda tidak akan menerima berita di sini sehingga anda membuat profil anda.",
+      "button": "Buat profil anda"
+    }
   },
   "relevance": {
     "emergency": "Kecemasan",
@@ -687,7 +691,13 @@
       "coverage": "Lihat berapa banyak penerbitan yang membuat liputan tentang sesuatu cerita dalam Teroka",
       "tripStart": "Pilih bila berita tentang perjalanan atau acara akan datang patut mula dipaparkan",
       "moveTab": "Tekan dan tahan tab dalam Teroka, kemudian seret ke tempat yang anda mahu",
-      "exportHistory": "Eksport sejarah bacaan anda dalam Tetapan, di bawah Data anda"
+      "exportHistory": "Eksport sejarah bacaan anda dalam Tetapan, di bawah Data anda",
+      "feedSort": "Susun suapan anda mengikut keutamaan atau terbaru dahulu",
+      "names": "Nama penerbitan kini muncul dalam bahasa anda, dan nama asal hanya satu ketukan jauhnya",
+      "searchScript": "Cari tempat dan penerbitan dalam tulisan anda sendiri",
+      "factSort": "Susun cerita bagi satu fakta, atau tunjukkan hanya yang dibuang oleh Mera",
+      "storyLanguage": "Tapis cerita yang anda ikuti mengikut bahasa",
+      "siteData": "Laman yang anda buka dalam aplikasi mengingati pilihan anda selama 7 hari"
     }
   },
   "clusterDetail": {
@@ -716,7 +726,8 @@
         "sentence": "Ikuti satu cerita",
         "field": "Cerita untuk diikuti",
         "pickOne": "Pilih yang anda maksudkan.",
-        "saveFailed": "Tidak dapat mengikuti itu. Cuba yang lain."
+        "saveFailed": "Tidak dapat mengikuti itu. Cuba yang lain.",
+        "hint": "Ikuti pilihan raya, pasukan atau ribut, dan artikel baharu mengenainya akan berkumpul di satu tempat."
       },
       "facts": {
         "suggestedByMera": "Dicadangkan oleh Mera",
@@ -1796,9 +1807,7 @@
       "title": "Fakta",
       "topicsTab": "Topik",
       "filterAll": "Semua",
-      "filterSuggested": "Dicadangkan",
       "filterDiscarded": "Dibuang",
-      "filterA11y": "Tunjuk berita {{filter}}",
       "discardedEmpty": "Belum ada yang dikeluarkan daripada suapan anda untuk fakta ini.",
       "deleteTopicA11y": "Padam {{topic}}",
       "deleteTopicTitle": "Padam topik?",
@@ -1806,7 +1815,8 @@
       "topicsAuto": "Mera mengurus topik",
       "feedLevelMedium": "Sederhana ke atas",
       "feedLevelHigh": "Tinggi ke atas",
-      "showMe": "Tunjukkan"
+      "showMe": "Tunjukkan",
+      "sortPriority": "Mengikut keutamaan"
     }
   },
   "optimisationPlan": {

@@ -258,7 +258,6 @@
       "upgradeBodyIndividual_other": "Profesionalni plan čita {{count}} puta više dnevno."
     },
     "show": {
-      "unread": "Nije pročitala Mera",
       "emptyUnread": "Mera je ovdje sve pročitala."
     },
     "readHold": {
@@ -339,7 +338,12 @@
     "statsArticles_one": "{{formatted}} je za tebe,",
     "statsArticles_few": "{{formatted}} su za tebe,",
     "statsArticles_other": "{{formatted}} je za tebe,",
-    "statsArticles_zero": "još ih nema za tebe,"
+    "statsArticles_zero": "još ih nema za tebe,",
+    "sortMera": "Odabrala Mera",
+    "noProfile": {
+      "line": "Ovdje nećeš dobivati vijesti dok ne izradiš svoj profil.",
+      "button": "Izradi svoj profil"
+    }
   },
   "relevance": {
     "emergency": "Hitno",
@@ -745,7 +749,13 @@
       "coverage": "Na kartici „Istraži“ vidite koliko izvora izvještava o istoj priči",
       "tripStart": "Odaberite od kojeg datuma se vijesti o predstojećem putovanju ili događaju počinju prikazivati",
       "moveTab": "Dodirnite i zadržite karticu u „Istraži“ pa je povucite na željeno mjesto",
-      "exportHistory": "Otvorite „Postavke“ i pod „Vaši podaci“ izvezite povijest čitanja"
+      "exportHistory": "Otvorite „Postavke“ i pod „Vaši podaci“ izvezite povijest čitanja",
+      "feedSort": "Poredaj svoj Feed po prioritetu ili prvo najnovije",
+      "names": "Nazivi izvora sada se prikazuju na tvom jeziku, a izvorni naziv je jedan dodir daleko",
+      "searchScript": "Traži mjesta i izvore u svom pismu",
+      "factSort": "Poredaj priče o činjenici ili prikaži samo one koje je Mera odbacila",
+      "storyLanguage": "Filtriraj priču koju pratiš po jeziku",
+      "siteData": "Stranice koje otvoriš u aplikaciji pamte tvoje izbore 7 dana"
     }
   },
   "clusterDetail": {
@@ -774,7 +784,8 @@
         "sentence": "Prati priču",
         "field": "Priča koju želiš pratiti",
         "pickOne": "Odaberi onu koju misliš.",
-        "saveFailed": "Nije moguće pratiti to. Pokušaj s nečim drugim."
+        "saveFailed": "Nije moguće pratiti to. Pokušaj s nečim drugim.",
+        "hint": "Prati izbore, tim ili oluju, a novi članci o tome okupit će se na jednom mjestu."
       },
       "facts": {
         "suggestedByMera": "Predložila Mera",
@@ -1898,9 +1909,7 @@
       "title": "Činjenica",
       "topicsTab": "Teme",
       "filterAll": "Sve",
-      "filterSuggested": "Predloženo",
       "filterDiscarded": "Odbačeno",
-      "filterA11y": "Prikaži priče: {{filter}}",
       "discardedEmpty": "Za ovu činjenicu još ništa nije izostavljeno iz tvog feeda.",
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrisati temu?",
@@ -1908,7 +1917,8 @@
       "topicsAuto": "Mera upravlja temama",
       "feedLevelMedium": "Srednja i više",
       "feedLevelHigh": "Visoka i više",
-      "showMe": "Prikaži mi"
+      "showMe": "Prikaži mi",
+      "sortPriority": "Po prioritetu"
     }
   },
   "optimisationPlan": {

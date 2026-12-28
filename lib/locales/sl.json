@@ -267,7 +267,6 @@
       "upgradeBodyIndividual_other": "Professional bere {{count}}-krat več na dan."
     },
     "show": {
-      "unread": "Mera jih še ni prebrala",
       "emptyUnread": "Mera je tukaj vse prebrala."
     },
     "readHold": {
@@ -360,7 +359,12 @@
     "statsArticles_two": "{{formatted}} sta za vas,",
     "statsArticles_few": "{{formatted}} so za vas,",
     "statsArticles_other": "{{formatted}} jih je za vas,",
-    "statsArticles_zero": "zaenkrat še noben ni za vas,"
+    "statsArticles_zero": "zaenkrat še noben ni za vas,",
+    "sortMera": "Izbor Mere",
+    "noProfile": {
+      "line": "Tukaj ne boste prejemali novic, dokler ne ustvarite svojega profila.",
+      "button": "Ustvarite svoj profil"
+    }
   },
   "relevance": {
     "emergency": "Nujno",
@@ -776,7 +780,13 @@
       "coverage": "V »Raziskuj« vidite, koliko medijev poroča o isti zgodbi",
       "tripStart": "Izberite, od kdaj naj se prikazujejo novice o prihajajočem potovanju ali dogodku",
       "moveTab": "V »Raziskuj« držite prst na zavihku in ga povlecite, kamor želite",
-      "exportHistory": "Zgodovino branja lahko izvozite na zaslonu »Nastavitve« v razdelku »Vaši podatki«"
+      "exportHistory": "Zgodovino branja lahko izvozite na zaslonu »Nastavitve« v razdelku »Vaši podatki«",
+      "feedSort": "Razvrstite Vir po prednosti ali najprej najnovejše",
+      "names": "Imena medijev so zdaj v vašem jeziku, izvirno ime pa je en dotik stran",
+      "searchScript": "Iščite kraje in medije v svoji pisavi",
+      "factSort": "Razvrstite zgodbe o dejstvu ali pokažite samo tisto, kar je Mera zavrgla",
+      "storyLanguage": "Filtrirajte zgodbo, ki jo spremljate, po jeziku",
+      "siteData": "Spletna mesta, ki jih odprete v aplikaciji, si vaše izbire zapomnijo 7 dni"
     }
   },
   "clusterDetail": {
@@ -805,7 +815,8 @@
         "sentence": "Spremljaj zgodbo",
         "field": "Zgodba za spremljanje",
         "pickOne": "Izberite tisto, ki jo mislite.",
-        "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo."
+        "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo.",
+        "hint": "Spremljaj volitve, ekipo ali nevihto, novi članki o tem pa se zberejo na enem mestu."
       },
       "facts": {
         "suggestedByMera": "Predlaga Mera",
@@ -1951,9 +1962,7 @@
       "title": "Dejstvo",
       "topicsTab": "Teme",
       "filterAll": "Vse",
-      "filterSuggested": "Predlagano",
       "filterDiscarded": "Zavrženo",
-      "filterA11y": "Prikaži zgodbe: {{filter}}",
       "discardedEmpty": "Za to dejstvo še ni nič izpuščenega iz vašega vira.",
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrišem temo?",
@@ -1961,7 +1970,8 @@
       "topicsAuto": "Mera upravlja teme",
       "feedLevelMedium": "Srednje in višje",
       "feedLevelHigh": "Visoko in višje",
-      "showMe": "Pokaži mi"
+      "showMe": "Pokaži mi",
+      "sortPriority": "Po prednosti"
     }
   },
   "optimisationPlan": {

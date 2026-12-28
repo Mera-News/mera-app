@@ -205,7 +205,6 @@
       "upgradeBodyIndividual_other": "プロフェッショナルは毎日{{count}}倍多く読みます。"
     },
     "show": {
-      "unread": "メラがまだ読んでいない",
       "emptyUnread": "メラはここにあるすべてを読みました。"
     },
     "readHold": {
@@ -266,7 +265,12 @@
     },
     "improvingTranslation": "翻訳を改善しています",
     "statsArticles_other": "そのうち{{formatted}}件があなた向けで、",
-    "statsArticles_zero": "そのうちあなた向けのものはまだなく、"
+    "statsArticles_zero": "そのうちあなた向けのものはまだなく、",
+    "sortMera": "メラのおすすめ順",
+    "noProfile": {
+      "line": "プロフィールを作成するまで、ここにニュースは届きません。",
+      "button": "プロフィールを作成"
+    }
   },
   "relevance": {
     "emergency": "緊急",
@@ -341,7 +345,8 @@
         "sentence": "ストーリーをフォロー",
         "field": "フォローするストーリー",
         "pickOne": "入力した内容に一番近いものを選んでください。",
-        "saveFailed": "フォローできませんでした。別のものをお試しください。"
+        "saveFailed": "フォローできませんでした。別のものをお試しください。",
+        "hint": "選挙やチーム、嵐などをフォローすると、関連する新しい記事が1か所に集まります。"
       },
       "facts": {
         "suggestedByMera": "メラのおすすめ",
@@ -1277,7 +1282,13 @@
       "coverage": "探索で、同じストーリーを報じているメディアの数を確認できます",
       "tripStart": "これから行く旅行やイベントに関するニュースを、いつから表示するか選べます",
       "moveTab": "探索のタブを長押しして、好きな場所までドラッグできます",
-      "exportHistory": "設定の「あなたのデータ」から、閲覧履歴を書き出せます"
+      "exportHistory": "設定の「あなたのデータ」から、閲覧履歴を書き出せます",
+      "feedSort": "フィードを優先度順か新しい順に並べ替え",
+      "names": "メディア名がお使いの言語で表示され、元の名前は1タップで見られます",
+      "searchScript": "場所やメディアを、お使いの文字で検索",
+      "factSort": "ファクトのストーリーを並べ替えるか、メラが除外したものだけを表示",
+      "storyLanguage": "フォロー中のストーリーを言語で絞り込み",
+      "siteData": "アプリで開いたサイトは、選んだ設定を7日間記憶します"
     }
   },
   "settings": {
@@ -1574,9 +1585,7 @@
       "title": "ファクト",
       "topicsTab": "トピック",
       "filterAll": "すべて",
-      "filterSuggested": "おすすめ",
       "filterDiscarded": "除外済み",
-      "filterA11y": "ストーリーを表示: {{filter}}",
       "discardedEmpty": "このファクトについて、フィードから除外されたストーリーはまだありません。",
       "deleteTopicA11y": "{{topic}}を削除",
       "deleteTopicTitle": "トピックを削除しますか？",
@@ -1584,7 +1593,8 @@
       "topicsAuto": "メラがトピックを管理します",
       "feedLevelMedium": "中以上",
       "feedLevelHigh": "高以上",
-      "showMe": "表示"
+      "showMe": "表示",
+      "sortPriority": "優先度順"
     }
   },
   "optimisationPlan": {

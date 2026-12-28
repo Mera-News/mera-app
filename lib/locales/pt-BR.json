@@ -211,7 +211,6 @@
       "upgradeTitle_many": "{{formatted}} artigos que o Mera não leu"
     },
     "show": {
-      "unread": "Não lidos pelo Mera",
       "emptyUnread": "O Mera leu tudo aqui."
     },
     "readHold": {
@@ -295,7 +294,12 @@
     "statsPublishedPending_many": "{{formatted}} artigos foram publicados nas últimas 24 horas.",
     "statsPublished_many": "{{formatted}} artigos foram publicados nas últimas 24 horas,",
     "statsRead_many": "e você leu {{formatted}}.",
-    "similarArticles_many": "{{count}} artigos semelhantes"
+    "similarArticles_many": "{{count}} artigos semelhantes",
+    "sortMera": "Escolhido pelo Mera",
+    "noProfile": {
+      "line": "Você não vai receber notícias aqui até criar seu perfil.",
+      "button": "Criar seu perfil"
+    }
   },
   "relevance": {
     "emergency": "Emergência",
@@ -370,7 +374,8 @@
         "sentence": "Acompanhar uma história",
         "field": "Uma história para seguir",
         "pickOne": "Escolha a que você quis dizer.",
-        "saveFailed": "Não foi possível seguir isso. Tente outra."
+        "saveFailed": "Não foi possível seguir isso. Tente outra.",
+        "hint": "Acompanhe uma eleição, um time ou uma tempestade, e os novos artigos sobre isso se reúnem em um só lugar."
       },
       "facts": {
         "suggestedByMera": "Sugerido pela Mera",
@@ -1340,7 +1345,13 @@
       "coverage": "Veja quantas publicações cobrem uma história no Explorar",
       "tripStart": "Escolha a partir de quando devem aparecer notícias sobre uma viagem ou evento que está por vir",
       "moveTab": "Mantenha uma aba do Explorar pressionada e arraste-a para onde quiser",
-      "exportHistory": "Exporte seu histórico de leitura em Configurações, em \"Seus dados\""
+      "exportHistory": "Exporte seu histórico de leitura em Configurações, em \"Seus dados\"",
+      "feedSort": "Ordene seu Feed por prioridade ou mais recentes primeiro",
+      "names": "Os nomes das publicações agora aparecem no seu idioma, com o nome original a um toque de distância",
+      "searchScript": "Pesquise lugares e publicações na sua própria escrita",
+      "factSort": "Ordene as histórias de um fato, ou mostre só o que o Mera descartou",
+      "storyLanguage": "Filtre uma história que você acompanha por idioma",
+      "siteData": "Os sites que você abre no app guardam suas escolhas por 7 dias"
     }
   },
   "settings": {
@@ -1649,9 +1660,7 @@
       "title": "Fato",
       "topicsTab": "Temas",
       "filterAll": "Todas",
-      "filterSuggested": "Sugeridas",
       "filterDiscarded": "Descartadas",
-      "filterA11y": "Mostrar histórias: {{filter}}",
       "discardedEmpty": "Nada foi deixado fora do seu feed para este fato ainda.",
       "deleteTopicA11y": "Excluir {{topic}}",
       "deleteTopicTitle": "Excluir tema?",
@@ -1660,7 +1669,8 @@
       "feedLevelMedium": "Média e acima",
       "feedLevelHigh": "Alta e acima",
       "showMe": "Mostrar",
-      "storyCount_many": "{{count}} histórias"
+      "storyCount_many": "{{count}} histórias",
+      "sortPriority": "Por prioridade"
     }
   },
   "optimisationPlan": {

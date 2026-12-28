@@ -211,7 +211,6 @@
       "upgradeTitle_many": "{{formatted}} artículos que Mera no ha leído"
     },
     "show": {
-      "unread": "No leídos por Mera",
       "emptyUnread": "Mera ha leído todo lo de aquí."
     },
     "readHold": {
@@ -295,7 +294,12 @@
     "statsPublishedPending_many": "{{formatted}} artículos fueron publicados en las últimas 24 horas.",
     "statsPublished_many": "{{formatted}} artículos fueron publicados en las últimas 24 horas,",
     "statsRead_many": "y has leído {{formatted}}.",
-    "similarArticles_many": "{{count}} artículos similares"
+    "similarArticles_many": "{{count}} artículos similares",
+    "sortMera": "Elegidas por Mera",
+    "noProfile": {
+      "line": "No verás noticias aquí hasta que crees tu perfil.",
+      "button": "Crea tu perfil"
+    }
   },
   "relevance": {
     "emergency": "Emergencia",
@@ -370,7 +374,8 @@
         "sentence": "Seguir una historia",
         "field": "Una historia para seguir",
         "pickOne": "Elige la que quieres decir.",
-        "saveFailed": "No pudimos seguir eso. Prueba con otra."
+        "saveFailed": "No pudimos seguir eso. Prueba con otra.",
+        "hint": "Sigue unas elecciones, un equipo o una tormenta, y los artículos nuevos sobre ello se reunirán en un solo lugar."
       },
       "facts": {
         "suggestedByMera": "Sugerido por Mera",
@@ -1340,7 +1345,13 @@
       "coverage": "Mira cuántas publicaciones cubren una historia en Explorar",
       "tripStart": "Elige cuándo deben empezar las noticias sobre un viaje o evento próximo",
       "moveTab": "Mantén pulsada una pestaña en Explorar y arrástrala donde quieras",
-      "exportHistory": "Exporta tu historial de lectura en Ajustes, en «Tus datos»"
+      "exportHistory": "Exporta tu historial de lectura en Ajustes, en «Tus datos»",
+      "feedSort": "Ordena tus Noticias por prioridad o por lo más reciente primero",
+      "names": "Los nombres de las publicaciones ahora aparecen en tu idioma, con el nombre original a un toque",
+      "searchScript": "Busca lugares y publicaciones con tu propio alfabeto",
+      "factSort": "Ordena las historias de un hecho, o muestra solo lo que Mera descartó",
+      "storyLanguage": "Filtra una historia que sigues por idioma",
+      "siteData": "Los sitios que abres en la app recuerdan tus preferencias durante 7 días"
     }
   },
   "settings": {
@@ -1649,9 +1660,7 @@
       "title": "Hecho",
       "topicsTab": "Temas",
       "filterAll": "Todas",
-      "filterSuggested": "Sugeridas",
       "filterDiscarded": "Descartadas",
-      "filterA11y": "Mostrar historias: {{filter}}",
       "discardedEmpty": "Aún no hay nada dejado fuera de tu feed para este hecho.",
       "deleteTopicA11y": "Eliminar {{topic}}",
       "deleteTopicTitle": "¿Eliminar tema?",
@@ -1660,7 +1669,8 @@
       "feedLevelMedium": "Media o más",
       "feedLevelHigh": "Alta o más",
       "showMe": "Mostrarme",
-      "storyCount_many": "{{count}} historias"
+      "storyCount_many": "{{count}} historias",
+      "sortPriority": "Por prioridad"
     }
   },
   "optimisationPlan": {

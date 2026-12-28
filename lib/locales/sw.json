@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professional inasoma mara {{count}} zaidi kila siku."
     },
     "show": {
-      "unread": "Mera hajasoma",
       "emptyUnread": "Mera imesoma kila kitu hapa."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Inaboresha tafsiri",
     "statsArticles_one": "{{formatted}} kati ya hizo iko kwa ajili yako,",
     "statsArticles_other": "{{formatted}} kati ya hizo ziko kwa ajili yako,",
-    "statsArticles_zero": "bado hakuna hata moja kati ya hizo kwa ajili yako,"
+    "statsArticles_zero": "bado hakuna hata moja kati ya hizo kwa ajili yako,",
+    "sortMera": "Imechaguliwa na Mera",
+    "noProfile": {
+      "line": "Hutapata habari hapa hadi utakapounda wasifu wako.",
+      "button": "Unda wasifu wako"
+    }
   },
   "relevance": {
     "emergency": "Dharura",
@@ -714,7 +718,13 @@
       "coverage": "Ona machapisho mangapi yanaripoti habari fulani kwenye Gundua",
       "tripStart": "Chagua tarehe ambayo habari kuhusu safari au tukio lijalo zitaanza kuonekana",
       "moveTab": "Shikilia kichupo kwenye Gundua kisha kiburute mahali unapotaka",
-      "exportHistory": "Kwenye Mipangilio, chini ya Data yako, unaweza kuhamisha historia yako ya kusoma"
+      "exportHistory": "Kwenye Mipangilio, chini ya Data yako, unaweza kuhamisha historia yako ya kusoma",
+      "feedSort": "Panga Mlisho wako kwa kipaumbele au mpya kwanza",
+      "names": "Majina ya machapisho sasa yanaonekana kwa lugha yako, jina asili liko mguso mmoja tu",
+      "searchScript": "Tafuta maeneo na machapisho katika maandishi yako mwenyewe",
+      "factSort": "Panga habari zinazohusu taarifa moja, au onyesha tu zile ambazo Mera imezitupa",
+      "storyLanguage": "Chuja hadithi unayoifuatilia kwa lugha",
+      "siteData": "Tovuti unazofungua kwenye programu hukumbuka chaguo lako kwa siku 7"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Fuatilia hadithi",
         "field": "Habari ya kufuatilia",
         "pickOne": "Chagua ile unayomaanisha.",
-        "saveFailed": "Imeshindwa kufuatilia hiyo. Jaribu nyingine."
+        "saveFailed": "Imeshindwa kufuatilia hiyo. Jaribu nyingine.",
+        "hint": "Fuatilia uchaguzi, timu au dhoruba, na habari mpya kuhusu hayo zitakusanyika mahali pamoja."
       },
       "facts": {
         "suggestedByMera": "Imependekezwa na Mera",
@@ -1845,9 +1856,7 @@
       "title": "Taarifa",
       "topicsTab": "Mada",
       "filterAll": "Zote",
-      "filterSuggested": "Zilizopendekezwa",
       "filterDiscarded": "Zilizotupwa",
-      "filterA11y": "Onyesha habari {{filter}}",
       "discardedEmpty": "Hakuna kilichoachwa nje ya mlisho wako kwa taarifa hii bado.",
       "deleteTopicA11y": "Futa {{topic}}",
       "deleteTopicTitle": "Futa mada?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera husimamia mada",
       "feedLevelMedium": "Za wastani na zaidi",
       "feedLevelHigh": "Za juu na zaidi",
-      "showMe": "Nionyeshe"
+      "showMe": "Nionyeshe",
+      "sortPriority": "Kwa kipaumbele"
     }
   },
   "optimisationPlan": {

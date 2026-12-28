@@ -258,7 +258,6 @@
       "upgradeBodyIndividual_other": "Professional lasa {{count}} reizes vairāk katru dienu."
     },
     "show": {
-      "unread": "Nav izlasījusi Mera",
       "emptyUnread": "Mera šeit ir izlasījusi visu."
     },
     "readHold": {
@@ -335,7 +334,12 @@
     "improvingTranslation": "Tulkojums tiek uzlabots",
     "statsArticles_zero": "{{formatted}} no tiem ir domāti tev,",
     "statsArticles_one": "{{formatted}} no tiem ir domāts tev,",
-    "statsArticles_other": "{{formatted}} no tiem ir domāti tev,"
+    "statsArticles_other": "{{formatted}} no tiem ir domāti tev,",
+    "sortMera": "Mera izvēle",
+    "noProfile": {
+      "line": "Kamēr neizveidosi savu profilu, šeit ziņas nesaņemsi.",
+      "button": "Izveidot profilu"
+    }
   },
   "relevance": {
     "emergency": "Ārkārtas",
@@ -741,7 +745,13 @@
       "coverage": "Skati sadaļā “Pārlūkot”, cik izdevumu raksta par vienu un to pašu stāstu",
       "tripStart": "Izvēlies, no kura laika rādīt ziņas par gaidāmu ceļojumu vai pasākumu",
       "moveTab": "Turi nospiestu cilni sadaļā “Pārlūkot” un velc to, kur vēlies",
-      "exportHistory": "Eksportē savu lasīšanas vēsturi sadaļā “Iestatījumi”, zem virsraksta “Tavi dati”"
+      "exportHistory": "Eksportē savu lasīšanas vēsturi sadaļā “Iestatījumi”, zem virsraksta “Tavi dati”",
+      "feedSort": "Kārtot plūsmu pēc prioritātes vai jaunākie vispirms",
+      "names": "Izdevumu nosaukumi tagad redzami tavā valodā, un oriģinālo nosaukumu var atvērt ar vienu pieskārienu",
+      "searchScript": "Meklē vietas un izdevumus savā rakstībā",
+      "factSort": "Kārtot fakta stāstus vai rādīt tikai to, ko Mera atmeta",
+      "storyLanguage": "Filtrēt sekotu stāstu pēc valodas",
+      "siteData": "Lietotnē atvērtās vietnes 7 dienas atceras tavas izvēles"
     }
   },
   "clusterDetail": {
@@ -770,7 +780,8 @@
         "sentence": "Sekot stāstam",
         "field": "Stāsts, kam sekot",
         "pickOne": "Izvēlies to, ko domā.",
-        "saveFailed": "Nevarēja sekot. Izvēlies citu."
+        "saveFailed": "Nevarēja sekot. Izvēlies citu.",
+        "hint": "Seko vēlēšanām, komandai vai vētrai, un jaunie raksti par to apkopojas vienuviet."
       },
       "facts": {
         "suggestedByMera": "Mera ieteikta",
@@ -1894,9 +1905,7 @@
       "title": "Fakts",
       "topicsTab": "Tēmas",
       "filterAll": "Visi",
-      "filterSuggested": "Ieteiktie",
       "filterDiscarded": "Atmestie",
-      "filterA11y": "Rādīt stāstus: {{filter}}",
       "discardedEmpty": "Šim faktam vēl nav nekā, kas būtu atstāts ārpus tavas plūsmas.",
       "deleteTopicA11y": "Dzēst {{topic}}",
       "deleteTopicTitle": "Dzēst tēmu?",
@@ -1904,7 +1913,8 @@
       "topicsAuto": "Mera pārvalda tēmas",
       "feedLevelMedium": "Vidēja un augstāka",
       "feedLevelHigh": "Augsta un augstāka",
-      "showMe": "Rādīt man"
+      "showMe": "Rādīt man",
+      "sortPriority": "Pēc prioritātes"
     }
   },
   "optimisationPlan": {

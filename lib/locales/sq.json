@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professional lexon {{count}} herë më shumë çdo ditë."
     },
     "show": {
-      "unread": "Pa lexuar nga Mera",
       "emptyUnread": "Mera ka lexuar gjithçka këtu."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Përkthimi po përmirësohet",
     "statsArticles_one": "{{formatted}} është për ty,",
     "statsArticles_other": "{{formatted}} janë për ty,",
-    "statsArticles_zero": "asnjë nuk është ende për ty,"
+    "statsArticles_zero": "asnjë nuk është ende për ty,",
+    "sortMera": "Zgjedhur nga Mera",
+    "noProfile": {
+      "line": "Nuk do të marrësh lajme këtu derisa të krijosh profilin tënd.",
+      "button": "Krijo profilin tënd"
+    }
   },
   "relevance": {
     "emergency": "Emergjencë",
@@ -714,7 +718,13 @@
       "coverage": "Shiko sa publikime e mbulojnë një histori te Eksploro",
       "tripStart": "Zgjidh kur duhet të fillojnë lajmet për një udhëtim ose ngjarje që po vjen",
       "moveTab": "Shtyp e mbaj një skedë te Eksploro dhe zvarrite aty ku e do",
-      "exportHistory": "Eksporto historikun e leximit nga Cilësimet, te \"Të dhënat e tua\""
+      "exportHistory": "Eksporto historikun e leximit nga Cilësimet, te \"Të dhënat e tua\"",
+      "feedSort": "Rendit Lajmet sipas prioritetit ose me më të rejat në fillim",
+      "names": "Emrat e publikimeve tani shfaqen në gjuhën tënde, emri origjinal është një prekje larg",
+      "searchScript": "Kërko vende dhe publikime me shkrimin tënd",
+      "factSort": "Rendit historitë e faktit ose shfaq vetëm ato që Mera hodhi poshtë",
+      "storyLanguage": "Filtro sipas gjuhës një histori që e ndjek",
+      "siteData": "Faqet që hap në aplikacion mbajnë mend zgjedhjet e tua për 7 ditë"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Ndiq një histori",
         "field": "Një histori për të ndjekur",
         "pickOne": "Zgjidh atë që ke parasysh.",
-        "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër."
+        "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër.",
+        "hint": "Ndiq zgjedhje, një skuadër ose një stuhi, dhe artikujt e rinj për to mblidhen në një vend."
       },
       "facts": {
         "suggestedByMera": "Sugjeruar nga Mera",
@@ -1845,9 +1856,7 @@
       "title": "Fakti",
       "topicsTab": "Temat",
       "filterAll": "Të gjitha",
-      "filterSuggested": "Të sugjeruara",
       "filterDiscarded": "Të hedhura",
-      "filterA11y": "Shfaq histori {{filter}}",
       "discardedEmpty": "Asgjë e lënë jashtë feed-it për këtë fakt ende.",
       "deleteTopicA11y": "Fshi {{topic}}",
       "deleteTopicTitle": "Të fshihet tema?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera menaxhon temat",
       "feedLevelMedium": "Mesatar dhe më lart",
       "feedLevelHigh": "I lartë dhe më lart",
-      "showMe": "Shfaq"
+      "showMe": "Shfaq",
+      "sortPriority": "Sipas prioritetit"
     }
   },
   "optimisationPlan": {

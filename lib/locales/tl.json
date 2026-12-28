@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Mas maraming {{count}} beses ang nababasa ng Professional kada araw."
     },
     "show": {
-      "unread": "Di nabasa ni Mera",
       "emptyUnread": "Nabasa na ni Mera ang lahat dito."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Pinapahusay ang salin",
     "statsArticles_one": "{{formatted}} ang para sa iyo,",
     "statsArticles_other": "{{formatted}} ang para sa iyo,",
-    "statsArticles_zero": "wala pang para sa iyo,"
+    "statsArticles_zero": "wala pang para sa iyo,",
+    "sortMera": "Pinili ni Mera",
+    "noProfile": {
+      "line": "Hindi ka makakatanggap ng balita rito hangga't hindi mo nagagawa ang iyong profile.",
+      "button": "Gawin ang iyong profile"
+    }
   },
   "relevance": {
     "emergency": "Emergency",
@@ -714,7 +718,13 @@
       "coverage": "Tingnan sa Tuklasin kung ilang publikasyon ang nagbabalita tungkol sa isang kuwento",
       "tripStart": "Piliin kung kailan dapat magsimula ang balita tungkol sa paparating na biyahe o event",
       "moveTab": "Pindutin nang matagal ang isang tab sa Tuklasin at i-drag ito kung saan mo gusto",
-      "exportHistory": "I-export ang history ng pagbabasa mo sa Mga setting, sa ilalim ng \"Ang data mo\""
+      "exportHistory": "I-export ang history ng pagbabasa mo sa Mga setting, sa ilalim ng \"Ang data mo\"",
+      "feedSort": "Ayusin ang iyong Feed ayon sa prayoridad o pinakabago muna",
+      "names": "Lalabas na ngayon sa iyong wika ang mga pangalan ng publikasyon, at isang tap lang ang layo ang orihinal na pangalan",
+      "searchScript": "Maghanap ng mga lugar at publikasyon gamit ang sarili mong alpabeto",
+      "factSort": "Ayusin ang mga kuwento ng isang katotohanan, o ipakita lang ang tinanggal ni Mera",
+      "storyLanguage": "I-filter ayon sa wika ang kuwentong sinusundan mo",
+      "siteData": "Naaalala ng mga site na binubuksan mo sa app ang iyong mga pinili sa loob ng 7 araw"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Sundan ang isang kuwento",
         "field": "Kuwentong susundan",
         "pickOne": "Piliin ang tinutukoy mo.",
-        "saveFailed": "Hindi ito nasundan. Subukan ang iba."
+        "saveFailed": "Hindi ito nasundan. Subukan ang iba.",
+        "hint": "Sundan ang isang halalan, koponan o bagyo, at magkakasama sa isang lugar ang mga bagong artikulo tungkol dito."
       },
       "facts": {
         "suggestedByMera": "Iminungkahi ng Mera",
@@ -1845,9 +1856,7 @@
       "title": "Katotohanan",
       "topicsTab": "Mga paksa",
       "filterAll": "Lahat",
-      "filterSuggested": "Iminungkahi",
       "filterDiscarded": "Itinapon",
-      "filterA11y": "Ipakita ang mga kwentong {{filter}}",
       "discardedEmpty": "Wala pang inalis sa feed mo para sa fact na ito.",
       "deleteTopicA11y": "Burahin ang {{topic}}",
       "deleteTopicTitle": "Burahin ang paksa?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Pinamamahalaan ng Mera ang mga paksa",
       "feedLevelMedium": "Katamtaman o higit pa",
       "feedLevelHigh": "Mataas o higit pa",
-      "showMe": "Ipakita sa akin"
+      "showMe": "Ipakita sa akin",
+      "sortPriority": "Ayon sa prayoridad"
     }
   },
   "optimisationPlan": {

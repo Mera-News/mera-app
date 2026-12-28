@@ -206,7 +206,6 @@
       "upgradeBodyStarter_one": "Gói miễn phí đọc ít hơn gói Cá nhân {{count}} lần mỗi ngày."
     },
     "show": {
-      "unread": "Mera chưa đọc",
       "emptyUnread": "Mera đã đọc hết mọi thứ ở đây."
     },
     "readHold": {
@@ -267,7 +266,12 @@
     },
     "improvingTranslation": "Đang cải thiện bản dịch",
     "statsArticles_other": "{{formatted}} trong số đó dành cho bạn,",
-    "statsArticles_zero": "trong số đó chưa có gì dành cho bạn,"
+    "statsArticles_zero": "trong số đó chưa có gì dành cho bạn,",
+    "sortMera": "Mera chọn",
+    "noProfile": {
+      "line": "Bạn sẽ chưa nhận được tin ở đây cho đến khi tạo hồ sơ.",
+      "button": "Tạo hồ sơ của bạn"
+    }
   },
   "relevance": {
     "emergency": "Khẩn cấp",
@@ -342,7 +346,8 @@
         "sentence": "Theo dõi một câu chuyện",
         "field": "Một câu chuyện để theo dõi",
         "pickOne": "Hãy chọn mục bạn muốn.",
-        "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác."
+        "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác.",
+        "hint": "Theo dõi một cuộc bầu cử, một đội bóng hay một cơn bão, và các bài viết mới về đó sẽ gom lại một chỗ."
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
@@ -1280,7 +1285,13 @@
       "coverage": "Xem có bao nhiêu báo đưa tin cùng một câu chuyện trong Khám phá",
       "tripStart": "Chọn ngày bắt đầu nhận tin tức về chuyến đi hoặc sự kiện sắp tới của bạn",
       "moveTab": "Nhấn giữ một tab trong Khám phá rồi kéo đến vị trí bạn muốn",
-      "exportHistory": "Xuất lịch sử đọc trong Cài đặt, ở mục \"Dữ liệu của bạn\""
+      "exportHistory": "Xuất lịch sử đọc trong Cài đặt, ở mục \"Dữ liệu của bạn\"",
+      "feedSort": "Sắp xếp Bảng tin theo mức ưu tiên hoặc mới nhất trước",
+      "names": "Tên báo giờ hiển thị bằng ngôn ngữ của bạn, tên gốc chỉ cách một chạm",
+      "searchScript": "Tìm địa điểm và báo bằng hệ chữ viết của bạn",
+      "factSort": "Sắp xếp các câu chuyện của một dữ kiện, hoặc chỉ hiển thị những gì Mera đã loại",
+      "storyLanguage": "Lọc câu chuyện bạn theo dõi theo ngôn ngữ",
+      "siteData": "Các trang bạn mở trong ứng dụng ghi nhớ lựa chọn của bạn trong 7 ngày"
     }
   },
   "settings": {
@@ -1577,9 +1588,7 @@
       "title": "Dữ kiện",
       "topicsTab": "Chủ đề",
       "filterAll": "Tất cả",
-      "filterSuggested": "Đề xuất",
       "filterDiscarded": "Đã loại",
-      "filterA11y": "Hiện câu chuyện: {{filter}}",
       "discardedEmpty": "Chưa có câu chuyện nào bị loại khỏi nguồn tin của bạn cho dữ kiện này.",
       "deleteTopicA11y": "Xóa {{topic}}",
       "deleteTopicTitle": "Xóa chủ đề?",
@@ -1587,7 +1596,8 @@
       "topicsAuto": "Mera quản lý các chủ đề",
       "feedLevelMedium": "Trung bình trở lên",
       "feedLevelHigh": "Cao trở lên",
-      "showMe": "Hiển thị"
+      "showMe": "Hiển thị",
+      "sortPriority": "Theo mức ưu tiên"
     }
   },
   "optimisationPlan": {

@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professionaalne loeb päevas {{count}} korda rohkem."
     },
     "show": {
-      "unread": "Mera ei ole lugenud",
       "emptyUnread": "Mera on siin kõik läbi lugenud."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Tõlke täiustamine",
     "statsArticles_one": "{{formatted}} neist on sinu jaoks,",
     "statsArticles_other": "{{formatted}} neist on sinu jaoks,",
-    "statsArticles_zero": "neist pole sinu jaoks veel ühtegi,"
+    "statsArticles_zero": "neist pole sinu jaoks veel ühtegi,",
+    "sortMera": "Mera valik",
+    "noProfile": {
+      "line": "Siia ei ilmu uudiseid enne, kui lood oma profiili.",
+      "button": "Loo oma profiil"
+    }
   },
   "relevance": {
     "emergency": "Erakorraline",
@@ -714,7 +718,13 @@
       "coverage": "Vaata vahekaardil „Avasta“, mitu väljaannet loo kohta kirjutab",
       "tripStart": "Vali, mis ajast näed uudiseid eelseisva reisi või ürituse kohta",
       "moveTab": "Hoia vahekaardil „Avasta“ mõnda vahekaarti all ja lohista see sinna, kuhu soovid",
-      "exportHistory": "Ekspordi lugemisajalugu lehel „Seaded“, rubriigis „Sinu andmed“"
+      "exportHistory": "Ekspordi lugemisajalugu lehel „Seaded“, rubriigis „Sinu andmed“",
+      "feedSort": "Sorteeri voog prioriteedi järgi või uuemad enne",
+      "names": "Väljaannete nimed kuvatakse nüüd sinu keeles, algne nimi on ühe puudutusega kättesaadav",
+      "searchScript": "Otsi kohti ja väljaandeid oma kirjasüsteemis",
+      "factSort": "Sorteeri faktiga seotud lugusid või näita ainult seda, mille Mera kõrvale jättis",
+      "storyLanguage": "Filtreeri jälgitud lugu keele järgi",
+      "siteData": "Rakenduses avatud saidid mäletavad sinu valikuid 7 päeva"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Jälgi lugu",
         "field": "Lugu, mida jälgida",
         "pickOne": "Vali see, mida silmas pead.",
-        "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud."
+        "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud.",
+        "hint": "Jälgi valimisi, meeskonda või tormi ja uued artiklid selle kohta kogunevad ühte kohta."
       },
       "facts": {
         "suggestedByMera": "Mera soovitab",
@@ -1845,9 +1856,7 @@
       "title": "Fakt",
       "topicsTab": "Teemad",
       "filterAll": "Kõik",
-      "filterSuggested": "Soovitatud",
       "filterDiscarded": "Kõrvale jäetud",
-      "filterA11y": "Näita lugusid: {{filter}}",
       "discardedEmpty": "Selle fakti kohta pole veel midagi voost välja jäetud.",
       "deleteTopicA11y": "Kustuta {{topic}}",
       "deleteTopicTitle": "Kas kustutada teema?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera haldab teemasid",
       "feedLevelMedium": "Vähemalt keskmine",
       "feedLevelHigh": "Vähemalt kõrge",
-      "showMe": "Näita"
+      "showMe": "Näita",
+      "sortPriority": "Prioriteedi järgi"
     }
   },
   "optimisationPlan": {

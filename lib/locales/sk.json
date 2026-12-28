@@ -267,7 +267,6 @@
       "upgradeBodyIndividual_other": "Profesionálny plán číta denne {{count}}-krát viac."
     },
     "show": {
-      "unread": "Mera ešte nečítala",
       "emptyUnread": "Mera tu všetko prečítala."
     },
     "readHold": {
@@ -360,7 +359,12 @@
     "statsArticles_few": "{{formatted}} sú pre vás,",
     "statsArticles_many": "{{formatted}} je pre vás,",
     "statsArticles_other": "{{formatted}} je pre vás,",
-    "statsArticles_zero": "zatiaľ pre vás nie je žiadny,"
+    "statsArticles_zero": "zatiaľ pre vás nie je žiadny,",
+    "sortMera": "Výber Mery",
+    "noProfile": {
+      "line": "Kým si nevytvoríte profil, žiadne správy sa tu nezobrazia.",
+      "button": "Vytvoriť profil"
+    }
   },
   "relevance": {
     "emergency": "Naliehavé",
@@ -776,7 +780,13 @@
       "coverage": "V sekcii „Objavovať“ uvidíte, koľko médií informuje o rovnakom príbehu",
       "tripStart": "Vyberte, kedy sa majú začať zobrazovať správy o pripravovanej ceste alebo podujatí",
       "moveTab": "Podržte kartu v sekcii „Objavovať“ a presuňte ju tam, kde chcete",
-      "exportHistory": "Exportujte si históriu čítania na obrazovke Nastavenia v časti „Vaše dáta“"
+      "exportHistory": "Exportujte si históriu čítania na obrazovke Nastavenia v časti „Vaše dáta“",
+      "feedSort": "Zoradiť Kanál podľa priority alebo najnovšie ako prvé",
+      "names": "Názvy médií sa teraz zobrazujú vo vašom jazyku, pôvodný názov je na jedno klepnutie",
+      "searchScript": "Hľadajte miesta a médiá vo vlastnom písme",
+      "factSort": "Zoraďte príbehy faktu alebo zobrazte len to, čo Mera zahodila",
+      "storyLanguage": "Filtrujte sledovaný príbeh podľa jazyka",
+      "siteData": "Weby, ktoré otvoríte v aplikácii, si vaše voľby pamätajú 7 dní"
     }
   },
   "clusterDetail": {
@@ -805,7 +815,8 @@
         "sentence": "Sledovať príbeh",
         "field": "Príbeh na sledovanie",
         "pickOne": "Vyberte ten, ktorý myslíte.",
-        "saveFailed": "Tento sa nepodarilo sledovať. Skúste iný."
+        "saveFailed": "Tento sa nepodarilo sledovať. Skúste iný.",
+        "hint": "Sledujte voľby, tím alebo búrku a nové články o nich sa zhromaždia na jednom mieste."
       },
       "facts": {
         "suggestedByMera": "Navrhla Mera",
@@ -1951,9 +1962,7 @@
       "title": "Fakt",
       "topicsTab": "Témy",
       "filterAll": "Všetko",
-      "filterSuggested": "Navrhnuté",
       "filterDiscarded": "Zahodené",
-      "filterA11y": "Zobraziť správy: {{filter}}",
       "discardedEmpty": "Zatiaľ nič z tohto faktu nie je vynechané z prehľadu.",
       "deleteTopicA11y": "Odstrániť {{topic}}",
       "deleteTopicTitle": "Odstrániť tému?",
@@ -1961,7 +1970,8 @@
       "topicsAuto": "Mera spravuje témy",
       "feedLevelMedium": "Stredná a vyššia",
       "feedLevelHigh": "Vysoká a vyššia",
-      "showMe": "Ukáž mi"
+      "showMe": "Ukáž mi",
+      "sortPriority": "Podľa priority"
     }
   },
   "optimisationPlan": {

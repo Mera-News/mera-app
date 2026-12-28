@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professional leser {{count}} ganger mer per dag."
     },
     "show": {
-      "unread": "Ikke lest av Mera",
       "emptyUnread": "Mera har lest alt her."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Forbedrer oversettelsen",
     "statsArticles_one": "{{formatted}} er for deg,",
     "statsArticles_other": "{{formatted}} er for deg,",
-    "statsArticles_zero": "ingen er for deg ennå,"
+    "statsArticles_zero": "ingen er for deg ennå,",
+    "sortMera": "Valgt av Mera",
+    "noProfile": {
+      "line": "Du får ingen nyheter her før du oppretter profilen din.",
+      "button": "Opprett profilen din"
+    }
   },
   "relevance": {
     "emergency": "Nødsituasjon",
@@ -714,7 +718,13 @@
       "coverage": "Se hvor mange publikasjoner som dekker en sak i Utforsk",
       "tripStart": "Velg når nyheter om en kommende reise eller et arrangement skal begynne å vises",
       "moveTab": "Hold inne en fane i Utforsk, og dra den dit du vil ha den",
-      "exportHistory": "Eksporter lesehistorikken din i Innstillinger, under Dine data"
+      "exportHistory": "Eksporter lesehistorikken din i Innstillinger, under Dine data",
+      "feedSort": "Sorter feeden etter prioritet eller nyeste først",
+      "names": "Navn på publikasjoner vises nå på ditt språk, med det originale navnet ett trykk unna",
+      "searchScript": "Søk etter steder og publikasjoner i din egen skrift",
+      "factSort": "Sorter sakene til et faktum, eller vis bare det Mera har forkastet",
+      "storyLanguage": "Filtrer en sak du følger etter språk",
+      "siteData": "Nettsteder du åpner i appen husker valgene dine i 7 dager"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Følg en sak",
         "field": "En sak å følge",
         "pickOne": "Velg den du mener.",
-        "saveFailed": "Kunne ikke følge den. Prøv en annen."
+        "saveFailed": "Kunne ikke følge den. Prøv en annen.",
+        "hint": "Følg et valg, et lag eller en storm, og nye artikler om det samles på ett sted."
       },
       "facts": {
         "suggestedByMera": "Foreslått av Mera",
@@ -1845,9 +1856,7 @@
       "title": "Faktum",
       "topicsTab": "Tema",
       "filterAll": "Alle",
-      "filterSuggested": "Foreslått",
       "filterDiscarded": "Forkastet",
-      "filterA11y": "Vis {{filter}}-saker",
       "discardedEmpty": "Ingenting er holdt utenfor feeden din for dette faktumet ennå.",
       "deleteTopicA11y": "Slett {{topic}}",
       "deleteTopicTitle": "Slette tema?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera administrerer emner",
       "feedLevelMedium": "Minst middels",
       "feedLevelHigh": "Minst høy",
-      "showMe": "Vis meg"
+      "showMe": "Vis meg",
+      "sortPriority": "Etter prioritet"
     }
   },
   "optimisationPlan": {

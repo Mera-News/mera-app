@@ -285,7 +285,6 @@
       "upgradeBodyIndividual_other": "Mae Professional yn darllen {{count}} gwaith yn fwy bob dydd."
     },
     "show": {
-      "unread": "Mera heb eu darllen",
       "emptyUnread": "Mae Mera wedi darllen popeth yma."
     },
     "readHold": {
@@ -398,7 +397,12 @@
     "statsArticles_two": "mae {{formatted}} ohonyn nhw i chi,",
     "statsArticles_few": "mae {{formatted}} ohonyn nhw i chi,",
     "statsArticles_many": "mae {{formatted}} ohonyn nhw i chi,",
-    "statsArticles_other": "mae {{formatted}} ohonyn nhw i chi,"
+    "statsArticles_other": "mae {{formatted}} ohonyn nhw i chi,",
+    "sortMera": "Wedi'i ddewis gan Mera",
+    "noProfile": {
+      "line": "Fyddwch chi ddim yn cael newyddion yma nes i chi greu eich proffil.",
+      "button": "Creu eich proffil"
+    }
   },
   "relevance": {
     "emergency": "Argyfwng",
@@ -834,7 +838,13 @@
       "coverage": "Gwelwch faint o gyhoeddiadau sy'n rhoi sylw i stori yn Archwilio",
       "tripStart": "Dewiswch pryd dylai newyddion am daith neu ddigwyddiad sydd ar y gweill ddechrau",
       "moveTab": "Daliwch dab yn Archwilio a'i lusgo i ble bynnag y mynnwch",
-      "exportHistory": "Allforiwch eich hanes darllen yn Gosodiadau, o dan “Eich data”"
+      "exportHistory": "Allforiwch eich hanes darllen yn Gosodiadau, o dan “Eich data”",
+      "feedSort": "Didolwch eich Ffrwd yn ôl blaenoriaeth neu'r diweddaraf yn gyntaf",
+      "names": "Mae enwau cyhoeddiadau bellach yn ymddangos yn eich iaith, gyda'r enw gwreiddiol un tap i ffwrdd",
+      "searchScript": "Chwiliwch am leoedd a chyhoeddiadau yn eich gwyddor eich hun",
+      "factSort": "Didolwch straeon am ffaith, neu dangoswch yr hyn y mae Mera wedi ei daflu yn unig",
+      "storyLanguage": "Hidlwch stori rydych yn ei dilyn yn ôl iaith",
+      "siteData": "Mae safleoedd rydych yn eu hagor yn yr ap yn cofio eich dewisiadau am 7 diwrnod"
     }
   },
   "clusterDetail": {
@@ -863,7 +873,8 @@
         "sentence": "Dilyn stori",
         "field": "Stori i'w dilyn",
         "pickOne": "Dewiswch yr un rydych yn ei olygu.",
-        "saveFailed": "Methu dilyn hynny. Rhowch gynnig ar un arall."
+        "saveFailed": "Methu dilyn hynny. Rhowch gynnig ar un arall.",
+        "hint": "Dilynwch etholiad, tîm neu storm, a bydd erthyglau newydd amdanynt yn casglu mewn un lle."
       },
       "facts": {
         "suggestedByMera": "Awgrymwyd gan Mera",
@@ -2053,9 +2064,7 @@
       "title": "Ffaith",
       "topicsTab": "Pynciau",
       "filterAll": "Pob un",
-      "filterSuggested": "Awgrymwyd",
       "filterDiscarded": "Wedi'u taflu",
-      "filterA11y": "Dangos straeon {{filter}}",
       "discardedEmpty": "Dim byd wedi'i adael allan o dy borthiant ar gyfer y ffaith hon eto.",
       "deleteTopicA11y": "Dileu {{topic}}",
       "deleteTopicTitle": "Dileu'r pwnc?",
@@ -2063,7 +2072,8 @@
       "topicsAuto": "Mae Mera yn rheoli pynciau",
       "feedLevelMedium": "Canolig ac uwch",
       "feedLevelHigh": "Uchel ac uwch",
-      "showMe": "Dangos i mi"
+      "showMe": "Dangos i mi",
+      "sortPriority": "Yn ôl blaenoriaeth"
     }
   },
   "optimisationPlan": {

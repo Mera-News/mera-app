@@ -205,7 +205,6 @@
       "upgradeBodyIndividual_other": "专业版每天的阅读量是个人版的 {{count}} 倍。"
     },
     "show": {
-      "unread": "梅拉未阅读",
       "emptyUnread": "梅拉已阅读这里的所有内容。"
     },
     "readHold": {
@@ -266,7 +265,12 @@
     },
     "improvingTranslation": "正在改进翻译",
     "statsArticles_other": "{{formatted}} 篇适合你，",
-    "statsArticles_zero": "暂时还没有适合你的，"
+    "statsArticles_zero": "暂时还没有适合你的，",
+    "sortMera": "梅拉精选",
+    "noProfile": {
+      "line": "创建个人资料后，这里才会出现新闻。",
+      "button": "创建个人资料"
+    }
   },
   "relevance": {
     "emergency": "紧急",
@@ -341,7 +345,8 @@
         "sentence": "关注报道",
         "field": "要关注的报道",
         "pickOne": "请选出你指的那一个。",
-        "saveFailed": "无法关注该报道。请换一条试试。"
+        "saveFailed": "无法关注该报道。请换一条试试。",
+        "hint": "关注一场选举、一支球队或一场风暴，有关它的新文章会汇集在一处。"
       },
       "facts": {
         "suggestedByMera": "梅拉推荐",
@@ -1277,7 +1282,13 @@
       "coverage": "在探索中查看有多少家媒体在报道同一件事",
       "tripStart": "出行或参加活动前，可以选择相关新闻从哪天开始显示",
       "moveTab": "在探索中长按标签页，然后将其拖到你想要的位置",
-      "exportHistory": "在设置中的“你的数据”下导出你的阅读记录"
+      "exportHistory": "在设置中的“你的数据”下导出你的阅读记录",
+      "feedSort": "按优先级或最新优先排列你的信息流",
+      "names": "媒体名称现在以你的语言显示，轻点一下即可查看原始名称",
+      "searchScript": "用你自己的文字搜索地点和媒体",
+      "factSort": "排列事实的报道，或仅显示梅拉已排除的内容",
+      "storyLanguage": "按语言筛选你关注的报道",
+      "siteData": "你在应用中打开的网站会记住你的选择 7 天"
     }
   },
   "settings": {
@@ -1574,9 +1585,7 @@
       "title": "事实",
       "topicsTab": "主题",
       "filterAll": "全部",
-      "filterSuggested": "推荐",
       "filterDiscarded": "已排除",
-      "filterA11y": "显示{{filter}}报道",
       "discardedEmpty": "此事实暂时还没有被排除在你的信息流之外的内容。",
       "deleteTopicA11y": "删除{{topic}}",
       "deleteTopicTitle": "删除主题？",
@@ -1584,7 +1593,8 @@
       "topicsAuto": "梅拉会自动管理主题",
       "feedLevelMedium": "中及以上",
       "feedLevelHigh": "高及以上",
-      "showMe": "显示"
+      "showMe": "显示",
+      "sortPriority": "按优先级"
     }
   },
   "optimisationPlan": {

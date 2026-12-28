@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professional li {{count}} fwa plis chak jou."
     },
     "show": {
-      "unread": "Mera poko li",
       "emptyUnread": "Mera li tout bagay ki la a."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Ap amelyore tradiksyon an",
     "statsArticles_one": "{{formatted}} ladan yo pou ou,",
     "statsArticles_other": "{{formatted}} ladan yo pou ou,",
-    "statsArticles_zero": "poko gen youn ladan yo ki pou ou,"
+    "statsArticles_zero": "poko gen youn ladan yo ki pou ou,",
+    "sortMera": "Mera chwazi",
+    "noProfile": {
+      "line": "Ou p ap resevwa nouvèl isit la toutotan ou pa kreye pwofil ou.",
+      "button": "Kreye pwofil ou"
+    }
   },
   "relevance": {
     "emergency": "Ijans",
@@ -714,7 +718,13 @@
       "coverage": "Gade nan Eksplore konbyen piblikasyon ki pale sou yon istwa",
       "tripStart": "Chwazi kilè pou nouvèl sou yon vwayaj oswa yon evènman k ap vini kòmanse parèt",
       "moveTab": "Peze yon onglè nan Eksplore, kenbe l epi trennen l kote ou vle a",
-      "exportHistory": "Ekspòte istorik lekti ou nan Paramèt, anba Done ou yo"
+      "exportHistory": "Ekspòte istorik lekti ou nan Paramèt, anba Done ou yo",
+      "feedSort": "Triye fil ou dapre priyorite oswa pi nouvo an premye",
+      "names": "Non piblikasyon yo parèt kounye a nan lang ou, epi ou wè non orijinal la ak yon sèl tap",
+      "searchScript": "Chèche kote ak piblikasyon nan pwòp ekriti ou",
+      "factSort": "Triye istwa yon reyalite, oswa montre sèlman sa Mera jete",
+      "storyLanguage": "Filtre yon istwa w ap swiv selon lang",
+      "siteData": "Sit ou louvri nan aplikasyon an sonje chwa ou pandan 7 jou"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Swiv yon istwa",
         "field": "Yon istwa pou swiv",
         "pickOne": "Chwazi sa ou vle di a.",
-        "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt."
+        "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt.",
+        "hint": "Swiv yon eleksyon, yon ekip oswa yon tanpèt, epi nouvo atik sou yo ap rasanble nan yon sèl kote."
       },
       "facts": {
         "suggestedByMera": "Mera sijere",
@@ -1845,9 +1856,7 @@
       "title": "Reyalite",
       "topicsTab": "Sijè",
       "filterAll": "Tout",
-      "filterSuggested": "Sijere",
       "filterDiscarded": "Jete",
-      "filterA11y": "Montre istwa {{filter}}",
       "discardedEmpty": "Pa gen anyen ki kite deyò fil ou pou reyalite sa a ankò.",
       "deleteTopicA11y": "Efase {{topic}}",
       "deleteTopicTitle": "Efase sijè a?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera jere sijè yo",
       "feedLevelMedium": "Omwen mwayen",
       "feedLevelHigh": "Omwen wo",
-      "showMe": "Montre m"
+      "showMe": "Montre m",
+      "sortPriority": "Dapre priyorite"
     }
   },
   "optimisationPlan": {

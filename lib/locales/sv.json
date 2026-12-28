@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professional läser {{count}} gånger mer varje dag."
     },
     "show": {
-      "unread": "Inte lästa av Mera",
       "emptyUnread": "Mera har läst allt här."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Översättningen förbättras",
     "statsArticles_one": "{{formatted}} är för dig,",
     "statsArticles_other": "{{formatted}} är för dig,",
-    "statsArticles_zero": "inga är för dig ännu,"
+    "statsArticles_zero": "inga är för dig ännu,",
+    "sortMera": "Utvald av Mera",
+    "noProfile": {
+      "line": "Du får inga nyheter här förrän du har skapat din profil.",
+      "button": "Skapa din profil"
+    }
   },
   "relevance": {
     "emergency": "Akut",
@@ -714,7 +718,13 @@
       "coverage": "Se hur många publikationer som skriver om en berättelse i Utforska",
       "tripStart": "Välj när nyheter om en kommande resa eller händelse ska börja visas",
       "moveTab": "Håll in en flik i Utforska och dra den dit du vill ha den",
-      "exportHistory": "Exportera din läshistorik under Inställningar, i avsnittet Dina data"
+      "exportHistory": "Exportera din läshistorik under Inställningar, i avsnittet Dina data",
+      "feedSort": "Sortera ditt Flöde efter prioritet eller nyast först",
+      "names": "Publikationsnamn visas nu på ditt språk, med originalnamnet ett tryck bort",
+      "searchScript": "Sök efter platser och publikationer med ditt eget alfabet",
+      "factSort": "Sortera berättelserna i ett faktum eller visa bara det Mera kasserade",
+      "storyLanguage": "Filtrera en berättelse du följer efter språk",
+      "siteData": "Webbplatser du öppnar i appen minns dina val i 7 dagar"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Följ en berättelse",
         "field": "En berättelse att följa",
         "pickOne": "Välj den du menar.",
-        "saveFailed": "Kunde inte följa den. Prova en annan."
+        "saveFailed": "Kunde inte följa den. Prova en annan.",
+        "hint": "Följ ett val, ett lag eller en storm, så samlas nya artiklar om det på ett ställe."
       },
       "facts": {
         "suggestedByMera": "Föreslagen av Mera",
@@ -1845,9 +1856,7 @@
       "title": "Faktum",
       "topicsTab": "Ämnen",
       "filterAll": "Alla",
-      "filterSuggested": "Föreslagna",
       "filterDiscarded": "Kasserade",
-      "filterA11y": "Visa {{filter}} nyheter",
       "discardedEmpty": "Inget har utelämnats från ditt flöde för det här faktumet ännu.",
       "deleteTopicA11y": "Ta bort {{topic}}",
       "deleteTopicTitle": "Ta bort ämnet?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera hanterar ämnen",
       "feedLevelMedium": "Minst medel",
       "feedLevelHigh": "Minst hög",
-      "showMe": "Visa mig"
+      "showMe": "Visa mig",
+      "sortPriority": "Efter prioritet"
     }
   },
   "optimisationPlan": {

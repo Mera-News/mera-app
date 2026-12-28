@@ -208,7 +208,6 @@
       "upgradeBodyIndividual_other": "Professional liest jeden Tag {{count}} Mal so viel."
     },
     "show": {
-      "unread": "Ungelesen von Mera",
       "emptyUnread": "Mera hat hier alles gelesen."
     },
     "readHold": {
@@ -277,7 +276,12 @@
     "improvingTranslation": "Übersetzung wird verbessert",
     "statsArticles_one": "{{formatted}} ist für dich,",
     "statsArticles_other": "{{formatted}} sind für dich,",
-    "statsArticles_zero": "noch ist keiner für dich,"
+    "statsArticles_zero": "noch ist keiner für dich,",
+    "sortMera": "Von Mera ausgewählt",
+    "noProfile": {
+      "line": "Hier bekommst du erst Nachrichten, wenn du dein Profil erstellt hast.",
+      "button": "Profil erstellen"
+    }
   },
   "relevance": {
     "emergency": "Notfall",
@@ -352,7 +356,8 @@
         "sentence": "Folge einer Geschichte",
         "field": "Eine Geschichte zum Folgen",
         "pickOne": "Wähle die Option, die du meinst.",
-        "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte."
+        "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte.",
+        "hint": "Folge einer Wahl, einem Team oder einem Sturm, und neue Artikel dazu sammeln sich an einem Ort."
       },
       "facts": {
         "suggestedByMera": "Von Mera vorgeschlagen",
@@ -1302,7 +1307,13 @@
       "coverage": "Sieh in Entdecken, wie viele Publikationen über eine Geschichte berichten",
       "tripStart": "Wähle, ab wann Nachrichten zu einer bevorstehenden Reise oder einem Ereignis erscheinen sollen",
       "moveTab": "Halte einen Tab in Entdecken gedrückt und ziehe ihn an die gewünschte Stelle",
-      "exportHistory": "Exportiere deinen Leseverlauf in den Einstellungen unter „Deine Daten“"
+      "exportHistory": "Exportiere deinen Leseverlauf in den Einstellungen unter „Deine Daten“",
+      "feedSort": "Sortiere deine Nachrichten nach Priorität oder mit den neuesten zuerst",
+      "names": "Publikationsnamen erscheinen jetzt in deiner Sprache, der Originalname ist einen Tipp entfernt",
+      "searchScript": "Suche nach Orten und Publikationen in deiner eigenen Schrift",
+      "factSort": "Sortiere die Geschichten eines Fakts oder zeige nur, was Mera aussortiert hat",
+      "storyLanguage": "Filtere eine Geschichte, der du folgst, nach Sprache",
+      "siteData": "Seiten, die du in der App öffnest, merken sich deine Einstellungen 7 Tage lang"
     }
   },
   "settings": {
@@ -1604,9 +1615,7 @@
       "title": "Fakt",
       "topicsTab": "Themen",
       "filterAll": "Alle",
-      "filterSuggested": "Vorgeschlagen",
       "filterDiscarded": "Aussortiert",
-      "filterA11y": "Geschichten anzeigen: {{filter}}",
       "discardedEmpty": "Für diesen Fakt wurde bisher nichts aus deinem Feed rausgelassen.",
       "deleteTopicA11y": "{{topic}} löschen",
       "deleteTopicTitle": "Thema löschen?",
@@ -1614,7 +1623,8 @@
       "topicsAuto": "Mera verwaltet die Themen",
       "feedLevelMedium": "Ab Mittel",
       "feedLevelHigh": "Ab Hoch",
-      "showMe": "Zeigen"
+      "showMe": "Zeigen",
+      "sortPriority": "Nach Priorität"
     }
   },
   "optimisationPlan": {

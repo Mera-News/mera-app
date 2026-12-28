@@ -267,7 +267,6 @@
       "upgradeBodyIndividual_other": "Professional čte každý den {{count}}krát více."
     },
     "show": {
-      "unread": "Mera nečetla",
       "emptyUnread": "Mera tady přečetla všechno."
     },
     "readHold": {
@@ -360,7 +359,12 @@
     "statsArticles_few": "{{formatted}} z nich jsou pro vás,",
     "statsArticles_many": "{{formatted}} z nich je pro vás,",
     "statsArticles_other": "{{formatted}} z nich je pro vás,",
-    "statsArticles_zero": "zatím pro vás žádný z nich není,"
+    "statsArticles_zero": "zatím pro vás žádný z nich není,",
+    "sortMera": "Výběr Mery",
+    "noProfile": {
+      "line": "Dokud si nevytvoříš profil, žádné zprávy se tu neobjeví.",
+      "button": "Vytvořit profil"
+    }
   },
   "relevance": {
     "emergency": "Naléhavé",
@@ -776,7 +780,13 @@
       "coverage": "V záložce „Prozkoumat“ uvidíte, kolik zdrojů pokrývá stejný příběh",
       "tripStart": "Vyberte, od kdy se mají zobrazovat zprávy o nadcházející cestě nebo akci",
       "moveTab": "Na záložce v „Prozkoumat“ podržte prst a přetáhněte ji, kam chcete",
-      "exportHistory": "V „Nastavení“ v části „Vaše data“ exportujte historii čtení"
+      "exportHistory": "V „Nastavení“ v části „Vaše data“ exportujte historii čtení",
+      "feedSort": "Řaďte Kanál podle priority nebo od nejnovějších",
+      "names": "Názvy zdrojů se nyní zobrazují ve vašem jazyce, původní název je o jedno klepnutí dál",
+      "searchScript": "Hledejte místa a zdroje ve svém vlastním písmu",
+      "factSort": "Seřaďte příběhy k faktu, nebo zobrazte jen to, co Mera vyřadila",
+      "storyLanguage": "Filtrujte sledovaný příběh podle jazyka",
+      "siteData": "Weby, které v aplikaci otevřete, si vaše volby pamatují 7 dní"
     }
   },
   "clusterDetail": {
@@ -805,7 +815,8 @@
         "sentence": "Sledovat příběh",
         "field": "Příběh ke sledování",
         "pickOne": "Vyber ten, který myslíš.",
-        "saveFailed": "Nepodařilo se to sledovat. Zkus jiný."
+        "saveFailed": "Nepodařilo se to sledovat. Zkus jiný.",
+        "hint": "Sledujte volby, tým nebo bouři a nové články o nich se shromáždí na jednom místě."
       },
       "facts": {
         "suggestedByMera": "Navrhla Mera",
@@ -1951,9 +1962,7 @@
       "title": "Fakt",
       "topicsTab": "Témata",
       "filterAll": "Vše",
-      "filterSuggested": "Navrhované",
       "filterDiscarded": "Vyřazené",
-      "filterA11y": "Zobrazit zprávy: {{filter}}",
       "discardedEmpty": "Zatím z vašeho přehledu pro tento fakt nic nevypadlo.",
       "deleteTopicA11y": "Smazat {{topic}}",
       "deleteTopicTitle": "Smazat téma?",
@@ -1961,7 +1970,8 @@
       "topicsAuto": "Mera spravuje témata",
       "feedLevelMedium": "Střední a vyšší",
       "feedLevelHigh": "Vysoká a vyšší",
-      "showMe": "Zobrazit mi"
+      "showMe": "Zobrazit mi",
+      "sortPriority": "Podle priority"
     }
   },
   "optimisationPlan": {

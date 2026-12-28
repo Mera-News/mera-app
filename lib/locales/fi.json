@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Ammattilainen lukee {{count}} kertaa enemmän joka päivä."
     },
     "show": {
-      "unread": "Mera ei ole lukenut",
       "emptyUnread": "Mera on lukenut kaiken täältä."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Käännöstä parannetaan",
     "statsArticles_one": "{{formatted}} on sinulle,",
     "statsArticles_other": "{{formatted}} on sinulle,",
-    "statsArticles_zero": "yksikään ei ole vielä sinulle,"
+    "statsArticles_zero": "yksikään ei ole vielä sinulle,",
+    "sortMera": "Meran valitsemat",
+    "noProfile": {
+      "line": "Et saa tänne uutisia ennen kuin luot profiilisi.",
+      "button": "Luo profiilisi"
+    }
   },
   "relevance": {
     "emergency": "Hätätilanne",
@@ -714,7 +718,13 @@
       "coverage": "Näet välilehdellä \"Tutustu\", kuinka moni julkaisu uutisoi samasta jutusta",
       "tripStart": "Valitse, milloin tulevan matkan tai tapahtuman uutiset alkavat näkyä",
       "moveTab": "Paina näkymässä \"Tutustu\" välilehteä pitkään ja vedä se haluamaasi kohtaan",
-      "exportHistory": "Vie lukuhistoriasi näytön \"Asetukset\" kohdasta \"Tietosi\""
+      "exportHistory": "Vie lukuhistoriasi näytön \"Asetukset\" kohdasta \"Tietosi\"",
+      "feedSort": "Lajittele syötteesi tärkeyden mukaan tai uusimmat ensin",
+      "names": "Julkaisujen nimet näkyvät nyt omalla kielelläsi, ja alkuperäinen nimi on yhden napautuksen päässä",
+      "searchScript": "Hae paikkoja ja julkaisuja omalla kirjoitusjärjestelmälläsi",
+      "factSort": "Lajittele faktan jutut tai näytä vain ne, jotka Mera hylkäsi",
+      "storyLanguage": "Suodata seuraamasi juttu kielen mukaan",
+      "siteData": "Sovelluksessa avaamasi sivustot muistavat valintasi 7 päivää"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Seuraa juttua",
         "field": "Juttu, jota seurata",
         "pickOne": "Valitse se, jonka tarkoitat.",
-        "saveFailed": "Seuraamista ei voitu tallentaa. Kokeile toista."
+        "saveFailed": "Seuraamista ei voitu tallentaa. Kokeile toista.",
+        "hint": "Seuraa vaaleja, joukkuetta tai myrskyä, niin uudet artikkelit kerääntyvät yhteen paikkaan."
       },
       "facts": {
         "suggestedByMera": "Meran ehdottama",
@@ -1845,9 +1856,7 @@
       "title": "Fakta",
       "topicsTab": "Aiheet",
       "filterAll": "Kaikki",
-      "filterSuggested": "Ehdotetut",
       "filterDiscarded": "Hylätyt",
-      "filterA11y": "Näytä {{filter}} uutiset",
       "discardedEmpty": "Tältä faktalta ei ole vielä mitään jätetty syötteestäsi pois.",
       "deleteTopicA11y": "Poista {{topic}}",
       "deleteTopicTitle": "Poistetaanko aihe?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera hallinnoi aiheita",
       "feedLevelMedium": "Vähintään keski",
       "feedLevelHigh": "Vähintään korkea",
-      "showMe": "Näytä"
+      "showMe": "Näytä",
+      "sortPriority": "Tärkeyden mukaan"
     }
   },
   "optimisationPlan": {

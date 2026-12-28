@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professioneel lees elke dag {{count}} keer meer."
     },
     "show": {
-      "unread": "Ongelees deur Mera",
       "emptyUnread": "Mera het alles hier gelees."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Verbeter tans vertaling",
     "statsArticles_one": "{{formatted}} is vir jou,",
     "statsArticles_other": "{{formatted}} is vir jou,",
-    "statsArticles_zero": "niks is nog vir jou nie,"
+    "statsArticles_zero": "niks is nog vir jou nie,",
+    "sortMera": "Deur Mera gekies",
+    "noProfile": {
+      "line": "Jy kry nie nuus hier voordat jy jou profiel skep nie.",
+      "button": "Skep jou profiel"
+    }
   },
   "relevance": {
     "emergency": "Noodgeval",
@@ -714,7 +718,13 @@
       "coverage": "Sien in Verken hoeveel publikasies oor 'n verhaal berig",
       "tripStart": "Kies wanneer nuus oor 'n komende reis of gebeurtenis moet begin",
       "moveTab": "Druk en hou 'n oortjie in Verken vas en sleep dit waar jy dit wil hê",
-      "exportHistory": "Voer jou leesgeskiedenis uit in Instellings, onder 'Jou data'"
+      "exportHistory": "Voer jou leesgeskiedenis uit in Instellings, onder 'Jou data'",
+      "feedSort": "Sorteer jou Nuusvoer volgens prioriteit of nuutste eerste",
+      "names": "Publikasiename verskyn nou in jou taal, met die oorspronklike naam net een tik weg",
+      "searchScript": "Soek plekke en publikasies in jou eie skrif",
+      "factSort": "Sorteer die verhale van 'n feit, of wys net wat Mera weggegooi het",
+      "storyLanguage": "Filtreer 'n verhaal wat jy volg volgens taal",
+      "siteData": "Webwerwe wat jy in die app oopmaak, onthou jou keuses vir 7 dae"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Volg 'n verhaal",
         "field": "'n Storie om te volg",
         "pickOne": "Kies die een wat jy bedoel.",
-        "saveFailed": "Kon nie daardie volg nie. Probeer 'n ander een."
+        "saveFailed": "Kon nie daardie volg nie. Probeer 'n ander een.",
+        "hint": "Volg 'n verkiesing, 'n span of 'n storm, en nuwe artikels daaroor kom op een plek bymekaar."
       },
       "facts": {
         "suggestedByMera": "Deur Mera voorgestel",
@@ -1845,9 +1856,7 @@
       "title": "Feit",
       "topicsTab": "Onderwerpe",
       "filterAll": "Alles",
-      "filterSuggested": "Voorgestel",
       "filterDiscarded": "Weggegooi",
-      "filterA11y": "Wys {{filter}} stories",
       "discardedEmpty": "Niks is nog uit jou stroom gelaat vir hierdie feit nie.",
       "deleteTopicA11y": "Verwyder {{topic}}",
       "deleteTopicTitle": "Verwyder onderwerp?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera bestuur onderwerpe",
       "feedLevelMedium": "Med en hoër",
       "feedLevelHigh": "Hoog en hoër",
-      "showMe": "Wys my"
+      "showMe": "Wys my",
+      "sortPriority": "Volgens prioriteit"
     }
   },
   "optimisationPlan": {

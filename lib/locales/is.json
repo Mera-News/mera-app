@@ -249,7 +249,6 @@
       "upgradeBodyIndividual_other": "Professional les {{count}} sinnum meira á dag."
     },
     "show": {
-      "unread": "Ólesið af Mera",
       "emptyUnread": "Mera hefur lesið allt hér."
     },
     "readHold": {
@@ -318,7 +317,12 @@
     "improvingTranslation": "Verið að bæta þýðinguna",
     "statsArticles_one": "{{formatted}} er fyrir þig,",
     "statsArticles_other": "{{formatted}} eru fyrir þig,",
-    "statsArticles_zero": "engar eru fyrir þig enn,"
+    "statsArticles_zero": "engar eru fyrir þig enn,",
+    "sortMera": "Valið af Mera",
+    "noProfile": {
+      "line": "Þú færð engar fréttir hér fyrr en þú býrð til prófílinn þinn.",
+      "button": "Búa til prófíl"
+    }
   },
   "relevance": {
     "emergency": "Brýnt",
@@ -714,7 +718,13 @@
       "coverage": "Sjáðu í Skoða hversu margir miðlar fjalla um sömu sögu",
       "tripStart": "Veldu hvenær fréttir um komandi ferð eða viðburð eiga að byrja að birtast",
       "moveTab": "Haltu inni flipa í Skoða og dragðu hann þangað sem þú vilt",
-      "exportHistory": "Þú getur flutt út lestrarferilinn þinn á skjánum „Stillingar“, undir „Gögnin þín“"
+      "exportHistory": "Þú getur flutt út lestrarferilinn þinn á skjánum „Stillingar“, undir „Gögnin þín“",
+      "feedSort": "Raðaðu straumnum eftir forgangi eða nýjustu fyrst",
+      "names": "Heiti miðla birtast nú á þínu tungumáli, með upprunalega heitinu einum smelli frá",
+      "searchScript": "Leitaðu að stöðum og miðlum með þínu eigin letri",
+      "factSort": "Raðaðu sögum um staðreynd, eða sýndu aðeins þær sem Mera hefur hent",
+      "storyLanguage": "Síaðu sögu sem þú fylgist með eftir tungumáli",
+      "siteData": "Síður sem þú opnar í appinu muna valið þitt í 7 daga"
     }
   },
   "clusterDetail": {
@@ -743,7 +753,8 @@
         "sentence": "Fylgjast með frétt",
         "field": "Frétt til að fylgjast með",
         "pickOne": "Veldu þá sem þú átt við.",
-        "saveFailed": "Tókst ekki að fylgjast með því. Prófaðu annað."
+        "saveFailed": "Tókst ekki að fylgjast með því. Prófaðu annað.",
+        "hint": "Fylgstu með kosningum, liði eða stormi, og nýjar greinar um það safnast saman á einum stað."
       },
       "facts": {
         "suggestedByMera": "Stungið upp á af Mera",
@@ -1845,9 +1856,7 @@
       "title": "Staðreynd",
       "topicsTab": "Efni",
       "filterAll": "Allt",
-      "filterSuggested": "Tillögur",
       "filterDiscarded": "Sleppt",
-      "filterA11y": "Sýna {{filter}} fréttir",
       "discardedEmpty": "Ekkert hefur verið sleppt úr straumnum þínum fyrir þessa staðreynd enn sem komið er.",
       "deleteTopicA11y": "Eyða {{topic}}",
       "deleteTopicTitle": "Eyða efni?",
@@ -1855,7 +1864,8 @@
       "topicsAuto": "Mera stýrir efnisflokkum",
       "feedLevelMedium": "Miðlungs og hærra",
       "feedLevelHigh": "Hátt og hærra",
-      "showMe": "Sýna mér"
+      "showMe": "Sýna mér",
+      "sortPriority": "Eftir forgangi"
     }
   },
   "optimisationPlan": {

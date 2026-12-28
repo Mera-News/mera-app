@@ -276,7 +276,6 @@
       "upgradeBodyIndividual_other": "Léann Professional {{count}} uair níos mó gach lá."
     },
     "show": {
-      "unread": "Gan léamh ag Mera",
       "emptyUnread": "Tá gach rud anseo léite ag Mera."
     },
     "readHold": {
@@ -381,7 +380,12 @@
     "statsArticles_few": "tá {{formatted}} cinn duit,",
     "statsArticles_many": "tá {{formatted}} gcinn duit,",
     "statsArticles_other": "tá {{formatted}} díobh duit,",
-    "statsArticles_zero": "níl aon cheann duit fós,"
+    "statsArticles_zero": "níl aon cheann duit fós,",
+    "sortMera": "Roghnaithe ag Mera",
+    "noProfile": {
+      "line": "Ní bhfaighidh tú nuacht anseo go dtí go gcruthóidh tú do phróifíl.",
+      "button": "Cruthaigh do phróifíl"
+    }
   },
   "relevance": {
     "emergency": "Éigeantas",
@@ -807,7 +811,13 @@
       "coverage": "Féach sa táb Iniúch cé mhéad foilseachán atá ag tuairisciú ar scéal",
       "tripStart": "Roghnaigh cathain a thosóidh an nuacht faoi thuras nó imeacht atá romhat",
       "moveTab": "Coinnigh do mhéar ar tháb in Iniúch agus tarraing é go dtí an áit is mian leat",
-      "exportHistory": "Easpórtáil do stair léitheoireachta sna Socruithe, faoi Do chuid sonraí"
+      "exportHistory": "Easpórtáil do stair léitheoireachta sna Socruithe, faoi Do chuid sonraí",
+      "feedSort": "Sórtáil do Shruth de réir tosaíochta nó is nua ar dtús",
+      "names": "Feictear ainmneacha na bhfoilseachán i do theanga anois, agus an t-ainm bunaidh ar fáil le tapáil amháin",
+      "searchScript": "Cuardaigh áiteanna agus foilseacháin i do chóras scríbhneoireachta féin",
+      "factSort": "Sórtáil scéalta fíric, nó taispeáin ach an méid atá scriosta ag Mera",
+      "storyLanguage": "Scag scéal a leanann tú de réir teanga",
+      "siteData": "Cuimhníonn na suímh a osclaíonn tú san aip ar do roghanna ar feadh 7 lá"
     }
   },
   "clusterDetail": {
@@ -836,7 +846,8 @@
         "sentence": "Lean scéal",
         "field": "Scéal le leanúint",
         "pickOne": "Roghnaigh an ceann atá i gceist agat.",
-        "saveFailed": "Níorbh fhéidir é sin a leanúint. Bain triail as ceann eile."
+        "saveFailed": "Níorbh fhéidir é sin a leanúint. Bain triail as ceann eile.",
+        "hint": "Lean toghchán, foireann nó stoirm, agus baileofar na hailt nua fúthu in aon áit amháin."
       },
       "facts": {
         "suggestedByMera": "Molta ag Mera",
@@ -2004,9 +2015,7 @@
       "title": "Fíric",
       "topicsTab": "Topaicí",
       "filterAll": "Gach ceann",
-      "filterSuggested": "Moltaí",
       "filterDiscarded": "Diúscartha",
-      "filterA11y": "Taispeáin {{filter}}",
       "discardedEmpty": "Níl aon rud fágtha as do fhotha don fhíric seo fós.",
       "deleteTopicA11y": "Scrios {{topic}}",
       "deleteTopicTitle": "Scrios an t-ábhar?",
@@ -2014,7 +2023,8 @@
       "topicsAuto": "Bainistíonn Mera topaicí",
       "feedLevelMedium": "Meán agus níos airde",
       "feedLevelHigh": "Ard agus níos airde",
-      "showMe": "Taispeáin dom"
+      "showMe": "Taispeáin dom",
+      "sortPriority": "De réir tosaíochta"
     }
   },
   "optimisationPlan": {

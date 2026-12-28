@@ -211,7 +211,6 @@
       "upgradeTitle_many": "{{formatted}} articoli che Mera non ha letto"
     },
     "show": {
-      "unread": "Non lette da Mera",
       "emptyUnread": "Mera ha letto tutto qui."
     },
     "readHold": {
@@ -295,7 +294,12 @@
     "statsPublishedPending_many": "{{formatted}} articoli sono stati pubblicati nelle ultime 24 ore.",
     "statsPublished_many": "{{formatted}} articoli sono stati pubblicati nelle ultime 24 ore,",
     "statsRead_many": "e hai letto {{formatted}}.",
-    "similarArticles_many": "{{count}} articoli simili"
+    "similarArticles_many": "{{count}} articoli simili",
+    "sortMera": "Scelte da Mera",
+    "noProfile": {
+      "line": "Qui non riceverai notizie finché non crei il tuo profilo.",
+      "button": "Crea il tuo profilo"
+    }
   },
   "relevance": {
     "emergency": "Emergenza",
@@ -370,7 +374,8 @@
         "sentence": "Segui una storia",
         "field": "Una storia da seguire",
         "pickOne": "Scegli quello che intendi.",
-        "saveFailed": "Impossibile seguire questa storia. Prova con un'altra."
+        "saveFailed": "Impossibile seguire questa storia. Prova con un'altra.",
+        "hint": "Segui le elezioni, una squadra o una tempesta, e i nuovi articoli si raccolgono in un unico posto."
       },
       "facts": {
         "suggestedByMera": "Suggerito da Mera",
@@ -1340,7 +1345,13 @@
       "coverage": "Vedi in Esplora quante testate coprono una storia",
       "tripStart": "Scegli da quando devono iniziare le notizie su un prossimo viaggio o evento",
       "moveTab": "Tieni premuta una scheda in Esplora e trascinala dove vuoi",
-      "exportHistory": "Esporta la cronologia di lettura in Impostazioni, alla voce «I tuoi dati»"
+      "exportHistory": "Esporta la cronologia di lettura in Impostazioni, alla voce «I tuoi dati»",
+      "feedSort": "Ordina le notizie per priorità o dalle più recenti",
+      "names": "I nomi delle testate ora appaiono nella tua lingua, con il nome originale a un tocco di distanza",
+      "searchScript": "Cerca luoghi e testate nella tua scrittura",
+      "factSort": "Ordina le storie di un fatto, o mostra solo quelle scartate da Mera",
+      "storyLanguage": "Filtra una storia che segui per lingua",
+      "siteData": "I siti che apri nell'app ricordano le tue scelte per 7 giorni"
     }
   },
   "settings": {
@@ -1649,9 +1660,7 @@
       "title": "Fatto",
       "topicsTab": "Argomenti",
       "filterAll": "Tutte",
-      "filterSuggested": "Suggerite",
       "filterDiscarded": "Scartate",
-      "filterA11y": "Mostra storie: {{filter}}",
       "discardedEmpty": "Per ora nulla è stato lasciato fuori dal tuo feed per questo fatto.",
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Eliminare l'argomento?",
@@ -1660,7 +1669,8 @@
       "feedLevelMedium": "Da medio in su",
       "feedLevelHigh": "Da alto in su",
       "showMe": "Mostrami",
-      "storyCount_many": "{{count}} storie"
+      "storyCount_many": "{{count}} storie",
+      "sortPriority": "Per priorità"
     }
   },
   "optimisationPlan": {
