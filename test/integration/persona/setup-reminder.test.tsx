@@ -3,7 +3,7 @@
 // goes on. Real screen, card, hook, notification service, Apollo over MSW and in-memory DB;
 // expo-notifications mocked by the setup.
 import React from 'react';
-import { View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { act, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 
@@ -14,9 +14,11 @@ import SetupCard from '@/components/custom/setup/SetupCard';
 import database from '@/lib/database';
 import { deleteSetting, getSetting } from '@/lib/database/services/setting-service';
 import { beginSetup, endSetup, setSetupStep } from '@/lib/setup/setup-store';
+import { COLORS } from '@/lib/theme/tokens';
 import { useUserStore } from '@/lib/stores/user-store';
 import { resetToastQueue, useToastQueue } from '@/lib/toast/toast-queue';
 import { FIXTURE_ACCOUNT, graphql, HttpResponse, initI18nEn, mockGql, mockGqlError, server, signInFixtureAccount } from '@/test/helpers';
+import { Holes, lit, measureAt, measureInWindow, seen } from '@/test/integration/persona/setup-holes';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 
 jest.mock('@/components/ui/gluestack-ui-provider', () => ({ GluestackUIProvider: ({ children }: { children?: React.ReactNode }) => children }));
@@ -46,6 +48,8 @@ const open = async () => {
     await render(<NotificationSettingsScreen onBack={() => {}} />);
     await screen.findByTestId('notifications-push-switch', hidden);
 };
+/** Something round it takes its touches away. */
+const offUnder = (el: { props: Record<string, unknown>; parent: unknown } | null): boolean => !!el && (el.props.pointerEvents === 'none' || offUnder(el.parent as never));
 const press = (id: string) => act(async () => void fireEvent.press(screen.getByTestId(id, hidden)));
 const save = () => press('hour-picker-save');
 /** Taps the wheel's row and saves it. */
@@ -110,14 +114,16 @@ it('shows the wheel with the switch off, and no chip for the server default', as
     expect(switchOn()).toBe(false);
     expect(screen.getByTestId('hour-picker-wheel')).toBeTruthy();
     expect(screen.queryAllByTestId(/^hour-picker-\d+$/)).toEqual([]);
-    // Save stands 12pt inside the bright band.
-    expect(screen.getByTestId('setup-reminder-band').props.style).toEqual({ paddingBottom: 12 });
 });
 
 it('reads out neither the dimmed switch nor Back, and no status bar tap moves the wheel', async () => {
     await open();
     expect(screen.queryByTestId('notifications-push-switch')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+    // Nor do they take a tap: the cover over them is only drawn.
+    for (const el of [screen.getByTestId('notifications-push-switch', hidden), screen.getByRole('button', { name: 'Back', ...hidden })]) {
+        expect(offUnder(el)).toBe(true);
+    }
     for (const id of ['notifications-scroll', 'hour-picker-wheel-scroll']) expect(screen.getByTestId(id, hidden).props.scrollsToTop).toBe(false);
 });
 
@@ -273,12 +279,34 @@ it('removing the last time clears the row, brings the question back and opens th
     expect(saveOff()).toBe(true);
 });
 
-it('measures the bright band again when the content changes height', async () => {
-    await open();
-    const measure = jest.mocked((View.prototype as unknown as { measureInWindow: () => void }).measureInWindow);
-    measure.mockClear();
+it('opens the wheel and Save first, then each time and "+ Add", and measures again when the content moves', async () => {
+    measureAt(14, 300, 374, 52);
+    await render(
+        <>
+            <NotificationSettingsScreen onBack={() => {}} />
+            <Holes />
+        </>,
+    );
+    await waitFor(() => expect(lit()).toEqual({ wheel: 'next', save: null }));
+    await press('hour-picker-wheel-8');
+    await waitFor(() => expect(lit()).toEqual({ wheel: null, save: 'next' }));
+    await save();
+    await waitFor(() => expect(lit()).toEqual({ 'hour:8': 'quiet', addHour: 'quiet' }));
+    await press('hour-picker-8');
+    await waitFor(() => expect(lit()).toMatchObject({ remove: null }));
+    await press('hour-picker-add');
+    await waitFor(() => expect(lit()).toEqual({ 'hour:8': 'marked', addHour: null, wheel: 'next', save: null }));
+    measureInWindow().mockImplementation((cb: (...at: number[]) => void) => cb(14, 200, 374, 52));
     await act(async () => screen.getByTestId('notifications-scroll').props.onContentSizeChange(390, 600));
-    expect(measure).toHaveBeenCalled();
+    await waitFor(() => expect(seen.holes.wheel.y).toBe(200));
+    measureInWindow().mockReset();
+});
+
+it('a tapped time is never crimson, which says "are you sure" in setup', async () => {
+    await open();
+    await add(9);
+    await press('hour-picker-9');
+    expect(StyleSheet.flatten(screen.getByTestId('hour-picker-9').props.style)).toMatchObject({ borderWidth: 2, borderColor: COLORS.dark.ink });
 });
 
 it('outside setup the wheel is away while notifications are off', async () => {

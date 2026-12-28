@@ -155,6 +155,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = fals
 
     return (
         <CardFrame
+            question="facts"
             label={folded ? title : [title, ...second, line].filter(Boolean).join(', ')}
             onPress={onPress}
             onRemove={onRemove}

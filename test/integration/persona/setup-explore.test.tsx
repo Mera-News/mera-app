@@ -22,12 +22,13 @@ import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
 import { reportTabBarTop } from '@/lib/navigation/tab-bar';
 import { resetPageOrders } from '@/lib/navigation/page-order';
-import { beginSetup, endSetup, reportSetupCardHeight, setSetupStep, useSetupBand, type SetupBand } from '@/lib/setup/setup-store';
+import { beginSetup, endSetup, reportSetupCardHeight, setSetupStep, useSetupStep } from '@/lib/setup/setup-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { readHomeTown } from '@/lib/subscription/ensure-country-fact';
 import { toastManager } from '@/lib/toast-manager';
 import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
+import { Holes, lit, measureAt, seen } from './setup-holes';
 
 /** A tab's own insets; the window's are `initialWindowMetrics`. */
 let mockTabBottom = 0;
@@ -90,6 +91,8 @@ jest.mock('@/components/custom/explore/PlaceArticleList', () => ({ PlaceArticleL
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
 
+import SetupFocus from '@/components/custom/setup/SetupFocus';
+import { useSetupAdded } from '@/components/custom/setup/use-setup-added';
 import { WorldPages } from '@/components/custom/world/WorldPages';
 
 const town = (city: string, region: string | null, countryCode: string) => ({
@@ -133,7 +136,7 @@ const type = (text: string) => act(async () => void fireEvent.changeText(field()
 const submit = () => act(async () => void fireEvent(field()!, 'submitEditing'));
 const focus = () => act(async () => void fireEvent(field()!, 'focus'));
 const done = () => screen.queryByTestId('explore-add-done');
-const tip = () => screen.queryByTestId('explore-tip');
+const tip = () => screen.queryByTestId('setup-bubble');
 const body = () => screen.getByTestId('world-pages-body', hidden).props;
 /** The news takes no taps, and nothing round it claims the touch: on iOS that would stop the list scrolling. */
 const onlyScrolls = () => {
@@ -145,19 +148,18 @@ const wait = (ms: number) => act(() => new Promise<void>((r) => setTimeout(r, ms
 /** Every testID on screen. */
 const testIds = () => JSON.stringify(screen.toJSON()).match(/"testID":"[^"]*"/g)?.join() ?? '';
 
-let band: SetupBand | null = null;
-function Band() {
-    const lit = useSetupBand();
-    React.useLayoutEffect(() => {
-        band = lit;
-    });
-    return null;
+/** As the host draws it over Explore. */
+function Focus() {
+    const step = useSetupStep();
+    const added = useSetupAdded(step);
+    return step ? <SetupFocus step={step} added={added} sheet={false} /> : null;
 }
 const open = async () => {
     const view = await render(
         <GestureHandlerRootView>
             <WorldPages />
-            <Band />
+            <Focus />
+            <Holes />
         </GestureHandlerRootView>,
     );
     await fireEvent(screen.getByTestId('world-pages-pager', hidden), 'layout', { nativeEvent: { layout: { width: 390 } } });
@@ -194,7 +196,7 @@ let regions: unknown[] = [];
 jest.setTimeout(30_000);
 beforeAll(initI18nEn);
 beforeEach(() => {
-    band = null;
+    measureAt(14, 5, 374, 46);
     mockTabBottom = initialWindowMetrics!.insets.bottom = 0;
     failSearch = false;
     regions = [];
@@ -233,27 +235,36 @@ afterEach(async () => {
 });
 afterAll(endSetup);
 
-it('Places opens on its field with the keyboard down, only that row bright, and nothing else live', async () => {
+it('Places opens on its field with the keyboard down, only that row and the news uncovered, and nothing else live', async () => {
     await open();
     await waitFor(() => expect(field()).toBeTruthy());
     expect(field()!.props).toMatchObject({ autoFocus: false, autoCorrect: false, spellCheck: false });
     expect(done()).toBeNull();
     expect(chips()).toEqual(['world']);
-    await waitFor(() => expect(band).toMatchObject({ height: 56 }));
+    // One thing is next; the news is open to read, under the header (150) down to the tab bar.
+    await waitFor(() => expect(lit()).toEqual({ field: 'next', page: null }));
+    expect(seen.holes.field).toMatchObject({ x: 14, y: 5, w: 374, h: 46, r: 23 });
+    expect(seen.holes.page).toMatchObject({ x: 0, y: 150, r: 0 });
+    // The World chip lies under the cover: off.
+    expect(screen.getByTestId('page-strip-chips', hidden).props.pointerEvents).toBe('none');
     // A tap on an article opens nothing.
     onlyScrolls();
     expect(body().accessibilityElementsHidden).toBe(true);
     expect(body().importantForAccessibility).toBe('no-hide-descendants');
     await fireEvent(screen.getByTestId('world-pages-body', hidden), 'touchEnd');
     expect(field()).toBeTruthy();
-    // Keyboard up: the check. Words: no dimming, and an x that empties them.
+    // Keyboard up: the check. Words: their rows are next, the news is covered, and an x empties them.
     await focus();
     expect(done()).toBeTruthy();
+    await waitFor(() => expect(lit()).toEqual({ field: 'next', check: 'marked', page: null }));
+    // Round, with 2 of room.
+    expect(seen.holes.check).toMatchObject({ x: 12, y: 3, w: 378, h: 50, r: 25 });
     await type('zzm');
-    expect(band).toBeNull();
+    await screen.findByTestId('explore-add-town-0');
+    await waitFor(() => expect(lit()).toEqual({ field: 'marked', check: 'marked', list: 'next' }));
     await press('explore-add-clear');
     expect(field()!.props.value).toBe('');
-    await waitFor(() => expect(band).toMatchObject({ height: 56 }));
+    await waitFor(() => expect(lit()).toEqual({ field: 'next', check: 'marked', page: null }));
 });
 
 it('the first place writes the news country and town, and a second does not change them', async () => {
@@ -269,7 +280,10 @@ it('the first place writes the news country and town, and a second does not chan
     expect(screen.queryByTestId('page-strip-search')).toBeNull();
     await act(async () => void fireEvent.press(screen.getByTestId('page-strip-search', { includeHiddenElements: true })));
     expect(jest.requireMock('expo-router').router.push).not.toHaveBeenCalledWith('/logged-in/search');
-    expect(band).toBeNull();
+    // The chips and the news, from under the header's first row; the bubble's button is next.
+    await waitFor(() => expect(lit()).toEqual({ addTab: 'next', page: null }));
+    expect(seen.holes.page.y).toBe(56);
+    expect(screen.getByTestId('page-strip-chips', hidden).props.pointerEvents).toBe('box-none');
     await waitFor(async () => expect(await homeTown()).toBe('Zzmarkerton'));
     expect(await newsRows()).toEqual(['NL']);
     expect(screen.getByText('Tap here to add more places')).toBeTruthy();
@@ -295,9 +309,10 @@ it('a tooltip comes once per side, and a tap on a tab or Continue takes it away'
     await open();
     await waitFor(() => expect(field()).toBeTruthy());
     await pickCountry('belg', 'BE');
-    expect(tip()).toBeTruthy();
+    await waitFor(() => expect(tip()).toBeTruthy());
     await press('page-pill-world');
     expect(tip()).toBeNull();
+    expect(lit()).toEqual({ addTab: 'quiet', page: null });
     // Taken back and added again: not a second time.
     await remove('country:BE');
     await waitFor(() => expect(chips()).toEqual(['world']));
@@ -319,7 +334,7 @@ it('a scroll of the news takes the tooltip away, a tap on it does not', async ()
     await fireEvent(screen.getByTestId('world-pages-body', hidden), 'touchEnd');
     // The list at rest at its top.
     await act(async () => mockOnScroll?.(0));
-    expect(tip()).toBeTruthy();
+    await waitFor(() => expect(tip()).toBeTruthy());
     await act(async () => mockOnScroll?.(40));
     expect(tip()).toBeNull();
 });
@@ -350,7 +365,7 @@ it('after a restart there is no field for what was added, and no tooltip', async
     await open();
     await waitFor(() => expect(chips()).toEqual(['world', 'country:BE']));
     expect(field()).toBeNull();
-    expect(band).toBeNull();
+    await waitFor(() => expect(lit()).toEqual({ addTab: 'quiet', page: null }));
     await pickCountry('germ', 'DE');
     expect(tip()).toBeNull();
 });
@@ -367,9 +382,9 @@ it('× on the only place leaves nothing behind, with no Undo', async () => {
     expect(await homeTown()).toBeNull();
     expect(await getSuppressedScopeIds()).toEqual([]);
     expect(undo).not.toHaveBeenCalled();
-    // The field stays, and only its row is bright again.
+    // The field stays, and is next again.
     expect(field()).toBeTruthy();
-    await waitFor(() => expect(band).toMatchObject({ height: 56 }));
+    await waitFor(() => expect(lit()).toMatchObject({ field: 'next', page: null }));
 });
 
 it('× on the answered place hands the answer to the next one', async () => {
@@ -434,17 +449,21 @@ it('Publications opens with its list and no keyboard; a pick stars, and × takes
     expect(done()).toBeNull();
     // No country yet: the phone's region.
     expect(JSON.stringify(regions)).toContain('US');
-    // Field and list are bright, down to just inside the card.
-    await waitFor(() => expect(band).not.toBeNull());
-    expect(band!.height).toBeGreaterThan(200);
+    // The list is next, the field also works, and the page behind is covered.
+    await waitFor(() => expect(lit()).toEqual({ field: 'marked', list: 'next' }));
+    expect(seen.holes.list.r).toBe(12);
 
     await press('explore-add-1');
     await settleWrites();
     await waitFor(() => expect(chips()).toEqual(['pub:b']));
     await waitFor(async () => expect(await getPreferenceKind('Bravo')).toBe('boost'));
     expect(field()).toBeNull();
-    expect(band).toBeNull();
+    await waitFor(() => expect(lit()).toEqual({ addTab: 'next', page: null }));
 
+    // With the field open again the chips stay open, for their ×.
+    await press('explore-add');
+    await waitFor(() => expect(lit()).toEqual({ field: 'marked', check: 'marked', list: 'next', page: null }));
+    expect(seen.holes.page).toMatchObject({ y: 56, h: 150 - 56 });
     await remove('pub:b');
     await waitFor(() => expect(chips()).toEqual([]));
     await waitFor(async () => expect(await getPreferenceKind('Bravo')).toBe('none'));
@@ -476,7 +495,8 @@ it('the check with nothing added: Places keeps its field, Publications closes to
     expect(screen.getByText('No publication selected', hidden)).toBeTruthy();
     expect(screen.getByTestId('explore-empty-mark', hidden)).toBeTruthy();
     expect(screen.queryByTestId('explore-find-publication')).toBeNull();
-    await waitFor(() => expect(band).toMatchObject({ top: 0 }));
+    // The button that adds one is next, and the words are open to read.
+    await waitFor(() => expect(lit()).toEqual({ addTab: 'next', page: null }));
 });
 
 it("Android: the keyboard going away never takes the field while nothing is added", async () => {
@@ -609,17 +629,13 @@ describe('as drawn', () => {
         expect(within(screen.getByTestId('page-pill-country:BE-chip', hidden)).getByText(String.fromCodePoint(MaterialIcons.glyphMap.close as number), hidden)).toBeTruthy();
     });
 
-    it('with nothing selected the bright part ends 22 into the card', async () => {
+    it('the news is uncovered down to the tab bar, never under it', async () => {
         mockTabBottom = 83;
         initialWindowMetrics!.insets.bottom = 34;
-        const { height } = Dimensions.get('window');
+        const { width, height } = Dimensions.get('window');
         reportTabBarTop(83, height);
-        await step('trust');
         await open();
-        await screen.findByText('Alpha');
-        await focus();
-        await submit();
-        await waitFor(() => expect(band).toEqual({ top: 0, height: height - 83 - 12 - 180 + 22 }));
+        await waitFor(() => expect(seen.holes.page).toEqual({ x: 0, y: 150, w: width, h: height - 83 - 150, r: 0, level: null }));
     });
 });
 

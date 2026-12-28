@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { useToast } from '@/components/ui/toast';
 import { VStack } from '@/components/ui/vstack';
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -17,12 +17,11 @@ import { useNotificationSettings } from './useNotificationSettings';
 import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-panel/DrillDownHeader';
 import { useColors } from '@/lib/theme/tokens';
 import * as Notifications from 'expo-notifications';
-import { View } from 'react-native';
 import { savePendingNotificationHours, usePendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
-import { useReportSetupBand } from '@/components/custom/setup/use-setup-band';
+import { SpotTopContext } from '@/components/custom/setup/SetupSpot';
 import { useSetupStep } from '@/lib/setup/setup-store';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
-
+import { notifyScrollTick } from '@/lib/visibility-tick';
 
 interface NotificationSettingsScreenProps {
     onBack?: () => void;
@@ -45,8 +44,8 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
     const insets = useSafeAreaInsets();
     const endClearance = useListEndClearance();
     const inSetup = useSetupStep() === 'notifications';
-    // Setup dims all but the wheel and Save: what is dimmed takes no tap, so a screen reader skips it too.
-    const dimmed = { accessibilityElementsHidden: inSetup, importantForAccessibility: inSetup ? ('no-hide-descendants' as const) : ('auto' as const) };
+    // Setup's cover lies over all but the times, the wheel and Save: this takes no tap, and is not read.
+    const covered = { pointerEvents: inSetup ? ('none' as const) : ('auto' as const), accessibilityElementsHidden: inSetup, importantForAccessibility: inSetup ? ('no-hide-descendants' as const) : ('auto' as const) };
     const {
         isLoading,
         saveState,
@@ -64,7 +63,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
     // Setup counts only its own hours, never what the server held before.
     const pending = usePendingNotificationHours(inSetup);
     const hours = inSetup ? (pending ?? []) : selectedHours;
-    const band = useReportSetupBand(inSetup);
+    const [headerBottom, setHeaderBottom] = useState(0);
     const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
     const asked = useRef(false);
 
@@ -111,7 +110,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
     };
 
     const pushRow = () => (
-        <VStack className="mx-4 mb-5" space="md" {...dimmed}>
+        <VStack className="mx-4 mb-5" space="md" {...covered}>
             <HStack
                 className="items-center justify-between px-4 py-3"
                 style={{
@@ -171,12 +170,12 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
         <ScrollView
             ref={scroll}
             // In setup the page rests at its end, so Save stands above the card. Chips and the wheel come and
-            // go, which moves the bright band, at times with no scroll to say so.
+            // go, which moves the open places, at times with no scroll to say so.
             onContentSizeChange={inSetup ? () => {
                 scroll.current?.scrollToEnd({ animated: false });
-                band.onLayout();
+                notifyScrollTick();
             } : undefined}
-            onScroll={inSetup ? band.onLayout : undefined}
+            onScroll={inSetup ? notifyScrollTick : undefined}
             scrollEventThrottle={16}
             testID="notifications-scroll"
             scrollsToTop={!inSetup}
@@ -190,21 +189,16 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
                     <Text className="font-semibold" size="md" style={{ color: colors.ink }} accessibilityRole="header">
                         {t('you.notifications.when')}
                     </Text>
-                    {/* The setup card's bright thing, with room under Save. */}
-                    <View
-                        testID="setup-reminder-band"
-                        ref={band.ref}
-                        onLayout={band.onLayout}
-                        collapsable={false}
-                        style={inSetup ? { paddingBottom: 12 } : undefined}
-                    >
+                    <SpotTopContext.Provider value={headerBottom}>
                         <HourPicker
                             hours={hours}
                             onChange={inSetup ? changeSetupHours : handleHoursChange}
                             onSave={inSetup ? () => void askPhone() : undefined}
+                            inSetup={inSetup}
                         />
-                    </View>
-                    <Box style={{ minHeight: inSetup ? 5 : 24 }}>{inSetup ? null : saveStatusLine()}</Box>
+                    </SpotTopContext.Provider>
+                    {/* Setup's: room between Save's glow and the card. */}
+                    <Box style={{ minHeight: inSetup ? 17 : 24 }}>{inSetup ? null : saveStatusLine()}</Box>
                 </VStack>
             ) : null}
         </ScrollView>
@@ -214,7 +208,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
         <GluestackUIProvider>
             <Box className="flex-1" style={{ backgroundColor: colors.base }}>
 
-                <Box style={{ paddingTop: insets.top }} {...dimmed}>
+                <Box style={{ paddingTop: insets.top }} onLayout={(e) => setHeaderBottom(e.nativeEvent.layout.height)} {...covered}>
                     <DrillDownHeader title={t('notifications.title')} onBack={onBack} />
                 </Box>
 

@@ -29,7 +29,7 @@
 import StatusBarScrim from '@/components/custom/StatusBarScrim';
 import { hapticSelection } from '@/lib/haptics';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
-import { isSetupOn, useSetupOn, useSetupStep } from '@/lib/setup/setup-store';
+import { isSetupOn, reportSetupHole, useSetupOn, useSetupStep } from '@/lib/setup/setup-store';
 import { useIsFocused, useNavigation, useRoute } from 'expo-router';
 import { scrollToTopWithRetry } from '@/components/custom/feed/scroll-to-top-with-retry';
 import {
@@ -39,11 +39,13 @@ import {
   type TabNavLike,
 } from './tab-press';
 import { useMotionAllowed } from '@/lib/motion-gate';
+import { SpotTopContext } from '@/components/custom/setup/SetupSpot';
 import { bumpTranslationEpoch } from '@/lib/translation-queue';
 import { noteActivePage } from '@/lib/navigation/resume-spot';
+import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, StyleSheet, View, type ViewInstance } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions, View, type ViewInstance } from 'react-native';
 import Animated, { runOnJS, useAnimatedScrollHandler } from 'react-native-reanimated';
 import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -75,6 +77,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   settled,
   onPick,
   endClear,
+  uncovered,
   top,
   removablePage,
   onRemovePage,
@@ -119,7 +122,8 @@ const TabPages: React.FC<TabPagesProps> = ({
   if (settled && activeId) keptRef.current[group] = activeId;
   const setupOn = useSetupOn();
   // Setup shows Explore, and the Feed on its own question, to scroll only.
-  const onFeed = useSetupStep() === 'feed';
+  const step = useSetupStep();
+  const onFeed = step === 'feed';
   const dead = setupOn && (tab === 'world' || (tab === 'feed' && onFeed));
   // Explore's remove mode: × on the removable chips.
   const [removing, setRemoving] = useState(false);
@@ -216,6 +220,23 @@ const TabPages: React.FC<TabPagesProps> = ({
     return () => clearHeaderBottom(`tab:${tab}`);
   }, [focused, tab]);
 
+
+  // Setup's cover leaves this much open. Worked out, not measured: the list moves under it. The header does
+  // not collapse in setup, so the place holds.
+  const chipsOpen = !!uncovered?.chips;
+  const pageOpen = onFeed && tab === 'feed' ? true : !!uncovered?.page;
+  const { width, height } = useWindowDimensions();
+  const measuredBar = useTabBarTop();
+  // Inside a tab the insets already hold the bar, so only the window's own tell an early measure from it.
+  const bare = initialWindowMetrics?.insets.bottom ?? 0;
+  const barTop = measuredBar !== null && measuredBar > bare ? measuredBar : bare + TAB_BAR_HEIGHT;
+  const openFrom = chipsOpen ? insetTop + HEADER_HEIGHT : headerHeight;
+  const openTo = pageOpen ? height - barTop : headerHeight;
+  useEffect(() => {
+    if (!(chipsOpen || pageOpen) || !headerHeight) return undefined;
+    reportSetupHole('page', { x: 0, y: openFrom, w: width, h: openTo - openFrom, r: 0, level: null });
+    return () => reportSetupHole('page', null);
+  }, [chipsOpen, pageOpen, headerHeight, openFrom, openTo, width, step]);
 
   const header: PageHeaderBinding = useMemo(
     () => ({ scrollHandler, headerHeight, hidden, reveal }),
@@ -349,6 +370,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         {...(dead ? ({ accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const) : null)}
       >
       <PageTapsOffContext.Provider value={removing || !!adding || dead}>
+      <SpotTopContext.Provider value={headerHeight}>
       <PagePager
           // A new set of pages is not a slide between two of them.
           key={group}
@@ -362,6 +384,7 @@ const TabPages: React.FC<TabPagesProps> = ({
           progress={tabSwipeProgress(tab)}
           testID={testID ? `${testID}-pager` : undefined}
         />
+      </SpotTopContext.Provider>
       </PageTapsOffContext.Provider>
       </View>
 
@@ -380,7 +403,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         // box-none: the header must not swallow a pull-to-refresh that starts
         // under it; only its controls take touches.
         pointerEvents="box-none"
-        style={[styles.header, headerStyle]}
+        style={[styles.header, setupOn ? null : headerStyle]}
       >
         {tab !== 'library' ? (
           <View pointerEvents="none" style={StyleSheet.absoluteFill} className="bg-page" testID="tab-header-glass" />
@@ -415,7 +438,7 @@ const TabPages: React.FC<TabPagesProps> = ({
             removing={removing || !!adding}
             removable={canRemove ? removablePage : undefined}
             onLongPressPill={canRemove && !setupOn ? () => setRemoving(!adding) : undefined}
-            dead={setupOn && tab !== 'world'}
+            dead={setupOn && !(tab === 'world' && chipsOpen)}
             crossInside={!!adding}
             endClear={endClear}
             onRemovePill={onRemovePage}

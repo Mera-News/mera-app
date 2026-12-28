@@ -1,6 +1,5 @@
 import { AddField, AddList, queueWrite, useHasWords } from '@/components/custom/explore/ExploreAdd';
 import ExploreSides from '@/components/custom/explore/ExploreSides';
-import ExploreTip, { tipRoom } from '@/components/custom/explore/ExploreTip';
 import NoPublications from '@/components/custom/explore/NoPublications';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PageSortChip, { type ExploreSort } from '@/components/custom/explore/PageSortChip';
@@ -9,11 +8,12 @@ import ScopeArticleList, { type ExploreWindowHours } from '@/components/custom/e
 import { useExplorePages, type ExplorePage } from '@/components/custom/explore/use-explore-pages';
 import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
 import { consumePendingPage, peekPendingPage, usePendingPageRequest } from '@/components/custom/nav/navigate-to-page';
-import TabPages, { HEADER_HEIGHT } from '@/components/custom/nav/TabPages';
+import TabPages from '@/components/custom/nav/TabPages';
 import { OriginalToggle, OriginalViewContext, useOriginalView, usePublicationNames } from '@/components/custom/original-view/OriginalView';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import { removeSetupPlace, removeSetupPublication } from '@/components/custom/onboarding/flow/setup-answers';
 import { removeExplorePageWithUndo } from '@/components/custom/publication-preferences/follow-publication';
+import { bubbleRoom } from '@/components/custom/setup/SetupBubble';
 import { placesAdded } from '@/components/custom/setup/use-setup-added';
 import { foldedName, placeName, removePlacePage, shownRegion } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
@@ -22,12 +22,11 @@ import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import { hapticSelection } from '@/lib/haptics';
 import { setWorldPageOrder, sideOfPage, usePageOrderStore, withSideOrder, withStoredTowns, type ExploreSide } from '@/lib/navigation/page-order';
 import { bumpTranslationEpoch } from '@/lib/translation-queue';
-import { TAB_BAR_HEIGHT, useListEndClearance, useTabBarTop } from '@/lib/navigation/tab-bar';
-import { reportSetupBand, useSetupCardRoom, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
+import { useListEndClearance } from '@/lib/navigation/tab-bar';
+import { setSetupBubble, useSetupBubble, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Keyboard, StyleSheet, View } from 'react-native';
 import { toastManager } from '@/lib/toast-manager';
 import { ArticleService } from '@/lib/article-service';
 import { effectivePick, topicLabel } from '@/lib/explore/topic-filter';
@@ -47,31 +46,6 @@ const REST_MS = 500;
 /** The questions Explore answers, and the side each is about. */
 const SETUP_SIDE: Partial<Record<SetupStep, ExploreSide>> = { live: 'places', trust: 'publications' };
 
-/** What setup's dimming leaves bright here: the field's row, or the whole page down to just inside the card. */
-function useSetupBright(bright: 'field' | 'list' | 'page' | null) {
-    const step = useSetupStep();
-    const { height } = useWindowDimensions();
-    const insets = useSafeAreaInsets();
-    const measured = useTabBarTop();
-    const card = Math.max(0, useSetupCardRoom() - 24);
-    // As TabPages and SetupCard place the header and the card.
-    const headerTop = Math.max(insets.top, Platform.OS === 'ios' ? (initialWindowMetrics?.insets.top ?? 0) : 0);
-    // Inside a tab the insets already hold the bar, so only the window's own tell an early measure from it.
-    const bare = initialWindowMetrics?.insets.bottom ?? 0;
-    const barTop = measured !== null && measured > bare ? measured : bare + TAB_BAR_HEIGHT;
-    const top = bright === 'page' ? 0 : headerTop;
-    const band = !bright
-        ? null
-        : bright === 'field'
-          ? HEADER_HEIGHT
-          : height - barTop - 12 - card + 22 - top;
-    useEffect(() => {
-        if (band === null) return undefined;
-        reportSetupBand({ top, height: band });
-        return () => reportSetupBand(null);
-    }, [top, band, step]);
-}
-
 /** × in setup takes back what the pick wrote, and there is no Undo. */
 function removeInSetup(page: ExplorePage, pages: readonly ExplorePage[], failed: () => void): void {
     const { stored } = usePageOrderStore.getState();
@@ -86,6 +60,8 @@ function removeInSetup(page: ExplorePage, pages: readonly ExplorePage[], failed:
         );
     }, failed);
 }
+
+const dropBubble = () => setSetupBubble(null);
 
 /** One side's tabs, as the reader has them now, into the one stored order. */
 const saveOrder = (side: ExploreSide, ids: readonly string[]) => {
@@ -227,9 +203,7 @@ export function WorldPages() {
         const timer = setTimeout(() => setResting(false), REST_MS);
         return () => clearTimeout(timer);
     }, [resting]);
-    const [tip, setTip] = useState<ExploreSide | null>(null);
-    const tipped = useRef(new Set<ExploreSide>());
-    const dropTip = useCallback(() => setTip(null), []);
+    const bubble = useSetupBubble();
 
     // Read by `closeAdd`, which must stay one function: TabPages calls it again each time it changes.
     const question = useRef({ side: setupSide, added });
@@ -238,7 +212,7 @@ export function WorldPages() {
     });
     // Before the tabs are read, an order saved here would be one without them.
     const openAdd = useCallback(() => {
-        setTip(null);
+        setSetupBubble(null);
         setAdding(loaded && 'keys');
     }, [loaded]);
     const closeAdd = useCallback((by?: 'back' | 'keyboard') => {
@@ -256,10 +230,6 @@ export function WorldPages() {
         Keyboard.dismiss();
         setAdding(false);
         setResting(true);
-        if (setupSide && added === 0 && !tipped.current.has(side)) {
-            tipped.current.add(side);
-            setTip(side);
-        }
     };
     // A new question: its field stands open while nothing is added. After TabPages' own effects, which close
     // the last one.
@@ -267,12 +237,17 @@ export function WorldPages() {
     useEffect(() => {
         if (!loaded || arrived.current === setupStep) return;
         arrived.current = setupStep;
-        setTip(null);
         if (setupStep) setAdding(setupSide && question.current.added === 0 ? 'rest' : false);
     }, [loaded, setupStep, setupSide]);
 
     const words = useHasWords();
-    useSetupBright(!setupSide || !loaded || added > 0 || words ? null : side === 'places' ? (field ? 'field' : null) : field ? 'list' : 'page');
+    // Setup's cover: the news stays open to read, not beside the rows; the chips (their ×) once one is the reader's.
+    const uncovered =
+        !setupSide || !loaded
+            ? undefined
+            : added > 0
+              ? ({ chips: true, page: !field } as const)
+              : ({ chips: false, page: !field || (side === 'places' && !words) } as const);
 
     const onRemovePage = useCallback(
         (id: PageId) => {
@@ -414,14 +389,21 @@ export function WorldPages() {
                 pages={sidePills}
                 group={side}
                 settled={loaded}
-                onPick={dropTip}
-                endClear={tip ? tipRoom(tip) : 0}
+                onPick={dropBubble}
+                endClear={bubbleRoom(bubble)}
+                uncovered={uncovered}
                 renderPage={renderPage}
                 top={
                     field ? (
                         <AddField key={side} side={side} autoFocus={field === 'keys'} added={added > 0} onClose={closeAdd} />
                     ) : (
-                        <ExploreSides side={side} onSelect={openSide} onAdd={openAdd} dead={!!setupStep} />
+                        <ExploreSides
+                            side={side}
+                            onSelect={openSide}
+                            onAdd={openAdd}
+                            dead={!!setupStep}
+                            addLevel={!!setupSide && (bubble || added === 0 ? 'next' : 'quiet')}
+                        />
                     )
                 }
                 removablePage={(id) => id !== 'world'}
@@ -450,7 +432,6 @@ export function WorldPages() {
                 testID="world-pages"
             />
             {showPill ? <WorldTopicPill topics={topics} facets={activeFacets ?? []} pick={pick} onPick={setPick} /> : null}
-            {tip ? <ExploreTip side={tip} /> : null}
             {resting ? <View style={styles.rest} onStartShouldSetResponder={() => true} testID="explore-add-rest" /> : null}
         </OriginalViewContext.Provider>
     );

@@ -13,7 +13,6 @@ import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
-import { useReportSetupBand } from '@/components/custom/setup/use-setup-band';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
@@ -79,9 +78,8 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
     const facts = useHubFacts();
     const cardOf = useFactCards('about-you', active);
     const inSetup = useSetupOn();
-    // Setup dims all but the add row while this question has no fact.
     const step = useSetupStep();
-    const band = useReportSetupBand(active && step === 'facts' && facts?.length === 0);
+    const addLevel = active && step === 'facts' && !!facts && (facts.length === 0 ? 'next' : 'quiet');
     const [opened, setOpened] = useState(openedThisRun);
     const folded = !opened && !!facts && facts.length > FOLDED + 1;
     const colors = useColors();
@@ -141,9 +139,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
             ListHeaderComponent={
                 <View ref={topRef} style={{ gap: 10, marginBottom: 12 }}>
                     {userPersona?.blockedByLlm ? <BlockedBanner reason={userPersona.blockedByLlmReason} /> : null}
-                    <View {...band} collapsable={false}>
-                        <AddRow label={t('facts.addFact')} onPress={openAddFactSheet} testID="profile-facts-add" />
-                    </View>
+                    <AddRow label={t('facts.addFact')} onPress={openAddFactSheet} testID="profile-facts-add" level={addLevel} />
                 </View>
             }
             ListFooterComponent={

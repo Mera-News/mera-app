@@ -26,6 +26,7 @@ import { inHomeQueue, writeHomeTown } from '@/lib/subscription/ensure-country-fa
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
+import { Holes, lit, measureAt } from '@/test/integration/persona/setup-holes';
 
 jest.mock('expo-router', () => ({
     ...jest.requireActual('expo-router/react-navigation'),
@@ -64,13 +65,6 @@ jest.mock('react-native-reanimated', () => {
     const actual = jest.requireActual('react-native-reanimated/mock');
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => false };
 });
-const mockBand = jest.fn();
-jest.mock('@/components/custom/setup/use-setup-band', () => ({
-    useReportSetupBand: (active: boolean) => {
-        mockBand(active);
-        return {};
-    },
-}));
 const mockClean = jest.fn(async (): Promise<unknown> => null);
 const mockFollow = jest.fn(async (_s: unknown): Promise<'followed' | 'already'> => 'followed');
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
@@ -113,7 +107,7 @@ const onContinue = jest.fn();
 const startSetup = (step: SetupStep) => {
     beginSetup('user-1');
     setSetupStep(step);
-    setSetupHandlers({ onContinue, onAdvance: jest.fn() });
+    setSetupHandlers({ onContinue });
 };
 
 const hidden = { includeHiddenElements: true };
@@ -155,7 +149,7 @@ beforeEach(() => {
     mockClean.mockReset().mockResolvedValue(null);
     mockFollow.mockReset().mockResolvedValue('followed');
     onContinue.mockReset();
-    mockBand.mockClear();
+    measureAt(14, 120, 374, 52);
     mockRetry.mockClear();
     useNetworkStore.setState({ isConnected: true, serverReachable: true });
 });
@@ -453,22 +447,34 @@ describe('the Profile page', () => {
     it('keeps the add row and the minus; a fact opens nothing and there are no settings rows', async () => {
         await addFact('Rows on Sundays');
         startSetup('facts');
-        await render(<ProfileHub header={header} active />);
+        await render(
+            <>
+                <ProfileHub header={header} active />
+                <Holes />
+            </>,
+        );
         const title = await screen.findByText('Rows on Sundays', hidden);
         await act(async () => void fireEvent.press(title));
         expect(router.push).not.toHaveBeenCalled();
         expect(query('config-publications')).toBeNull();
         expect(screen.getByTestId('profile-facts-add')).toBeTruthy();
         expect(screen.getByTestId(/^fact-card-remove-/)).toBeTruthy();
-        expect(mockBand).not.toHaveBeenCalledWith(true);
+        // The fact is open to read, and what works beside it is quiet.
+        await waitFor(() => expect(Object.values(lit()).sort()).toEqual([null, 'quiet']));
+        expect(lit()).toMatchObject({ addFact: 'quiet' });
     });
 
-    it('with no facts, the add row is the bright thing and no link leaves the page', async () => {
+    it('with no facts, the add row is the one next thing and no link leaves the page', async () => {
         startSetup('facts');
-        await render(<ProfileHub header={header} active />);
+        await render(
+            <>
+                <ProfileHub header={header} active />
+                <Holes />
+            </>,
+        );
         await find('profile-facts-empty');
         expect(query('facts-empty-learn')).toBeNull();
         expect(query('profile-facts-sample')).toBeNull();
-        expect(mockBand).toHaveBeenLastCalledWith(true);
+        await waitFor(() => expect(lit()).toEqual({ addFact: 'next' }));
     });
 });

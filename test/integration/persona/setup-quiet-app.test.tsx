@@ -23,11 +23,10 @@ import { deleteSetting } from '@/lib/database/services/setting-service';
 import { setCurrentPathname } from '@/lib/nav-state';
 import { LIST_END_RESERVE, reportTabBarTop, useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useOpenUpdateNotes } from '@/lib/ota-notice';
-import { beginSetup, endSetup, reportSetupBand, reportSetupCardHeight, setSetupStep } from '@/lib/setup/setup-store';
+import { beginSetup, endSetup, reportSetupCardHeight } from '@/lib/setup/setup-store';
 import { __resetSplashHoldForTests, isStartScreen, SplashReleaser } from '@/lib/splash-hold';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetReadHold, setReadHold } from '@/lib/subscription/read-hold';
-import { MaterialIcons } from '@expo/vector-icons';
 import { initI18nEn } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
 
@@ -163,45 +162,6 @@ it('other tabs are off, no badge, the bar stays put; all back after', async () =
     expect(badge('stories').props.hidden).toBe(false);
     expect(mockBar.minimizeBehavior).toBe('onScrollDown');
     setTabDot('stories', false);
-});
-
-// iOS 26 paints every unpicked SF Symbol in the label colour, whatever iconColor says. Under setup's dim
-// that reads as drawn; with no dim a closed tab needs its grey baked in.
-it('a closed tab is a symbol under the dim, and a grey image once a question shows none', async () => {
-    const image = jest.spyOn(MaterialIcons, 'getImageSource').mockImplementation((async (name: string) => ({ uri: name })) as never);
-    const icon = (tab: string) =>
-        (
-            React.Children.toArray(mockTriggers.get(tab)?.children).find(
-                (c) => React.isValidElement(c) && (c.type as { name?: string }).name === 'Icon',
-            ) as React.ReactElement<{ sf?: unknown; renderingMode?: string; src?: unknown }>
-        ).props;
-    await begin();
-    await act(async () => setSetupStep('live'));
-    await render(<AppLayout />);
-    await act(async () => reportSetupBand({ top: 60, height: 60 }));
-    await wait(1100);
-    expect(icon('feed').sf).toBeDefined();
-
-    // Something added: the dim goes, and the closed tab goes grey at once.
-    await act(async () => reportSetupBand(null));
-    expect(icon('world').sf).toBeDefined();
-    expect(icon('feed')).toMatchObject({ src: { uri: 'newspaper' }, renderingMode: 'original' });
-    expect(icon('feed').sf).toBeUndefined();
-    expect(image).toHaveBeenCalledWith('newspaper', 24, '#747474');
-
-    // The next question has no dim yet: no swap while its screen opens, a swap if none comes.
-    await act(async () => setSetupStep('trust'));
-    expect(icon('feed').sf).toBeDefined();
-    await wait(1100);
-    expect(icon('feed').sf).toBeUndefined();
-
-    // The Feed question never dims: the tabs stay grey as it opens.
-    await act(async () => setSetupStep('feed'));
-    expect(icon('feed').sf).toBeUndefined();
-
-    await end();
-    expect(icon('feed').sf).toBeDefined();
-    image.mockRestore();
 });
 
 // UIKit follows the phone's language, not the app's: setup's arrow is placed by the app's layout.

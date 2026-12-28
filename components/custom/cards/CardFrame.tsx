@@ -2,6 +2,8 @@
 
 import PressableCard from '@/components/custom/cards/PressableCard';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { useSetupSpot } from '@/components/custom/setup/SetupSpot';
+import { useSetupStep } from '@/lib/setup/setup-store';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
@@ -23,6 +25,8 @@ interface CardFrameProps {
     readonly bodyRef?: React.ComponentProps<typeof View>['ref'];
     /** A button inside the body, offered to screen readers as an action too. */
     readonly extraAction?: { readonly name: string; readonly label: string; readonly onPress: () => void };
+    /** Setup's question this card answers: its cover leaves the card open. */
+    readonly question: 'follow' | 'facts';
     readonly children: React.ReactNode;
 }
 
@@ -37,12 +41,17 @@ const CardFrame: React.FC<CardFrameProps> = ({
     testID,
     bodyRef,
     extraAction,
+    question,
     children,
 }) => {
     const dir = useOnboardingDirection();
     const c = useColors();
+    const open = useSetupStep() === question;
+    const spot = useSetupSpot({ name: removeTestID, level: open ? null : false, r: RADIUS });
     const card = (
         <View
+            {...spot}
+            collapsable={false}
             style={[
                 styles.card,
                 { flexDirection: dir.row, backgroundColor: c.surface, borderColor: c.line },
@@ -103,12 +112,13 @@ const CardFrame: React.FC<CardFrameProps> = ({
     );
 };
 
+const RADIUS = 14;
 const styles = StyleSheet.create({
     card: {
         alignItems: 'center',
         gap: 8,
         marginBottom: 12,
-        borderRadius: 14,
+        borderRadius: RADIUS,
         borderWidth: StyleSheet.hairlineWidth,
         paddingLeft: 16,
         paddingRight: 6,

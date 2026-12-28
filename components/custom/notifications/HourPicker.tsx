@@ -14,6 +14,8 @@ import { useColors } from '@/lib/theme/tokens';
 
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 
+import SetupSpot, { useSetupSpot } from '@/components/custom/setup/SetupSpot';
+
 import HourChips from './HourChips';
 import HourWheel from './HourWheel';
 
@@ -23,9 +25,11 @@ interface HourPickerProps {
   hours: readonly number[];
   onChange: (hours: number[]) => void;
   onSave?: () => void;
+  /** Setup's reminder question: what works is lit. */
+  inSetup?: boolean;
 }
 
-export default function HourPicker({ hours, onChange, onSave }: HourPickerProps) {
+export default function HourPicker({ hours, onChange, onSave, inSetup = false }: HourPickerProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const language = useAppLanguage();
@@ -35,6 +39,9 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
   const [asked, setWheelOpen] = useState<boolean | null>(null);
   // With no time there are no chips and no "+ Add", so the wheel stands.
   const wheelOpen = hours.length === 0 || (asked ?? true);
+
+  const saveSpot = useSetupSpot({ name: 'save', level: inSetup && wheelOpen && (wheelHour === null ? null : 'next'), r: 26 });
+  const removeSpot = useSetupSpot({ name: 'remove', level: inSetup && selected !== null && null });
 
   const format = (h: number) =>
     formatClockTime(new Date(2000, 0, 1, h).getTime(), language) ?? `${h}:00`;
@@ -69,18 +76,22 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
           onSelect={(h) => setSelected(h === selected ? null : h)}
           onAdd={add}
           addOpen={wheelOpen}
+          inSetup={inSetup}
         />
       ) : null}
       {wheelOpen ? (
         <>
-          <HourWheel
-            hour={wheelHour}
-            onChange={setWheelHour}
-            format={format}
-            label={t('onboarding.v2.notify.hour')}
-            testID="hour-picker-wheel"
-          />
+          <SetupSpot name="wheel" level={inSetup && (wheelHour === null ? 'next' : null)} r={16}>
+            <HourWheel
+              hour={wheelHour}
+              onChange={setWheelHour}
+              format={format}
+              label={t('onboarding.v2.notify.hour')}
+              testID="hour-picker-wheel"
+            />
+          </SetupSpot>
           <Pressable
+            {...saveSpot}
             onPress={save}
             disabled={wheelHour === null}
             accessibilityRole="button"
@@ -98,7 +109,7 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
         </>
       ) : null}
       {selected !== null ? (
-        <Pressable onPress={remove} accessibilityRole="button" style={styles.remove} testID="hour-picker-remove">
+        <Pressable {...removeSpot} onPress={remove} accessibilityRole="button" style={styles.remove} testID="hour-picker-remove">
           <Text style={[styles.removeText, { color: colors.ink2 }]}>
             {t('onboarding.v2.notify.remove', { time: format(selected) })}
           </Text>

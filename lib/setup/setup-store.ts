@@ -1,21 +1,26 @@
-// What setup's host, card and the real screens share: whether it is on, the question, and what the card and
-// the dimming need. Memory only; the host writes the question to the `onboarding_step` row.
+// What setup's host, card and the real screens share: whether it is on, the question, and what the card, the
+// dark cover and the glows need. Memory only; the host writes the question to the `onboarding_step` row.
 import { create } from 'zustand';
 
 export type SetupStep = 'live' | 'trust' | 'follow' | 'trial' | 'facts' | 'feed' | 'notifications' | 'ending';
-export type SetupBand = { top: number; height: number };
-// shortcut: `onAdvance` is never called; it stays only until setup-sheets.test.tsx stops passing it.
-type SetupHandlers = { onContinue: () => void; onAdvance?: () => void };
+/** How strongly a thing is lit: `next` breathes, `marked` also works, `quiet` stands beside the ray. */
+export type SetupLevel = 'next' | 'marked' | 'quiet';
+/** A place in the window the dark cover leaves open, `r` its corner. */
+export type SetupHole = { x: number; y: number; w: number; h: number; r: number; level: SetupLevel | null };
+type SetupHandlers = { onContinue: () => void };
 
 interface SetupState {
     userId: string | null;
     step: SetupStep | null;
-    band: SetupBand | null;
+    /** By the name of what lies there. */
+    holes: Readonly<Record<string, SetupHole>>;
+    /** The question whose "tap here to add more" bubble shows. */
+    bubble: SetupStep | null;
     asked: boolean;
     cardHeight: number;
 }
 
-const OFF: SetupState = { userId: null, step: null, band: null, asked: false, cardHeight: 0 };
+const OFF: SetupState = { userId: null, step: null, holes: {}, bubble: null, asked: false, cardHeight: 0 };
 const useStore = create<SetupState>(() => OFF);
 let handlers: SetupHandlers | null = null;
 
@@ -38,15 +43,26 @@ export function endSetup(): void {
 /** The host only. */
 export function setSetupStep(step: SetupStep): void {
     // A write that lands after a wipe leaves setup off.
-    if (isSetupOn()) useStore.setState({ step, band: null, asked: false });
+    if (isSetupOn()) useStore.setState({ step, holes: {}, bubble: null, asked: false });
 }
 
-/** The host only; null means no dimming. */
-export const useSetupBand = (): SetupBand | null => useStore((s) => s.band);
+/** The host only. */
+export const useSetupHoles = (): Readonly<Record<string, SetupHole>> => useStore((s) => s.holes);
 
-export function reportSetupBand(band: SetupBand | null): void {
-    const old = useStore.getState().band;
-    if (old?.top !== band?.top || old?.height !== band?.height) useStore.setState({ band });
+const SIDES = ['x', 'y', 'w', 'h', 'r', 'level'] as const;
+
+/** `name` tells the things of one question apart; null closes the hole. */
+export function reportSetupHole(name: string, hole: SetupHole | null): void {
+    const { [name]: old, ...rest } = useStore.getState().holes;
+    if (hole ? old && SIDES.every((k) => old[k] === hole[k]) : !old) return;
+    useStore.setState({ holes: hole ? { ...rest, [name]: hole } : rest });
+}
+
+export const useSetupBubble = (): SetupStep | null => useStore((s) => s.bubble);
+
+/** The host shows it; whatever the reader does next takes it away. */
+export function setSetupBubble(bubble: SetupStep | null): void {
+    if (useStore.getState().bubble !== bubble) useStore.setState({ bubble });
 }
 
 export const useSetupAsked = (): boolean => useStore((s) => s.asked);

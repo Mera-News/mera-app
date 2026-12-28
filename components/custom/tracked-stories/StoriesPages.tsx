@@ -6,11 +6,11 @@ import TapPressable from '@/components/custom/cards/TapPressable';
 import TabPages from '@/components/custom/nav/TabPages';
 import { OriginalToggle, OriginalViewScope } from '@/components/custom/original-view/OriginalView';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
-import { useReportSetupBand } from '@/components/custom/setup/use-setup-band';
+import SetupSpot from '@/components/custom/setup/SetupSpot';
 import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
 import { Text } from '@/components/ui/text';
 import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
-import { useSetupStep } from '@/lib/setup/setup-store';
+import { setSetupBubble, useSetupBubble, useSetupStep } from '@/lib/setup/setup-store';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useIsFocused } from 'expo-router';
@@ -44,6 +44,7 @@ export function StoriesPages() {
           <OriginalToggle compact />
         </View>
       }
+      onPick={dropBubble}
       renderPage={renderPage}
       testID="stories-pages"
     />
@@ -51,34 +52,38 @@ export function StoriesPages() {
   );
 }
 
-/** The header's "+ Follow a story". While setup's follow question has no story it is the one bright thing:
- *  judged from the read count, never a list that starts empty. */
+const dropBubble = () => setSetupBubble(null);
+
+/** The header's "+ Follow a story", lit on setup's follow question: judged from the read count, never a list
+ *  that starts empty. */
 function FollowStoryButton() {
   const { t } = useTranslation();
   const c = useColors();
   const focused = useIsFocused();
   const step = useSetupStep();
   const counts = useOnboardingCounts();
-  const band = useReportSetupBand(focused && step === 'follow' && counts?.follows === 0);
+  const bubble = useSetupBubble();
+  const level = focused && step === 'follow' && !!counts && (bubble || counts.follows === 0 ? 'next' : 'quiet');
   const label = t('meraHints.stories.follow');
   return (
-    <View {...band} collapsable={false}>
-      <TapPressable
-        onPress={openFollowSheet}
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        testID="stories-follow-story"
-        style={styles.tap}
-      >
-        <View style={[styles.pill, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}>
-          <MaterialIcons name="add" size={18} color={c.ink} allowFontScaling={false} />
-          {/* locked (1.2x): the longest of the 60 then fits a line of its own at 320 pt. Never cut. */}
-          <Text scaleTier="locked" style={[styles.label, { color: c.ink }]}>
-            {label}
-          </Text>
-        </View>
-      </TapPressable>
-    </View>
+    <TapPressable
+      onPress={() => {
+        dropBubble();
+        openFollowSheet();
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      testID="stories-follow-story"
+      style={styles.tap}
+    >
+      <SetupSpot name="follow" level={level} style={[styles.pill, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}>
+        <MaterialIcons name="add" size={18} color={c.ink} allowFontScaling={false} />
+        {/* locked (1.2x): the longest of the 60 then fits a line of its own at 320 pt. Never cut. */}
+        <Text scaleTier="locked" style={[styles.label, { color: c.ink }]}>
+          {label}
+        </Text>
+      </SetupSpot>
+    </TapPressable>
   );
 }
 

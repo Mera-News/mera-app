@@ -6,9 +6,9 @@ import path from 'node:path';
 
 const ROOT = path.resolve(__dirname, '../../..');
 const DIRS = ['components/custom/onboarding', 'components/custom/auth/first-launch', 'components/custom/sheets', 'components/custom/setup'];
-// The hour picker moved out of onboarding (Settings shares it) but still renders there; so do the
-// words setup adds to Explore.
-const FILES = [...['HourChips', 'HourPicker', 'HourWheel'].map((f) => `notifications/${f}`), 'explore/ExploreTip', 'explore/NoPublications'].map(
+// The hour picker moved out of onboarding (Settings shares it) but still renders there; so does the
+// Explore page with no publications.
+const FILES = [...['HourChips', 'HourPicker', 'HourWheel'].map((f) => `notifications/${f}`), 'explore/NoPublications'].map(
     (f) => path.join(ROOT, 'components/custom', `${f}.tsx`),
 );
 

@@ -20,6 +20,7 @@ import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keybo
 import type { Outlet } from '@/components/custom/onboarding/flow/use-outlets';
 import { PlaceMatchList, PublicationMatchList } from '@/components/custom/onboarding/parts/MatchLists';
 import { followWithTab } from '@/components/custom/publication-preferences/follow-publication';
+import SetupSpot, { useSetupSpot } from '@/components/custom/setup/SetupSpot';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { Appear } from '@/components/ui/appear';
 import { Pressable } from '@/components/ui/pressable';
@@ -34,7 +35,7 @@ import { addPublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry } from '@/lib/explore/world-pages';
 import { placeTab, type ExploreSide } from '@/lib/navigation/page-order';
 import { useListEndClearance, useTabBarClearance, useTabBarTop } from '@/lib/navigation/tab-bar';
-import { isSetupOn, useSetupCardRoom } from '@/lib/setup/setup-store';
+import { isSetupOn, useSetupCardRoom, useSetupOn } from '@/lib/setup/setup-store';
 import { tint, useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -85,11 +86,14 @@ export function AddField({ side, autoFocus, added, onClose }: AddFieldProps) {
         };
     }, [onClose]);
     const label = t(side === 'places' ? 'explore.setup.field' : 'explore.findPublication');
+    const inSetup = useSetupOn();
+    // The rows come next once there are some: Publications lists a few before a word is typed.
+    const spot = useSetupSpot({ name: 'field', level: inSetup && (side === 'places' && !typed.trim() ? 'next' : 'marked') });
     const filled = added || !!typed.trim();
     const enter = () => (typed.trim() ? useWords.setState({ held: true }) : void onClose());
     return (
         <Appear style={styles.row}>
-            <View style={[styles.box, { borderColor: focused ? colors.ink : colors.ink3 }]}>
+            <View {...spot} style={[styles.box, { borderColor: focused ? colors.ink : colors.ink3 }]}>
                 <MaterialIcons name={side === 'places' ? 'place' : 'newspaper'} size={20} color={colors.ink3} {...DECORATIVE_ICON_A11Y} />
                 <TextInput
                     autoFocus={autoFocus}
@@ -127,9 +131,14 @@ export function AddField({ side, autoFocus, added, onClose }: AddFieldProps) {
             </View>
             {focused ? (
                 <Pressable onPress={enter} accessibilityRole="button" accessibilityLabel={t('common.done')} style={styles.done} testID="explore-add-done">
-                    <View style={[styles.check, filled ? { backgroundColor: colors.accent, borderColor: colors.accent } : { borderColor: colors.ink3 }]}>
+                    <SetupSpot
+                        name="check"
+                        level={inSetup && 'marked'}
+                        pad={2}
+                        style={[styles.check, filled ? { backgroundColor: colors.accent, borderColor: colors.accent } : { borderColor: colors.ink3 }]}
+                    >
                         <MaterialIcons name="check" size={22} color={filled ? colors.onAccent : colors.ink3} {...DECORATIVE_ICON_A11Y} />
-                    </View>
+                    </SetupSpot>
                 </Pressable>
             ) : null}
         </Appear>
@@ -154,6 +163,15 @@ interface AddListProps {
 
 export function AddList({ side, ...props }: AddListProps) {
     return side === 'places' ? <AddPlaces {...props} /> : <AddPublications {...props} />;
+}
+
+/** Round the rows, at their own corner. */
+function Matches({ children }: { children: React.ReactNode }) {
+    return (
+        <SetupSpot name="list" level={useSetupOn() && 'next'} r={12}>
+            {children}
+        </SetupSpot>
+    );
 }
 
 type SideProps = Omit<AddListProps, 'side'>;
@@ -230,19 +248,21 @@ function AddPlaces(props: SideProps) {
     if (!query) return null;
     if (!countries.length && !towns.length && !searching && !failed && !noMatch) return null;
     return (
-        <PlaceMatchList
-            room={room}
-            countries={countries}
-            towns={towns}
-            has={(id) => ids.includes(id as PageId)}
-            onCountry={(hit) => addCountry(hit.alpha2)}
-            onTown={addTown}
-            searching={searching}
-            failed={failed}
-            onRetry={retry}
-            noMatch={noMatch}
-            testID="explore-add"
-        />
+        <Matches>
+            <PlaceMatchList
+                room={room}
+                countries={countries}
+                towns={towns}
+                has={(id) => ids.includes(id as PageId)}
+                onCountry={(hit) => addCountry(hit.alpha2)}
+                onTown={addTown}
+                searching={searching}
+                failed={failed}
+                onRetry={retry}
+                noMatch={noMatch}
+                testID="explore-add"
+            />
+        </Matches>
     );
 }
 
@@ -273,19 +293,21 @@ function AddPublications(props: SideProps) {
     });
     if (!rows.length && !waiting && !failed && !none) return null;
     return (
-        <PublicationMatchList
-            room={room}
-            query={query}
-            rows={rows}
-            has={has}
-            labelOf={(o) => (has(o) ? shownName(o) : t('nav.arrange.addA11y', { name: shownName(o) }))}
-            onPick={pick}
-            searching={waiting}
-            failed={failed}
-            onRetry={retry}
-            noMatch={none}
-            testID="explore-add"
-        />
+        <Matches>
+            <PublicationMatchList
+                room={room}
+                query={query}
+                rows={rows}
+                has={has}
+                labelOf={(o) => (has(o) ? shownName(o) : t('nav.arrange.addA11y', { name: shownName(o) }))}
+                onPick={pick}
+                searching={waiting}
+                failed={failed}
+                onRetry={retry}
+                noMatch={none}
+                testID="explore-add"
+            />
+        </Matches>
     );
 }
 

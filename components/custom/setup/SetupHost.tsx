@@ -52,7 +52,6 @@ import {
     setSetupStep,
     setupUserId,
     useSetupAsked,
-    useSetupBand,
     useSetupOn,
     useSetupStep,
     type SetupStep,
@@ -64,6 +63,7 @@ import { getMeraAi, useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 
 import SetupCard from './SetupCard';
+import SetupFocus from './SetupFocus';
 import { clearTrialStartedHere, readTrialStartedHere, writeTrialStartedHere } from './trial-mark';
 import { useSetupAdded } from './use-setup-added';
 
@@ -134,7 +134,6 @@ function Setup({ userId }: { userId: string }) {
     const step = useSetupStep();
     const added = useSetupAdded(step);
     const asked = useSetupAsked();
-    const band = useSetupBand();
     const sheet = useAppSheet((s) => s.sheet);
     const barTop = useTabBarTop();
     // Asked for as setup opens, so the trial page never waits.
@@ -461,12 +460,7 @@ function Setup({ userId }: { userId: string }) {
 
     return (
         <>
-            {band ? (
-                <>
-                    <View style={[styles.dim, { top: 0, height: band.top }]} testID="setup-dim-above" />
-                    <View style={[styles.dim, { top: band.top + band.height, bottom: 0 }]} testID="setup-dim-below" />
-                </>
-            ) : null}
+            <SetupFocus step={step} added={added} sheet={!!sheet} />
             {strip}
             <SetupCard />
         </>
@@ -490,6 +484,5 @@ async function finishInBackground(fallbackUserId: string): Promise<void> {
 }
 
 const styles = StyleSheet.create({
-    dim: { position: 'absolute', left: 0, right: 0, backgroundColor: 'rgba(0,0,0,0.6)' },
     edge: { position: 'absolute', top: 0, bottom: 0, width: EDGE_WIDTH },
 });

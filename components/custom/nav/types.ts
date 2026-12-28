@@ -73,6 +73,8 @@ export interface TabPagesProps {
   readonly onPick?: () => void;
   /** Explore: the width a tooltip covers at the chip row's end. */
   readonly endClear?: number;
+  /** Setup's questions here: what its cover leaves open. The Feed's own question opens the page by itself. */
+  readonly uncovered?: { readonly chips: boolean; readonly page: boolean };
   /** Explore: the header's top row, over the chips. */
   readonly top?: React.ReactNode;
   /** Explore: chips a long press can remove (× on the chip). World never is. */

@@ -161,6 +161,7 @@ const FollowedStoryCard: React.FC<FollowedStoryCardProps> = ({
 
     return (
         <CardFrame
+            question="follow"
             label={label}
             onPress={onPress}
             onLongPress={onLongPress}

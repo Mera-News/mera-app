@@ -1,12 +1,12 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { MaterialIcons } from '@expo/vector-icons';
-import { I18nManager, type ImageSourcePropType, Platform, View } from 'react-native';
+import { I18nManager, Platform, View } from 'react-native';
 
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import ModelDownloadBanner from '@/components/custom/ModelDownloadBanner';
 import { setTabDot, useTabDot } from '@/components/custom/nav/current-surface';
-import { useSetupBand, useSetupOn, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
+import { useSetupOn } from '@/lib/setup/setup-store';
 import { TAB_LABEL_KEYS, TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
 import { useOpeningTabBack } from '@/components/custom/nav/use-opening-tab-back';
 import { useStoriesDot } from '@/components/custom/tracked-stories/use-stories-dot';
@@ -14,7 +14,7 @@ import { useStarredPublicationsSync } from '@/components/custom/cards/use-starre
 import { observeUnreadCount } from '@/lib/database/services/notification-service';
 import { useChecksUnseen } from '@/lib/stores/fact-checks-store';
 import { useFloatingChatShown } from '@/lib/stores/floating-chat-store';
-import { useColors, useThemeMode } from '@/lib/theme/tokens';
+import { useColors } from '@/lib/theme/tokens';
 import { type ReactElement, useEffect, useState } from 'react';
 import { useSegments } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -32,42 +32,6 @@ import { useTranslation } from 'react-i18next';
 const { Badge, Icon, Label, VectorIcon } = NativeTabs.Trigger;
 
 type Glyph = 'newspaper' | 'format-list-bulleted' | 'public' | 'bookmark-border' | 'settings';
-const GLYPHS: readonly Glyph[] = ['newspaper', 'format-list-bulleted', 'public', 'bookmark-border', 'settings'];
-/** How long a question with no dim yet may still be about to show one. */
-const DIM_WAIT_MS = 1_000;
-
-/** Setup's closed tabs. Under the dim they stay symbols, which read as drawn. With no dim they need the grey
- *  baked into an image: iOS 26 paints every unpicked SF Symbol in the label colour, whatever iconColor says.
- *  The images are loaded ahead, so a swap never shows an empty place. */
-function useFadedTabs(setup: boolean): { images: Partial<Record<Glyph, ImageSourcePropType>>; color: string } {
-    const colors = useColors();
-    const faint = useThemeMode() === 'light' ? colors.ink3 : '#747474';
-    const step = useSetupStep();
-    const band = useSetupBand();
-    // The question that has had its dim, or long enough to show one.
-    const [settled, setSettled] = useState<SetupStep | null>(null);
-    useEffect(() => {
-        if (band) {
-            setSettled(step);
-            return undefined;
-        }
-        const timer = setTimeout(() => setSettled(step), DIM_WAIT_MS);
-        return () => clearTimeout(timer);
-    }, [step, band]);
-    // The Feed question never dims.
-    const undimmed = !band && step !== null && (settled === step || step === 'feed');
-    const [images, setImages] = useState<Partial<Record<Glyph, ImageSourcePropType>>>({});
-    useEffect(() => {
-        if (!setup || Platform.OS !== 'ios') return;
-        for (const glyph of GLYPHS) {
-            void MaterialIcons.getImageSource(glyph, 24, faint).then((source) => {
-                if (source) setImages((loaded) => ({ ...loaded, [glyph]: source }));
-            });
-        }
-    }, [setup, faint]);
-    // Under the dim the symbols take ink, which dims to the drawing's grey where iconColor does apply.
-    return { images: setup && undimmed ? images : {}, color: undimmed ? faint : colors.ink };
-}
 
 export default function AppLayout() {
     const { t } = useTranslation();
@@ -91,15 +55,9 @@ export default function AppLayout() {
     const setup = useSetupOn();
     const open = (useSegments() as string[])[2];
     const stopped = (tab: TabId) => ({ disabled: setup && tab !== open, disablePopToTop: setup || undefined });
-    const faded = useFadedTabs(setup);
-    const icon = (tab: TabId, symbol: 'newspaper' | 'list.bullet.indent' | 'globe' | 'bookmark' | 'gearshape', glyph: Glyph) => {
-        const grey = tab !== open ? faded.images[glyph] : undefined;
-        return grey ? (
-            <Icon src={grey} renderingMode="original" />
-        ) : (
-            <Icon sf={{ default: symbol, selected: symbol }} src={<VectorIcon family={MaterialIcons} name={glyph} />} />
-        );
-    };
+    const icon = (symbol: 'newspaper' | 'list.bullet.indent' | 'globe' | 'bookmark' | 'gearshape', glyph: Glyph) => (
+        <Icon sf={{ default: symbol, selected: symbol }} src={<VectorIcon family={MaterialIcons} name={glyph} />} />
+    );
     const dot = {
         feed: useTabDot('feed'),
         stories: useTabDot('stories'),
@@ -137,28 +95,28 @@ export default function AppLayout() {
             <NativeTabs.Trigger key="feed" name="feed" {...stopped('feed')} disableScrollToTop accessibilityLabel={label('feed', dot.feed)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.feed)}</Label>
                 <Badge hidden={setup || !dot.feed} />
-                {icon('feed', 'newspaper', 'newspaper')}
+                {icon('newspaper', 'newspaper')}
             </NativeTabs.Trigger>
         ),
         stories: (
             <NativeTabs.Trigger key="stories" name="stories" {...stopped('stories')} disableScrollToTop accessibilityLabel={label('stories', storiesDot)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.stories)}</Label>
                 <Badge hidden={setup || !storiesDot} />
-                {icon('stories', 'list.bullet.indent', 'format-list-bulleted')}
+                {icon('list.bullet.indent', 'format-list-bulleted')}
             </NativeTabs.Trigger>
         ),
         world: (
             <NativeTabs.Trigger key="world" name="world" {...stopped('world')} disableScrollToTop accessibilityLabel={label('world', dot.world)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.world)}</Label>
                 <Badge hidden={setup || !dot.world} />
-                {icon('world', 'globe', 'public')}
+                {icon('globe', 'public')}
             </NativeTabs.Trigger>
         ),
         library: (
             <NativeTabs.Trigger key="library" name="library" {...stopped('library')} disableScrollToTop accessibilityLabel={label('library', libraryDot)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.library)}</Label>
                 <Badge hidden={setup || !libraryDot} />
-                {icon('library', 'bookmark', 'bookmark-border')}
+                {icon('bookmark', 'bookmark-border')}
             </NativeTabs.Trigger>
         ),
         you: (
@@ -166,7 +124,7 @@ export default function AppLayout() {
                 <Label hidden>{t(TAB_LABEL_KEYS.you)}</Label>
                 <Badge hidden={setup || !dot.you} />
                 {/* Settings (folder `you`): the gear. */}
-                {icon('you', 'gearshape', 'settings')}
+                {icon('gearshape', 'settings')}
             </NativeTabs.Trigger>
         ),
     };
@@ -186,10 +144,10 @@ export default function AppLayout() {
                     // Android Back between tabs is useOpeningTabBack's.
                     backBehavior="none"
                     // Outline glyphs in ink3, the picked one in ink (the boards'
-                    // tab bar). The selected PILL's tint is the system's on
+                    // tab bar); in setup all in ink, which its cover dims. The selected PILL's tint is the system's on
                     // iOS 26 (no prop reaches it; native list).
                     tintColor={colors.ink}
-                    iconColor={{ default: setup ? faded.color : colors.ink3, selected: colors.ink }}
+                    iconColor={{ default: setup ? colors.ink : colors.ink3, selected: colors.ink }}
                     badgeBackgroundColor={colors.accentMark}
                     minimizeBehavior={setup ? 'never' : 'onScrollDown'}
                     // iOS: under the open chat the bar still took presses meant

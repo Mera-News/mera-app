@@ -132,9 +132,7 @@ interface PageStripProps {
   readonly onReorder?: (ids: PageId[]) => void;
   /** Setup: every removable chip carries × after its name, always. */
   readonly inlineRemove?: boolean;
-  /** The top row is drawn only: not pressable, not read. */
-  readonly picture?: boolean;
-  /** Setup: the segmented track is drawn only. The side controls stay live. */
+  /** Setup: the segmented track, or the chips, are drawn only. The side controls and the top row stay live. */
   readonly dead?: boolean;
   /** Explore's add field is open: × is inside the chip, not a badge. */
   readonly crossInside?: boolean;
@@ -391,7 +389,6 @@ const PageStrip: React.FC<PageStripProps> = ({
   fullWidth = false,
   mirrored = false,
   inlineRemove = false,
-  picture = false,
   dead = false,
   crossInside = false,
   endClear = 0,
@@ -534,7 +531,6 @@ const PageStrip: React.FC<PageStripProps> = ({
   }
 
   if (!segmented) {
-    const drawn = picture ? ({ pointerEvents: 'none', ...GLYPH_HIDDEN } as const) : null;
     /* The row's own padding (not the scroller's), so each pill's layout x is its place in the scrolled content. */
     const row = (
       <View
@@ -553,10 +549,14 @@ const PageStrip: React.FC<PageStripProps> = ({
     );
     return (
       <View pointerEvents="box-none" testID="page-strip">
-        {top && drawn ? <View {...drawn}>{top}</View> : top}
+        {top}
         {/* No empty row: Publications with no tab starts its list right under the top row. */}
         {pills.length ? (
-        <View style={[styles.pillRow, styles.fullBleed, top ? styles.underTop : null, trailing ? styles.pillRowEnd : null]} pointerEvents="box-none">
+        <View
+          style={[styles.pillRow, styles.fullBleed, top ? styles.underTop : null, trailing ? styles.pillRowEnd : null]}
+          {...(dead ? ({ pointerEvents: 'none', ...GLYPH_HIDDEN } as const) : { pointerEvents: 'box-none' as const })}
+          testID="page-strip-chips"
+        >
           <Animated.ScrollView
             ref={scrollRef}
             style={trailing ? styles.pillScroll : undefined}

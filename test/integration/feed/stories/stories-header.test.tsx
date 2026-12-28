@@ -13,6 +13,7 @@ import { trackStory } from '@/lib/database/services/tracked-story-service';
 import { beginSetup, endSetup, setSetupStep } from '@/lib/setup/setup-store';
 import { initI18nEn } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
+import { Holes, lit, measureAt, seen } from '@/test/integration/persona/setup-holes';
 
 jest.mock('expo-router', () => ({
     router: { push: () => undefined },
@@ -32,18 +33,11 @@ jest.mock('@/components/custom/tracked-stories/TrackedStoriesScreen', () => func
 });
 const mockOpen = jest.fn();
 jest.mock('@/components/custom/sheets/sheet-store', () => ({ openFollowSheet: () => mockOpen() }));
-const mockBand = jest.fn();
-jest.mock('@/components/custom/setup/use-setup-band', () => ({
-    useReportSetupBand: (active: boolean) => {
-        mockBand(active);
-        return {};
-    },
-}));
 
 beforeAll(initI18nEn);
 beforeEach(() => {
     mockOpen.mockClear();
-    mockBand.mockClear();
+    measureAt(240, 60, 148, 32);
 });
 afterEach(async () => {
     await act(async () => endSetup());
@@ -55,7 +49,6 @@ it('sits in the header beside the title and opens the sheet', async () => {
     expect(screen.getByTestId('page-strip-title')).toHaveTextContent('Stories');
     await fireEvent.press(screen.getByTestId('stories-follow-story'));
     expect(mockOpen).toHaveBeenCalledTimes(1);
-    expect(mockBand).not.toHaveBeenCalledWith(true);
 });
 
 it('in a long language drops under the title, whole, and the list starts under the taller header', async () => {
@@ -81,11 +74,17 @@ it('in a long language drops under the title, whole, and the list starts under t
 it('in setup, on the follow step with nothing followed, it is live and the bright thing', async () => {
     beginSetup('user-1');
     setSetupStep('follow');
-    await render(<StoriesPages />);
+    await render(
+        <>
+            <StoriesPages />
+            <Holes />
+        </>,
+    );
     // Not hidden from a screen reader, and it takes a touch.
     await fireEvent.press(screen.getByTestId('stories-follow-story'));
     expect(mockOpen).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(mockBand).toHaveBeenLastCalledWith(true));
+    await waitFor(() => expect(lit()).toEqual({ follow: 'next' }));
+    expect(seen.holes.follow).toMatchObject({ y: 60, h: 32, r: 16 });
     await act(async () => void (await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'Port strike' })));
-    await waitFor(() => expect(mockBand).toHaveBeenLastCalledWith(false));
+    await waitFor(() => expect(lit()).toEqual({ follow: 'quiet' }));
 });
