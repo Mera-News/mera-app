@@ -648,7 +648,7 @@
     "followStoryA11y": "Fuata {{story}}",
     "followAnotherAngle": "Fuata mtazamo mwingine",
     "keepFor": {
-      "label": "Weka makala kwa",
+      "label": "Hifadhi makala kwenye kifaa kwa",
       "twoDays": "siku 2",
       "oneWeek": "wiki 1",
       "oneMonth": "mwezi 1",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Hadithi imefuatiliwa. Fuatilia zaidi, au bonyeza Endelea.",
         "storiesFollowed_other": "Hadithi zimefuatiliwa. Fuatilia zaidi, au bonyeza Endelea.",
         "factsAdded_one": "Taarifa imeongezwa. Ongeza zaidi, au bonyeza Endelea.",
-        "factsAdded_other": "Taarifa zimeongezwa. Ongeza zaidi, au bonyeza Endelea."
+        "factsAdded_other": "Taarifa zimeongezwa. Ongeza zaidi, au bonyeza Endelea.",
+        "feed": "Mlisho wako uko hapa",
+        "moreStories": "Gusa hapa kufuatilia hadithi zaidi",
+        "timesAdded_one": "Kikumbusho kimeongezwa. Ongeza zaidi, au bonyeza Endelea.",
+        "timesAdded_other": "Vikumbusho vimeongezwa. Ongeza zaidi, au bonyeza Endelea."
+      },
+      "locked": {
+        "article": "Unaweza kusoma makala hii mara tu utakapomaliza hatua za kuanza.",
+        "story": "Unaweza kufungua hadithi hii mara tu utakapomaliza hatua za kuanza.",
+        "tab": "Unaweza kutumia kichupo hiki mara tu utakapomaliza hatua za kuanza.",
+        "publication": "Unaweza kufungua chapisho hili mara tu utakapomaliza hatua za kuanza."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Ramani ndogo ya Mlisho",
     "openOn": "Fungua kwenye",
     "meraButtonTitle": "Kitufe cha Mera",
-    "meraButtonHint": "Chagua rangi ya kitufe kinachoelea cha Mera. Kinabaki kile kile katika hali ya mwanga na giza."
+    "meraButtonHint": "Chagua rangi ya kitufe kinachoelea cha Mera. Kinabaki kile kile katika hali ya mwanga na giza.",
+    "originalPublicationNames": "Majina asili ya machapisho"
   },
   "freeTier": {
     "seePlans": "Ona mipango"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Kutafuta habari",
-            "body": "Aikoni ya utafutaji iliyo sehemu ya juu ya kichupo cha Habari hutafuta katika habari ambazo Mera imepata. Ni kwa ajili ya \"nini kilitokea kuhusu jambo hilo\", si kwa utafiti."
+            "body": "Aikoni ya utafutaji iliyo juu kushoto ya kichupo cha Gundua hutafuta katika habari ambazo Mera imepata. Ni kwa ajili ya \"nini kilitokea kuhusu jambo hilo\", si kwa utafiti."
           }
         }
       },

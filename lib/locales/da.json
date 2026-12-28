@@ -648,7 +648,7 @@
     "followStoryA11y": "Følg {{story}}",
     "followAnotherAngle": "Følg en anden vinkel",
     "keepFor": {
-      "label": "Gem artikler i",
+      "label": "Gem artikler på din enhed",
       "twoDays": "2 dage",
       "oneWeek": "1 uge",
       "oneMonth": "1 måned",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Historie fulgt. Følg flere, eller tryk på Fortsæt.",
         "storiesFollowed_other": "Historier fulgt. Følg flere, eller tryk på Fortsæt.",
         "factsAdded_one": "Faktum tilføjet. Tilføj flere, eller tryk på Fortsæt.",
-        "factsAdded_other": "Fakta tilføjet. Tilføj flere, eller tryk på Fortsæt."
+        "factsAdded_other": "Fakta tilføjet. Tilføj flere, eller tryk på Fortsæt.",
+        "feed": "Dit feed ligger her",
+        "moreStories": "Tryk her for at følge flere historier",
+        "timesAdded_one": "Tidspunkt tilføjet. Tilføj flere, eller tryk på Fortsæt.",
+        "timesAdded_other": "Tidspunkter tilføjet. Tilføj flere, eller tryk på Fortsæt."
+      },
+      "locked": {
+        "article": "Du kan læse dette, når du har gennemført introduktionen.",
+        "story": "Du kan åbne denne historie, når du har gennemført introduktionen.",
+        "tab": "Du kan bruge denne fane, når du har gennemført introduktionen.",
+        "publication": "Du kan åbne dette medie, når du har gennemført introduktionen."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Feed-minikort",
     "openOn": "Åbn på",
     "meraButtonTitle": "Mera-knap",
-    "meraButtonHint": "Vælg farven på den svævende Mera-knap. Den er den samme i lys og mørk tilstand."
+    "meraButtonHint": "Vælg farven på den svævende Mera-knap. Den er den samme i lys og mørk tilstand.",
+    "originalPublicationNames": "Originale mediernavne"
   },
   "freeTier": {
     "seePlans": "Se abonnementer"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Søg i nyhederne",
-            "body": "Søgeikonet øverst i fanen Historier søger i de nyheder, Mera har fundet. Det er til \"hvad skete der med den sag\", ikke til research."
+            "body": "Søgeikonet øverst til venstre i fanen Udforsk søger i de nyheder, Mera har fundet. Det er til \"hvad skete der med den sag\", ikke til research."
           }
         }
       },

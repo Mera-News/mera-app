@@ -704,7 +704,7 @@
     "followStoryA11y": "Sekti {{story}}",
     "followAnotherAngle": "Sekti kitu kampu",
     "keepFor": {
-      "label": "Saugoti straipsnius",
+      "label": "Saugoti straipsnius įrenginyje",
       "twoDays": "2 dienas",
       "oneWeek": "1 savaitę",
       "oneMonth": "1 mėnesį",
@@ -901,7 +901,19 @@
         "factsAdded_one": "Faktas pridėtas. Pridėk dar arba spustelėk „Tęsti“.",
         "factsAdded_few": "Faktai pridėti. Pridėk dar arba spustelėk „Tęsti“.",
         "factsAdded_many": "Faktų pridėta. Pridėk dar arba spustelėk „Tęsti“.",
-        "factsAdded_other": "Faktų pridėta. Pridėk dar arba spustelėk „Tęsti“."
+        "factsAdded_other": "Faktų pridėta. Pridėk dar arba spustelėk „Tęsti“.",
+        "feed": "Čia yra tavo srautas",
+        "moreStories": "Spustelėk ir sek daugiau istorijų",
+        "timesAdded_one": "Priminimas pridėtas. Pridėk dar arba spustelėk „Tęsti“.",
+        "timesAdded_few": "Priminimai pridėti. Pridėk dar arba spustelėk „Tęsti“.",
+        "timesAdded_many": "Priminimų pridėta. Pridėk dar arba spustelėk „Tęsti“.",
+        "timesAdded_other": "Priminimų pridėta. Pridėk dar arba spustelėk „Tęsti“."
+      },
+      "locked": {
+        "article": "Šį straipsnį galėsi perskaityti baigęs pradinį nustatymą.",
+        "story": "Šią istoriją galėsi atidaryti baigęs pradinį nustatymą.",
+        "tab": "Šiuo skirtuku galėsi naudotis baigęs pradinį nustatymą.",
+        "publication": "Šį leidinį galėsi atidaryti baigęs pradinį nustatymą."
       }
     }
   },
@@ -2025,7 +2037,8 @@
     "minimapTitle": "Srauto mini žemėlapis",
     "openOn": "Atidaryti su",
     "meraButtonTitle": "Mera mygtukas",
-    "meraButtonHint": "Pasirinkite plaukiojančio Mera mygtuko spalvą. Ji išlieka ta pati šviesiame ir tamsiame režime."
+    "meraButtonHint": "Pasirinkite plaukiojančio Mera mygtuko spalvą. Ji išlieka ta pati šviesiame ir tamsiame režime.",
+    "originalPublicationNames": "Originalūs leidinių pavadinimai"
   },
   "freeTier": {
     "seePlans": "Žiūrėti planus"
@@ -2350,7 +2363,7 @@
           },
           "search": {
             "headline": "Naujienų paieška",
-            "body": "Paieškos piktograma skirtuko „Istorijos“ viršuje ieško tarp Mera surastų naujienų. Ji skirta klausimui „kas ten nutiko su tuo reikalu“, o ne išsamiems tyrimams."
+            "body": "Paieškos piktograma skirtuko „Naršyti“ viršutiniame kairiajame kampe ieško tarp Mera surastų naujienų. Ji skirta klausimui „kas ten nutiko su tuo reikalu“, o ne išsamiems tyrimams."
           }
         }
       },

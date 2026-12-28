@@ -648,7 +648,7 @@
     "followStoryA11y": "Sundan ang {{story}}",
     "followAnotherAngle": "Sundan ang ibang anggulo",
     "keepFor": {
-      "label": "Itago ang mga artikulo nang",
+      "label": "Panatilihin ang mga artikulo sa device",
       "twoDays": "2 araw",
       "oneWeek": "1 linggo",
       "oneMonth": "1 buwan",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "May sinusundan ka nang kuwento. Sundan pa ang iba, o i-tap ang Magpatuloy.",
         "storiesFollowed_other": "Sinusundan mo na ang mga kuwento. Sundan pa ang iba, o i-tap ang Magpatuloy.",
         "factsAdded_one": "May nadagdag na fact. Magdagdag pa, o i-tap ang Magpatuloy.",
-        "factsAdded_other": "Nadagdag na ang mga fact. Magdagdag pa, o i-tap ang Magpatuloy."
+        "factsAdded_other": "Nadagdag na ang mga fact. Magdagdag pa, o i-tap ang Magpatuloy.",
+        "feed": "Nandito ang iyong feed",
+        "timesAdded_one": "May nadagdag na oras. Magdagdag pa, o i-tap ang Magpatuloy.",
+        "timesAdded_other": "Nadagdag na ang mga oras. Magdagdag pa, o i-tap ang Magpatuloy.",
+        "moreStories": "Mag-tap dito para sundan pa ang mga kuwento"
+      },
+      "locked": {
+        "article": "Mababasa mo ang artikulong ito pagkatapos ng setup.",
+        "story": "Mabubuksan mo ang kuwentong ito pagkatapos ng setup.",
+        "tab": "Magagamit mo ang tab na ito pagkatapos ng setup.",
+        "publication": "Mabubuksan mo ang publikasyong ito pagkatapos ng setup."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Minimap ng Feed",
     "openOn": "Magbukas sa",
     "meraButtonTitle": "Mera button",
-    "meraButtonHint": "Pumili ng kulay ng lumulutang na Mera button. Pareho ito sa light at dark mode."
+    "meraButtonHint": "Pumili ng kulay ng lumulutang na Mera button. Pareho ito sa light at dark mode.",
+    "originalPublicationNames": "Mga orihinal na pangalan ng publikasyon"
   },
   "freeTier": {
     "seePlans": "Tingnan ang mga plano"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Paghahanap sa balita",
-            "body": "Gamit ang search icon sa itaas ng tab na Mga Kuwento, makakapaghanap ka sa mga balitang nakita ng Mera. Para ito sa \"ano na ang nangyari doon\", hindi para sa pananaliksik."
+            "body": "Gamit ang search icon sa kaliwang itaas ng tab na Tuklasin, makakapaghanap ka sa mga balitang nakita ng Mera. Para ito sa \"ano na ang nangyari doon\", hindi para sa pananaliksik."
           }
         }
       },

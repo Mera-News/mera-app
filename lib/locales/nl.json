@@ -438,7 +438,17 @@
         "storiesFollowed_one": "Verhaal gevolgd. Volg meer, of tik op Doorgaan.",
         "storiesFollowed_other": "Verhalen gevolgd. Volg meer, of tik op Doorgaan.",
         "factsAdded_one": "Feit toegevoegd. Voeg meer toe of tik op Doorgaan.",
-        "factsAdded_other": "Feiten toegevoegd. Voeg meer toe of tik op Doorgaan."
+        "factsAdded_other": "Feiten toegevoegd. Voeg meer toe of tik op Doorgaan.",
+        "feed": "Hier vind je je feed",
+        "moreStories": "Tik hier om meer verhalen te volgen",
+        "timesAdded_one": "Tijdstip toegevoegd. Voeg meer toe of tik op Doorgaan.",
+        "timesAdded_other": "Tijdstippen toegevoegd. Voeg meer toe of tik op Doorgaan."
+      },
+      "locked": {
+        "article": "Je kunt dit artikel lezen als je de introductie hebt afgerond.",
+        "story": "Je kunt dit verhaal openen als je de introductie hebt afgerond.",
+        "tab": "Je kunt dit tabblad gebruiken als je de introductie hebt afgerond.",
+        "publication": "Je kunt dit medium openen als je de introductie hebt afgerond."
       }
     }
   },
@@ -1224,7 +1234,7 @@
     "followStoryA11y": "{{story}} volgen",
     "followAnotherAngle": "Volg een andere invalshoek",
     "keepFor": {
-      "label": "Artikelen bewaren voor",
+      "label": "Artikelen op je apparaat bewaren voor",
       "twoDays": "2 dagen",
       "oneWeek": "1 week",
       "oneMonth": "1 maand",
@@ -1680,7 +1690,8 @@
     "minimapTitle": "Feed-minimap",
     "openOn": "Openen op",
     "meraButtonTitle": "Mera-knop",
-    "meraButtonHint": "Kies de kleur van de zwevende Mera-knop. Die blijft hetzelfde in de lichte en donkere modus."
+    "meraButtonHint": "Kies de kleur van de zwevende Mera-knop. Die blijft hetzelfde in de lichte en donkere modus.",
+    "originalPublicationNames": "Oorspronkelijke namen van media"
   },
   "freeTier": {
     "seePlans": "Zie plannen"
@@ -2117,7 +2128,7 @@
           },
           "search": {
             "headline": "Nieuws zoeken",
-            "body": "Het zoekicoon bovenaan het tabblad Verhalen zoekt in het nieuws dat Mera heeft gevonden. Het is bedoeld voor 'hoe is dat ook alweer afgelopen', niet voor onderzoek."
+            "body": "Het zoekicoon linksboven op het tabblad Verkennen zoekt in het nieuws dat Mera heeft gevonden. Het is bedoeld voor 'hoe is dat ook alweer afgelopen', niet voor onderzoek."
           }
         }
       },

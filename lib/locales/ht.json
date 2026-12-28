@@ -648,7 +648,7 @@
     "followStoryA11y": "Swiv {{story}}",
     "followAnotherAngle": "Swiv yon lòt pèspektiv",
     "keepFor": {
-      "label": "Kenbe atik pou",
+      "label": "Kenbe atik sou aparèy ou a pou",
       "twoDays": "2 jou",
       "oneWeek": "1 semèn",
       "oneMonth": "1 mwa",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Ou swiv istwa a. Swiv plis, oswa peze Kontinye.",
         "storiesFollowed_other": "Ou swiv istwa yo. Swiv plis, oswa peze Kontinye.",
         "factsAdded_one": "Reyalite a ajoute. Ajoute plis, oswa peze Kontinye.",
-        "factsAdded_other": "Reyalite yo ajoute. Ajoute plis, oswa peze Kontinye."
+        "factsAdded_other": "Reyalite yo ajoute. Ajoute plis, oswa peze Kontinye.",
+        "feed": "Men fil ou a",
+        "timesAdded_one": "Lè a ajoute. Ajoute plis, oswa peze Kontinye.",
+        "timesAdded_other": "Lè yo ajoute. Ajoute plis, oswa peze Kontinye.",
+        "moreStories": "Peze la pou swiv plis istwa"
+      },
+      "locked": {
+        "article": "Ou ka li atik sa a apre konfigirasyon an.",
+        "story": "Ou ka louvri istwa sa a apre konfigirasyon an.",
+        "tab": "Ou ka itilize onglè sa a apre konfigirasyon an.",
+        "publication": "Ou ka louvri piblikasyon sa a apre konfigirasyon an."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Minimap Feed",
     "openOn": "Louvri sou",
     "meraButtonTitle": "Bouton Mera",
-    "meraButtonHint": "Chwazi koulè bouton Mera flotan an. Li rete menm bagay nan mòd klè ak fònkè."
+    "meraButtonHint": "Chwazi koulè bouton Mera flotan an. Li rete menm bagay nan mòd klè ak fònkè.",
+    "originalPublicationNames": "Non orijinal piblikasyon yo"
   },
   "freeTier": {
     "seePlans": "Gade plan yo"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Chèche nan nouvèl yo",
-            "body": "Ikòn rechèch ki anlè nan onglè Istwa a chèche nan nouvèl Mera te jwenn yo. Li fèt pou \"kisa ki te pase ak zafè sa a\", pa pou fè rechèch apwofondi."
+            "body": "Ikòn rechèch ki anlè a goch nan onglè Eksplore a chèche nan nouvèl Mera te jwenn yo. Li fèt pou \"kisa ki te pase ak zafè sa a\", pa pou fè rechèch apwofondi."
           }
         }
       },

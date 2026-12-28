@@ -461,7 +461,18 @@
         "storiesFollowed_other": "Histoires suivies. Suivez-en d'autres ou touchez Continuer.",
         "factsAdded_one": "Fait ajouté. Ajoutez-en d'autres ou touchez Continuer.",
         "factsAdded_many": "Faits ajoutés. Ajoutez-en d'autres ou touchez Continuer.",
-        "factsAdded_other": "Faits ajoutés. Ajoutez-en d'autres ou touchez Continuer."
+        "factsAdded_other": "Faits ajoutés. Ajoutez-en d'autres ou touchez Continuer.",
+        "feed": "Votre fil d'actu est ici",
+        "moreStories": "Touchez ici pour suivre d'autres histoires",
+        "timesAdded_one": "Heure ajoutée. Ajoutez-en d'autres ou touchez Continuer.",
+        "timesAdded_many": "Heures ajoutées. Ajoutez-en d'autres ou touchez Continuer.",
+        "timesAdded_other": "Heures ajoutées. Ajoutez-en d'autres ou touchez Continuer."
+      },
+      "locked": {
+        "article": "Vous pourrez lire cet article une fois l'accueil terminé.",
+        "story": "Vous pourrez ouvrir cette histoire une fois l'accueil terminé.",
+        "tab": "Vous pourrez utiliser cet onglet une fois l'accueil terminé.",
+        "publication": "Vous pourrez ouvrir cette publication une fois l'accueil terminé."
       }
     }
   },
@@ -1253,7 +1264,7 @@
     "followStoryA11y": "Suivre {{story}}",
     "followAnotherAngle": "Suivre un autre angle",
     "keepFor": {
-      "label": "Garder les articles pendant",
+      "label": "Garder les articles sur l'appareil",
       "twoDays": "2 jours",
       "oneWeek": "1 semaine",
       "oneMonth": "1 mois",
@@ -1725,7 +1736,8 @@
     "minimapTitle": "Mini-carte du fil",
     "openOn": "Ouvrir sur",
     "meraButtonTitle": "Bouton Mera",
-    "meraButtonHint": "Choisissez la couleur du bouton Mera flottant. Elle reste la même en mode clair et en mode sombre."
+    "meraButtonHint": "Choisissez la couleur du bouton Mera flottant. Elle reste la même en mode clair et en mode sombre.",
+    "originalPublicationNames": "Noms d'origine des publications"
   },
   "freeTier": {
     "seePlans": "Voir les plans"
@@ -2163,7 +2175,7 @@
           },
           "search": {
             "headline": "Rechercher dans les actus",
-            "body": "L'icône de recherche en haut de l'onglet Actualités permet de chercher dans les actus trouvées par Mera. Elle sert à savoir « ce qui s'est passé avec cette histoire », pas à faire des recherches approfondies."
+            "body": "L'icône de recherche en haut à gauche de l'onglet Explorer permet de chercher dans les actus trouvées par Mera. Elle sert à savoir « ce qui s'est passé avec cette histoire », pas à faire des recherches approfondies."
           }
         }
       },

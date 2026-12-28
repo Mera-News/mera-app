@@ -648,7 +648,7 @@
     "followStoryA11y": "Følg {{story}}",
     "followAnotherAngle": "Følg en annen vinkel",
     "keepFor": {
-      "label": "Behold artikler i",
+      "label": "Behold artikler på enheten",
       "twoDays": "2 dager",
       "oneWeek": "1 uke",
       "oneMonth": "1 måned",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Du følger saken. Følg flere, eller trykk på Fortsett.",
         "storiesFollowed_other": "Du følger sakene. Følg flere, eller trykk på Fortsett.",
         "factsAdded_one": "Faktum lagt til. Legg til flere, eller trykk på Fortsett.",
-        "factsAdded_other": "Fakta lagt til. Legg til flere, eller trykk på Fortsett."
+        "factsAdded_other": "Fakta lagt til. Legg til flere, eller trykk på Fortsett.",
+        "feed": "Her ligger feeden din",
+        "moreStories": "Trykk her for å følge flere saker",
+        "timesAdded_one": "Tidspunkt lagt til. Legg til flere, eller trykk på Fortsett.",
+        "timesAdded_other": "Tidspunkter lagt til. Legg til flere, eller trykk på Fortsett."
+      },
+      "locked": {
+        "article": "Du kan lese denne artikkelen når du har fullført oppsettet.",
+        "story": "Du kan åpne denne saken når du har fullført oppsettet.",
+        "tab": "Du kan bruke denne fanen når du har fullført oppsettet.",
+        "publication": "Du kan åpne denne publikasjonen når du har fullført oppsettet."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Feed-minikart",
     "openOn": "Åpne på",
     "meraButtonTitle": "Mera-knapp",
-    "meraButtonHint": "Velg fargen på den flytende Mera-knappen. Den er den samme i lys og mørk modus."
+    "meraButtonHint": "Velg fargen på den flytende Mera-knappen. Den er den samme i lys og mørk modus.",
+    "originalPublicationNames": "Originale navn på publikasjoner"
   },
   "freeTier": {
     "seePlans": "Se abonnementer"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Søke i nyhetene",
-            "body": "Søkeikonet øverst i Saker-fanen søker i nyhetene Mera har funnet. Det er for å finne ut hva som skjedde med noe, ikke for research."
+            "body": "Søkeikonet øverst til venstre i Utforsk-fanen søker i nyhetene Mera har funnet. Det er for å finne ut hva som skjedde med noe, ikke for research."
           }
         }
       },

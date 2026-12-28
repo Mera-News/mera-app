@@ -676,7 +676,7 @@
     "followStoryA11y": "Segueix {{story}}",
     "followAnotherAngle": "Segueix un altre enfocament",
     "keepFor": {
-      "label": "Guarda els articles durant",
+      "label": "Guarda els articles al dispositiu",
       "twoDays": "2 dies",
       "oneWeek": "1 setmana",
       "oneMonth": "1 mes",
@@ -865,7 +865,18 @@
         "storiesFollowed_other": "Històries seguides. Segueix-ne més o continua.",
         "factsAdded_one": "Fet afegit. Afegeix-ne més o continua.",
         "factsAdded_many": "Fets afegits. Afegeix-ne més o continua.",
-        "factsAdded_other": "Fets afegits. Afegeix-ne més o continua."
+        "factsAdded_other": "Fets afegits. Afegeix-ne més o continua.",
+        "feed": "Aquí tens el teu fil",
+        "moreStories": "Toca aquí per seguir més històries",
+        "timesAdded_one": "Hora afegida. Afegeix-ne més o continua.",
+        "timesAdded_many": "Hores afegides. Afegeix-ne més o continua.",
+        "timesAdded_other": "Hores afegides. Afegeix-ne més o continua."
+      },
+      "locked": {
+        "article": "Podràs llegir aquest article després de la configuració inicial.",
+        "story": "Podràs obrir aquesta història després de la configuració inicial.",
+        "tab": "Podràs fer servir aquesta pestanya després de la configuració inicial.",
+        "publication": "Podràs obrir aquesta publicació després de la configuració inicial."
       }
     }
   },
@@ -1973,7 +1984,8 @@
     "minimapTitle": "Minimapa del Feed",
     "openOn": "Obre a",
     "meraButtonTitle": "Botó de Mera",
-    "meraButtonHint": "Tria el color del botó flotant de Mera. És el mateix en mode clar i fosc."
+    "meraButtonHint": "Tria el color del botó flotant de Mera. És el mateix en mode clar i fosc.",
+    "originalPublicationNames": "Noms originals de les publicacions"
   },
   "freeTier": {
     "seePlans": "Mira els plans"
@@ -2296,7 +2308,7 @@
           },
           "search": {
             "headline": "Cerca de notícies",
-            "body": "La icona de cerca a la part superior de la pestanya Històries busca entre les notícies que Mera ha trobat. És per a «què ha passat amb això», no per fer recerca."
+            "body": "La icona de cerca a dalt a l'esquerra de la pestanya Explora busca entre les notícies que Mera ha trobat. És per a «què ha passat amb això», no per fer recerca."
           }
         }
       },

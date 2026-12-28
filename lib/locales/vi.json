@@ -423,7 +423,16 @@
         "placesAdded_other": "Đã thêm địa điểm. Thêm nữa, hoặc nhấn Tiếp tục.",
         "publicationsAdded_other": "Đã thêm báo. Thêm nữa, hoặc nhấn Tiếp tục.",
         "storiesFollowed_other": "Đã theo dõi câu chuyện. Theo dõi thêm, hoặc nhấn Tiếp tục.",
-        "factsAdded_other": "Đã thêm dữ kiện. Thêm nữa, hoặc nhấn Tiếp tục."
+        "factsAdded_other": "Đã thêm dữ kiện. Thêm nữa, hoặc nhấn Tiếp tục.",
+        "feed": "Bảng tin của bạn ở đây",
+        "moreStories": "Nhấn vào đây để theo dõi thêm câu chuyện",
+        "timesAdded_other": "Đã thêm giờ nhắc. Thêm nữa, hoặc nhấn Tiếp tục."
+      },
+      "locked": {
+        "article": "Bạn có thể đọc bài này sau khi thiết lập xong.",
+        "story": "Bạn có thể mở câu chuyện này sau khi thiết lập xong.",
+        "tab": "Bạn có thể dùng tab này sau khi thiết lập xong.",
+        "publication": "Bạn có thể mở báo này sau khi thiết lập xong."
       }
     }
   },
@@ -1206,7 +1215,7 @@
     "followStoryA11y": "Theo dõi {{story}}",
     "followAnotherAngle": "Theo dõi góc nhìn khác",
     "keepFor": {
-      "label": "Giữ bài viết trong",
+      "label": "Giữ bài viết trên máy",
       "twoDays": "2 ngày",
       "oneWeek": "1 tuần",
       "oneMonth": "1 tháng",
@@ -1654,7 +1663,8 @@
     "minimapTitle": "Thanh thu nhỏ Bảng tin",
     "openOn": "Mở ở",
     "meraButtonTitle": "Nút Mera",
-    "meraButtonHint": "Chọn màu cho nút Mera nổi. Nút giữ nguyên màu ở chế độ sáng và chế độ tối."
+    "meraButtonHint": "Chọn màu cho nút Mera nổi. Nút giữ nguyên màu ở chế độ sáng và chế độ tối.",
+    "originalPublicationNames": "Tên báo gốc"
   },
   "freeTier": {
     "seePlans": "Xem gói"
@@ -2090,7 +2100,7 @@
           },
           "search": {
             "headline": "Tìm kiếm tin tức",
-            "body": "Biểu tượng tìm kiếm ở đầu tab Câu chuyện giúp bạn tìm trong số tin Mera đã thu thập. Tính năng này dùng để xem lại \"vụ đó đã xảy ra chuyện gì\", không phải để nghiên cứu."
+            "body": "Biểu tượng tìm kiếm ở góc trên bên trái tab Khám phá giúp bạn tìm trong số tin Mera đã thu thập. Tính năng này dùng để xem lại \"vụ đó đã xảy ra chuyện gì\", không phải để nghiên cứu."
           }
         }
       },

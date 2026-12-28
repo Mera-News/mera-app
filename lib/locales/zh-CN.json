@@ -422,7 +422,16 @@
         "placesAdded_other": "已添加地点，可以继续添加，或点击“继续”。",
         "publicationsAdded_other": "已添加媒体，可以继续添加，或点击“继续”。",
         "storiesFollowed_other": "已关注报道，可以继续关注，或点击“继续”。",
-        "factsAdded_other": "已添加事实，可以继续添加，或点击“继续”。"
+        "factsAdded_other": "已添加事实，可以继续添加，或点击“继续”。",
+        "feed": "你的信息流在这里",
+        "moreStories": "点击这里关注更多报道",
+        "timesAdded_other": "已添加时间，可以继续添加，或点击“继续”。"
+      },
+      "locked": {
+        "article": "完成设置后，就能阅读这篇文章。",
+        "story": "完成设置后，就能打开这个报道。",
+        "tab": "完成设置后，就能使用这个标签页。",
+        "publication": "完成设置后，就能打开这家媒体。"
       }
     }
   },
@@ -1203,7 +1212,7 @@
     "followStoryA11y": "关注{{story}}",
     "followAnotherAngle": "关注另一个角度",
     "keepFor": {
-      "label": "文章保留时长",
+      "label": "文章在设备上保留时长",
       "twoDays": "2 天",
       "oneWeek": "1 周",
       "oneMonth": "1 个月",
@@ -1651,7 +1660,8 @@
     "minimapTitle": "信息流小地图",
     "openOn": "打开于",
     "meraButtonTitle": "梅拉按钮",
-    "meraButtonHint": "选择悬浮梅拉按钮的颜色。在浅色和深色模式下，它都保持不变。"
+    "meraButtonHint": "选择悬浮梅拉按钮的颜色。在浅色和深色模式下，它都保持不变。",
+    "originalPublicationNames": "原始媒体名称"
   },
   "freeTier": {
     "seePlans": "查看计划"
@@ -2087,7 +2097,7 @@
           },
           "search": {
             "headline": "搜索新闻",
-            "body": "点“报道”标签页顶部的搜索图标，即可搜索梅拉找到的新闻。它适合查“那件事后来怎么样了”，不适合做研究。"
+            "body": "点“探索”标签页左上角的搜索图标，即可搜索梅拉找到的新闻。它适合查“那件事后来怎么样了”，不适合做研究。"
           }
         }
       },

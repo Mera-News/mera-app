@@ -648,7 +648,7 @@
     "followStoryA11y": "Fylgjast með {{story}}",
     "followAnotherAngle": "Fylgjast með öðru sjónarhorni",
     "keepFor": {
-      "label": "Geyma greinar í",
+      "label": "Greinar geymast í tækinu",
       "twoDays": "2 daga",
       "oneWeek": "1 viku",
       "oneMonth": "1 mánuð",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Fylgst með frétt. Fylgstu með fleiri eða ýttu á Halda áfram.",
         "storiesFollowed_other": "Fylgst með fréttum. Fylgstu með fleiri eða ýttu á Halda áfram.",
         "factsAdded_one": "Staðreynd bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
-        "factsAdded_other": "Staðreyndum bætt við. Bættu við fleiri eða ýttu á Halda áfram."
+        "factsAdded_other": "Staðreyndum bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
+        "feed": "Hér er straumurinn þinn",
+        "moreStories": "Ýttu hér til að fylgjast með fleiri fréttum",
+        "timesAdded_one": "Tíma bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
+        "timesAdded_other": "Tímum bætt við. Bættu við fleiri eða ýttu á Halda áfram."
+      },
+      "locked": {
+        "article": "Þú getur lesið þessa grein eftir uppsetninguna.",
+        "story": "Þú getur opnað þessa frétt eftir uppsetninguna.",
+        "tab": "Þú getur notað þennan flipa eftir uppsetninguna.",
+        "publication": "Þú getur opnað þennan miðil eftir uppsetninguna."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Smákort af Straumi",
     "openOn": "Opna á",
     "meraButtonTitle": "Mera-hnappur",
-    "meraButtonHint": "Veldu lit fljótandi Mera-hnappsins. Hann helst eins í ljósum og dökkum ham."
+    "meraButtonHint": "Veldu lit fljótandi Mera-hnappsins. Hann helst eins í ljósum og dökkum ham.",
+    "originalPublicationNames": "Upprunaleg heiti miðla"
   },
   "freeTier": {
     "seePlans": "Sjá áskriftir"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Leit í fréttum",
-            "body": "Leitartáknið efst á flipanum Sögur leitar í fréttunum sem Mera fann. Það er fyrir „hvað gerðist aftur með þetta mál“, ekki fyrir rannsóknarvinnu."
+            "body": "Leitartáknið efst til vinstri á flipanum Skoða leitar í fréttunum sem Mera fann. Það er fyrir „hvað gerðist aftur með þetta mál“, ekki fyrir rannsóknarvinnu."
           }
         }
       },

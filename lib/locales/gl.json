@@ -674,7 +674,7 @@
     "followStoryA11y": "Seguir {{story}}",
     "followAnotherAngle": "Segue outro enfoque",
     "keepFor": {
-      "label": "Conservar os artigos durante",
+      "label": "Conservar artigos no dispositivo",
       "twoDays": "2 días",
       "oneWeek": "1 semana",
       "oneMonth": "1 mes",
@@ -855,7 +855,17 @@
         "storiesFollowed_one": "Historia seguida. Segue máis ou toca en Seguir.",
         "storiesFollowed_other": "Historias seguidas. Segue máis ou toca en Seguir.",
         "factsAdded_one": "Dato engadido. Engade máis ou toca en Seguir.",
-        "factsAdded_other": "Datos engadidos. Engade máis ou toca en Seguir."
+        "factsAdded_other": "Datos engadidos. Engade máis ou toca en Seguir.",
+        "feed": "Aquí está o teu Feed",
+        "moreStories": "Toca aquí para seguir máis historias",
+        "timesAdded_one": "Hora engadida. Engade máis ou toca en Seguir.",
+        "timesAdded_other": "Horas engadidas. Engade máis ou toca en Seguir."
+      },
+      "locked": {
+        "article": "Podes ler este artigo cando completes a configuración inicial.",
+        "story": "Podes abrir esta historia cando completes a configuración inicial.",
+        "tab": "Podes usar esta pestana cando completes a configuración inicial.",
+        "publication": "Podes abrir esta publicación cando completes a configuración inicial."
       }
     }
   },
@@ -1963,7 +1973,8 @@
     "minimapTitle": "Minimapa do Feed",
     "openOn": "Abrir en",
     "meraButtonTitle": "Botón de Mera",
-    "meraButtonHint": "Escolle a cor do botón flotante de Mera. Mantense igual no modo claro e escuro."
+    "meraButtonHint": "Escolle a cor do botón flotante de Mera. Mantense igual no modo claro e escuro.",
+    "originalPublicationNames": "Nomes orixinais das publicacións"
   },
   "freeTier": {
     "seePlans": "Ver os plans"
@@ -2286,7 +2297,7 @@
           },
           "search": {
             "headline": "Buscar nas noticias",
-            "body": "A icona de busca na parte superior da pestana Historias busca nas noticias que atopou Mera. Serve para saber \"que pasou con iso\", non para investigar."
+            "body": "A icona de busca na parte superior esquerda da pestana Explorar busca nas noticias que atopou Mera. Serve para saber \"que pasou con iso\", non para investigar."
           }
         }
       },

@@ -648,7 +648,7 @@
     "followStoryA11y": "Sekvi {{story}}",
     "followAnotherAngle": "Sekvu alian vidpunkton",
     "keepFor": {
-      "label": "Konservi artikolojn dum",
+      "label": "Konservotempo en via aparato",
       "twoDays": "2 tagoj",
       "oneWeek": "1 semajno",
       "oneMonth": "1 monato",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Rakonto sekvata. Sekvu pliajn, aŭ tuŝu Daŭrigi.",
         "storiesFollowed_other": "Rakontoj sekvataj. Sekvu pliajn, aŭ tuŝu Daŭrigi.",
         "factsAdded_one": "Fakto aldonita. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
-        "factsAdded_other": "Faktoj aldonitaj. Aldonu pliajn, aŭ tuŝu Daŭrigi."
+        "factsAdded_other": "Faktoj aldonitaj. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
+        "feed": "Via Fluo troviĝas ĉi tie",
+        "moreStories": "Tuŝu ĉi tie por sekvi pliajn rakontojn",
+        "timesAdded_one": "Horo aldonita. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
+        "timesAdded_other": "Horoj aldonitaj. Aldonu pliajn, aŭ tuŝu Daŭrigi."
+      },
+      "locked": {
+        "article": "Vi povos legi ĉi tion, kiam vi finos la enkondukon.",
+        "story": "Vi povos malfermi ĉi tiun rakonton, kiam vi finos la enkondukon.",
+        "tab": "Vi povos uzi ĉi tiun langeton, kiam vi finos la enkondukon.",
+        "publication": "Vi povos malfermi ĉi tiun gazeton, kiam vi finos la enkondukon."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Minimapo de la Fluo",
     "openOn": "Malfermi ĉe",
     "meraButtonTitle": "Mera-butono",
-    "meraButtonHint": "Elektu la koloron de la flosanta Mera-butono. Ĝi restas la sama en hela kaj malhela reĝimo."
+    "meraButtonHint": "Elektu la koloron de la flosanta Mera-butono. Ĝi restas la sama en hela kaj malhela reĝimo.",
+    "originalPublicationNames": "Originalaj nomoj de gazetoj"
   },
   "freeTier": {
     "seePlans": "Vidi planojn"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Serĉado de novaĵoj",
-            "body": "La serĉilo ĉe la supro de la langeto Rakontoj serĉas en la novaĵoj, kiujn Mera trovis. Ĝi estas por «kio okazis kun tiu afero», ne por esplorado."
+            "body": "La serĉilo ĉe la supra maldekstra angulo de la langeto Esplori serĉas en la novaĵoj, kiujn Mera trovis. Ĝi estas por «kio okazis kun tiu afero», ne por esplorado."
           }
         }
       },

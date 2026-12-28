@@ -648,7 +648,7 @@
     "followStoryA11y": "Följ {{story}}",
     "followAnotherAngle": "Följ en annan vinkel",
     "keepFor": {
-      "label": "Behåll artiklar i",
+      "label": "Behåll artiklar på enheten",
       "twoDays": "2 dagar",
       "oneWeek": "1 vecka",
       "oneMonth": "1 månad",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Du följer nu berättelsen. Följ fler, eller tryck på Fortsätt.",
         "storiesFollowed_other": "Du följer nu berättelserna. Följ fler, eller tryck på Fortsätt.",
         "factsAdded_one": "Faktum tillagt. Lägg till fler, eller tryck på Fortsätt.",
-        "factsAdded_other": "Fakta tillagda. Lägg till fler, eller tryck på Fortsätt."
+        "factsAdded_other": "Fakta tillagda. Lägg till fler, eller tryck på Fortsätt.",
+        "feed": "Här finns ditt flöde",
+        "moreStories": "Tryck här för att följa fler berättelser",
+        "timesAdded_one": "Tid tillagd. Lägg till fler, eller tryck på Fortsätt.",
+        "timesAdded_other": "Tider tillagda. Lägg till fler, eller tryck på Fortsätt."
+      },
+      "locked": {
+        "article": "Du kan läsa den här artikeln när introduktionen är klar.",
+        "story": "Du kan öppna den här berättelsen när introduktionen är klar.",
+        "tab": "Du kan använda den här fliken när introduktionen är klar.",
+        "publication": "Du kan öppna den här publikationen när introduktionen är klar."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Flödeskarta",
     "openOn": "Öppna på",
     "meraButtonTitle": "Mera-knappen",
-    "meraButtonHint": "Välj färg för den flytande Mera-knappen. Den är densamma i ljust och mörkt läge."
+    "meraButtonHint": "Välj färg för den flytande Mera-knappen. Den är densamma i ljust och mörkt läge.",
+    "originalPublicationNames": "Ursprungliga namn på publikationer"
   },
   "freeTier": {
     "seePlans": "Se abonnemang"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Sök i nyheterna",
-            "body": "Med sökikonen högst upp i fliken Berättelser söker du bland nyheterna Mera har hittat. Den är till för ”vad hände med det där?”, inte för research."
+            "body": "Med sökikonen längst upp till vänster i fliken Utforska söker du bland nyheterna Mera har hittat. Den är till för ”vad hände med det där?”, inte för research."
           }
         }
       },

@@ -732,7 +732,7 @@
     "followStoryA11y": "Lean {{story}}",
     "followAnotherAngle": "Lean uillinn eile",
     "keepFor": {
-      "label": "Coinnigh altanna ar feadh",
+      "label": "Coinnigh altanna ar do ghléas",
       "twoDays": "2 lá",
       "oneWeek": "1 seachtain",
       "oneMonth": "1 mhí",
@@ -937,7 +937,20 @@
         "factsAdded_two": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
         "factsAdded_few": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
         "factsAdded_many": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
-        "factsAdded_other": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh."
+        "factsAdded_other": "Fíricí curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "feed": "Is anseo atá do sruth",
+        "timesAdded_one": "Am curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "timesAdded_two": "Amanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "timesAdded_few": "Amanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "timesAdded_many": "Amanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "timesAdded_other": "Amanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+        "moreStories": "Tapáil: lean tuilleadh scéalta"
+      },
+      "locked": {
+        "article": "Is féidir leat an t-alt seo a léamh tar éis an tsocraithe.",
+        "story": "Is féidir leat an scéal seo a oscailt tar éis an tsocraithe.",
+        "tab": "Is féidir leat an cluaisín seo a úsáid tar éis an tsocraithe.",
+        "publication": "Is féidir leat an foilseachán seo a oscailt tar éis an tsocraithe."
       }
     }
   },
@@ -2077,7 +2090,8 @@
     "minimapTitle": "Mionmhapa an Fhotha",
     "openOn": "Oscail ag",
     "meraButtonTitle": "Cnaipe Mera",
-    "meraButtonHint": "Roghnaigh dath an chnaipe Mera atá ag snámh. Fanann sé mar an gcéanna i modh solais agus dorcha."
+    "meraButtonHint": "Roghnaigh dath an chnaipe Mera atá ag snámh. Fanann sé mar an gcéanna i modh solais agus dorcha.",
+    "originalPublicationNames": "Ainmneacha bunaidh na bhfoilseachán"
   },
   "freeTier": {
     "seePlans": "Féach ar phleananna"
@@ -2404,7 +2418,7 @@
           },
           "search": {
             "headline": "Cuardach sa nuacht",
-            "body": "Cuardaíonn an deilbhín cuardaigh ag barr an chluaisín Scéalta tríd an nuacht a d’aimsigh Mera. Is do cheisteanna ar nós \"cad a tharla leis an rud úd\" atá sé, ní do thaighde."
+            "body": "Cuardaíonn an deilbhín cuardaigh in uachtar ar chlé an chluaisín Iniúch tríd an nuacht a d’aimsigh Mera. Is do cheisteanna ar nós \"cad a tharla leis an rud úd\" atá sé, ní do thaighde."
           }
         }
       },

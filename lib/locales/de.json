@@ -438,7 +438,17 @@
         "storiesFollowed_one": "Du folgst jetzt einer Geschichte. Folge weiteren oder tippe auf Weiter.",
         "storiesFollowed_other": "Du folgst jetzt mehreren Geschichten. Folge weiteren oder tippe auf Weiter.",
         "factsAdded_one": "Fakt hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
-        "factsAdded_other": "Fakten hinzugefügt. Füge weitere hinzu oder tippe auf Weiter."
+        "factsAdded_other": "Fakten hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
+        "feed": "Hier findest du deine Nachrichten",
+        "moreStories": "Tippe hier, um mehr Geschichten zu folgen",
+        "timesAdded_one": "Uhrzeit hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
+        "timesAdded_other": "Uhrzeiten hinzugefügt. Füge weitere hinzu oder tippe auf Weiter."
+      },
+      "locked": {
+        "article": "Diesen Artikel kannst du nach der Einrichtung lesen.",
+        "story": "Du kannst diese Geschichte nach der Einrichtung öffnen.",
+        "tab": "Du kannst diesen Tab nach der Einrichtung nutzen.",
+        "publication": "Du kannst diese Publikation nach der Einrichtung öffnen."
       }
     }
   },
@@ -1224,7 +1234,7 @@
     "followStoryA11y": "{{story}} folgen",
     "followAnotherAngle": "Anderen Blickwinkel verfolgen",
     "keepFor": {
-      "label": "Artikel behalten für",
+      "label": "Artikel auf dem Gerät behalten für",
       "twoDays": "2 Tage",
       "oneWeek": "1 Woche",
       "oneMonth": "1 Monat",
@@ -1680,7 +1690,8 @@
     "minimapTitle": "Feed-Minikarte",
     "openOn": "Öffnen mit",
     "meraButtonTitle": "Mera-Button",
-    "meraButtonHint": "Wähle die Farbe des schwebenden Mera-Buttons. Sie bleibt im hellen und im dunklen Modus gleich."
+    "meraButtonHint": "Wähle die Farbe des schwebenden Mera-Buttons. Sie bleibt im hellen und im dunklen Modus gleich.",
+    "originalPublicationNames": "Originalnamen der Publikationen"
   },
   "freeTier": {
     "seePlans": "Sieh dir die Pläne an"
@@ -2117,7 +2128,7 @@
           },
           "search": {
             "headline": "Nachrichten suchen",
-            "body": "Das Suchsymbol oben im Tab Geschichten durchsucht die Nachrichten, die Mera gefunden hat. Es ist für „Was war noch mal mit dieser Sache?“ gedacht, nicht für Recherche."
+            "body": "Das Suchsymbol oben links im Tab Entdecken durchsucht die Nachrichten, die Mera gefunden hat. Es ist für „Was war noch mal mit dieser Sache?“ gedacht, nicht für Recherche."
           }
         }
       },

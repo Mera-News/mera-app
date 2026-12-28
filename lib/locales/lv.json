@@ -672,7 +672,7 @@
     "followStoryA11y": "Sekot: {{story}}",
     "followAnotherAngle": "Sekot citam skatījumam",
     "keepFor": {
-      "label": "Glabāt rakstus",
+      "label": "Rakstu glabāšanas laiks ierīcē",
       "twoDays": "2 dienas",
       "oneWeek": "1 nedēļa",
       "oneMonth": "1 mēnesis",
@@ -861,7 +861,18 @@
         "storiesFollowed_other": "Tu seko stāstiem. Seko vēl citiem vai spied “Turpināt”.",
         "factsAdded_zero": "Fakti pievienoti. Pievieno vēl vai spied “Turpināt”.",
         "factsAdded_one": "Fakts pievienots. Pievieno vēl vai spied “Turpināt”.",
-        "factsAdded_other": "Fakti pievienoti. Pievieno vēl vai spied “Turpināt”."
+        "factsAdded_other": "Fakti pievienoti. Pievieno vēl vai spied “Turpināt”.",
+        "feed": "Šeit ir tava plūsma",
+        "timesAdded_zero": "Atgādinājumi pievienoti. Pievieno vēl vai spied “Turpināt”.",
+        "timesAdded_one": "Atgādinājums pievienots. Pievieno vēl vai spied “Turpināt”.",
+        "timesAdded_other": "Atgādinājumi pievienoti. Pievieno vēl vai spied “Turpināt”.",
+        "moreStories": "Pieskaries, lai sekotu vēl stāstiem"
+      },
+      "locked": {
+        "article": "Šo rakstu vari izlasīt pēc iestatīšanas.",
+        "story": "Šo stāstu vari atvērt pēc iestatīšanas.",
+        "tab": "Šo cilni vari izmantot pēc iestatīšanas.",
+        "publication": "Šo izdevumu vari atvērt pēc iestatīšanas."
       }
     }
   },
@@ -1969,7 +1980,8 @@
     "minimapTitle": "Plūsmas minikarte",
     "openOn": "Atvērt",
     "meraButtonTitle": "Mera poga",
-    "meraButtonHint": "Izvēlies peldošās Mera pogas krāsu. Tā paliek vienāda gaišajā un tumšajā režīmā."
+    "meraButtonHint": "Izvēlies peldošās Mera pogas krāsu. Tā paliek vienāda gaišajā un tumšajā režīmā.",
+    "originalPublicationNames": "Izdevumu oriģinālie nosaukumi"
   },
   "freeTier": {
     "seePlans": "Skatīt plānus"
@@ -2292,7 +2304,7 @@
           },
           "search": {
             "headline": "Meklēšana ziņās",
-            "body": "Meklēšanas ikona cilnes „Stāsti” augšdaļā pārmeklē Mera atrastās ziņas. Tā noder, lai uzzinātu, „kas notika ar to lietu”, nevis pētniecībai."
+            "body": "Meklēšanas ikona cilnes „Pārlūkot” augšējā kreisajā stūrī pārmeklē Mera atrastās ziņas. Tā noder, lai uzzinātu, „kas notika ar to lietu”, nevis pētniecībai."
           }
         }
       },

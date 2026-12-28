@@ -461,7 +461,18 @@
         "storiesFollowed_other": "Historias seguidas. Sigue más o toca Continuar.",
         "factsAdded_one": "Hecho añadido. Añade más o toca Continuar.",
         "factsAdded_many": "Hechos añadidos. Añade más o toca Continuar.",
-        "factsAdded_other": "Hechos añadidos. Añade más o toca Continuar."
+        "factsAdded_other": "Hechos añadidos. Añade más o toca Continuar.",
+        "feed": "Tus noticias están aquí",
+        "moreStories": "Toca aquí para seguir más historias",
+        "timesAdded_one": "Hora añadida. Añade más o toca Continuar.",
+        "timesAdded_many": "Horas añadidas. Añade más o toca Continuar.",
+        "timesAdded_other": "Horas añadidas. Añade más o toca Continuar."
+      },
+      "locked": {
+        "article": "Podrás leer este artículo después de la configuración.",
+        "story": "Podrás abrir esta historia después de la configuración.",
+        "tab": "Podrás usar esta pestaña después de la configuración.",
+        "publication": "Podrás abrir esta publicación después de la configuración."
       }
     }
   },
@@ -1253,7 +1264,7 @@
     "followStoryA11y": "Seguir {{story}}",
     "followAnotherAngle": "Sigue otro ángulo",
     "keepFor": {
-      "label": "Guardar artículos durante",
+      "label": "Guardar artículos en el móvil",
       "twoDays": "2 días",
       "oneWeek": "1 semana",
       "oneMonth": "1 mes",
@@ -1725,7 +1736,8 @@
     "minimapTitle": "Minimapa del Feed",
     "openOn": "Abrir en",
     "meraButtonTitle": "Botón de Mera",
-    "meraButtonHint": "Elige el color del botón flotante de Mera. Se mantiene igual en el modo claro y en el oscuro."
+    "meraButtonHint": "Elige el color del botón flotante de Mera. Se mantiene igual en el modo claro y en el oscuro.",
+    "originalPublicationNames": "Nombres originales de las publicaciones"
   },
   "freeTier": {
     "seePlans": "Ver planes"
@@ -2163,7 +2175,7 @@
           },
           "search": {
             "headline": "Buscar noticias",
-            "body": "El icono de búsqueda de la parte superior de la pestaña Historias busca entre las noticias que Mera ha encontrado. Sirve para saber qué ha pasado con algo, no para investigar."
+            "body": "El icono de búsqueda de la parte superior izquierda de la pestaña Explorar busca entre las noticias que Mera ha encontrado. Sirve para saber qué ha pasado con algo, no para investigar."
           }
         }
       },

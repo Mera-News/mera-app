@@ -756,7 +756,7 @@
     "followStoryA11y": "Dilyn {{story}}",
     "followAnotherAngle": "Dilyn ongl arall",
     "keepFor": {
-      "label": "Cadw erthyglau am",
+      "label": "Cadw erthyglau ar eich dyfais",
       "twoDays": "2 diwrnod",
       "oneWeek": "1 wythnos",
       "oneMonth": "1 mis",
@@ -969,7 +969,21 @@
         "factsAdded_two": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
         "factsAdded_few": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
         "factsAdded_many": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
-        "factsAdded_other": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau."
+        "factsAdded_other": "Ffeithiau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "feed": "Dyma lle mae eich ffrwd",
+        "timesAdded_zero": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "timesAdded_one": "Amser wedi'i ychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "timesAdded_two": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "timesAdded_few": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "timesAdded_many": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "timesAdded_other": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+        "moreStories": "Tapiwch yma i ddilyn mwy o straeon"
+      },
+      "locked": {
+        "article": "Gallwch ddarllen hwn ar ôl sefydlu.",
+        "story": "Gallwch agor y stori hon ar ôl sefydlu.",
+        "tab": "Gallwch ddefnyddio'r tab hwn ar ôl sefydlu.",
+        "publication": "Gallwch agor y cyhoeddiad hwn ar ôl sefydlu."
       }
     }
   },
@@ -2125,7 +2139,8 @@
     "minimapTitle": "Map bach y Porthiant",
     "openOn": "Agor ar",
     "meraButtonTitle": "Botwm Mera",
-    "meraButtonHint": "Dewiswch liw'r botwm Mera arnofiol. Mae'n aros yr un fath mewn modd golau a thywyll."
+    "meraButtonHint": "Dewiswch liw'r botwm Mera arnofiol. Mae'n aros yr un fath mewn modd golau a thywyll.",
+    "originalPublicationNames": "Enwau gwreiddiol y cyhoeddiadau"
   },
   "freeTier": {
     "seePlans": "Gweld cynlluniau"
@@ -2454,7 +2469,7 @@
           },
           "search": {
             "headline": "Chwilio'r newyddion",
-            "body": "Mae'r eicon chwilio ar frig y tab Straeon yn chwilio drwy'r newyddion y daeth Mera o hyd iddyn nhw. Mae ar gyfer \"beth ddigwyddodd gyda'r peth yna\", nid ar gyfer ymchwil."
+            "body": "Mae'r eicon chwilio yng nghornel chwith uchaf y tab Archwilio yn chwilio drwy'r newyddion y daeth Mera o hyd iddyn nhw. Mae ar gyfer \"beth ddigwyddodd gyda'r peth yna\", nid ar gyfer ymchwil."
           }
         }
       },

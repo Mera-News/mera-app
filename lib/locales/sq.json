@@ -648,7 +648,7 @@
     "followStoryA11y": "Ndiq {{story}}",
     "followAnotherAngle": "Ndiq një këndvështrim tjetër",
     "keepFor": {
-      "label": "Mbaj artikujt për",
+      "label": "Mbaj artikujt në pajisje",
       "twoDays": "2 ditë",
       "oneWeek": "1 javë",
       "oneMonth": "1 muaj",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Historia u ndoq. Ndiq më shumë ose prek Vazhdo.",
         "storiesFollowed_other": "Historitë u ndoqën. Ndiq më shumë ose prek Vazhdo.",
         "factsAdded_one": "Fakti u shtua. Shto më shumë ose prek Vazhdo.",
-        "factsAdded_other": "Faktet u shtuan. Shto më shumë ose prek Vazhdo."
+        "factsAdded_other": "Faktet u shtuan. Shto më shumë ose prek Vazhdo.",
+        "feed": "Lajmet e tua janë këtu",
+        "moreStories": "Prek për të ndjekur më shumë histori",
+        "timesAdded_one": "Ora u shtua. Shto më shumë ose prek Vazhdo.",
+        "timesAdded_other": "Orët u shtuan. Shto më shumë ose prek Vazhdo."
+      },
+      "locked": {
+        "article": "Këtë artikull mund ta lexosh pas konfigurimit.",
+        "story": "Këtë histori mund ta hapësh pas konfigurimit.",
+        "tab": "Këtë skedë mund ta përdorësh pas konfigurimit.",
+        "publication": "Këtë publikim mund ta hapësh pas konfigurimit."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Minihartë e Feed",
     "openOn": "Hapu te",
     "meraButtonTitle": "Butoni Mera",
-    "meraButtonHint": "Zgjidh ngjyrën e butonit lundrues Mera. Mbetet e njëjtë në modalitetin e ndritshëm dhe të errët."
+    "meraButtonHint": "Zgjidh ngjyrën e butonit lundrues Mera. Mbetet e njëjtë në modalitetin e ndritshëm dhe të errët.",
+    "originalPublicationNames": "Emrat origjinalë të publikimeve"
   },
   "freeTier": {
     "seePlans": "Shiko planet"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Kërkimi i lajmeve",
-            "body": "Ikona e kërkimit në krye të skedës Histori kërkon në lajmet që ka gjetur Mera. Është për \"çfarë ndodhi me atë gjë\", jo për hulumtime."
+            "body": "Ikona e kërkimit lart majtas në skedën Eksploro kërkon në lajmet që ka gjetur Mera. Është për \"çfarë ndodhi me atë gjë\", jo për hulumtime."
           }
         }
       },

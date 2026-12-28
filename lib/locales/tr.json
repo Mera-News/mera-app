@@ -438,7 +438,17 @@
         "storiesFollowed_one": "Hikaye takipte. Daha fazla takip et ya da Devam et'e dokun.",
         "storiesFollowed_other": "Hikayeler takipte. Daha fazla takip et ya da Devam et'e dokun.",
         "factsAdded_one": "Bilgi eklendi. Daha fazla ekle ya da Devam et'e dokun.",
-        "factsAdded_other": "Bilgiler eklendi. Daha fazla ekle ya da Devam et'e dokun."
+        "factsAdded_other": "Bilgiler eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+        "feed": "Akışın burada",
+        "timesAdded_one": "Saat eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+        "timesAdded_other": "Saatler eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+        "moreStories": "Daha fazla hikaye takip etmek için dokun"
+      },
+      "locked": {
+        "article": "Bunu kurulumdan sonra okuyabilirsin.",
+        "story": "Bu hikayeyi kurulumdan sonra açabilirsin.",
+        "tab": "Bu sekmeyi kurulumdan sonra kullanabilirsin.",
+        "publication": "Bu yayını kurulumdan sonra açabilirsin."
       }
     }
   },
@@ -1226,7 +1236,7 @@
     "followStoryA11y": "{{story}} haberini takip et",
     "followAnotherAngle": "Farklı bir açıdan takip et",
     "keepFor": {
-      "label": "Makaleleri şu kadar tut",
+      "label": "Makaleleri cihazında saklama süresi",
       "twoDays": "2 gün",
       "oneWeek": "1 hafta",
       "oneMonth": "1 ay",
@@ -1680,7 +1690,8 @@
     "minimapTitle": "Akış mini haritası",
     "openOn": "Açılış sayfası",
     "meraButtonTitle": "Mera düğmesi",
-    "meraButtonHint": "Yüzen Mera düğmesinin rengini seçin. Açık ve koyu modda aynı kalır."
+    "meraButtonHint": "Yüzen Mera düğmesinin rengini seçin. Açık ve koyu modda aynı kalır.",
+    "originalPublicationNames": "Yayınların özgün adları"
   },
   "freeTier": {
     "seePlans": "Planları görün"
@@ -2117,7 +2128,7 @@
           },
           "search": {
             "headline": "Haberlerde arama",
-            "body": "Haberler sekmesinin üstündeki arama simgesi, Mera tarafından bulunan haberleri tarar. Araştırma yapmak için değil, \"şu olayda ne oldu\" diye bakmak içindir."
+            "body": "Keşfet sekmesinin sol üst köşesindeki arama simgesi, Mera tarafından bulunan haberleri tarar. Araştırma yapmak için değil, \"şu olayda ne oldu\" diye bakmak içindir."
           }
         }
       },

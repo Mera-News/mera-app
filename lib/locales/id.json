@@ -422,7 +422,16 @@
         "placesAdded_other": "Tempat ditambahkan. Tambah lagi, atau ketuk Lanjutkan.",
         "publicationsAdded_other": "Media ditambahkan. Tambah lagi, atau ketuk Lanjutkan.",
         "storiesFollowed_other": "Cerita diikuti. Ikuti lagi, atau ketuk Lanjutkan.",
-        "factsAdded_other": "Fakta ditambahkan. Tambah lagi, atau ketuk Lanjutkan."
+        "factsAdded_other": "Fakta ditambahkan. Tambah lagi, atau ketuk Lanjutkan.",
+        "feed": "Umpan Anda ada di sini",
+        "moreStories": "Ketuk di sini untuk mengikuti cerita lainnya",
+        "timesAdded_other": "Waktu ditambahkan. Tambah lagi, atau ketuk Lanjutkan."
+      },
+      "locked": {
+        "article": "Anda bisa membaca ini setelah pengenalan selesai.",
+        "story": "Anda bisa membuka cerita ini setelah pengenalan selesai.",
+        "tab": "Anda bisa memakai tab ini setelah pengenalan selesai.",
+        "publication": "Anda bisa membuka media ini setelah pengenalan selesai."
       }
     }
   },
@@ -1203,7 +1212,7 @@
     "followStoryA11y": "Ikuti {{story}}",
     "followAnotherAngle": "Ikuti sudut pandang lain",
     "keepFor": {
-      "label": "Simpan artikel selama",
+      "label": "Simpan artikel di perangkat",
       "twoDays": "2 hari",
       "oneWeek": "1 minggu",
       "oneMonth": "1 bulan",
@@ -1651,7 +1660,8 @@
     "minimapTitle": "Peta Feed",
     "openOn": "Buka di",
     "meraButtonTitle": "Tombol Mera",
-    "meraButtonHint": "Pilih warna tombol Mera yang mengambang. Warnanya tetap sama di mode terang dan mode gelap."
+    "meraButtonHint": "Pilih warna tombol Mera yang mengambang. Warnanya tetap sama di mode terang dan mode gelap.",
+    "originalPublicationNames": "Nama media asli"
   },
   "freeTier": {
     "seePlans": "Lihat paket"
@@ -2087,7 +2097,7 @@
           },
           "search": {
             "headline": "Mencari berita",
-            "body": "Ikon pencarian di bagian atas tab Cerita mencari berita yang sudah ditemukan Mera. Fungsinya untuk melihat \"apa yang terjadi dengan hal itu\", bukan untuk riset."
+            "body": "Ikon pencarian di kiri atas tab Jelajahi mencari berita yang sudah ditemukan Mera. Fungsinya untuk melihat \"apa yang terjadi dengan hal itu\", bukan untuk riset."
           }
         }
       },

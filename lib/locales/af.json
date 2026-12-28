@@ -648,7 +648,7 @@
     "followStoryA11y": "Volg {{story}}",
     "followAnotherAngle": "Volg 'n ander hoek",
     "keepFor": {
-      "label": "Hou artikels vir",
+      "label": "Hou artikels op jou toestel vir",
       "twoDays": "2 dae",
       "oneWeek": "1 week",
       "oneMonth": "1 maand",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Verhaal gevolg. Volg meer, of tik op Gaan voort.",
         "storiesFollowed_other": "Verhale gevolg. Volg meer, of tik op Gaan voort.",
         "factsAdded_one": "Feit bygevoeg. Voeg meer by, of tik op Gaan voort.",
-        "factsAdded_other": "Feite bygevoeg. Voeg meer by, of tik op Gaan voort."
+        "factsAdded_other": "Feite bygevoeg. Voeg meer by, of tik op Gaan voort.",
+        "feed": "Hier is jou nuusvoer",
+        "moreStories": "Tik hier om meer verhale te volg",
+        "timesAdded_one": "Tyd bygevoeg. Voeg meer by, of tik op Gaan voort.",
+        "timesAdded_other": "Tye bygevoeg. Voeg meer by, of tik op Gaan voort."
+      },
+      "locked": {
+        "article": "Jy kan hierdie artikel na die inleiding lees.",
+        "story": "Jy kan hierdie verhaal na die inleiding oopmaak.",
+        "tab": "Jy kan hierdie oortjie na die inleiding gebruik.",
+        "publication": "Jy kan hierdie publikasie na die inleiding oopmaak."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Nuusvoer-minikaart",
     "openOn": "Maak oop op",
     "meraButtonTitle": "Mera-knoppie",
-    "meraButtonHint": "Kies die kleur van die swewende Mera-knoppie. Dit bly dieselfde in lig- en donkermodus."
+    "meraButtonHint": "Kies die kleur van die swewende Mera-knoppie. Dit bly dieselfde in lig- en donkermodus.",
+    "originalPublicationNames": "Oorspronklike publikasiename"
   },
   "freeTier": {
     "seePlans": "Sien planne"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Soek nuus",
-            "body": "Die soekikoon bo-aan die Verhale-oortjie soek deur die nuus wat Mera gevind het. Dit is vir 'wat het met daardie ding gebeur', nie vir navorsing nie."
+            "body": "Die soekikoon links bo-aan die Verken-oortjie soek deur die nuus wat Mera gevind het. Dit is vir 'wat het met daardie ding gebeur', nie vir navorsing nie."
           }
         }
       },

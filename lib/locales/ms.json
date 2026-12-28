@@ -623,7 +623,7 @@
     "followStoryA11y": "Ikuti {{story}}",
     "followAnotherAngle": "Ikuti sudut lain",
     "keepFor": {
-      "label": "Simpan artikel selama",
+      "label": "Simpan artikel pada peranti",
       "twoDays": "2 hari",
       "oneWeek": "1 minggu",
       "oneMonth": "1 bulan",
@@ -797,7 +797,16 @@
         "placesAdded_other": "Tempat telah ditambah. Tambah lagi atau ketik Teruskan.",
         "publicationsAdded_other": "Penerbitan telah ditambah. Tambah lagi atau ketik Teruskan.",
         "storiesFollowed_other": "Cerita telah diikuti. Ikuti lagi atau ketik Teruskan.",
-        "factsAdded_other": "Fakta telah ditambah. Tambah lagi atau ketik Teruskan."
+        "factsAdded_other": "Fakta telah ditambah. Tambah lagi atau ketik Teruskan.",
+        "feed": "Suapan anda ada di sini",
+        "moreStories": "Ketik di sini untuk ikuti lebih banyak cerita",
+        "timesAdded_other": "Masa telah ditambah. Tambah lagi atau ketik Teruskan."
+      },
+      "locked": {
+        "article": "Anda boleh membaca artikel ini selepas pengenalan.",
+        "story": "Anda boleh membuka cerita ini selepas pengenalan.",
+        "tab": "Anda boleh menggunakan tab ini selepas pengenalan.",
+        "publication": "Anda boleh membuka penerbitan ini selepas pengenalan."
       }
     }
   },
@@ -1873,7 +1882,8 @@
     "minimapTitle": "Peta mini suapan",
     "openOn": "Buka pada",
     "meraButtonTitle": "Butang Mera",
-    "meraButtonHint": "Pilih warna butang Mera terapung. Ia kekal sama dalam mod terang dan gelap."
+    "meraButtonHint": "Pilih warna butang Mera terapung. Ia kekal sama dalam mod terang dan gelap.",
+    "originalPublicationNames": "Nama asal penerbitan"
   },
   "freeTier": {
     "seePlans": "Lihat pelan"
@@ -2192,7 +2202,7 @@
           },
           "search": {
             "headline": "Mencari berita",
-            "body": "Ikon carian di bahagian atas tab Cerita mencari dalam berita yang Mera jumpai. Ia untuk \"apa yang berlaku dengan perkara itu\", bukan untuk penyelidikan."
+            "body": "Ikon carian di bahagian atas kiri tab Teroka mencari dalam berita yang Mera jumpai. Ia untuk \"apa yang berlaku dengan perkara itu\", bukan untuk penyelidikan."
           }
         }
       },

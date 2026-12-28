@@ -704,7 +704,7 @@
     "followStoryA11y": "Spremljaj {{story}}",
     "followAnotherAngle": "Spremljaj drug vidik",
     "keepFor": {
-      "label": "Hrani članke za",
+      "label": "Članke hrani na napravi",
       "twoDays": "2 dni",
       "oneWeek": "1 teden",
       "oneMonth": "1 mesec",
@@ -901,7 +901,19 @@
         "factsAdded_one": "Dejstvo je dodano. Dodajte še ali tapnite Naprej.",
         "factsAdded_two": "Dejstvi sta dodani. Dodajte še ali tapnite Naprej.",
         "factsAdded_few": "Dejstva so dodana. Dodajte še ali tapnite Naprej.",
-        "factsAdded_other": "Dejstva so dodana. Dodajte še ali tapnite Naprej."
+        "factsAdded_other": "Dejstva so dodana. Dodajte še ali tapnite Naprej.",
+        "feed": "Tukaj je vaš vir",
+        "moreStories": "Tapnite tukaj, da spremljate več zgodb",
+        "timesAdded_one": "Opomnik je dodan. Dodajte še ali tapnite Naprej.",
+        "timesAdded_two": "Opomnika sta dodana. Dodajte še ali tapnite Naprej.",
+        "timesAdded_few": "Opomniki so dodani. Dodajte še ali tapnite Naprej.",
+        "timesAdded_other": "Opomniki so dodani. Dodajte še ali tapnite Naprej."
+      },
+      "locked": {
+        "article": "Ta članek lahko preberete, ko zaključite uvod.",
+        "story": "To zgodbo lahko odprete, ko zaključite uvod.",
+        "tab": "Ta zavihek lahko uporabite, ko zaključite uvod.",
+        "publication": "Ta medij lahko odprete, ko zaključite uvod."
       }
     }
   },
@@ -2025,7 +2037,8 @@
     "minimapTitle": "Zemljevid vira",
     "openOn": "Odpri na",
     "meraButtonTitle": "Gumb Mera",
-    "meraButtonHint": "Izberite barvo lebdečega gumba Mera. Ostane enaka v svetlem in temnem načinu."
+    "meraButtonHint": "Izberite barvo lebdečega gumba Mera. Ostane enaka v svetlem in temnem načinu.",
+    "originalPublicationNames": "Izvirna imena medijev"
   },
   "freeTier": {
     "seePlans": "Oglejte si načrte"
@@ -2350,7 +2363,7 @@
           },
           "search": {
             "headline": "Iskanje po novicah",
-            "body": "Ikona za iskanje na vrhu zavihka Zgodbe išče med novicami, ki jih je našla Mera. Namenjena je vprašanjem o tem, kaj se je zgodilo z neko stvarjo, ne raziskovanju."
+            "body": "Ikona za iskanje v zgornjem levem kotu zavihka Raziskuj išče med novicami, ki jih je našla Mera. Namenjena je vprašanjem o tem, kaj se je zgodilo z neko stvarjo, ne raziskovanju."
           }
         }
       },

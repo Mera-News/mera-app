@@ -648,7 +648,7 @@
     "followStoryA11y": "Követés: {{story}}",
     "followAnotherAngle": "Kövess egy másik szempontot",
     "keepFor": {
-      "label": "Cikkek megtartása",
+      "label": "Cikkek megőrzése a készüléken",
       "twoDays": "2 nap",
       "oneWeek": "1 hét",
       "oneMonth": "1 hónap",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Történet követve. Kövess továbbiakat, vagy koppints a Folytatás gombra.",
         "storiesFollowed_other": "Történetek követve. Kövess továbbiakat, vagy koppints a Folytatás gombra.",
         "factsAdded_one": "Tény hozzáadva. Adj hozzá még, vagy koppints a Folytatás gombra.",
-        "factsAdded_other": "Tények hozzáadva. Adj hozzá még, vagy koppints a Folytatás gombra."
+        "factsAdded_other": "Tények hozzáadva. Adj hozzá még, vagy koppints a Folytatás gombra.",
+        "feed": "Itt van a hírfolyamod",
+        "moreStories": "Koppints ide több történet követéséhez",
+        "timesAdded_one": "Időpont hozzáadva. Adj hozzá még, vagy koppints a Folytatás gombra.",
+        "timesAdded_other": "Időpontok hozzáadva. Adj hozzá még, vagy koppints a Folytatás gombra."
+      },
+      "locked": {
+        "article": "Ezt a cikket a bevezetés után olvashatod.",
+        "story": "Ezt a történetet a bevezetés után nyithatod meg.",
+        "tab": "Ezt a fület a bevezetés után használhatod.",
+        "publication": "Ezt a kiadványt a bevezetés után nyithatod meg."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Hírfolyam minitérképe",
     "openOn": "Megnyitás itt:",
     "meraButtonTitle": "Mera gomb",
-    "meraButtonHint": "Válaszd ki a lebegő Mera gomb színét. Világos és sötét módban is ugyanaz marad."
+    "meraButtonHint": "Válaszd ki a lebegő Mera gomb színét. Világos és sötét módban is ugyanaz marad.",
+    "originalPublicationNames": "Kiadványok eredeti neve"
   },
   "freeTier": {
     "seePlans": "Csomagok megtekintése"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Hírek keresése",
-            "body": "A Történetek fül tetején lévő keresés ikonnal a Mera által talált hírek között kereshetsz. Arra való, hogy megtudd, mi történt azzal a bizonyos dologgal, nem pedig kutatásra."
+            "body": "A Felfedezés fül bal felső sarkában lévő keresőikonnal a Mera által talált hírek között kereshetsz. Arra való, hogy megtudd, mi történt azzal a bizonyos dologgal, nem pedig kutatásra."
           }
         }
       },

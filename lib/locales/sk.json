@@ -704,7 +704,7 @@
     "followStoryA11y": "Sledovať {{story}}",
     "followAnotherAngle": "Sledovať iný uhol pohľadu",
     "keepFor": {
-      "label": "Uchovávať články",
+      "label": "Uchovávať články v zariadení",
       "twoDays": "2 dni",
       "oneWeek": "1 týždeň",
       "oneMonth": "1 mesiac",
@@ -901,7 +901,19 @@
         "factsAdded_one": "Fakt bol pridaný. Pridajte ďalšie alebo ťuknite na Pokračovať.",
         "factsAdded_few": "Fakty boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
         "factsAdded_many": "Fakty boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
-        "factsAdded_other": "Fakty boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať."
+        "factsAdded_other": "Fakty boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "feed": "Tu je váš kanál",
+        "moreStories": "Ťuknite sem a sledujte ďalšie príbehy",
+        "timesAdded_one": "Čas bol pridaný. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "timesAdded_few": "Časy boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "timesAdded_many": "Časy boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+        "timesAdded_other": "Časy boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať."
+      },
+      "locked": {
+        "article": "Tento článok si môžete prečítať, keď dokončíte úvod.",
+        "story": "Tento príbeh môžete otvoriť, keď dokončíte úvod.",
+        "tab": "Túto kartu môžete používať, keď dokončíte úvod.",
+        "publication": "Toto médium môžete otvoriť, keď dokončíte úvod."
       }
     }
   },
@@ -2025,7 +2037,8 @@
     "minimapTitle": "Minimapa kanála",
     "openOn": "Otvoriť na",
     "meraButtonTitle": "Tlačidlo Mera",
-    "meraButtonHint": "Vyberte farbu plávajúceho tlačidla Mera. V svetlom aj tmavom režime zostáva rovnaká."
+    "meraButtonHint": "Vyberte farbu plávajúceho tlačidla Mera. V svetlom aj tmavom režime zostáva rovnaká.",
+    "originalPublicationNames": "Pôvodné názvy médií"
   },
   "freeTier": {
     "seePlans": "Pozrieť plány"
@@ -2350,7 +2363,7 @@
           },
           "search": {
             "headline": "Vyhľadávanie správ",
-            "body": "Ikona hľadania v hornej časti karty Príbehy prehľadá správy, ktoré Mera našla. Slúži na zistenie, čo sa stalo s nejakou vecou, nie na výskum."
+            "body": "Ikona hľadania vľavo hore na karte Objavovať prehľadá správy, ktoré Mera našla. Slúži na zistenie, čo sa stalo s nejakou vecou, nie na výskum."
           }
         }
       },

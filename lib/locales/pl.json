@@ -500,7 +500,19 @@
         "factsAdded_one": "Dodano fakt. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
         "factsAdded_few": "Dodano fakty. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
         "factsAdded_many": "Dodano fakty. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
-        "factsAdded_other": "Dodano fakty. Dodaj kolejne albo dotknij przycisku Kontynuuj."
+        "factsAdded_other": "Dodano fakty. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "feed": "Tutaj jest Twój Strumień",
+        "moreStories": "Dotknij tutaj, aby śledzić więcej historii",
+        "timesAdded_one": "Dodano godzinę. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "timesAdded_few": "Dodano godziny. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "timesAdded_many": "Dodano godziny. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+        "timesAdded_other": "Dodano godziny. Dodaj kolejne albo dotknij przycisku Kontynuuj."
+      },
+      "locked": {
+        "article": "Ten artykuł przeczytasz po zakończeniu konfiguracji.",
+        "story": "Tę historię otworzysz po zakończeniu konfiguracji.",
+        "tab": "Z tej karty skorzystasz po zakończeniu konfiguracji.",
+        "publication": "Ten portal otworzysz po zakończeniu konfiguracji."
       }
     }
   },
@@ -1308,7 +1320,7 @@
     "followStoryA11y": "Obserwuj: {{story}}",
     "followAnotherAngle": "Obserwuj inny punkt widzenia",
     "keepFor": {
-      "label": "Przechowuj artykuły przez",
+      "label": "Przechowuj artykuły na urządzeniu",
       "twoDays": "2 dni",
       "oneWeek": "1 tydzień",
       "oneMonth": "1 miesiąc",
@@ -1786,7 +1798,8 @@
     "minimapTitle": "Mapa Kanału",
     "openOn": "Otwieraj na",
     "meraButtonTitle": "Przycisk Mera",
-    "meraButtonHint": "Wybierz kolor pływającego przycisku Mera. Pozostaje taki sam w jasnym i ciemnym trybie."
+    "meraButtonHint": "Wybierz kolor pływającego przycisku Mera. Pozostaje taki sam w jasnym i ciemnym trybie.",
+    "originalPublicationNames": "Oryginalne nazwy portali"
   },
   "freeTier": {
     "seePlans": "Pokaż plany"
@@ -2225,7 +2238,7 @@
           },
           "search": {
             "headline": "Wyszukiwanie wiadomości",
-            "body": "Ikona wyszukiwania u góry zakładki Historie przeszukuje wiadomości, które znalazła Mera. Służy do sprawdzenia, co się stało w danej sprawie, a nie do badań."
+            "body": "Ikona wyszukiwania u góry po lewej stronie zakładki Odkrywaj przeszukuje wiadomości, które znalazła Mera. Służy do sprawdzenia, co się stało w danej sprawie, a nie do badań."
           }
         }
       },

@@ -704,7 +704,7 @@
     "followStoryA11y": "Sledovat {{story}}",
     "followAnotherAngle": "Sledovat jiný úhel pohledu",
     "keepFor": {
-      "label": "Uchovat články na",
+      "label": "Uchovat články v zařízení",
       "twoDays": "2 dny",
       "oneWeek": "1 týden",
       "oneMonth": "1 měsíc",
@@ -901,7 +901,19 @@
         "factsAdded_one": "Fakt přidán. Přidej další, nebo klepni na Pokračovat.",
         "factsAdded_few": "Fakta přidána. Přidej další, nebo klepni na Pokračovat.",
         "factsAdded_many": "Fakta přidána. Přidej další, nebo klepni na Pokračovat.",
-        "factsAdded_other": "Fakta přidána. Přidej další, nebo klepni na Pokračovat."
+        "factsAdded_other": "Fakta přidána. Přidej další, nebo klepni na Pokračovat.",
+        "feed": "Tady je tvůj kanál",
+        "moreStories": "Klepni tady a sleduj další příběhy",
+        "timesAdded_one": "Čas přidán. Přidej další, nebo klepni na Pokračovat.",
+        "timesAdded_few": "Časy přidány. Přidej další, nebo klepni na Pokračovat.",
+        "timesAdded_many": "Časy přidány. Přidej další, nebo klepni na Pokračovat.",
+        "timesAdded_other": "Časy přidány. Přidej další, nebo klepni na Pokračovat."
+      },
+      "locked": {
+        "article": "Tento článek si můžeš přečíst po úvodním nastavení.",
+        "story": "Tento příběh můžeš otevřít po úvodním nastavení.",
+        "tab": "Tuto kartu můžeš používat po úvodním nastavení.",
+        "publication": "Tento zdroj můžeš otevřít po úvodním nastavení."
       }
     }
   },
@@ -2025,7 +2037,8 @@
     "minimapTitle": "Minimapa Feedu",
     "openOn": "Otevřít na",
     "meraButtonTitle": "Tlačítko Mera",
-    "meraButtonHint": "Vyberte barvu plovoucího tlačítka Mera. Zůstane stejná ve světlém i tmavém režimu."
+    "meraButtonHint": "Vyberte barvu plovoucího tlačítka Mera. Zůstane stejná ve světlém i tmavém režimu.",
+    "originalPublicationNames": "Původní názvy zdrojů"
   },
   "freeTier": {
     "seePlans": "Zobrazit tarify"
@@ -2350,7 +2363,7 @@
           },
           "search": {
             "headline": "Hledání ve zprávách",
-            "body": "Ikona hledání nahoře na kartě Příběhy prohledá zprávy, které Mera našla. Hodí se na otázky typu „jak to dopadlo s tou věcí“, ne na rešerše."
+            "body": "Ikona hledání vlevo nahoře na kartě Prozkoumat prohledá zprávy, které Mera našla. Hodí se na otázky typu „jak to dopadlo s tou věcí“, ne na rešerše."
           }
         }
       },

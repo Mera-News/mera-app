@@ -461,7 +461,18 @@
         "storiesFollowed_other": "Storie seguite. Seguine altre o tocca Continua.",
         "factsAdded_one": "Fatto aggiunto. Aggiungine altri o tocca Continua.",
         "factsAdded_many": "Fatti aggiunti. Aggiungine altri o tocca Continua.",
-        "factsAdded_other": "Fatti aggiunti. Aggiungine altri o tocca Continua."
+        "factsAdded_other": "Fatti aggiunti. Aggiungine altri o tocca Continua.",
+        "feed": "Qui trovi le tue notizie",
+        "moreStories": "Tocca qui per seguire altre storie",
+        "timesAdded_one": "Orario aggiunto. Aggiungine altri o tocca Continua.",
+        "timesAdded_many": "Orari aggiunti. Aggiungine altri o tocca Continua.",
+        "timesAdded_other": "Orari aggiunti. Aggiungine altri o tocca Continua."
+      },
+      "locked": {
+        "article": "Potrai leggere questo articolo dopo la configurazione.",
+        "story": "Potrai aprire questa storia dopo la configurazione.",
+        "tab": "Potrai usare questa scheda dopo la configurazione.",
+        "publication": "Potrai aprire questa testata dopo la configurazione."
       }
     }
   },
@@ -1253,7 +1264,7 @@
     "followStoryA11y": "Segui {{story}}",
     "followAnotherAngle": "Segui un'altra prospettiva",
     "keepFor": {
-      "label": "Conserva gli articoli per",
+      "label": "Articoli conservati sul dispositivo per",
       "twoDays": "2 giorni",
       "oneWeek": "1 settimana",
       "oneMonth": "1 mese",
@@ -1725,7 +1736,8 @@
     "minimapTitle": "Minimappa del Feed",
     "openOn": "Apri su",
     "meraButtonTitle": "Pulsante Mera",
-    "meraButtonHint": "Scegli il colore del pulsante Mera mobile. Resta lo stesso in modalità chiara e in modalità scura."
+    "meraButtonHint": "Scegli il colore del pulsante Mera mobile. Resta lo stesso in modalità chiara e in modalità scura.",
+    "originalPublicationNames": "Nomi originali delle testate"
   },
   "freeTier": {
     "seePlans": "Vedi piani"
@@ -2163,7 +2175,7 @@
           },
           "search": {
             "headline": "Cercare nelle notizie",
-            "body": "L'icona di ricerca in alto nella scheda Storie cerca tra le notizie trovate da Mera. Serve per capire \"come è andata con quella cosa\", non per fare ricerche approfondite."
+            "body": "L'icona di ricerca in alto a sinistra nella scheda Esplora cerca tra le notizie trovate da Mera. Serve per capire \"come è andata con quella cosa\", non per fare ricerche approfondite."
           }
         }
       },

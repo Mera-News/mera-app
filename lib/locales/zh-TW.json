@@ -422,7 +422,16 @@
         "placesAdded_other": "已新增地點，你可以再新增，或點選繼續。",
         "publicationsAdded_other": "已新增媒體，你可以再新增，或點選繼續。",
         "storiesFollowed_other": "已追蹤報導，你可以再追蹤，或點選繼續。",
-        "factsAdded_other": "已新增事實，你可以再新增，或點選繼續。"
+        "factsAdded_other": "已新增事實，你可以再新增，或點選繼續。",
+        "feed": "你的資訊流在這裡",
+        "moreStories": "點這裡追蹤更多報導",
+        "timesAdded_other": "已新增時間，你可以再新增，或點選繼續。"
+      },
+      "locked": {
+        "article": "完成設定後就能閱讀這篇文章。",
+        "story": "完成設定後就能開啟這則報導。",
+        "tab": "完成設定後就能使用這個分頁。",
+        "publication": "完成設定後就能開啟這家媒體。"
       }
     }
   },
@@ -1203,7 +1212,7 @@
     "followStoryA11y": "追蹤{{story}}",
     "followAnotherAngle": "追蹤另一個角度",
     "keepFor": {
-      "label": "保留文章時間",
+      "label": "文章在裝置上保留時間",
       "twoDays": "2 天",
       "oneWeek": "1 週",
       "oneMonth": "1 個月",
@@ -1651,7 +1660,8 @@
     "minimapTitle": "資訊流縮圖",
     "openOn": "開啟時顯示",
     "meraButtonTitle": "梅拉按鈕",
-    "meraButtonHint": "選擇浮動梅拉按鈕的顏色。在淺色與深色模式下，它都保持不變。"
+    "meraButtonHint": "選擇浮動梅拉按鈕的顏色。在淺色與深色模式下，它都保持不變。",
+    "originalPublicationNames": "原始媒體名稱"
   },
   "freeTier": {
     "seePlans": "查看方案"
@@ -2087,7 +2097,7 @@
           },
           "search": {
             "headline": "搜尋新聞",
-            "body": "「報導」分頁頂端的搜尋圖示可以搜尋梅拉找到的新聞。適合查「某件事後來怎麼了」，不適合用來做研究。"
+            "body": "「探索」分頁左上角的搜尋圖示可以搜尋梅拉找到的新聞。適合查「某件事後來怎麼了」，不適合用來做研究。"
           }
         }
       },

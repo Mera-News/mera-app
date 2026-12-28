@@ -648,7 +648,7 @@
     "followStoryA11y": "Seuraa juttua {{story}}",
     "followAnotherAngle": "Seuraa toista näkökulmaa",
     "keepFor": {
-      "label": "Säilytä artikkelit",
+      "label": "Säilytä artikkelit laitteella",
       "twoDays": "2 päivää",
       "oneWeek": "1 viikko",
       "oneMonth": "1 kuukausi",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Juttua seurataan. Seuraa lisää tai napauta Jatka.",
         "storiesFollowed_other": "Juttuja seurataan. Seuraa lisää tai napauta Jatka.",
         "factsAdded_one": "Fakta lisätty. Lisää vielä tai napauta Jatka.",
-        "factsAdded_other": "Faktoja lisätty. Lisää vielä tai napauta Jatka."
+        "factsAdded_other": "Faktoja lisätty. Lisää vielä tai napauta Jatka.",
+        "feed": "Tässä on syötteesi",
+        "moreStories": "Napauta tästä seurataksesi lisää juttuja",
+        "timesAdded_one": "Muistutus lisätty. Lisää vielä tai napauta Jatka.",
+        "timesAdded_other": "Muistutuksia lisätty. Lisää vielä tai napauta Jatka."
+      },
+      "locked": {
+        "article": "Voit lukea tämän jutun aloituksen jälkeen.",
+        "story": "Voit avata tämän jutun aloituksen jälkeen.",
+        "tab": "Voit käyttää tätä välilehteä aloituksen jälkeen.",
+        "publication": "Voit avata tämän julkaisun aloituksen jälkeen."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Syötteen minikartta",
     "openOn": "Avaa välilehdeltä",
     "meraButtonTitle": "Mera-painike",
-    "meraButtonHint": "Valitse kelluvan Mera-painikkeen väri. Se pysyy samana vaalealla ja tummalla teemalla."
+    "meraButtonHint": "Valitse kelluvan Mera-painikkeen väri. Se pysyy samana vaalealla ja tummalla teemalla.",
+    "originalPublicationNames": "Julkaisujen alkuperäiset nimet"
   },
   "freeTier": {
     "seePlans": "Katso tilaukset"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Uutisten haku",
-            "body": "Jutut-välilehden yläreunan hakukuvake hakee niistä uutisista, jotka Mera on löytänyt. Se on tarkoitettu hetkiin, kun mietit, miten siinä yhdessä jutussa kävikään, ei tutkimustyöhön."
+            "body": "Tutustu-välilehden vasemman yläreunan hakukuvake hakee niistä uutisista, jotka Mera on löytänyt. Se on tarkoitettu hetkiin, kun mietit, miten siinä yhdessä jutussa kävikään, ei tutkimustyöhön."
           }
         }
       },

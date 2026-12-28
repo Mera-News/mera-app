@@ -676,7 +676,7 @@
     "followStoryA11y": "Urmărește {{story}}",
     "followAnotherAngle": "Urmărește alt unghi",
     "keepFor": {
-      "label": "Păstrează articolele pentru",
+      "label": "Ține articolele pe dispozitiv",
       "twoDays": "2 zile",
       "oneWeek": "1 săptămână",
       "oneMonth": "1 lună",
@@ -865,7 +865,18 @@
         "storiesFollowed_other": "Povești urmărite. Urmărește altele sau apasă pe Continuă.",
         "factsAdded_one": "Fapt adăugat. Adaugă altele sau apasă pe Continuă.",
         "factsAdded_few": "Fapte adăugate. Adaugă altele sau apasă pe Continuă.",
-        "factsAdded_other": "Fapte adăugate. Adaugă altele sau apasă pe Continuă."
+        "factsAdded_other": "Fapte adăugate. Adaugă altele sau apasă pe Continuă.",
+        "feed": "Aici îți găsești Fluxul",
+        "moreStories": "Atinge aici ca să urmărești mai multe povești",
+        "timesAdded_one": "Oră adăugată. Adaugă altele sau apasă pe Continuă.",
+        "timesAdded_few": "Ore adăugate. Adaugă altele sau apasă pe Continuă.",
+        "timesAdded_other": "Ore adăugate. Adaugă altele sau apasă pe Continuă."
+      },
+      "locked": {
+        "article": "Poți citi acest articol după ce termini configurarea.",
+        "story": "Poți deschide această poveste după ce termini configurarea.",
+        "tab": "Poți folosi această filă după ce termini configurarea.",
+        "publication": "Poți deschide această publicație după ce termini configurarea."
       }
     }
   },
@@ -1973,7 +1984,8 @@
     "minimapTitle": "Minihartă a fluxului",
     "openOn": "Se deschide pe",
     "meraButtonTitle": "Butonul Mera",
-    "meraButtonHint": "Alege culoarea butonului Mera plutitor. Rămâne aceeași în modul luminos și în cel întunecat."
+    "meraButtonHint": "Alege culoarea butonului Mera plutitor. Rămâne aceeași în modul luminos și în cel întunecat.",
+    "originalPublicationNames": "Numele originale ale publicațiilor"
   },
   "freeTier": {
     "seePlans": "Vezi planurile"
@@ -2296,7 +2308,7 @@
           },
           "search": {
             "headline": "Căutarea în știri",
-            "body": "Pictograma de căutare din partea de sus a filei Povești caută în știrile pe care le-a găsit Mera. Este pentru „ce s-a întâmplat cu lucrul acela”, nu pentru cercetare."
+            "body": "Pictograma de căutare din stânga sus a filei Explorează caută în știrile pe care le-a găsit Mera. Este pentru „ce s-a întâmplat cu lucrul acela”, nu pentru cercetare."
           }
         }
       },

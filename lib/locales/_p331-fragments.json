@@ -1,0 +1,2253 @@
+{
+  "en": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Your feed lives here",
+          "moreStories": "Tap here to follow more stories",
+          "timesAdded_one": "Time added. Add more, or continue.",
+          "timesAdded_other": "Times added. Add more, or continue."
+        },
+        "locked": {
+          "article": "You can read this after setup.",
+          "story": "You can open this story after setup.",
+          "tab": "You can use this tab after setup.",
+          "publication": "You can open this publication after setup."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Original publication names"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Keep articles on your device for"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "The search icon at the top left of the Explore tab looks through the news Mera found. It is for \"what happened with that thing\", not for research."
+            }
+          }
+        }
+      }
+    }
+  },
+  "af": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Hier is jou nuusvoer",
+          "moreStories": "Tik hier om meer verhale te volg",
+          "timesAdded_one": "Tyd bygevoeg. Voeg meer by, of tik op Gaan voort.",
+          "timesAdded_other": "Tye bygevoeg. Voeg meer by, of tik op Gaan voort."
+        },
+        "locked": {
+          "article": "Jy kan hierdie artikel na die inleiding lees.",
+          "story": "Jy kan hierdie verhaal na die inleiding oopmaak.",
+          "tab": "Jy kan hierdie oortjie na die inleiding gebruik.",
+          "publication": "Jy kan hierdie publikasie na die inleiding oopmaak."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Oorspronklike publikasiename"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Hou artikels op jou toestel vir"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Die soekikoon links bo-aan die Verken-oortjie soek deur die nuus wat Mera gevind het. Dit is vir 'wat het met daardie ding gebeur', nie vir navorsing nie."
+            }
+          }
+        }
+      }
+    }
+  },
+  "bg": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Тук е твоят поток",
+          "moreStories": "Натисни тук, за да следваш още истории",
+          "timesAdded_one": "Часът е добавен. Добави още или натисни Продължи.",
+          "timesAdded_other": "Часовете са добавени. Добави още или натисни Продължи."
+        },
+        "locked": {
+          "article": "Можеш да прочетеш тази статия след въвеждането.",
+          "story": "Можеш да отвориш тази история след въвеждането.",
+          "tab": "Можеш да използваш този раздел след въвеждането.",
+          "publication": "Можеш да отвориш това издание след въвеждането."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Оригинални имена на изданията"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Пази статиите на устройството"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Иконата за търсене в горния ляв ъгъл на раздела Разгледай търси в новините, намерени от Мера. Тя е за „какво се случи с това“, а не за изследвания."
+            }
+          }
+        }
+      }
+    }
+  },
+  "cs": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Tady je tvůj kanál",
+          "moreStories": "Klepni tady a sleduj další příběhy",
+          "timesAdded_one": "Čas přidán. Přidej další, nebo klepni na Pokračovat.",
+          "timesAdded_few": "Časy přidány. Přidej další, nebo klepni na Pokračovat.",
+          "timesAdded_many": "Časy přidány. Přidej další, nebo klepni na Pokračovat.",
+          "timesAdded_other": "Časy přidány. Přidej další, nebo klepni na Pokračovat."
+        },
+        "locked": {
+          "article": "Tento článek si můžeš přečíst po úvodním nastavení.",
+          "story": "Tento příběh můžeš otevřít po úvodním nastavení.",
+          "tab": "Tuto kartu můžeš používat po úvodním nastavení.",
+          "publication": "Tento zdroj můžeš otevřít po úvodním nastavení."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Původní názvy zdrojů"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Uchovat články v zařízení"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikona hledání vlevo nahoře na kartě Prozkoumat prohledá zprávy, které Mera našla. Hodí se na otázky typu „jak to dopadlo s tou věcí“, ne na rešerše."
+            }
+          }
+        }
+      }
+    }
+  },
+  "el": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Εδώ βρίσκεται η ροή σου",
+          "moreStories": "Πάτα εδώ για να παρακολουθήσεις περισσότερες ιστορίες",
+          "timesAdded_one": "Προστέθηκε η ώρα. Πρόσθεσε κι άλλη ή πάτα Συνέχεια.",
+          "timesAdded_other": "Προστέθηκαν ώρες. Πρόσθεσε κι άλλες ή πάτα Συνέχεια."
+        },
+        "locked": {
+          "article": "Μπορείς να διαβάσεις αυτό το άρθρο μετά την εισαγωγή.",
+          "story": "Μπορείς να ανοίξεις αυτή την ιστορία μετά την εισαγωγή.",
+          "tab": "Μπορείς να χρησιμοποιήσεις αυτή την καρτέλα μετά την εισαγωγή.",
+          "publication": "Μπορείς να ανοίξεις αυτή την πηγή μετά την εισαγωγή."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Αρχικά ονόματα πηγών"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Κράτα τα άρθρα στη συσκευή σου για"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Το εικονίδιο αναζήτησης πάνω αριστερά στην καρτέλα Εξερεύνηση ψάχνει στις ειδήσεις που βρήκε η Μέρα. Είναι για το «τι έγινε με εκείνο το θέμα», όχι για έρευνα."
+            }
+          }
+        }
+      }
+    }
+  },
+  "et": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Siin on sinu voog",
+          "moreStories": "Puuduta, et jälgida veel lugusid",
+          "timesAdded_one": "Kellaaeg lisatud. Lisa veel või vajuta nuppu Jätka.",
+          "timesAdded_other": "Kellaajad lisatud. Lisa veel või vajuta nuppu Jätka."
+        },
+        "locked": {
+          "article": "Seda artiklit saad lugeda pärast algseadistust.",
+          "story": "Seda lugu saad avada pärast algseadistust.",
+          "tab": "Seda vahekaarti saad kasutada pärast algseadistust.",
+          "publication": "Seda väljaannet saad avada pärast algseadistust."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Väljaannete algsed nimed"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Artiklid püsivad sinu seadmes"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Vahekaardi Avasta ülaosas vasakul olev otsinguikoon otsib Mera leitud uudiste hulgast. See on mõeldud küsimusele „mis sellest asjast sai?“, mitte uurimistööks."
+            }
+          }
+        }
+      }
+    }
+  },
+  "fr": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Votre fil d'actu est ici",
+          "moreStories": "Touchez ici pour suivre d'autres histoires",
+          "timesAdded_one": "Heure ajoutée. Ajoutez-en d'autres ou touchez Continuer.",
+          "timesAdded_many": "Heures ajoutées. Ajoutez-en d'autres ou touchez Continuer.",
+          "timesAdded_other": "Heures ajoutées. Ajoutez-en d'autres ou touchez Continuer."
+        },
+        "locked": {
+          "article": "Vous pourrez lire cet article une fois l'accueil terminé.",
+          "story": "Vous pourrez ouvrir cette histoire une fois l'accueil terminé.",
+          "tab": "Vous pourrez utiliser cet onglet une fois l'accueil terminé.",
+          "publication": "Vous pourrez ouvrir cette publication une fois l'accueil terminé."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Noms d'origine des publications"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Garder les articles sur l'appareil"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "L'icône de recherche en haut à gauche de l'onglet Explorer permet de chercher dans les actus trouvées par Mera. Elle sert à savoir « ce qui s'est passé avec cette histoire », pas à faire des recherches approfondies."
+            }
+          }
+        }
+      }
+    }
+  },
+  "he": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "הפיד שלך נמצא כאן",
+          "moreStories": "הקש כאן כדי לעקוב אחרי עוד סיפורים",
+          "timesAdded_one": "שעה אחת נוספה. אפשר להוסיף עוד, או ללחוץ על המשך.",
+          "timesAdded_two": "נוספו שתי שעות. אפשר להוסיף עוד, או ללחוץ על המשך.",
+          "timesAdded_other": "נוספו שעות. אפשר להוסיף עוד, או ללחוץ על המשך."
+        },
+        "locked": {
+          "article": "אפשר לקרוא את הכתבה הזאת אחרי ההכרות.",
+          "story": "אפשר לפתוח את הסיפור הזה אחרי ההכרות.",
+          "tab": "אפשר להשתמש בלשונית הזאת אחרי ההכרות.",
+          "publication": "אפשר לפתוח את כלי התקשורת הזה אחרי ההכרות."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "שמות כלי התקשורת המקוריים"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "שמירת כתבות במכשיר"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "סמל החיפוש בפינה השמאלית העליונה של לשונית גילוי מחפש בחדשות שמירה מצאה. הוא נועד לבדוק \"מה קרה עם הדבר ההוא\", ולא למחקר."
+            }
+          }
+        }
+      }
+    }
+  },
+  "hu": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Itt van a hírfolyamod",
+          "moreStories": "Koppints ide több történet követéséhez",
+          "timesAdded_one": "Időpont hozzáadva. Adj hozzá még, vagy koppints a Folytatás gombra.",
+          "timesAdded_other": "Időpontok hozzáadva. Adj hozzá még, vagy koppints a Folytatás gombra."
+        },
+        "locked": {
+          "article": "Ezt a cikket a bevezetés után olvashatod.",
+          "story": "Ezt a történetet a bevezetés után nyithatod meg.",
+          "tab": "Ezt a fület a bevezetés után használhatod.",
+          "publication": "Ezt a kiadványt a bevezetés után nyithatod meg."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Kiadványok eredeti neve"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Cikkek megőrzése a készüléken"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "A Felfedezés fül bal felső sarkában lévő keresőikonnal a Mera által talált hírek között kereshetsz. Arra való, hogy megtudd, mi történt azzal a bizonyos dologgal, nem pedig kutatásra."
+            }
+          }
+        }
+      }
+    }
+  },
+  "it": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Qui trovi le tue notizie",
+          "moreStories": "Tocca qui per seguire altre storie",
+          "timesAdded_one": "Orario aggiunto. Aggiungine altri o tocca Continua.",
+          "timesAdded_many": "Orari aggiunti. Aggiungine altri o tocca Continua.",
+          "timesAdded_other": "Orari aggiunti. Aggiungine altri o tocca Continua."
+        },
+        "locked": {
+          "article": "Potrai leggere questo articolo dopo la configurazione.",
+          "story": "Potrai aprire questa storia dopo la configurazione.",
+          "tab": "Potrai usare questa scheda dopo la configurazione.",
+          "publication": "Potrai aprire questa testata dopo la configurazione."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Nomi originali delle testate"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Articoli conservati sul dispositivo per"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "L'icona di ricerca in alto a sinistra nella scheda Esplora cerca tra le notizie trovate da Mera. Serve per capire \"come è andata con quella cosa\", non per fare ricerche approfondite."
+            }
+          }
+        }
+      }
+    }
+  },
+  "kn": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "ನಿಮ್ಮ ಫೀಡ್ ಇಲ್ಲಿದೆ",
+          "moreStories": "ಇನ್ನಷ್ಟು ಕಥೆಗಳನ್ನು ಅನುಸರಿಸಲು ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ",
+          "timesAdded_one": "ಸಮಯ ಸೇರಿಸಲಾಗಿದೆ. ಇನ್ನಷ್ಟು ಸೇರಿಸಿ, ಅಥವಾ ಮುಂದುವರಿಯಿರಿ.",
+          "timesAdded_other": "ಸಮಯಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ. ಇನ್ನಷ್ಟು ಸೇರಿಸಿ, ಅಥವಾ ಮುಂದುವರಿಯಿರಿ."
+        },
+        "locked": {
+          "article": "ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಮುಗಿದ ನಂತರ ನೀವು ಈ ಲೇಖನವನ್ನು ಓದಬಹುದು.",
+          "story": "ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಮುಗಿದ ನಂತರ ನೀವು ಈ ಕಥೆಯನ್ನು ತೆರೆಯಬಹುದು.",
+          "tab": "ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಮುಗಿದ ನಂತರ ನೀವು ಈ ಟ್ಯಾಬ್ ಬಳಸಬಹುದು.",
+          "publication": "ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಮುಗಿದ ನಂತರ ನೀವು ಈ ಪ್ರಕಟಣೆಯನ್ನು ತೆರೆಯಬಹುದು."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "ಮೂಲ ಪ್ರಕಟಣೆ ಹೆಸರುಗಳು"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "ಲೇಖನಗಳನ್ನು ಸಾಧನದಲ್ಲಿ ಇಟ್ಟುಕೊಳ್ಳಿ"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "ಅನ್ವೇಷಿಸಿ ಟ್ಯಾಬ್‌ನ ಮೇಲ್ಭಾಗದ ಎಡಭಾಗದಲ್ಲಿರುವ ಹುಡುಕಾಟ ಐಕಾನ್ ಮೇರಾ ಕಂಡುಹಿಡಿದ ಸುದ್ದಿಗಳಲ್ಲಿ ಹುಡುಕುತ್ತದೆ. ಇದು \"ಆ ವಿಷಯದಲ್ಲಿ ಏನಾಯಿತು\" ಎಂದು ತಿಳಿಯಲು ಇದೆ, ಸಂಶೋಧನೆಗಾಗಿ ಅಲ್ಲ."
+            }
+          }
+        }
+      }
+    }
+  },
+  "mk": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Тука е твојот текот",
+          "moreStories": "Допри овде за да следиш уште приказни",
+          "timesAdded_one": "Часот е додаден. Додај уште или притисни Продолжи.",
+          "timesAdded_other": "Часовите се додадени. Додај уште или притисни Продолжи."
+        },
+        "locked": {
+          "article": "Оваа статија можеш да ја прочиташ откако ќе го завршиш воведот.",
+          "story": "Оваа приказна можеш да ја отвориш откако ќе го завршиш воведот.",
+          "tab": "Овој таб можеш да го користиш откако ќе го завршиш воведот.",
+          "publication": "Ова издание можеш да го отвориш откако ќе го завршиш воведот."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Оригинални имиња на изданијата"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Чувај ги статиите на уредот"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Иконата за пребарување горе лево во табот Истражи пребарува низ вестите што ги пронашла Мера. Служи за „што се случи со таа работа“, а не за истражување."
+            }
+          }
+        }
+      }
+    }
+  },
+  "nl": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Hier vind je je feed",
+          "moreStories": "Tik hier om meer verhalen te volgen",
+          "timesAdded_one": "Tijdstip toegevoegd. Voeg meer toe of tik op Doorgaan.",
+          "timesAdded_other": "Tijdstippen toegevoegd. Voeg meer toe of tik op Doorgaan."
+        },
+        "locked": {
+          "article": "Je kunt dit artikel lezen als je de introductie hebt afgerond.",
+          "story": "Je kunt dit verhaal openen als je de introductie hebt afgerond.",
+          "tab": "Je kunt dit tabblad gebruiken als je de introductie hebt afgerond.",
+          "publication": "Je kunt dit medium openen als je de introductie hebt afgerond."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Oorspronkelijke namen van media"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Artikelen op je apparaat bewaren voor"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Het zoekicoon linksboven op het tabblad Verkennen zoekt in het nieuws dat Mera heeft gevonden. Het is bedoeld voor 'hoe is dat ook alweer afgelopen', niet voor onderzoek."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Seu feed fica aqui",
+          "moreStories": "Toque aqui para acompanhar mais histórias",
+          "timesAdded_one": "Horário adicionado. Adicione mais, ou toque em Continuar.",
+          "timesAdded_many": "Horários adicionados. Adicione mais, ou toque em Continuar.",
+          "timesAdded_other": "Horários adicionados. Adicione mais, ou toque em Continuar."
+        },
+        "locked": {
+          "article": "Você pode ler esta matéria depois de terminar a configuração.",
+          "story": "Você pode abrir esta história depois de terminar a configuração.",
+          "tab": "Você pode usar esta aba depois de terminar a configuração.",
+          "publication": "Você pode abrir esta publicação depois de terminar a configuração."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Nomes originais das publicações"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Manter matérias no aparelho por"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "O ícone de busca no canto superior esquerdo da aba Explorar procura nas notícias que a Mera encontrou. Ele serve para saber \"o que aconteceu com aquilo\", não para fazer pesquisas."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sk": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Tu je váš kanál",
+          "moreStories": "Ťuknite sem a sledujte ďalšie príbehy",
+          "timesAdded_one": "Čas bol pridaný. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+          "timesAdded_few": "Časy boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+          "timesAdded_many": "Časy boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať.",
+          "timesAdded_other": "Časy boli pridané. Pridajte ďalšie alebo ťuknite na Pokračovať."
+        },
+        "locked": {
+          "article": "Tento článok si môžete prečítať, keď dokončíte úvod.",
+          "story": "Tento príbeh môžete otvoriť, keď dokončíte úvod.",
+          "tab": "Túto kartu môžete používať, keď dokončíte úvod.",
+          "publication": "Toto médium môžete otvoriť, keď dokončíte úvod."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Pôvodné názvy médií"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Uchovávať články v zariadení"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikona hľadania vľavo hore na karte Objavovať prehľadá správy, ktoré Mera našla. Slúži na zistenie, čo sa stalo s nejakou vecou, nie na výskum."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sv": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Här finns ditt flöde",
+          "moreStories": "Tryck här för att följa fler berättelser",
+          "timesAdded_one": "Tid tillagd. Lägg till fler, eller tryck på Fortsätt.",
+          "timesAdded_other": "Tider tillagda. Lägg till fler, eller tryck på Fortsätt."
+        },
+        "locked": {
+          "article": "Du kan läsa den här artikeln när introduktionen är klar.",
+          "story": "Du kan öppna den här berättelsen när introduktionen är klar.",
+          "tab": "Du kan använda den här fliken när introduktionen är klar.",
+          "publication": "Du kan öppna den här publikationen när introduktionen är klar."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Ursprungliga namn på publikationer"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Behåll artiklar på enheten"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Med sökikonen längst upp till vänster i fliken Utforska söker du bland nyheterna Mera har hittat. Den är till för ”vad hände med det där?”, inte för research."
+            }
+          }
+        }
+      }
+    }
+  },
+  "th": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "ฟีดของคุณอยู่ที่นี่",
+          "moreStories": "แตะที่นี่เพื่อติดตามเรื่องราวเพิ่มเติม",
+          "timesAdded_other": "เพิ่มเวลาแล้ว เพิ่มอีกได้ หรือแตะดำเนินการต่อ"
+        },
+        "locked": {
+          "article": "คุณอ่านบทความนี้ได้หลังตั้งค่าเสร็จ",
+          "story": "คุณเปิดเรื่องราวนี้ได้หลังตั้งค่าเสร็จ",
+          "tab": "คุณใช้แท็บนี้ได้หลังตั้งค่าเสร็จ",
+          "publication": "คุณเปิดสื่อนี้ได้หลังตั้งค่าเสร็จ"
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "ชื่อสื่อต้นฉบับ"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "เก็บบทความไว้ในเครื่องเป็นเวลา"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "ไอคอนค้นหาที่มุมซ้ายบนของแท็บสำรวจใช้ค้นหาข่าวที่เมร่าพบแล้ว ใช้เพื่อดูว่า \"เกิดอะไรขึ้นกับเรื่องนั้น\" ไม่ได้มีไว้สำหรับงานวิจัย"
+            }
+          }
+        }
+      }
+    }
+  },
+  "vi": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Bảng tin của bạn ở đây",
+          "moreStories": "Nhấn vào đây để theo dõi thêm câu chuyện",
+          "timesAdded_other": "Đã thêm giờ nhắc. Thêm nữa, hoặc nhấn Tiếp tục."
+        },
+        "locked": {
+          "article": "Bạn có thể đọc bài này sau khi thiết lập xong.",
+          "story": "Bạn có thể mở câu chuyện này sau khi thiết lập xong.",
+          "tab": "Bạn có thể dùng tab này sau khi thiết lập xong.",
+          "publication": "Bạn có thể mở báo này sau khi thiết lập xong."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Tên báo gốc"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Giữ bài viết trên máy"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Biểu tượng tìm kiếm ở góc trên bên trái tab Khám phá giúp bạn tìm trong số tin Mera đã thu thập. Tính năng này dùng để xem lại \"vụ đó đã xảy ra chuyện gì\", không phải để nghiên cứu."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ar": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "هنا توجد خلاصتك",
+          "moreStories": "اضغط هنا لمتابعة قصص أخرى",
+          "timesAdded_zero": "أُضيفت الأوقات. أضف المزيد أو اضغط على متابعة.",
+          "timesAdded_one": "أُضيف الوقت. أضف المزيد أو اضغط على متابعة.",
+          "timesAdded_two": "أُضيف الوقتان. أضف المزيد أو اضغط على متابعة.",
+          "timesAdded_few": "أُضيفت الأوقات. أضف المزيد أو اضغط على متابعة.",
+          "timesAdded_many": "أُضيفت الأوقات. أضف المزيد أو اضغط على متابعة.",
+          "timesAdded_other": "أُضيفت الأوقات. أضف المزيد أو اضغط على متابعة."
+        },
+        "locked": {
+          "article": "يمكنك قراءة هذا بعد إكمال الإعداد.",
+          "story": "يمكنك فتح هذه القصة بعد إكمال الإعداد.",
+          "tab": "يمكنك استخدام علامة التبويب هذه بعد إكمال الإعداد.",
+          "publication": "يمكنك فتح هذا المنشور بعد إكمال الإعداد."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "أسماء المنشورات الأصلية"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "مدة بقاء المقالات على جهازك"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "أيقونة البحث في أعلى يسار تبويب استكشاف تبحث في الأخبار التي وجدتها ميرا. وهي مخصصة لمعرفة «ما الذي حدث مع ذلك الشيء»، وليست للأبحاث المتعمقة."
+            }
+          }
+        }
+      }
+    }
+  },
+  "bn": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "আপনার ফিড এখানে থাকে",
+          "moreStories": "আরও গল্প অনুসরণ করতে এখানে ট্যাপ করুন",
+          "timesAdded_one": "সময় যোগ হয়েছে। আরও যোগ করুন, অথবা চালিয়ে যান।",
+          "timesAdded_other": "সময়গুলো যোগ হয়েছে। আরও যোগ করুন, অথবা চালিয়ে যান।"
+        },
+        "locked": {
+          "article": "পরিচিতির কাজ শেষ হলে আপনি এটি পড়তে পারবেন।",
+          "story": "পরিচিতির কাজ শেষ হলে আপনি এই গল্পটি খুলতে পারবেন।",
+          "tab": "পরিচিতির কাজ শেষ হলে আপনি এই ট্যাবটি ব্যবহার করতে পারবেন।",
+          "publication": "পরিচিতির কাজ শেষ হলে আপনি এই প্রকাশনাটি খুলতে পারবেন।"
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "মূল প্রকাশনার নাম"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "ডিভাইসে লেখা কতদিন রাখবেন"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "অন্বেষণ ট্যাবের উপরে বাঁ দিকের সার্চ আইকন দিয়ে মেরার খুঁজে পাওয়া খবরের মধ্যে খোঁজা যায়। এটি “ওই ব্যাপারটার কী হলো” জানার জন্য, গবেষণার জন্য নয়।"
+            }
+          }
+        }
+      }
+    }
+  },
+  "da": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Dit feed ligger her",
+          "moreStories": "Tryk her for at følge flere historier",
+          "timesAdded_one": "Tidspunkt tilføjet. Tilføj flere, eller tryk på Fortsæt.",
+          "timesAdded_other": "Tidspunkter tilføjet. Tilføj flere, eller tryk på Fortsæt."
+        },
+        "locked": {
+          "article": "Du kan læse dette, når du har gennemført introduktionen.",
+          "story": "Du kan åbne denne historie, når du har gennemført introduktionen.",
+          "tab": "Du kan bruge denne fane, når du har gennemført introduktionen.",
+          "publication": "Du kan åbne dette medie, når du har gennemført introduktionen."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Originale mediernavne"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Gem artikler på din enhed"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Søgeikonet øverst til venstre i fanen Udforsk søger i de nyheder, Mera har fundet. Det er til \"hvad skete der med den sag\", ikke til research."
+            }
+          }
+        }
+      }
+    }
+  },
+  "eo": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Via Fluo troviĝas ĉi tie",
+          "moreStories": "Tuŝu ĉi tie por sekvi pliajn rakontojn",
+          "timesAdded_one": "Horo aldonita. Aldonu pliajn, aŭ tuŝu Daŭrigi.",
+          "timesAdded_other": "Horoj aldonitaj. Aldonu pliajn, aŭ tuŝu Daŭrigi."
+        },
+        "locked": {
+          "article": "Vi povos legi ĉi tion, kiam vi finos la enkondukon.",
+          "story": "Vi povos malfermi ĉi tiun rakonton, kiam vi finos la enkondukon.",
+          "tab": "Vi povos uzi ĉi tiun langeton, kiam vi finos la enkondukon.",
+          "publication": "Vi povos malfermi ĉi tiun gazeton, kiam vi finos la enkondukon."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Originalaj nomoj de gazetoj"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Konservotempo en via aparato"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "La serĉilo ĉe la supra maldekstra angulo de la langeto Esplori serĉas en la novaĵoj, kiujn Mera trovis. Ĝi estas por «kio okazis kun tiu afero», ne por esplorado."
+            }
+          }
+        }
+      }
+    }
+  },
+  "fa": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "فید شما اینجاست",
+          "moreStories": "برای دنبال کردن داستان‌های بیشتر، اینجا بزنید",
+          "timesAdded_one": "زمان اضافه شد. زمان بیشتری اضافه کنید یا روی ادامه بزنید.",
+          "timesAdded_other": "زمان اضافه شد. زمان بیشتری اضافه کنید یا روی ادامه بزنید."
+        },
+        "locked": {
+          "article": "وقتی راه‌اندازی اولیه را تمام کنید، می‌توانید این را بخوانید.",
+          "story": "وقتی راه‌اندازی اولیه را تمام کنید، می‌توانید این داستان را باز کنید.",
+          "tab": "وقتی راه‌اندازی اولیه را تمام کنید، می‌توانید از این برگه استفاده کنید.",
+          "publication": "وقتی راه‌اندازی اولیه را تمام کنید، می‌توانید این رسانه را باز کنید."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "نام اصلی رسانه‌ها"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "نگه داشتن خبرها روی دستگاهتان برای"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "با نماد جستجو در گوشه بالا و سمت چپ تب کاوش می‌توانید در خبرهایی که میرا پیدا کرده بگردید. این جستجو برای وقتی است که می‌خواهید بدانید «فلان ماجرا چه شد»، نه برای تحقیق."
+            }
+          }
+        }
+      }
+    }
+  },
+  "gl": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Aquí está o teu Feed",
+          "moreStories": "Toca aquí para seguir máis historias",
+          "timesAdded_one": "Hora engadida. Engade máis ou toca en Seguir.",
+          "timesAdded_other": "Horas engadidas. Engade máis ou toca en Seguir."
+        },
+        "locked": {
+          "article": "Podes ler este artigo cando completes a configuración inicial.",
+          "story": "Podes abrir esta historia cando completes a configuración inicial.",
+          "tab": "Podes usar esta pestana cando completes a configuración inicial.",
+          "publication": "Podes abrir esta publicación cando completes a configuración inicial."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Nomes orixinais das publicacións"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Conservar artigos no dispositivo"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "A icona de busca na parte superior esquerda da pestana Explorar busca nas noticias que atopou Mera. Serve para saber \"que pasou con iso\", non para investigar."
+            }
+          }
+        }
+      }
+    }
+  },
+  "hi": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "आपकी फ़ीड यहाँ है",
+          "moreStories": "और कहानियाँ फ़ॉलो करने के लिए यहाँ टैप करें",
+          "timesAdded_one": "समय जोड़ दिया गया। और जोड़ें, या जारी रखें दबाएँ।",
+          "timesAdded_other": "समय जोड़े गए। और जोड़ें, या जारी रखें दबाएँ।"
+        },
+        "locked": {
+          "article": "सेटअप पूरा होने के बाद आप इसे पढ़ सकेंगे।",
+          "story": "सेटअप पूरा होने के बाद आप यह कहानी खोल सकेंगे।",
+          "tab": "सेटअप पूरा होने के बाद आप यह टैब इस्तेमाल कर सकेंगे।",
+          "publication": "सेटअप पूरा होने के बाद आप यह प्रकाशन खोल सकेंगे।"
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "प्रकाशनों के मूल नाम"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "डिवाइस पर लेख कितने समय रखें"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "एक्सप्लोर टैब में सबसे ऊपर बाईं ओर का खोज आइकन उन खबरों में खोजता है जो मेरा ने ढूँढी हैं। यह \"उस बात का क्या हुआ\" जानने के लिए है, रिसर्च के लिए नहीं।"
+            }
+          }
+        }
+      }
+    }
+  },
+  "id": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Umpan Anda ada di sini",
+          "moreStories": "Ketuk di sini untuk mengikuti cerita lainnya",
+          "timesAdded_other": "Waktu ditambahkan. Tambah lagi, atau ketuk Lanjutkan."
+        },
+        "locked": {
+          "article": "Anda bisa membaca ini setelah pengenalan selesai.",
+          "story": "Anda bisa membuka cerita ini setelah pengenalan selesai.",
+          "tab": "Anda bisa memakai tab ini setelah pengenalan selesai.",
+          "publication": "Anda bisa membuka media ini setelah pengenalan selesai."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Nama media asli"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Simpan artikel di perangkat"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikon pencarian di kiri atas tab Jelajahi mencari berita yang sudah ditemukan Mera. Fungsinya untuk melihat \"apa yang terjadi dengan hal itu\", bukan untuk riset."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ja": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "フィードはここにあります",
+          "moreStories": "タップしてストーリーをさらにフォロー",
+          "timesAdded_other": "時刻を追加しました。さらに追加するか、「続ける」をタップしてください。"
+        },
+        "locked": {
+          "article": "セットアップが終わったら、この記事を読めます。",
+          "story": "セットアップが終わったら、このストーリーを開けます。",
+          "tab": "セットアップが終わったら、このタブを使えます。",
+          "publication": "セットアップが終わったら、このメディアを開けます。"
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "元のメディア名"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "端末に記事を保存する期間"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "探索タブの左上にある検索アイコンから、メラが見つけたニュースを検索できます。「あの件はどうなった？」を確かめるためのもので、本格的なリサーチ向けではありません。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ko": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "피드는 여기에 있어요",
+          "moreStories": "스토리를 더 팔로우하려면 여기를 누르세요",
+          "timesAdded_other": "시간이 추가됐어요. 더 추가하거나 계속 버튼을 눌러 주세요."
+        },
+        "locked": {
+          "article": "온보딩을 마치면 이 기사를 읽을 수 있어요.",
+          "story": "온보딩을 마치면 이 스토리를 열 수 있어요.",
+          "tab": "온보딩을 마치면 이 탭을 사용할 수 있어요.",
+          "publication": "온보딩을 마치면 이 매체를 열 수 있어요."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "원래 매체 이름"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "기사를 기기에 보관할 기간"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "탐색 탭 왼쪽 위의 검색 아이콘으로 메라가 찾은 뉴스를 검색할 수 있어요. 본격적인 자료 조사보다는 '그 일은 어떻게 됐지?' 싶을 때 쓰는 기능이에요."
+            }
+          }
+        }
+      }
+    }
+  },
+  "mr": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "तुमचा फीड इथे आहे",
+          "moreStories": "आणखी कथा फॉलो करण्यासाठी येथे टॅप करा",
+          "timesAdded_one": "रिमाइंडर जोडला गेला. आणखी जोडा, किंवा पुढे बटणावर टॅप करा.",
+          "timesAdded_other": "रिमाइंडर जोडले गेले. आणखी जोडा, किंवा पुढे बटणावर टॅप करा."
+        },
+        "locked": {
+          "article": "ऑनबोर्डिंग पूर्ण झाल्यावर तुम्ही हा लेख वाचू शकता.",
+          "story": "ऑनबोर्डिंग पूर्ण झाल्यावर तुम्ही ही कथा उघडू शकता.",
+          "tab": "ऑनबोर्डिंग पूर्ण झाल्यावर तुम्ही हा टॅब वापरू शकता.",
+          "publication": "ऑनबोर्डिंग पूर्ण झाल्यावर तुम्ही हे प्रकाशन उघडू शकता."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "मूळ प्रकाशनांची नावे"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "डिव्हाइसवर लेख किती काळ ठेवायचे"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "शोधा टॅबमध्ये वर डावीकडे असलेल्या शोध चिन्हाने मेरा असिस्टंटला सापडलेल्या बातम्यांमध्ये शोधता येते. ते “त्या गोष्टीचे काय झाले” हे पाहण्यासाठी आहे, संशोधनासाठी नाही."
+            }
+          }
+        }
+      }
+    }
+  },
+  "no": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Her ligger feeden din",
+          "moreStories": "Trykk her for å følge flere saker",
+          "timesAdded_one": "Tidspunkt lagt til. Legg til flere, eller trykk på Fortsett.",
+          "timesAdded_other": "Tidspunkter lagt til. Legg til flere, eller trykk på Fortsett."
+        },
+        "locked": {
+          "article": "Du kan lese denne artikkelen når du har fullført oppsettet.",
+          "story": "Du kan åpne denne saken når du har fullført oppsettet.",
+          "tab": "Du kan bruke denne fanen når du har fullført oppsettet.",
+          "publication": "Du kan åpne denne publikasjonen når du har fullført oppsettet."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Originale navn på publikasjoner"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Behold artikler på enheten"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Søkeikonet øverst til venstre i Utforsk-fanen søker i nyhetene Mera har funnet. Det er for å finne ut hva som skjedde med noe, ikke for research."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ro": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Aici îți găsești Fluxul",
+          "moreStories": "Atinge aici ca să urmărești mai multe povești",
+          "timesAdded_one": "Oră adăugată. Adaugă altele sau apasă pe Continuă.",
+          "timesAdded_few": "Ore adăugate. Adaugă altele sau apasă pe Continuă.",
+          "timesAdded_other": "Ore adăugate. Adaugă altele sau apasă pe Continuă."
+        },
+        "locked": {
+          "article": "Poți citi acest articol după ce termini configurarea.",
+          "story": "Poți deschide această poveste după ce termini configurarea.",
+          "tab": "Poți folosi această filă după ce termini configurarea.",
+          "publication": "Poți deschide această publicație după ce termini configurarea."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Numele originale ale publicațiilor"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Ține articolele pe dispozitiv"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Pictograma de căutare din stânga sus a filei Explorează caută în știrile pe care le-a găsit Mera. Este pentru „ce s-a întâmplat cu lucrul acela”, nu pentru cercetare."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sl": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Tukaj je vaš vir",
+          "moreStories": "Tapnite tukaj, da spremljate več zgodb",
+          "timesAdded_one": "Opomnik je dodan. Dodajte še ali tapnite Naprej.",
+          "timesAdded_two": "Opomnika sta dodana. Dodajte še ali tapnite Naprej.",
+          "timesAdded_few": "Opomniki so dodani. Dodajte še ali tapnite Naprej.",
+          "timesAdded_other": "Opomniki so dodani. Dodajte še ali tapnite Naprej."
+        },
+        "locked": {
+          "article": "Ta članek lahko preberete, ko zaključite uvod.",
+          "story": "To zgodbo lahko odprete, ko zaključite uvod.",
+          "tab": "Ta zavihek lahko uporabite, ko zaključite uvod.",
+          "publication": "Ta medij lahko odprete, ko zaključite uvod."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Izvirna imena medijev"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Članke hrani na napravi"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikona za iskanje v zgornjem levem kotu zavihka Raziskuj išče med novicami, ki jih je našla Mera. Namenjena je vprašanjem o tem, kaj se je zgodilo z neko stvarjo, ne raziskovanju."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sw": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Mlisho wako uko hapa",
+          "moreStories": "Gusa hapa kufuatilia hadithi zaidi",
+          "timesAdded_one": "Kikumbusho kimeongezwa. Ongeza zaidi, au bonyeza Endelea.",
+          "timesAdded_other": "Vikumbusho vimeongezwa. Ongeza zaidi, au bonyeza Endelea."
+        },
+        "locked": {
+          "article": "Unaweza kusoma makala hii mara tu utakapomaliza hatua za kuanza.",
+          "story": "Unaweza kufungua hadithi hii mara tu utakapomaliza hatua za kuanza.",
+          "tab": "Unaweza kutumia kichupo hiki mara tu utakapomaliza hatua za kuanza.",
+          "publication": "Unaweza kufungua chapisho hili mara tu utakapomaliza hatua za kuanza."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Majina asili ya machapisho"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Hifadhi makala kwenye kifaa kwa"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Aikoni ya utafutaji iliyo juu kushoto ya kichupo cha Gundua hutafuta katika habari ambazo Mera imepata. Ni kwa ajili ya \"nini kilitokea kuhusu jambo hilo\", si kwa utafiti."
+            }
+          }
+        }
+      }
+    }
+  },
+  "uk": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Тут ваша Стрічка",
+          "moreStories": "Натисни тут, щоб стежити за іншими історіями",
+          "timesAdded_one": "Нагадування додано. Додай ще або натисни «Продовжити».",
+          "timesAdded_few": "Нагадування додано. Додай ще або натисни «Продовжити».",
+          "timesAdded_many": "Нагадування додано. Додай ще або натисни «Продовжити».",
+          "timesAdded_other": "Нагадування додано. Додай ще або натисни «Продовжити»."
+        },
+        "locked": {
+          "article": "Це можна буде прочитати після завершення налаштування.",
+          "story": "Цю історію можна буде відкрити після завершення налаштування.",
+          "tab": "Цю вкладку можна буде використовувати після завершення налаштування.",
+          "publication": "Це видання можна буде відкрити після завершення налаштування."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Оригінальні назви видань"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Зберігати статті на пристрої"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Значок пошуку вгорі ліворуч на вкладці «Огляд» шукає серед новин, які знайшла Мера. Він для запитань на кшталт «що там було з цим», а не для досліджень."
+            }
+          }
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "你的信息流在这里",
+          "moreStories": "点击这里关注更多报道",
+          "timesAdded_other": "已添加时间，可以继续添加，或点击“继续”。"
+        },
+        "locked": {
+          "article": "完成设置后，就能阅读这篇文章。",
+          "story": "完成设置后，就能打开这个报道。",
+          "tab": "完成设置后，就能使用这个标签页。",
+          "publication": "完成设置后，就能打开这家媒体。"
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "原始媒体名称"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "文章在设备上保留时长"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "点“探索”标签页左上角的搜索图标，即可搜索梅拉找到的新闻。它适合查“那件事后来怎么样了”，不适合做研究。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "be": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Вось тут ваша стужка",
+          "moreStories": "Націсніце тут, каб сачыць за іншымі гісторыямі",
+          "timesAdded_one": "Нагадванне дададзена. Дадайце яшчэ або націсніце «Далей».",
+          "timesAdded_few": "Нагадванні дададзены. Дадайце яшчэ або націсніце «Далей».",
+          "timesAdded_many": "Нагадванні дададзены. Дадайце яшчэ або націсніце «Далей».",
+          "timesAdded_other": "Нагадванні дададзены. Дадайце яшчэ або націсніце «Далей»."
+        },
+        "locked": {
+          "article": "Вы зможаце прачытаць гэты артыкул пасля завяршэння першапачатковай налады.",
+          "story": "Вы зможаце адкрыць гэту гісторыю пасля завяршэння першапачатковай налады.",
+          "tab": "Вы зможаце карыстацца гэтай укладкай пасля завяршэння першапачатковай налады.",
+          "publication": "Вы зможаце адкрыць гэта выданне пасля завяршэння першапачатковай налады."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Першапачатковыя назвы выданняў"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Захоўваць артыкулы на прыладзе"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Значок пошуку ў левым верхнім куце ўкладкі «Агляд» шукае сярод навін, якія знайшла Мера. Ён для пытання «што адбылося з гэтым», а не для даследаванняў."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ca": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Aquí tens el teu fil",
+          "moreStories": "Toca aquí per seguir més històries",
+          "timesAdded_one": "Hora afegida. Afegeix-ne més o continua.",
+          "timesAdded_many": "Hores afegides. Afegeix-ne més o continua.",
+          "timesAdded_other": "Hores afegides. Afegeix-ne més o continua."
+        },
+        "locked": {
+          "article": "Podràs llegir aquest article després de la configuració inicial.",
+          "story": "Podràs obrir aquesta història després de la configuració inicial.",
+          "tab": "Podràs fer servir aquesta pestanya després de la configuració inicial.",
+          "publication": "Podràs obrir aquesta publicació després de la configuració inicial."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Noms originals de les publicacions"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Guarda els articles al dispositiu"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "La icona de cerca a dalt a l'esquerra de la pestanya Explora busca entre les notícies que Mera ha trobat. És per a «què ha passat amb això», no per fer recerca."
+            }
+          }
+        }
+      }
+    }
+  },
+  "de": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Hier findest du deine Nachrichten",
+          "moreStories": "Tippe hier, um mehr Geschichten zu folgen",
+          "timesAdded_one": "Uhrzeit hinzugefügt. Füge weitere hinzu oder tippe auf Weiter.",
+          "timesAdded_other": "Uhrzeiten hinzugefügt. Füge weitere hinzu oder tippe auf Weiter."
+        },
+        "locked": {
+          "article": "Diesen Artikel kannst du nach der Einrichtung lesen.",
+          "story": "Du kannst diese Geschichte nach der Einrichtung öffnen.",
+          "tab": "Du kannst diesen Tab nach der Einrichtung nutzen.",
+          "publication": "Du kannst diese Publikation nach der Einrichtung öffnen."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Originalnamen der Publikationen"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Artikel auf dem Gerät behalten für"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Das Suchsymbol oben links im Tab Entdecken durchsucht die Nachrichten, die Mera gefunden hat. Es ist für „Was war noch mal mit dieser Sache?“ gedacht, nicht für Recherche."
+            }
+          }
+        }
+      }
+    }
+  },
+  "es": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Tus noticias están aquí",
+          "moreStories": "Toca aquí para seguir más historias",
+          "timesAdded_one": "Hora añadida. Añade más o toca Continuar.",
+          "timesAdded_many": "Horas añadidas. Añade más o toca Continuar.",
+          "timesAdded_other": "Horas añadidas. Añade más o toca Continuar."
+        },
+        "locked": {
+          "article": "Podrás leer este artículo después de la configuración.",
+          "story": "Podrás abrir esta historia después de la configuración.",
+          "tab": "Podrás usar esta pestaña después de la configuración.",
+          "publication": "Podrás abrir esta publicación después de la configuración."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Nombres originales de las publicaciones"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Guardar artículos en el móvil"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "El icono de búsqueda de la parte superior izquierda de la pestaña Explorar busca entre las noticias que Mera ha encontrado. Sirve para saber qué ha pasado con algo, no para investigar."
+            }
+          }
+        }
+      }
+    }
+  },
+  "fi": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Tässä on syötteesi",
+          "moreStories": "Napauta tästä seurataksesi lisää juttuja",
+          "timesAdded_one": "Muistutus lisätty. Lisää vielä tai napauta Jatka.",
+          "timesAdded_other": "Muistutuksia lisätty. Lisää vielä tai napauta Jatka."
+        },
+        "locked": {
+          "article": "Voit lukea tämän jutun aloituksen jälkeen.",
+          "story": "Voit avata tämän jutun aloituksen jälkeen.",
+          "tab": "Voit käyttää tätä välilehteä aloituksen jälkeen.",
+          "publication": "Voit avata tämän julkaisun aloituksen jälkeen."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Julkaisujen alkuperäiset nimet"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Säilytä artikkelit laitteella"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Tutustu-välilehden vasemman yläreunan hakukuvake hakee niistä uutisista, jotka Mera on löytänyt. Se on tarkoitettu hetkiin, kun mietit, miten siinä yhdessä jutussa kävikään, ei tutkimustyöhön."
+            }
+          }
+        }
+      }
+    }
+  },
+  "gu": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "તમારી ફીડ અહીં છે",
+          "moreStories": "વધુ વાર્તાઓ ફોલો કરવા અહીં ટૅપ કરો",
+          "timesAdded_one": "સમય ઉમેરાયો. વધુ ઉમેરો, અથવા આગળ વધો.",
+          "timesAdded_other": "સમય ઉમેરાયા. વધુ ઉમેરો, અથવા આગળ વધો."
+        },
+        "locked": {
+          "article": "ઓનબોર્ડિંગ પૂરું થયા પછી તમે આ લેખ વાંચી શકશો.",
+          "story": "ઓનબોર્ડિંગ પૂરું થયા પછી તમે આ વાર્તા ખોલી શકશો.",
+          "tab": "ઓનબોર્ડિંગ પૂરું થયા પછી તમે આ ટૅબ વાપરી શકશો.",
+          "publication": "ઓનબોર્ડિંગ પૂરું થયા પછી તમે આ પ્રકાશન ખોલી શકશો."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "મૂળ પ્રકાશનોનાં નામ"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "ઉપકરણ પર લેખ આટલા સમય સુધી રાખો"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "શોધો ટૅબમાં ઉપર ડાબી બાજુના શોધ આઇકનથી મેરાએ શોધેલા સમાચારમાં શોધી શકાય છે, તે \"પેલી વાતનું શું થયું\" જાણવા માટે છે, સંશોધન માટે નહીં."
+            }
+          }
+        }
+      }
+    }
+  },
+  "hr": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Ovdje je tvoj feed",
+          "moreStories": "Dodirni ovdje i prati još priča",
+          "timesAdded_one": "Podsjetnik je dodan. Dodaj još ili dodirni Nastavi.",
+          "timesAdded_few": "Podsjetnici su dodani. Dodaj još ili dodirni Nastavi.",
+          "timesAdded_other": "Podsjetnici su dodani. Dodaj još ili dodirni Nastavi."
+        },
+        "locked": {
+          "article": "Ovaj članak možeš čitati kad dovršiš uvod.",
+          "story": "Ovu priču možeš otvoriti kad dovršiš uvod.",
+          "tab": "Ovu karticu možeš koristiti kad dovršiš uvod.",
+          "publication": "Ovaj izvor možeš otvoriti kad dovršiš uvod."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Originalni nazivi izvora"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Čuvaj članke na uređaju"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikona za pretraživanje u gornjem lijevom kutu kartice Istraži pretražuje vijesti koje je Mera pronašla. Služi za pitanje „što se dogodilo s tom stvari“, a ne za istraživanje."
+            }
+          }
+        }
+      }
+    }
+  },
+  "is": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Hér er straumurinn þinn",
+          "moreStories": "Ýttu hér til að fylgjast með fleiri fréttum",
+          "timesAdded_one": "Tíma bætt við. Bættu við fleiri eða ýttu á Halda áfram.",
+          "timesAdded_other": "Tímum bætt við. Bættu við fleiri eða ýttu á Halda áfram."
+        },
+        "locked": {
+          "article": "Þú getur lesið þessa grein eftir uppsetninguna.",
+          "story": "Þú getur opnað þessa frétt eftir uppsetninguna.",
+          "tab": "Þú getur notað þennan flipa eftir uppsetninguna.",
+          "publication": "Þú getur opnað þennan miðil eftir uppsetninguna."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Upprunaleg heiti miðla"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Greinar geymast í tækinu"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Leitartáknið efst til vinstri á flipanum Skoða leitar í fréttunum sem Mera fann. Það er fyrir „hvað gerðist aftur með þetta mál“, ekki fyrir rannsóknarvinnu."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ka": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "თქვენი ლენტა აქაა",
+          "moreStories": "შეეხეთ აქ, რომ მეტ სიუჟეტზე თვალყური ადევნოთ",
+          "timesAdded_one": "შეხსენება დაემატა. დაამატეთ კიდევ, ან შეეხეთ გაგრძელებას.",
+          "timesAdded_other": "შეხსენებები დაემატა. დაამატეთ კიდევ, ან შეეხეთ გაგრძელებას."
+        },
+        "locked": {
+          "article": "ამ სტატიის წაკითხვა შეგიძლიათ დაწყების შემდეგ.",
+          "story": "ამ სიუჟეტის გახსნა შეგიძლიათ დაწყების შემდეგ.",
+          "tab": "ამ ჩანართის გამოყენება შეგიძლიათ დაწყების შემდეგ.",
+          "publication": "ამ გამოცემის გახსნა შეგიძლიათ დაწყების შემდეგ."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "გამოცემების ორიგინალური სახელები"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "სტატიების შენახვა მოწყობილობაზე"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "„აღმოჩენის“ ჩანართის ზედა მარცხენა კუთხეში არსებული ძიების ხატულა ეძებს მერა ასისტენტის ნაპოვნ სიახლეებში. ის განკუთვნილია კითხვისთვის „რა მოხდა იმ ამბავში?“ და არა კვლევისთვის."
+            }
+          }
+        }
+      }
+    }
+  },
+  "lt": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Čia yra tavo srautas",
+          "moreStories": "Spustelėk ir sek daugiau istorijų",
+          "timesAdded_one": "Priminimas pridėtas. Pridėk dar arba spustelėk „Tęsti“.",
+          "timesAdded_few": "Priminimai pridėti. Pridėk dar arba spustelėk „Tęsti“.",
+          "timesAdded_many": "Priminimų pridėta. Pridėk dar arba spustelėk „Tęsti“.",
+          "timesAdded_other": "Priminimų pridėta. Pridėk dar arba spustelėk „Tęsti“."
+        },
+        "locked": {
+          "article": "Šį straipsnį galėsi perskaityti baigęs pradinį nustatymą.",
+          "story": "Šią istoriją galėsi atidaryti baigęs pradinį nustatymą.",
+          "tab": "Šiuo skirtuku galėsi naudotis baigęs pradinį nustatymą.",
+          "publication": "Šį leidinį galėsi atidaryti baigęs pradinį nustatymą."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Originalūs leidinių pavadinimai"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Saugoti straipsnius įrenginyje"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Paieškos piktograma skirtuko „Naršyti“ viršutiniame kairiajame kampe ieško tarp Mera surastų naujienų. Ji skirta klausimui „kas ten nutiko su tuo reikalu“, o ne išsamiems tyrimams."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ms": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Suapan anda ada di sini",
+          "moreStories": "Ketik di sini untuk ikuti lebih banyak cerita",
+          "timesAdded_other": "Masa telah ditambah. Tambah lagi atau ketik Teruskan."
+        },
+        "locked": {
+          "article": "Anda boleh membaca artikel ini selepas pengenalan.",
+          "story": "Anda boleh membuka cerita ini selepas pengenalan.",
+          "tab": "Anda boleh menggunakan tab ini selepas pengenalan.",
+          "publication": "Anda boleh membuka penerbitan ini selepas pengenalan."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Nama asal penerbitan"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Simpan artikel pada peranti"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikon carian di bahagian atas kiri tab Teroka mencari dalam berita yang Mera jumpai. Ia untuk \"apa yang berlaku dengan perkara itu\", bukan untuk penyelidikan."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pl": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Tutaj jest Twój Strumień",
+          "moreStories": "Dotknij tutaj, aby śledzić więcej historii",
+          "timesAdded_one": "Dodano godzinę. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+          "timesAdded_few": "Dodano godziny. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+          "timesAdded_many": "Dodano godziny. Dodaj kolejne albo dotknij przycisku Kontynuuj.",
+          "timesAdded_other": "Dodano godziny. Dodaj kolejne albo dotknij przycisku Kontynuuj."
+        },
+        "locked": {
+          "article": "Ten artykuł przeczytasz po zakończeniu konfiguracji.",
+          "story": "Tę historię otworzysz po zakończeniu konfiguracji.",
+          "tab": "Z tej karty skorzystasz po zakończeniu konfiguracji.",
+          "publication": "Ten portal otworzysz po zakończeniu konfiguracji."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Oryginalne nazwy portali"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Przechowuj artykuły na urządzeniu"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikona wyszukiwania u góry po lewej stronie zakładki Odkrywaj przeszukuje wiadomości, które znalazła Mera. Służy do sprawdzenia, co się stało w danej sprawie, a nie do badań."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ru": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Здесь ваша лента",
+          "moreStories": "Нажмите здесь, чтобы следить за другими историями",
+          "timesAdded_one": "Напоминание добавлено. Добавьте ещё или нажмите «Продолжить».",
+          "timesAdded_few": "Напоминания добавлены. Добавьте ещё или нажмите «Продолжить».",
+          "timesAdded_many": "Напоминания добавлены. Добавьте ещё или нажмите «Продолжить».",
+          "timesAdded_other": "Напоминания добавлены. Добавьте ещё или нажмите «Продолжить»."
+        },
+        "locked": {
+          "article": "Прочитать эту статью можно будет после настройки.",
+          "story": "Открыть эту историю можно будет после настройки.",
+          "tab": "Пользоваться этой вкладкой можно будет после настройки.",
+          "publication": "Открыть это издание можно будет после настройки."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Исходные названия изданий"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Хранить статьи на устройстве"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Значок поиска в левом верхнем углу вкладки «Обзор» ищет по новостям, которые нашла Мера. Он для вопросов вроде «что там было с той историей?», а не для исследований."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sq": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Lajmet e tua janë këtu",
+          "moreStories": "Prek për të ndjekur më shumë histori",
+          "timesAdded_one": "Ora u shtua. Shto më shumë ose prek Vazhdo.",
+          "timesAdded_other": "Orët u shtuan. Shto më shumë ose prek Vazhdo."
+        },
+        "locked": {
+          "article": "Këtë artikull mund ta lexosh pas konfigurimit.",
+          "story": "Këtë histori mund ta hapësh pas konfigurimit.",
+          "tab": "Këtë skedë mund ta përdorësh pas konfigurimit.",
+          "publication": "Këtë publikim mund ta hapësh pas konfigurimit."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Emrat origjinalë të publikimeve"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Mbaj artikujt në pajisje"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikona e kërkimit lart majtas në skedën Eksploro kërkon në lajmet që ka gjetur Mera. Është për \"çfarë ndodhi me atë gjë\", jo për hulumtime."
+            }
+          }
+        }
+      }
+    }
+  },
+  "te": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "మీ ఫీడ్ ఇక్కడ ఉంది",
+          "moreStories": "మరిన్ని కథనాలను అనుసరించడానికి ఇక్కడ నొక్కండి",
+          "timesAdded_one": "సమయం జోడించబడింది. మరిన్ని జోడించండి, లేదా కొనసాగించు నొక్కండి.",
+          "timesAdded_other": "సమయాలు జోడించబడ్డాయి. మరిన్ని జోడించండి, లేదా కొనసాగించు నొక్కండి."
+        },
+        "locked": {
+          "article": "ఆన్‌బోర్డింగ్ పూర్తి చేసిన తర్వాత మీరు ఈ కథనాన్ని చదవవచ్చు.",
+          "story": "ఆన్‌బోర్డింగ్ పూర్తి చేసిన తర్వాత మీరు ఈ కథనాన్ని తెరవవచ్చు.",
+          "tab": "ఆన్‌బోర్డింగ్ పూర్తి చేసిన తర్వాత మీరు ఈ ట్యాబ్‌ను ఉపయోగించవచ్చు.",
+          "publication": "ఆన్‌బోర్డింగ్ పూర్తి చేసిన తర్వాత మీరు ఈ ప్రచురణను తెరవవచ్చు."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "ప్రచురణల అసలు పేర్లు"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "పరికరంలో ఆర్టికల్స్ ఉంచాల్సిన కాలం"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "అన్వేషించు ట్యాబ్ ఎగువ ఎడమవైపున ఉన్న సెర్చ్ ఐకాన్, మేరా కనుగొన్న వార్తల్లో వెతుకుతుంది. ఇది \"ఆ విషయం ఏమైంది\" అని తెలుసుకోవడానికి, పరిశోధన కోసం కాదు."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ur": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "آپ کا فیڈ یہاں ہے",
+          "moreStories": "مزید کہانیاں فالو کرنے کے لیے ٹیپ کریں",
+          "timesAdded_one": "وقت شامل ہو گیا۔ مزید شامل کریں یا جاری رکھیں پر ٹیپ کریں۔",
+          "timesAdded_other": "اوقات شامل ہو گئے۔ مزید شامل کریں یا جاری رکھیں پر ٹیپ کریں۔"
+        },
+        "locked": {
+          "article": "آنبورڈنگ مکمل کرنے کے بعد آپ یہ مضمون پڑھ سکتے ہیں۔",
+          "story": "آنبورڈنگ مکمل کرنے کے بعد آپ یہ کہانی کھول سکتے ہیں۔",
+          "tab": "آنبورڈنگ مکمل کرنے کے بعد آپ یہ ٹیب استعمال کر سکتے ہیں۔",
+          "publication": "آنبورڈنگ مکمل کرنے کے بعد آپ یہ اشاعت کھول سکتے ہیں۔"
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "اشاعتوں کے اصل نام"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "ڈیوائس پر مضامین رکھیں"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "دریافت کریں ٹیب میں سب سے اوپر بائیں جانب موجود تلاش کا آئیکن میرا کی ڈھونڈی ہوئی خبروں میں تلاش کرتا ہے۔ یہ \"اُس چیز کا کیا بنا\" جاننے کے لیے ہے، تحقیق کے لیے نہیں۔"
+            }
+          }
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "你的資訊流在這裡",
+          "moreStories": "點這裡追蹤更多報導",
+          "timesAdded_other": "已新增時間，你可以再新增，或點選繼續。"
+        },
+        "locked": {
+          "article": "完成設定後就能閱讀這篇文章。",
+          "story": "完成設定後就能開啟這則報導。",
+          "tab": "完成設定後就能使用這個分頁。",
+          "publication": "完成設定後就能開啟這家媒體。"
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "原始媒體名稱"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "文章在裝置上保留時間"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "「探索」分頁左上角的搜尋圖示可以搜尋梅拉找到的新聞。適合查「某件事後來怎麼了」，不適合用來做研究。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cy": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Dyma lle mae eich ffrwd",
+          "timesAdded_zero": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+          "timesAdded_one": "Amser wedi'i ychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+          "timesAdded_two": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+          "timesAdded_few": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+          "timesAdded_many": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+          "timesAdded_other": "Amserau wedi'u hychwanegu. Ychwanegwch fwy, neu tapiwch Parhau.",
+          "moreStories": "Tapiwch yma i ddilyn mwy o straeon"
+        },
+        "locked": {
+          "article": "Gallwch ddarllen hwn ar ôl sefydlu.",
+          "story": "Gallwch agor y stori hon ar ôl sefydlu.",
+          "tab": "Gallwch ddefnyddio'r tab hwn ar ôl sefydlu.",
+          "publication": "Gallwch agor y cyhoeddiad hwn ar ôl sefydlu."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Enwau gwreiddiol y cyhoeddiadau"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Cadw erthyglau ar eich dyfais"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Mae'r eicon chwilio yng nghornel chwith uchaf y tab Archwilio yn chwilio drwy'r newyddion y daeth Mera o hyd iddyn nhw. Mae ar gyfer \"beth ddigwyddodd gyda'r peth yna\", nid ar gyfer ymchwil."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ga": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Is anseo atá do sruth",
+          "timesAdded_one": "Am curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+          "timesAdded_two": "Amanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+          "timesAdded_few": "Amanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+          "timesAdded_many": "Amanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+          "timesAdded_other": "Amanna curtha leis. Cuir tuilleadh leis, nó tapáil Lean ar aghaidh.",
+          "moreStories": "Tapáil: lean tuilleadh scéalta"
+        },
+        "locked": {
+          "article": "Is féidir leat an t-alt seo a léamh tar éis an tsocraithe.",
+          "story": "Is féidir leat an scéal seo a oscailt tar éis an tsocraithe.",
+          "tab": "Is féidir leat an cluaisín seo a úsáid tar éis an tsocraithe.",
+          "publication": "Is féidir leat an foilseachán seo a oscailt tar éis an tsocraithe."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Ainmneacha bunaidh na bhfoilseachán"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Coinnigh altanna ar do ghléas"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Cuardaíonn an deilbhín cuardaigh in uachtar ar chlé an chluaisín Iniúch tríd an nuacht a d’aimsigh Mera. Is do cheisteanna ar nós \"cad a tharla leis an rud úd\" atá sé, ní do thaighde."
+            }
+          }
+        }
+      }
+    }
+  },
+  "mt": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Hawn jinsab il-Feed tiegħek",
+          "timesAdded_one": "Żdied ħin. Żid aktar, jew agħfas Kompli.",
+          "timesAdded_two": "Żdiedu l-ħinijiet. Żid aktar, jew agħfas Kompli.",
+          "timesAdded_few": "Żdiedu l-ħinijiet. Żid aktar, jew agħfas Kompli.",
+          "timesAdded_many": "Żdiedu l-ħinijiet. Żid aktar, jew agħfas Kompli.",
+          "timesAdded_other": "Żdiedu l-ħinijiet. Żid aktar, jew agħfas Kompli.",
+          "moreStories": "Segwi aktar stejjer minn hawn"
+        },
+        "locked": {
+          "article": "Tista' taqra dan l-artikolu wara s-setup.",
+          "story": "Tista' tiftaħ din l-istorja wara s-setup.",
+          "tab": "Tista' tuża dan it-tab wara s-setup.",
+          "publication": "Tista' tiftaħ din il-pubblikazzjoni wara s-setup."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Ismijiet oriġinali tal-pubblikazzjonijiet"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Żomm l-artikoli fuq l-apparat għal"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "L-ikona tat-tiftix fuq ix-xellug fil-quċċata tat-tab Esplora tfittex fl-aħbarijiet li sabet Mera. Hija maħsuba għal \"x'ġara minn dik il-ħaġa\", mhux għar-riċerka."
+            }
+          }
+        }
+      }
+    }
+  },
+  "lv": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Šeit ir tava plūsma",
+          "timesAdded_zero": "Atgādinājumi pievienoti. Pievieno vēl vai spied “Turpināt”.",
+          "timesAdded_one": "Atgādinājums pievienots. Pievieno vēl vai spied “Turpināt”.",
+          "timesAdded_other": "Atgādinājumi pievienoti. Pievieno vēl vai spied “Turpināt”.",
+          "moreStories": "Pieskaries, lai sekotu vēl stāstiem"
+        },
+        "locked": {
+          "article": "Šo rakstu vari izlasīt pēc iestatīšanas.",
+          "story": "Šo stāstu vari atvērt pēc iestatīšanas.",
+          "tab": "Šo cilni vari izmantot pēc iestatīšanas.",
+          "publication": "Šo izdevumu vari atvērt pēc iestatīšanas."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Izdevumu oriģinālie nosaukumi"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Rakstu glabāšanas laiks ierīcē"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Meklēšanas ikona cilnes „Pārlūkot” augšējā kreisajā stūrī pārmeklē Mera atrastās ziņas. Tā noder, lai uzzinātu, „kas notika ar to lietu”, nevis pētniecībai."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ta": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "உங்கள் ஊட்டம் இங்கே உள்ளது",
+          "timesAdded_one": "நேரம் சேர்க்கப்பட்டது. மேலும் சேர்க்கலாம், அல்லது ‘தொடர்’ என்பதைத் தட்டலாம்.",
+          "timesAdded_other": "நேரங்கள் சேர்க்கப்பட்டன. மேலும் சேர்க்கலாம், அல்லது ‘தொடர்’ என்பதைத் தட்டலாம்.",
+          "moreStories": "மேலும் செய்தித் தொடர்களைப் பின்தொடர இங்கே தட்டுங்கள்"
+        },
+        "locked": {
+          "article": "ஆரம்ப அமைப்பை முடித்த பிறகு இந்தக் கட்டுரையைப் படிக்கலாம்.",
+          "story": "ஆரம்ப அமைப்பை முடித்த பிறகு இந்தச் செய்தித் தொடரைத் திறக்கலாம்.",
+          "tab": "ஆரம்ப அமைப்பை முடித்த பிறகு இந்தத் தாவலைப் பயன்படுத்தலாம்.",
+          "publication": "ஆரம்ப அமைப்பை முடித்த பிறகு இந்த வெளியீட்டைத் திறக்கலாம்."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "அசல் வெளியீட்டுப் பெயர்கள்"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "சாதனத்தில் கட்டுரைகள் இருக்கும் காலம்"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "ஆராய் தாவலின் மேல் இடது மூலையில் உள்ள தேடல் ஐகான் மூலம் மேரா கண்டறிந்த செய்திகளில் தேடலாம். இது \"அந்த விஷயம் என்ன ஆனது\" என்று பார்ப்பதற்கு, ஆராய்ச்சிக்கு அல்ல."
+            }
+          }
+        }
+      }
+    }
+  },
+  "tr": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Akışın burada",
+          "timesAdded_one": "Saat eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+          "timesAdded_other": "Saatler eklendi. Daha fazla ekle ya da Devam et'e dokun.",
+          "moreStories": "Daha fazla hikaye takip etmek için dokun"
+        },
+        "locked": {
+          "article": "Bunu kurulumdan sonra okuyabilirsin.",
+          "story": "Bu hikayeyi kurulumdan sonra açabilirsin.",
+          "tab": "Bu sekmeyi kurulumdan sonra kullanabilirsin.",
+          "publication": "Bu yayını kurulumdan sonra açabilirsin."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Yayınların özgün adları"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Makaleleri cihazında saklama süresi"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Keşfet sekmesinin sol üst köşesindeki arama simgesi, Mera tarafından bulunan haberleri tarar. Araştırma yapmak için değil, \"şu olayda ne oldu\" diye bakmak içindir."
+            }
+          }
+        }
+      }
+    }
+  },
+  "tl": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Nandito ang iyong feed",
+          "timesAdded_one": "May nadagdag na oras. Magdagdag pa, o i-tap ang Magpatuloy.",
+          "timesAdded_other": "Nadagdag na ang mga oras. Magdagdag pa, o i-tap ang Magpatuloy.",
+          "moreStories": "Mag-tap dito para sundan pa ang mga kuwento"
+        },
+        "locked": {
+          "article": "Mababasa mo ang artikulong ito pagkatapos ng setup.",
+          "story": "Mabubuksan mo ang kuwentong ito pagkatapos ng setup.",
+          "tab": "Magagamit mo ang tab na ito pagkatapos ng setup.",
+          "publication": "Mabubuksan mo ang publikasyong ito pagkatapos ng setup."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Mga orihinal na pangalan ng publikasyon"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Panatilihin ang mga artikulo sa device"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Gamit ang search icon sa kaliwang itaas ng tab na Tuklasin, makakapaghanap ka sa mga balitang nakita ng Mera. Para ito sa \"ano na ang nangyari doon\", hindi para sa pananaliksik."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ht": {
+    "onboarding": {
+      "v2": {
+        "card": {
+          "feed": "Men fil ou a",
+          "timesAdded_one": "Lè a ajoute. Ajoute plis, oswa peze Kontinye.",
+          "timesAdded_other": "Lè yo ajoute. Ajoute plis, oswa peze Kontinye.",
+          "moreStories": "Peze la pou swiv plis istwa"
+        },
+        "locked": {
+          "article": "Ou ka li atik sa a apre konfigirasyon an.",
+          "story": "Ou ka louvri istwa sa a apre konfigirasyon an.",
+          "tab": "Ou ka itilize onglè sa a apre konfigirasyon an.",
+          "publication": "Ou ka louvri piblikasyon sa a apre konfigirasyon an."
+        }
+      }
+    },
+    "display": {
+      "originalPublicationNames": "Non orijinal piblikasyon yo"
+    },
+    "trackedStories": {
+      "keepFor": {
+        "label": "Kenbe atik sou aparèy ou a pou"
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "body": "Ikòn rechèch ki anlè a goch nan onglè Eksplore a chèche nan nouvèl Mera te jwenn yo. Li fèt pou \"kisa ki te pase ak zafè sa a\", pa pou fè rechèch apwofondi."
+            }
+          }
+        }
+      }
+    }
+  }
+}

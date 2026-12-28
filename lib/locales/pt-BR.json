@@ -461,7 +461,18 @@
         "storiesFollowed_other": "Histórias acompanhadas. Acompanhe mais, ou toque em Continuar.",
         "factsAdded_one": "Fato adicionado. Adicione mais, ou toque em Continuar.",
         "factsAdded_many": "Fatos adicionados. Adicione mais, ou toque em Continuar.",
-        "factsAdded_other": "Fatos adicionados. Adicione mais, ou toque em Continuar."
+        "factsAdded_other": "Fatos adicionados. Adicione mais, ou toque em Continuar.",
+        "feed": "Seu feed fica aqui",
+        "moreStories": "Toque aqui para acompanhar mais histórias",
+        "timesAdded_one": "Horário adicionado. Adicione mais, ou toque em Continuar.",
+        "timesAdded_many": "Horários adicionados. Adicione mais, ou toque em Continuar.",
+        "timesAdded_other": "Horários adicionados. Adicione mais, ou toque em Continuar."
+      },
+      "locked": {
+        "article": "Você pode ler esta matéria depois de terminar a configuração.",
+        "story": "Você pode abrir esta história depois de terminar a configuração.",
+        "tab": "Você pode usar esta aba depois de terminar a configuração.",
+        "publication": "Você pode abrir esta publicação depois de terminar a configuração."
       }
     }
   },
@@ -1253,7 +1264,7 @@
     "followStoryA11y": "Seguir {{story}}",
     "followAnotherAngle": "Acompanhe outro ângulo",
     "keepFor": {
-      "label": "Manter matérias por",
+      "label": "Manter matérias no aparelho por",
       "twoDays": "2 dias",
       "oneWeek": "1 semana",
       "oneMonth": "1 mês",
@@ -1725,7 +1736,8 @@
     "minimapTitle": "Minimapa do Feed",
     "openOn": "Abrir em",
     "meraButtonTitle": "Botão da Mera",
-    "meraButtonHint": "Escolha a cor do botão flutuante da Mera. Ela fica a mesma no modo claro e no modo escuro."
+    "meraButtonHint": "Escolha a cor do botão flutuante da Mera. Ela fica a mesma no modo claro e no modo escuro.",
+    "originalPublicationNames": "Nomes originais das publicações"
   },
   "freeTier": {
     "seePlans": "Ver planos"
@@ -2163,7 +2175,7 @@
           },
           "search": {
             "headline": "Buscando notícias",
-            "body": "O ícone de busca no topo da aba Histórias procura nas notícias que a Mera encontrou. Ele serve para saber \"o que aconteceu com aquilo\", não para fazer pesquisas."
+            "body": "O ícone de busca no canto superior esquerdo da aba Explorar procura nas notícias que a Mera encontrou. Ele serve para saber \"o que aconteceu com aquilo\", não para fazer pesquisas."
           }
         }
       },

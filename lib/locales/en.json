@@ -832,7 +832,14 @@
         "skipProfile": "You can tell Mera about yourself here. Are you sure you want to skip it?",
         "skipReminder": "You can set a reminder here. Are you sure you want to skip it?",
         "morePlaces": "Tap here to add more places",
-        "morePublications": "Tap here to add more publications"
+        "morePublications": "Tap here to add more publications",
+        "moreStories": "Tap here to follow more stories"
+      },
+      "locked": {
+        "article": "You can read this after setup.",
+        "story": "You can open this story after setup.",
+        "tab": "You can use this tab after setup.",
+        "publication": "You can open this publication after setup."
       }
     }
   },

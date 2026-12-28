@@ -732,7 +732,7 @@
     "followStoryA11y": "Segwi {{story}}",
     "followAnotherAngle": "Segwi perspettiva oħra",
     "keepFor": {
-      "label": "Żomm l-artikoli għal",
+      "label": "Żomm l-artikoli fuq l-apparat għal",
       "twoDays": "2 ijiem",
       "oneWeek": "1 ġimgħa",
       "oneMonth": "1 xahar",
@@ -937,7 +937,20 @@
         "factsAdded_two": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli.",
         "factsAdded_few": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli.",
         "factsAdded_many": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli.",
-        "factsAdded_other": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli."
+        "factsAdded_other": "Żdiedu l-fatti. Żid aktar, jew agħfas Kompli.",
+        "feed": "Hawn jinsab il-Feed tiegħek",
+        "timesAdded_one": "Żdied ħin. Żid aktar, jew agħfas Kompli.",
+        "timesAdded_two": "Żdiedu l-ħinijiet. Żid aktar, jew agħfas Kompli.",
+        "timesAdded_few": "Żdiedu l-ħinijiet. Żid aktar, jew agħfas Kompli.",
+        "timesAdded_many": "Żdiedu l-ħinijiet. Żid aktar, jew agħfas Kompli.",
+        "timesAdded_other": "Żdiedu l-ħinijiet. Żid aktar, jew agħfas Kompli.",
+        "moreStories": "Segwi aktar stejjer minn hawn"
+      },
+      "locked": {
+        "article": "Tista' taqra dan l-artikolu wara s-setup.",
+        "story": "Tista' tiftaħ din l-istorja wara s-setup.",
+        "tab": "Tista' tuża dan it-tab wara s-setup.",
+        "publication": "Tista' tiftaħ din il-pubblikazzjoni wara s-setup."
       }
     }
   },
@@ -2077,7 +2090,8 @@
     "minimapTitle": "Minimappa tal-Feed",
     "openOn": "Iftaħ fuq",
     "meraButtonTitle": "Buttuna Mera",
-    "meraButtonHint": "Agħżel il-kulur tal-buttuna Mera li tintlaħaq. Tibqa' l-istess fil-modalità ċara u skura."
+    "meraButtonHint": "Agħżel il-kulur tal-buttuna Mera li tintlaħaq. Tibqa' l-istess fil-modalità ċara u skura.",
+    "originalPublicationNames": "Ismijiet oriġinali tal-pubblikazzjonijiet"
   },
   "freeTier": {
     "seePlans": "Ara l-pjanijiet"
@@ -2404,7 +2418,7 @@
           },
           "search": {
             "headline": "Tiftix fl-aħbarijiet",
-            "body": "L-ikona tat-tiftix fil-quċċata tat-tab Stejjer tfittex fl-aħbarijiet li sabet Mera. Hija maħsuba għal \"x'ġara minn dik il-ħaġa\", mhux għar-riċerka."
+            "body": "L-ikona tat-tiftix fuq ix-xellug fil-quċċata tat-tab Esplora tfittex fl-aħbarijiet li sabet Mera. Hija maħsuba għal \"x'ġara minn dik il-ħaġa\", mhux għar-riċerka."
           }
         }
       },

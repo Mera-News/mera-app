@@ -676,7 +676,7 @@
     "followStoryA11y": "Prati {{story}}",
     "followAnotherAngle": "Prati drugi kut priče",
     "keepFor": {
-      "label": "Čuvaj članke za",
+      "label": "Čuvaj članke na uređaju",
       "twoDays": "2 dana",
       "oneWeek": "1 tjedan",
       "oneMonth": "1 mjesec",
@@ -865,7 +865,18 @@
         "storiesFollowed_other": "Sada pratiš priče. Prati još ili dodirni Nastavi.",
         "factsAdded_one": "Činjenica je dodana. Dodaj još ili dodirni Nastavi.",
         "factsAdded_few": "Činjenice su dodane. Dodaj još ili dodirni Nastavi.",
-        "factsAdded_other": "Činjenice su dodane. Dodaj još ili dodirni Nastavi."
+        "factsAdded_other": "Činjenice su dodane. Dodaj još ili dodirni Nastavi.",
+        "feed": "Ovdje je tvoj feed",
+        "moreStories": "Dodirni ovdje i prati još priča",
+        "timesAdded_one": "Podsjetnik je dodan. Dodaj još ili dodirni Nastavi.",
+        "timesAdded_few": "Podsjetnici su dodani. Dodaj još ili dodirni Nastavi.",
+        "timesAdded_other": "Podsjetnici su dodani. Dodaj još ili dodirni Nastavi."
+      },
+      "locked": {
+        "article": "Ovaj članak možeš čitati kad dovršiš uvod.",
+        "story": "Ovu priču možeš otvoriti kad dovršiš uvod.",
+        "tab": "Ovu karticu možeš koristiti kad dovršiš uvod.",
+        "publication": "Ovaj izvor možeš otvoriti kad dovršiš uvod."
       }
     }
   },
@@ -1973,7 +1984,8 @@
     "minimapTitle": "Mini karta feeda",
     "openOn": "Otvori na",
     "meraButtonTitle": "Gumb Mera",
-    "meraButtonHint": "Odaberi boju plutajućeg gumba Mera. Ostaje ista u svijetlom i tamnom načinu."
+    "meraButtonHint": "Odaberi boju plutajućeg gumba Mera. Ostaje ista u svijetlom i tamnom načinu.",
+    "originalPublicationNames": "Originalni nazivi izvora"
   },
   "freeTier": {
     "seePlans": "Pogledaj planove"
@@ -2296,7 +2308,7 @@
           },
           "search": {
             "headline": "Pretraživanje vijesti",
-            "body": "Ikona za pretraživanje na vrhu kartice Priče pretražuje vijesti koje je Mera pronašla. Služi za pitanje „što se dogodilo s tom stvari“, a ne za istraživanje."
+            "body": "Ikona za pretraživanje u gornjem lijevom kutu kartice Istraži pretražuje vijesti koje je Mera pronašla. Služi za pitanje „što se dogodilo s tom stvari“, a ne za istraživanje."
           }
         }
       },

@@ -648,7 +648,7 @@
     "followStoryA11y": "Jälgi teemat {{story}}",
     "followAnotherAngle": "Jälgi teist nurka",
     "keepFor": {
-      "label": "Hoia artikleid",
+      "label": "Artiklid püsivad sinu seadmes",
       "twoDays": "2 päeva",
       "oneWeek": "1 nädal",
       "oneMonth": "1 kuu",
@@ -829,7 +829,17 @@
         "storiesFollowed_one": "Jälgid nüüd seda lugu. Jälgi veel või vajuta nuppu Jätka.",
         "storiesFollowed_other": "Jälgid nüüd neid lugusid. Jälgi veel või vajuta nuppu Jätka.",
         "factsAdded_one": "Fakt lisatud. Lisa veel või vajuta nuppu Jätka.",
-        "factsAdded_other": "Faktid lisatud. Lisa veel või vajuta nuppu Jätka."
+        "factsAdded_other": "Faktid lisatud. Lisa veel või vajuta nuppu Jätka.",
+        "feed": "Siin on sinu voog",
+        "moreStories": "Puuduta, et jälgida veel lugusid",
+        "timesAdded_one": "Kellaaeg lisatud. Lisa veel või vajuta nuppu Jätka.",
+        "timesAdded_other": "Kellaajad lisatud. Lisa veel või vajuta nuppu Jätka."
+      },
+      "locked": {
+        "article": "Seda artiklit saad lugeda pärast algseadistust.",
+        "story": "Seda lugu saad avada pärast algseadistust.",
+        "tab": "Seda vahekaarti saad kasutada pärast algseadistust.",
+        "publication": "Seda väljaannet saad avada pärast algseadistust."
       }
     }
   },
@@ -1921,7 +1931,8 @@
     "minimapTitle": "Voo minikaart",
     "openOn": "Ava",
     "meraButtonTitle": "Mera nupp",
-    "meraButtonHint": "Vali ujuva Mera nupu värv. See jääb heleda ja tumeda režiimi puhul samaks."
+    "meraButtonHint": "Vali ujuva Mera nupu värv. See jääb heleda ja tumeda režiimi puhul samaks.",
+    "originalPublicationNames": "Väljaannete algsed nimed"
   },
   "freeTier": {
     "seePlans": "Vaata pakette"
@@ -2242,7 +2253,7 @@
           },
           "search": {
             "headline": "Uudiste otsimine",
-            "body": "Vahekaardi Lood ülaosas olev otsinguikoon otsib Mera leitud uudiste hulgast. See on mõeldud küsimusele „mis sellest asjast sai?“, mitte uurimistööks."
+            "body": "Vahekaardi Avasta ülaosas vasakul olev otsinguikoon otsib Mera leitud uudiste hulgast. See on mõeldud küsimusele „mis sellest asjast sai?“, mitte uurimistööks."
           }
         }
       },
