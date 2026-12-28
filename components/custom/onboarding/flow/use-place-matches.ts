@@ -59,21 +59,30 @@ export function usePlaceMatches(typed: string, asking: boolean) {
     useOnReconnect(failed, retry);
     const name = foldedName(query);
     const namesOf = (place: ExplorePlace) => [place.city, place.normalized].map(foldedName);
-    // Until the new answer lands, the last rows that still fit the words stay.
+    const starts = (place: ExplorePlace, words: string) => namesOf(place).some((n) => n.startsWith(words));
+    // Until the new answer lands, the last rows that still fit the words stay. A row the server found by a
+    // name the phone does not hold (another script, a later word) stays while the words only extend.
+    const asked = foldedName(search?.query ?? '');
+    const stillFits = (place: ExplorePlace) => starts(place, name) || (name.startsWith(asked) && !starts(place, asked));
     const towns =
         query.length < MIN_TOWN_QUERY || !search?.towns
             ? []
-            : (answeredNow ? search.towns : search.towns.filter((p) => namesOf(p).some((n) => n.startsWith(name)))).slice(0, TOWN_CAP);
+            : (answeredNow ? search.towns : search.towns.filter(stillFits)).slice(0, TOWN_CAP);
     const searching = asking && query.length >= MIN_TOWN_QUERY && !answeredNow;
     // "Not found" only after a real empty answer.
     const noMatch = !!query && found.length === 0 && !towns.length && (query.length < MIN_TOWN_QUERY || (answeredNow && !failed));
     // A country named in full, in the app's language or English.
     const inFull = (hit: SourceCountryHit) =>
         [hit.name, ...(countries.getName(hit.alpha2, 'en', { select: 'all' }) ?? [])].some((n) => n.toLowerCase() === query.toLowerCase());
-    /** What was named in full: the country, or the one town of that name. */
+    /** What was named in full: the country, or the one town of that name. A name in the reader's language is
+     *  not one the phone holds, so there it is the one town answered. */
     const named = (): SourceCountryHit | ExplorePlace | undefined => {
-        const exact = answeredNow ? (search.towns ?? []).filter((p) => namesOf(p).includes(name)) : [];
-        return (query ? ranked.find(inFull) : undefined) ?? (exact.length === 1 ? exact[0] : undefined);
+        const answer = answeredNow ? (search.towns ?? []) : [];
+        const exact = answer.filter((p) => namesOf(p).includes(name));
+        // foldedName wraps the words in a place id: without the wrapper, part of a later word is found too.
+        const bare = foldedName('').length;
+        const foreign = !ranked.length && answer.length === 1 && !namesOf(answer[0]).some((n) => n.slice(bare).includes(name.slice(bare)));
+        return (query ? ranked.find(inFull) : undefined) ?? (exact.length === 1 ? exact[0] : foreign ? answer[0] : undefined);
     };
     return { query, lead, countries: ranked, towns, searching, failed, noMatch, retry, named };
 }

@@ -1,7 +1,7 @@
 // The Stories page at its seam: the real screen, hook, follow writer and tracked-story service on the
 // in-memory database, with the real app sheet host and follow-trending sheet. Faked: today's hottest stories
 // (useAppHotTopics, the Follow sheet's source), the Follow a story opener, the scheduler's trigger (no feed sync runs) and the toast host (observed). Covers
-// "+ Follow a story", the empty page at natural height, Trending rows minus what is followed, a tap
+// the empty page at natural height ("+ Follow a story" is the header's: stories-header.test), Trending rows minus what is followed, a tap
 // that opens the follow preview sheet (Done keeps the story, Cancel leaves none) and a failed follow.
 import i18next from 'i18next';
 import React from 'react';
@@ -35,11 +35,6 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
     };
     return { __esModule: true, default: MockModal };
 });
-const mockOpenFollowSheet = jest.fn();
-jest.mock('@/components/custom/sheets/sheet-store', () => ({
-    ...jest.requireActual('@/components/custom/sheets/sheet-store'),
-    openFollowSheet: () => mockOpenFollowSheet(),
-}));
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 // The story's news: no sync runs here, so the preview reports it came back at once (the footer waits for it).
 jest.mock('@/components/custom/sheets/SheetFollowed', () => {
@@ -82,7 +77,6 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     useAppSheet.setState({ sheet: null, closing: false });
     quietLogger();
-    mockOpenFollowSheet.mockClear();
     mockTrending = ['Strike at Rotterdam port', 'ECB rate decision'];
     mockTrendingSettled = true;
     mockYear = [];
@@ -98,10 +92,8 @@ afterEach(async () => {
 
 const trendingTitles = () => screen.queryAllByTestId(/^stories-trending-\d+$/).map((n) => n.props.accessibilityLabel as string);
 
-it('an empty page: Follow a story opens the sheet, the empty text sits at natural height, then Trending now', async () => {
+it('an empty page: the empty text sits at natural height, then Trending now', async () => {
     await render(<TrackedStoriesScreen />);
-    await fireEvent.press(screen.getByTestId('stories-follow-story'));
-    expect(mockOpenFollowSheet).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('tracked-stories-empty')).toBeTruthy();
     expect(screen.getByTestId('tracked-stories-learn')).toBeTruthy();
     expect(screen.queryByTestId('tracked-stories-empty-open')).toBeNull();
@@ -207,7 +199,7 @@ describe('Trending this year', () => {
         mockTrendingSettled = false;
         mockYear = [GAZA];
         await render(<TrackedStoriesScreen />);
-        await screen.findByTestId('stories-follow-story');
+        await screen.findByTestId('tracked-stories-list');
         await settleWrites();
         expect(screen.queryByTestId('stories-year-title')).toBeNull();
         mockTrendingSettled = true;

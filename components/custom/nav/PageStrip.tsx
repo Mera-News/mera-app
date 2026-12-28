@@ -134,7 +134,7 @@ interface PageStripProps {
   readonly inlineRemove?: boolean;
   /** The top row is drawn only: not pressable, not read. */
   readonly picture?: boolean;
-  /** Setup: the segmented track and the title's side control are drawn only. The segmented side controls stay live. */
+  /** Setup: the segmented track is drawn only. The side controls stay live. */
   readonly dead?: boolean;
   /** Explore's add field is open: × is inside the chip, not a badge. */
   readonly crossInside?: boolean;
@@ -527,11 +527,8 @@ const PageStrip: React.FC<PageStripProps> = ({
         >
           {title ?? tabLabel}
         </Text>
-        {trailing ? (
-          <View style={[styles.sideSlot, styles.atEnd]} {...(dead ? ({ pointerEvents: 'none', ...GLYPH_HIDDEN } as const) : null)}>
-            {trailing}
-          </View>
-        ) : null}
+        {/* Its basis is 0, so the heading keeps its word and this gives way first. */}
+        {trailing ? <View style={styles.titleEnd}>{trailing}</View> : null}
       </View>
     );
   }
@@ -650,7 +647,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   sideSlot: { width: SIDE_SLOT, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
-  atEnd: { marginStart: 'auto' },
+  titleEnd: { flex: 1, minWidth: 0, alignItems: 'flex-end', paddingStart: 8, marginEnd: ROW_START - HEADER_SIDE_PAD },
   fullBleed: { marginHorizontal: -HEADER_SIDE_PAD },
   // 10pt from the field or switch to the chips; the header keeps its height.
   underTop: { marginTop: HEADER_BOTTOM_PAD, marginBottom: -HEADER_BOTTOM_PAD },

@@ -1,4 +1,4 @@
-// The Stories tab's one page: "+ Follow a story" (the Follow a story sheet),
+// The Stories tab's one page (its "+ Follow a story" is in the header, StoriesPages):
 // every followed story live via `observeActive` (unseen first, newest next),
 // then Trending now: today's hottest stories (the Follow sheet's source), and under
 // it Trending this year: the country's long-running ones, not already above. One
@@ -9,24 +9,20 @@
 // rows says whether every title is AI-written or only some (owner default F2: never claim all
 // unless true).
 //
-// In setup the page opens nothing: "+ Follow a story" and each row's ⊘ work, and there is no Trending and no
-// link out.
+// In setup the page opens nothing: each row's ⊘ works, and there is no Trending and no link out.
 
 import AiDisclosureCaption from '@/components/custom/AiDisclosureCaption';
 import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import PressableCard from '@/components/custom/cards/PressableCard';
-import AddRow from '@/components/custom/for-you/AddRow';
-import { useReportSetupBand } from '@/components/custom/setup/use-setup-band';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
 import { useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
-import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Text } from '@/components/ui/text';
 import type TrackedStoryModel from '@/lib/database/models/TrackedStory';
 import { hapticLight } from '@/lib/haptics';
-import { useSetupOn, useSetupStep } from '@/lib/setup/setup-store';
+import { useSetupOn } from '@/lib/setup/setup-store';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { storiesNotTrending } from '@/lib/onboarding-data/hot-topics';
 import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
@@ -59,7 +55,6 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
 }) => {
     const { t } = useTranslation();
     const inSetup = useSetupOn();
-    const step = useSetupStep();
     useEffect(() => {
         if (active) void markStoriesOpened();
     }, [active]);
@@ -83,9 +78,6 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     } = useTrackedStoriesScreen();
     // The country Trending asks about, as the Follow a story sheet does: null until read.
     const counts = useOnboardingCounts();
-    // Setup dims all but the add row while this question has no story: from the read count, never the list
-    // that starts empty.
-    const band = useReportSetupBand(active && step === 'follow' && counts?.follows === 0);
 
     const renderItem: ListRenderItem<TrackedStoryModel> = useCallback(
         ({ item }) => (
@@ -117,11 +109,6 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                 data={stories}
                 renderItem={renderItem}
                 keyExtractor={keyExtractor}
-                ListHeaderComponent={
-                    <View style={{ marginBottom: 12 }} {...band} collapsable={false}>
-                        <AddRow label={t('meraHints.stories.follow')} onPress={openFollowSheet} testID="stories-follow-story" />
-                    </View>
-                }
                 ListEmptyComponent={
                     <View style={{ paddingTop: 12, paddingBottom: 12 }}>
                         <ForYouEmptyState

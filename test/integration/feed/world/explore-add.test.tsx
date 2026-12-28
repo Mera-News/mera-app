@@ -87,7 +87,12 @@ const publisher = (id: string, name: string) => ({
     publicationSources: [],
     matchingSources: [],
 });
-const TOWNS = [town('Zzmarkerton', 'Overijssel', 'NL')];
+const TOWNS = [
+    town('Zzmarkerton', 'Overijssel', 'NL'),
+    // The server also finds a town by a name in another script or by a later word of its name.
+    { ...town('Bhopal', 'Madhya Pradesh', 'IN'), search_keys: ['bhopal', 'भोपाल'] },
+    { ...town('San Francisco', 'California', 'US'), search_keys: ['san francisco', 'francisco'] },
+];
 const PUBLISHERS = [publisher('a', 'Alpha'), publisher('b', 'Bravo'), publisher('m', 'Muted Mail')];
 
 const hidden = { includeHiddenElements: true } as const;
@@ -129,7 +134,7 @@ beforeEach(async () => {
             const q = String(variables.query ?? '').toLowerCase();
             if (operationName === 'PlaceSearch') {
                 if (failPlaces) return HttpResponse.json({ errors: [{ message: 'boom' }] });
-                return HttpResponse.json({ data: { placeSearch: TOWNS.filter((p) => p.normalized.startsWith(q)) } });
+                return HttpResponse.json({ data: { placeSearch: TOWNS.filter((p) => p.search_keys.some((k) => k.startsWith(q))) } });
             }
             if (operationName === 'GetNewsPublishers') {
                 return HttpResponse.json({
@@ -194,6 +199,34 @@ it('Places: nothing listed at rest; a town makes its tab and its country, opens 
     await act(async () => void fireEvent(field()!, 'submitEditing'));
     await waitFor(() => expect(selected('page-pill-country:BE')).toBe(true));
     expect(field()).toBeNull();
+});
+
+it('a town found by a name the phone does not hold stays while the words extend', async () => {
+    await open();
+    await press('explore-add');
+    for (const [asked, longer] of [['भोप', 'भोपा'], ['franci', 'francis']]) {
+        await type(asked);
+        await screen.findByTestId('explore-add-town-0');
+        // Before the new answer lands.
+        await type(longer);
+        expect(screen.queryByTestId('explore-add-town-0')).not.toBeNull();
+        await type('qq');
+        expect(screen.queryByTestId('explore-add-town-0')).toBeNull();
+    }
+});
+
+it('Return takes the one town answered for a name in another script, never for part of an English one', async () => {
+    await open();
+    await press('explore-add');
+    await type('francis');
+    await screen.findByTestId('explore-add-town-0');
+    await act(async () => void fireEvent(field()!, 'submitEditing'));
+    await act(() => new Promise((r) => setTimeout(r, 500)));
+    expect(await getBrowsePlaces()).toEqual([]);
+    await type('भोपाल');
+    await screen.findByTestId('explore-add-town-0');
+    await act(async () => void fireEvent(field()!, 'submitEditing'));
+    await waitFor(async () => expect((await getBrowsePlaces()).map((p) => p.city)).toContain('Bhopal'));
 });
 
 it("Publications: the country's are listed at once, never a tab or one not preferred; a tap adds the tab and no star", async () => {

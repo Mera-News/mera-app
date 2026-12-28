@@ -1,6 +1,4 @@
-// A "+ Add a fact" / "+ Follow a story" row: a page's way to open its add sheet
-// (Profile over its facts, Stories over its followed stories). One
-// look for both, a surface panel like the cards around it.
+// Profile's "+ What should Mera know?": the page's main button, over the facts.
 
 import TapPressable from '@/components/custom/cards/TapPressable';
 import { Text } from '@/components/ui/text';
@@ -19,9 +17,9 @@ const AddRow: React.FC<AddRowProps> = ({ label, onPress, testID }) => {
     const c = useColors();
     return (
         <TapPressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} testID={testID}>
-            <View style={[styles.row, { backgroundColor: c.surface, borderColor: c.line }]}>
-                <MaterialIcons name="add" size={20} color={c.ink} />
-                <Text style={{ flexShrink: 1, color: c.ink, fontSize: 15, lineHeight: 20, fontWeight: '600' }}>{label}</Text>
+            <View style={[styles.row, { backgroundColor: c.accent }]}>
+                <MaterialIcons name="add" size={20} color={c.onAccent} />
+                <Text style={{ flexShrink: 1, color: c.onAccent, textAlign: 'center', fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{label}</Text>
             </View>
         </TapPressable>
     );
@@ -31,12 +29,12 @@ const styles = StyleSheet.create({
     row: {
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'center',
         gap: 8,
-        minHeight: 48,
+        minHeight: 52,
         paddingVertical: 8,
         paddingHorizontal: 14,
-        borderRadius: 14,
-        borderWidth: StyleSheet.hairlineWidth,
+        borderRadius: 26,
     },
 });
 

@@ -425,7 +425,7 @@ describe('the fact sheet', () => {
 });
 
 describe('the Stories page', () => {
-    it('keeps the add row and the minus; a row opens nothing and no Trending shows', async () => {
+    it('keeps the minus; a row opens nothing and no Trending shows', async () => {
         await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'Port strike in Rotterdam' });
         startSetup('follow');
         await render(<TrackedStoriesScreen />);
@@ -436,17 +436,14 @@ describe('the Stories page', () => {
         expect(router.push).not.toHaveBeenCalled();
         expect(query('tracked-stories-stop')).toBeNull();
         expect(query('stories-trending-title')).toBeNull();
-        expect(screen.getByTestId('stories-follow-story')).toBeTruthy();
         expect(screen.getByTestId(/^tracked-story-unfollow-/)).toBeTruthy();
-        expect(mockBand).not.toHaveBeenCalledWith(true);
     });
 
-    it('with nothing followed, the add row is the bright thing and no link leaves the page', async () => {
+    it('with nothing followed, no link leaves the page', async () => {
         startSetup('follow');
         await render(<TrackedStoriesScreen />);
         await find('tracked-stories-empty');
         expect(query('tracked-stories-learn')).toBeNull();
-        await waitFor(() => expect(mockBand).toHaveBeenLastCalledWith(true));
     });
 });
 
