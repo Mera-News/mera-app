@@ -15,6 +15,7 @@ import { isOnboardingDone } from '@/components/custom/onboarding/onboarding-done
 import { flushPendingNotificationHours, savePendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
 import SetupHost, { TAP_LOCK_MS } from '@/components/custom/setup/SetupHost';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { activeHolds } from '@/lib/app-restart';
 import { addFact } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
@@ -258,6 +259,27 @@ it('coming back to a question starts at the question, and Back goes one at a tim
     // Over the language screen nothing is drawn, and its own Back answers.
     expect(screen.queryByTestId('setup-card')).toBeNull();
     expect(await back()).toBe(false);
+});
+
+it('holds no restart over the language screen, so its Restart is not dropped', async () => {
+    await open('live');
+    await on('live');
+    await waitFor(() => expect(activeHolds()).toContain('setup'));
+    await back();
+    expect(activeHolds()).not.toContain('setup');
+    await act(async () => go('/logged-in/app_container/world'));
+    expect(activeHolds()).toContain('setup');
+});
+
+it('goes on when a closing sheet never reports that it is gone', async () => {
+    await open('follow');
+    await waitFor(() => expect(sheet()).toBe('follow'));
+    for (const _ of [1, 2]) {
+        await settle();
+        await fireEvent.press(screen.getByTestId('setup-continue'));
+    }
+    await screen.findByTestId('fake-trial', {}, { timeout: 5000 });
+    expect(sheet()).toBeNull();
 });
 
 it('Back on the trial page and an edge swipe go one question back', async () => {

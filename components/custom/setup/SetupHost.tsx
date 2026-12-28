@@ -30,7 +30,7 @@ import { finishLanding } from '@/components/custom/onboarding/onboarding-landing
 import { flushPendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
 import EndingStep from '@/components/custom/onboarding/steps/EndingStep';
 import TrialStep from '@/components/custom/onboarding/steps/TrialStep';
-import { openAddFactSheet, openFollowSheet, closeAppSheetThen, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { openAddFactSheet, openFollowSheet, clearAppSheet, closeAppSheetThen, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { AccountService } from '@/lib/account-service';
 import { requestRestart, restartContext, useRestartHold } from '@/lib/app-restart';
 import { ArticleService } from '@/lib/article-service';
@@ -72,6 +72,8 @@ const PLAN_WAIT_MS = 5_000;
 const BAR_WAIT_MS = 1_000;
 /** The finish ends setup once the landing's tab is on screen, or after this. */
 const LANDING_WAIT_MS = 2_000;
+/** A closing sheet that has not reported itself gone by then is taken as gone. */
+const SHEET_GONE_MS = 1_500;
 /** Bound on the finish's session lookup: better-auth's transport has no timeout of its own. */
 const SESSION_LOOKUP_TIMEOUT_MS = 3_000;
 /** iOS: the strip at the leading edge a swipe starts in, and how far it goes to count. */
@@ -174,9 +176,10 @@ function Setup({ userId }: { userId: string }) {
         };
     }, [inApp, directed]);
 
+    // Only over the tabs: the language screen asks for its own restart, and a held one is dropped.
     // Released for the finish, whose landing asks for that restart again if this one was refused.
     const [over, setOver] = useState(false);
-    useRestartHold(directed && !over, 'setup', 'hard');
+    useRestartHold(directed && !over && inApp, 'setup', 'hard');
 
     // Resume once the row and the saved counts have been read (never on a false zero) and the card's
     // place above the tab bar is known.
@@ -303,10 +306,13 @@ function Setup({ userId }: { userId: string }) {
 
     const move = (to: SetupStep) => {
         Keyboard.dismiss();
+        const leaving = useAppSheet.getState().sheet;
         closeAppSheetThen(() => {
             setSetupStep(to);
             void writeOnboardingStep(to).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
         });
+        // The "gone" event is not certain, and without it Continue would stay dead.
+        if (leaving) setTimeout(() => useAppSheet.getState().sheet === leaving && clearAppSheet(), SHEET_GONE_MS);
     };
     const advance = () => {
         if (!step) return;
