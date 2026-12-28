@@ -13,6 +13,7 @@ const ALLOWED = [
     'components/custom/VideoPlayerModal.tsx',
     'components/custom/nav/InlineChoiceChip.tsx',
     'components/custom/cards/UnsaveBubble.tsx',
+    'components/custom/auth/first-launch/ProtocolRulesDialog.tsx',
 ];
 
 function walk(dir: string): string[] {

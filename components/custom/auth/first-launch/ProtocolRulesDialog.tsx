@@ -10,6 +10,7 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import MeraLogo from '@/components/custom/MeraLogo';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import { closedOn } from '@/components/ui/help-modal/closed-on';
+import { useRestartHold } from '@/lib/app-restart';
 import { WEBSITE_URL } from '@/lib/config/branding';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { openInAppBrowser } from '@/lib/web-browser-utils';
@@ -37,6 +38,7 @@ export default function ProtocolRulesDialog({ open, onClose }: { open: boolean; 
     const dir = useOnboardingDirection();
     const insets = useSafeAreaInsets();
     const screen = useWindowDimensions();
+    useRestartHold(open, 'overlay:protocol-rules', 'auto');
 
     // The full rules open only once the dialog has gone: on iOS a browser put over a leaving Modal is
     // dismissed with it, and the faded Modal stays over the app.
