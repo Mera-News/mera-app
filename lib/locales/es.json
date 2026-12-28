@@ -363,8 +363,8 @@
       },
       "country": {
         "sentence": "Vivo en {blank}",
-        "townNoMatch": "No se encontró ninguna ciudad ni ningún país",
-        "newsSentence": "Muéstrame noticias de {blank}"
+        "townNoMatch": "No se ha encontrado ningún lugar",
+        "newsSentence": "¿De dónde quieres noticias? {blank}"
       },
       "follow": {
         "sentence": "Seguir una historia",
@@ -374,10 +374,10 @@
       },
       "facts": {
         "suggestedByMera": "Sugerido por Mera",
-        "sentence": "Sobre mí: {blank}",
-        "field": "Un dato sobre ti",
+        "sentence": "¿Qué debería saber Mera? {blank}",
+        "field": "Algo que Mera deba saber",
         "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo.",
-        "sentenceMore": "Añadamos uno más. Sobre mí: {blank}",
+        "sentenceMore": "¿Qué más debería saber Mera? {blank}",
         "secured": "Protegido con {{protocol}}",
         "securedBody": "Tu perfil se queda en tu teléfono",
         "didYouMean": "Quisiste decir:",
@@ -430,7 +430,9 @@
         "published_one": "artículo publicado hoy en todo el mundo",
         "published_many": "de artículos publicados hoy en todo el mundo",
         "published_other": "artículos publicados hoy en todo el mundo",
-        "titleMore": "con la función más potente de Mera"
+        "titleMore": "con la función más potente de Mera",
+        "planTitle": "Mera AI está activado",
+        "planButton": "Configura tu perfil"
       },
       "ending": {
         "title": "Todo listo",
@@ -1144,7 +1146,16 @@
       "field": "Ciudad, pueblo, aldea o país"
     },
     "pageRemoved": "{{name}} se quitó de Explorar",
-    "noPublications": "Ninguna publicación seleccionada"
+    "noPublications": "Ninguna publicación seleccionada",
+    "regionNamed": "Región: {{name}}",
+    "placeEmpty": "Hoy no hay nada nuevo aquí",
+    "sides": {
+      "places": "Lugares",
+      "publications": "Publicaciones"
+    },
+    "findPublication": "Buscar una publicación",
+    "addPlace": "Añadir un lugar",
+    "addPublication": "Añadir una publicación"
   },
   "forYou": {
     "emptySection": {
@@ -1607,7 +1618,7 @@
     "pleaseWait": "Espera un momento"
   },
   "facts": {
-    "addFact": "Añadir un hecho",
+    "addFact": "¿Qué debería saber Mera?",
     "page": {
       "edit": "Editar",
       "impactfulEmpty": "Aún no hay historias de este hecho en las últimas 48 horas.",
@@ -2146,6 +2157,10 @@
             "headline": "Dejar de seguir es un toque",
             "body": "Abre la historia y deja de seguir. La línea de tiempo recopilada se va con ella, así que si solo querías un descanso vale la pena saber que esto es una eliminación en lugar de una pausa.",
             "ask": "¿Qué sucede con la línea de tiempo si dejo de seguir una historia?"
+          },
+          "search": {
+            "headline": "Buscar noticias",
+            "body": "El icono de búsqueda de la parte superior de la pestaña Historias busca entre las noticias que Mera ha encontrado. Sirve para saber qué ha pasado con algo, no para investigar."
           }
         }
       },
@@ -3513,7 +3528,10 @@
       "fly": "Suelo volar con {blank}",
       "phone": "Mi teléfono es {blank}",
       "train": "Me estoy preparando para {blank}",
-      "grow": "En casa cultivo {blank}"
+      "grow": "En casa cultivo {blank}",
+      "tellMe": "Háblame de {blank}",
+      "showNews": "Muéstrame noticias sobre {blank}",
+      "care": "Me preocupo por {blank}"
     },
     "starterHint": "Rellena el inicio para que puedas terminar la frase",
     "starterEnds": {
@@ -3582,6 +3600,24 @@
         "b": "rosas",
         "c": "hierbas aromáticas",
         "d": "chiles"
+      },
+      "tellMe": {
+        "a": "la previsión meteorológica en Países Bajos",
+        "b": "los coches eléctricos",
+        "c": "la Fórmula 1",
+        "d": "los precios de la vivienda"
+      },
+      "showNews": {
+        "a": "la inteligencia artificial",
+        "b": "los viajes espaciales",
+        "c": "los festivales de cine",
+        "d": "los retrasos de los trenes"
+      },
+      "care": {
+        "a": "el bienestar animal",
+        "b": "el aire limpio",
+        "c": "el transporte público",
+        "d": "los derechos humanos"
       }
     }
   },

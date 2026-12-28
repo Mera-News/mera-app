@@ -539,7 +539,16 @@
       "field": "Borg, bær, þorp eða land"
     },
     "pageRemoved": "Fjarlægði {{name}} úr Kanna",
-    "noPublications": "Engin útgáfa valin"
+    "noPublications": "Engin útgáfa valin",
+    "regionNamed": "{{name}}-svæðið",
+    "placeEmpty": "Ekkert nýtt hér í dag",
+    "sides": {
+      "places": "Staðir",
+      "publications": "Miðlar"
+    },
+    "findPublication": "Finndu miðil",
+    "addPlace": "Bæta við stað",
+    "addPublication": "Bæta við miðli"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Ég bý í: {blank}",
-        "townNoMatch": "Hvorki bær né land fannst",
-        "newsSentence": "Sýndu mér fréttir frá: {blank}"
+        "townNoMatch": "Enginn staður fannst",
+        "newsSentence": "Hvaðan viltu fá fréttir? {blank}"
       },
       "follow": {
         "sentence": "Fylgjast með frétt",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Stungið upp á af Mera",
-        "sentence": "Um mig: {blank}",
-        "field": "Staðreynd um þig",
+        "sentence": "Hvað ætti Mera að vita? {blank}",
+        "field": "Eitthvað sem Mera ætti að vita",
         "saveFailed": "Tókst ekki að vista þessa staðreynd. Reyndu aftur.",
-        "sentenceMore": "Bætum við einu í viðbót. Um mig: {blank}",
+        "sentenceMore": "Hvað annað ætti Mera að vita? {blank}",
         "secured": "Vernd: {{protocol}}",
         "securedBody": "Prófíllinn þinn er geymdur í símanum þínum",
         "didYouMean": "Áttirðu við",
@@ -790,7 +799,9 @@
         "noCard": "Þú þarft ekki greiðslukort fyrir prufuna.",
         "published_one": "grein birt um allan heim í dag",
         "published_other": "greinar birtar um allan heim í dag",
-        "titleMore": "með öflugasta eiginleika Mera"
+        "titleMore": "með öflugasta eiginleika Mera",
+        "planTitle": "Mera AI er virkt",
+        "planButton": "Settu upp prófílinn þinn"
       },
       "ending": {
         "title": "Allt klárt",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Vinsamlegast bíddu"
   },
   "facts": {
-    "addFact": "Bæta við staðreynd",
+    "addFact": "Hvað ætti Mera að vita?",
     "page": {
       "edit": "Breyta",
       "impactfulEmpty": "Engar fréttir um þessa staðreynd síðustu 48 klukkustundir enn sem komið er.",
@@ -2225,6 +2236,10 @@
             "headline": "Að hætta er einn smellur",
             "body": "Opnaðu fréttina og hættu að fylgjast með. Safnaða tímalínan fer með, svo ef þú vildir bara taka hlé er gott að vita að þetta er eyðing en ekki bið.",
             "ask": "Hvað gerist við tímalínuna ef ég hætti að fylgjast með frétt?"
+          },
+          "search": {
+            "headline": "Leit í fréttum",
+            "body": "Leitartáknið efst á flipanum Sögur leitar í fréttunum sem Mera fann. Það er fyrir „hvað gerðist aftur með þetta mál“, ekki fyrir rannsóknarvinnu."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Ég flýg oft með {blank}",
       "phone": "Snjallsíminn minn er {blank}",
       "train": "Ég æfi fyrir {blank}",
-      "grow": "Ég rækta {blank}"
+      "grow": "Ég rækta {blank}",
+      "tellMe": "Segðu mér frá {blank}",
+      "showNews": "Sýndu mér fréttir um {blank}",
+      "care": "Mér er annt um {blank}"
     },
     "starterHint": "Setur upphafið inn svo þú getir klárað setninguna",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "rósir",
         "c": "kryddjurtir",
         "d": "chilipipar"
+      },
+      "tellMe": {
+        "a": "hollensku veðri",
+        "b": "rafmagnsbílum",
+        "c": "Formúlu 1",
+        "d": "húsnæðisverði"
+      },
+      "showNews": {
+        "a": "gervigreind",
+        "b": "geimferðir",
+        "c": "kvikmyndahátíðir",
+        "d": "seinkanir lesta"
+      },
+      "care": {
+        "a": "velferð dýra",
+        "b": "hreint loft",
+        "c": "almenningssamgöngur",
+        "d": "mannréttindi"
       }
     }
   },

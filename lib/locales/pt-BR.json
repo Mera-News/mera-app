@@ -363,8 +363,8 @@
       },
       "country": {
         "sentence": "Onde eu moro: {blank}",
-        "townNoMatch": "Não encontramos nenhuma cidade ou país",
-        "newsSentence": "Notícias de: {blank}"
+        "townNoMatch": "Nenhum lugar encontrado",
+        "newsSentence": "De onde você quer receber notícias? {blank}"
       },
       "follow": {
         "sentence": "Acompanhar uma história",
@@ -374,10 +374,10 @@
       },
       "facts": {
         "suggestedByMera": "Sugerido pela Mera",
-        "sentence": "Sobre mim: {blank}",
-        "field": "Um fato sobre você",
+        "sentence": "O que a Mera deve saber? {blank}",
+        "field": "Algo para a Mera saber",
         "saveFailed": "Não foi possível salvar este fato. Tente novamente.",
-        "sentenceMore": "Vamos adicionar mais um. Sobre mim: {blank}",
+        "sentenceMore": "O que mais a Mera deve saber? {blank}",
         "secured": "Protegido com {{protocol}}",
         "securedBody": "Seu perfil fica no seu celular",
         "didYouMean": "Você quis dizer:",
@@ -430,7 +430,9 @@
         "published_one": "artigo publicado em todo o mundo hoje",
         "published_many": "de artigos publicados em todo o mundo hoje",
         "published_other": "artigos publicados em todo o mundo hoje",
-        "titleMore": "com o recurso mais poderoso da Mera"
+        "titleMore": "com o recurso mais poderoso da Mera",
+        "planTitle": "Mera AI está ativada",
+        "planButton": "Configurar seu perfil"
       },
       "ending": {
         "title": "Tudo pronto!",
@@ -1144,7 +1146,16 @@
       "field": "Cidade, município, vila ou país"
     },
     "pageRemoved": "{{name}} foi removido do Explorar",
-    "noPublications": "Nenhuma publicação selecionada"
+    "noPublications": "Nenhuma publicação selecionada",
+    "regionNamed": "Região: {{name}}",
+    "placeEmpty": "Nada de novo por aqui hoje",
+    "sides": {
+      "places": "Lugares",
+      "publications": "Publicações"
+    },
+    "findPublication": "Encontrar uma publicação",
+    "addPlace": "Adicionar lugar",
+    "addPublication": "Adicionar publicação"
   },
   "forYou": {
     "emptySection": {
@@ -1607,7 +1618,7 @@
     "pleaseWait": "Aguarde"
   },
   "facts": {
-    "addFact": "Adicionar um fato",
+    "addFact": "O que a Mera deve saber?",
     "page": {
       "edit": "Editar",
       "impactfulEmpty": "Nenhuma história deste fato nas últimas 48 horas ainda.",
@@ -2146,6 +2157,10 @@
             "headline": "Parar é um toque",
             "body": "Abra a história e pare de acompanhar. O timeline coletado vai com ela, então se você só queria uma pausa vale saber que é deletar em vez de pausa.",
             "ask": "O que acontece ao timeline se paro de acompanhar uma história?"
+          },
+          "search": {
+            "headline": "Buscando notícias",
+            "body": "O ícone de busca no topo da aba Histórias procura nas notícias que a Mera encontrou. Ele serve para saber \"o que aconteceu com aquilo\", não para fazer pesquisas."
           }
         }
       },
@@ -3513,7 +3528,10 @@
       "fly": "Costumo voar com {blank}",
       "phone": "Meu celular é {blank}",
       "train": "Estou treinando para {blank}",
-      "grow": "Em casa eu cultivo {blank}"
+      "grow": "Em casa eu cultivo {blank}",
+      "tellMe": "Me fale sobre {blank}",
+      "showNews": "Me mostre notícias sobre {blank}",
+      "care": "Me importo com {blank}"
     },
     "starterHint": "Preenche o começo para você completar a frase",
     "starterEnds": {
@@ -3582,6 +3600,24 @@
         "b": "rosas",
         "c": "ervas aromáticas",
         "d": "pimentas"
+      },
+      "tellMe": {
+        "a": "o clima na Holanda",
+        "b": "carros elétricos",
+        "c": "a Fórmula 1",
+        "d": "os preços dos imóveis"
+      },
+      "showNews": {
+        "a": "inteligência artificial",
+        "b": "viagens espaciais",
+        "c": "festivais de cinema",
+        "d": "atrasos de trens"
+      },
+      "care": {
+        "a": "o bem-estar animal",
+        "b": "o ar limpo",
+        "c": "o transporte público",
+        "d": "os direitos humanos"
       }
     }
   },

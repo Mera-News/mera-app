@@ -334,8 +334,8 @@
       },
       "country": {
         "sentence": "{blank}에 살아요",
-        "townNoMatch": "일치하는 도시나 국가가 없어요",
-        "newsSentence": "{blank} 뉴스 보여 주세요"
+        "townNoMatch": "장소를 찾을 수 없어요",
+        "newsSentence": "어느 곳의 뉴스를 보고 싶으세요? {blank}"
       },
       "follow": {
         "sentence": "스토리 팔로우",
@@ -345,10 +345,10 @@
       },
       "facts": {
         "suggestedByMera": "메라 추천",
-        "sentence": "나에 대해: {blank}",
-        "field": "회원님에 대한 사실",
+        "sentence": "메라가 무엇을 알면 좋을까요? {blank}",
+        "field": "메라가 알았으면 하는 것",
         "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요.",
-        "sentenceMore": "하나 더 추가해 볼까요? 나에 대해: {blank}",
+        "sentenceMore": "메라가 또 무엇을 알면 좋을까요? {blank}",
         "secured": "{{protocol}} 보호 적용됨",
         "securedBody": "프로필 정보는 내 휴대폰에 머물러요",
         "didYouMean": "혹시 이런 뜻인가요?",
@@ -399,7 +399,9 @@
         "without": "메라 AI 없이 계속하기",
         "noCard": "체험에는 카드가 필요 없어요.",
         "published_other": "오늘 전 세계에서 발행된 기사",
-        "titleMore": "메라의 가장 강력한 기능과 함께"
+        "titleMore": "메라의 가장 강력한 기능과 함께",
+        "planTitle": "메라 AI가 켜졌어요",
+        "planButton": "프로필 설정하기"
       },
       "ending": {
         "title": "준비가 끝났어요",
@@ -1094,7 +1096,16 @@
       "field": "도시, 마을 또는 국가"
     },
     "pageRemoved": "{{name}} 페이지를 탐색에서 삭제했어요",
-    "noPublications": "선택한 언론사가 없어요"
+    "noPublications": "선택한 언론사가 없어요",
+    "regionNamed": "{{name}} 지역",
+    "placeEmpty": "오늘은 새로운 소식이 없어요",
+    "sides": {
+      "places": "장소",
+      "publications": "매체"
+    },
+    "findPublication": "매체 찾기",
+    "addPlace": "장소 추가",
+    "addPublication": "매체 추가"
   },
   "forYou": {
     "emptySection": {
@@ -1534,7 +1545,7 @@
     "pleaseWait": "잠시 기다려 주세요"
   },
   "facts": {
-    "addFact": "사실 추가",
+    "addFact": "메라가 무엇을 알면 좋을까요?",
     "page": {
       "edit": "편집",
       "impactfulEmpty": "지난 48시간 동안 이 사실과 관련된 스토리가 아직 없습니다.",
@@ -2070,6 +2081,10 @@
             "headline": "멈추기는 한 번의 탭입니다",
             "body": "스토리를 열고 팔로우를 중지합니다. 수집한 타임라인은 함께 사라지므로, 단지 휴식을 원했다면 이것이 일시 중지가 아니라 삭제라는 것을 알 가치가 있습니다.",
             "ask": "스토리 팔로우를 중지하면 타임라인은 어떻게 됩니까?"
+          },
+          "search": {
+            "headline": "뉴스 검색",
+            "body": "스토리 탭 맨 위의 검색 아이콘으로 메라가 찾은 뉴스를 검색할 수 있어요. 본격적인 자료 조사보다는 '그 일은 어떻게 됐지?' 싶을 때 쓰는 기능이에요."
           }
         }
       },
@@ -3409,7 +3424,10 @@
       "fly": "자주 이용하는 항공사: {blank}",
       "phone": "제 휴대폰은 {blank}",
       "train": "준비 중인 대회: {blank}",
-      "grow": "제가 키우는 식물: {blank}"
+      "grow": "제가 키우는 식물: {blank}",
+      "tellMe": "{blank}에 대해 알려 주세요",
+      "showNews": "{blank} 관련 뉴스를 보여 주세요",
+      "care": "저는 {blank}에 관심이 있어요"
     },
     "starterHint": "시작 부분이 입력되어 문장을 이어서 완성할 수 있어요",
     "starterEnds": {
@@ -3478,6 +3496,24 @@
         "b": "장미",
         "c": "허브",
         "d": "고추"
+      },
+      "tellMe": {
+        "a": "네덜란드 날씨",
+        "b": "전기차",
+        "c": "포뮬러 1",
+        "d": "집값"
+      },
+      "showNews": {
+        "a": "인공지능",
+        "b": "우주여행",
+        "c": "영화제",
+        "d": "열차 지연"
+      },
+      "care": {
+        "a": "동물 복지",
+        "b": "깨끗한 공기",
+        "c": "대중교통",
+        "d": "인권"
       }
     }
   },

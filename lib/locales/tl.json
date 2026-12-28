@@ -539,7 +539,16 @@
       "field": "Lungsod, bayan, nayon o bansa"
     },
     "pageRemoved": "Naalis ang {{name}} sa Explore",
-    "noPublications": "Walang napiling publication"
+    "noPublications": "Walang napiling publication",
+    "regionNamed": "Rehiyon ng {{name}}",
+    "placeEmpty": "Walang bago rito ngayon",
+    "sides": {
+      "places": "Mga Lugar",
+      "publications": "Mga Publikasyon"
+    },
+    "findPublication": "Maghanap ng publikasyon",
+    "addPlace": "Magdagdag ng lugar",
+    "addPublication": "Magdagdag ng publikasyon"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Nakatira ako sa {blank}",
-        "townNoMatch": "Walang nahanap na bayan o bansa",
-        "newsSentence": "Ipakita sa akin ang balita mula sa {blank}"
+        "townNoMatch": "Walang nahanap na lugar",
+        "newsSentence": "Saan mo gustong manggaling ang balita? {blank}"
       },
       "follow": {
         "sentence": "Sundan ang isang kuwento",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Iminungkahi ng Mera",
-        "sentence": "Tungkol sa akin: {blank}",
-        "field": "Isang bagay tungkol sa iyo",
+        "sentence": "Ano ang dapat malaman ng Mera? {blank}",
+        "field": "Isang bagay na dapat malaman ng Mera",
         "saveFailed": "Hindi na-save ang detalyeng ito. Subukan ulit.",
-        "sentenceMore": "Magdagdag pa tayo ng isa. Tungkol sa akin: {blank}",
+        "sentenceMore": "Ano pa ang dapat malaman ng Mera? {blank}",
         "secured": "Protektado gamit ang {{protocol}}",
         "securedBody": "Nananatili sa iyong telepono ang iyong profile",
         "didYouMean": "Ibig mo bang sabihin",
@@ -790,7 +799,9 @@
         "noCard": "Hindi kailangan ng credit card para sa trial.",
         "published_one": "artikulo ang nalathala sa buong mundo ngayong araw",
         "published_other": "na artikulo ang nalathala sa buong mundo ngayong araw",
-        "titleMore": "gamit ang pinakamakapangyarihang feature ng Mera"
+        "titleMore": "gamit ang pinakamakapangyarihang feature ng Mera",
+        "planTitle": "Naka-on na ang Mera AI",
+        "planButton": "I-set up ang profile mo"
       },
       "ending": {
         "title": "Handa ka na",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Pakihintay"
   },
   "facts": {
-    "addFact": "Magdagdag ng fact",
+    "addFact": "Ano ang dapat malaman ng Mera?",
     "page": {
       "edit": "I-edit",
       "impactfulEmpty": "Wala pang kwento para sa fact na ito sa nakalipas na 48 oras.",
@@ -2225,6 +2236,10 @@
             "headline": "Isang tap lang para huminto",
             "body": "Buksan ang kuwento at ihinto ang pagsunod. Kasama nitong mawawala ang naipong timeline, kaya kung pahinga lang ang gusto mo, tandaan na burahin ito at hindi pansamantalang itigil.",
             "ask": "Ano ang mangyayari sa timeline kapag tumigil ako sa pagsunod sa isang kuwento?"
+          },
+          "search": {
+            "headline": "Paghahanap sa balita",
+            "body": "Gamit ang search icon sa itaas ng tab na Mga Kuwento, makakapaghanap ka sa mga balitang nakita ng Mera. Para ito sa \"ano na ang nangyari doon\", hindi para sa pananaliksik."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Madalas akong lumipad sakay ng {blank}",
       "phone": "Ang phone ko ay {blank}",
       "train": "Nag-eensayo ako para sa {blank}",
-      "grow": "Nagtatanim ako ng {blank}"
+      "grow": "Nagtatanim ako ng {blank}",
+      "tellMe": "Magkuwento ka tungkol sa {blank}",
+      "showNews": "Ipakita mo sa akin ang balita tungkol sa {blank}",
+      "care": "Mahalaga sa akin ang {blank}"
     },
     "starterHint": "Inilalagay ang simula para matapos mo ang pangungusap",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "rosas",
         "c": "herbs",
         "d": "sili"
+      },
+      "tellMe": {
+        "a": "lagay ng panahon sa Netherlands",
+        "b": "mga de-kuryenteng sasakyan",
+        "c": "Formula 1",
+        "d": "presyo ng mga bahay"
+      },
+      "showNews": {
+        "a": "artipisyal na intelihensiya",
+        "b": "paglalakbay sa kalawakan",
+        "c": "mga film festival",
+        "d": "mga pagkaantala ng tren"
+      },
+      "care": {
+        "a": "kapakanan ng mga hayop",
+        "b": "malinis na hangin",
+        "c": "pampublikong transportasyon",
+        "d": "karapatang pantao"
       }
     }
   },

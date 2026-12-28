@@ -539,7 +539,16 @@
       "field": "Stad, ort, by eller land"
     },
     "pageRemoved": "Tog bort {{name}} från Utforska",
-    "noPublications": "Ingen publikation vald"
+    "noPublications": "Ingen publikation vald",
+    "regionNamed": "Regionen kring {{name}}",
+    "placeEmpty": "Inget nytt här idag",
+    "sides": {
+      "places": "Platser",
+      "publications": "Publikationer"
+    },
+    "findPublication": "Hitta en publikation",
+    "addPlace": "Lägg till plats",
+    "addPublication": "Lägg till publikation"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Jag bor i {blank}",
-        "townNoMatch": "Hittade ingen stad eller något land",
-        "newsSentence": "Visa mig nyheter från {blank}"
+        "townNoMatch": "Hittade ingen plats",
+        "newsSentence": "Varifrån vill du ha nyheter? {blank}"
       },
       "follow": {
         "sentence": "Följ en berättelse",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Föreslagen av Mera",
-        "sentence": "Om mig: {blank}",
-        "field": "Ett faktum om dig",
+        "sentence": "Vad ska Mera veta? {blank}",
+        "field": "Något Mera ska veta",
         "saveFailed": "Kunde inte spara det här faktumet. Försök igen.",
-        "sentenceMore": "Låt oss lägga till en till. Om mig: {blank}",
+        "sentenceMore": "Vad mer ska Mera veta? {blank}",
         "secured": "Säkrad med {{protocol}}",
         "securedBody": "Din profil stannar i telefonen",
         "didYouMean": "Menade du",
@@ -790,7 +799,9 @@
         "noCard": "Inget kort behövs för provperioden.",
         "published_one": "artikel publicerad över hela världen idag",
         "published_other": "artiklar publicerade över hela världen idag",
-        "titleMore": "med den kraftfullaste funktionen i Mera"
+        "titleMore": "med den kraftfullaste funktionen i Mera",
+        "planTitle": "Mera AI är på",
+        "planButton": "Ställ in din profil"
       },
       "ending": {
         "title": "Allt är klart",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Vänta lite"
   },
   "facts": {
-    "addFact": "Lägg till ett faktum",
+    "addFact": "Vad ska Mera veta?",
     "page": {
       "edit": "Redigera",
       "impactfulEmpty": "Inga nyheter om det här faktumet de senaste 48 timmarna ännu.",
@@ -2225,6 +2236,10 @@
             "headline": "Att sluta följa är ett tryck",
             "body": "Öppna berättelsen och sluta följ. Den samlade tidslinjen försvinner med den, så om du bara ville ta en paus är det bra att veta att det här är en radering och inte en paus.",
             "ask": "Vad händer med tidslinjen om jag slutar följa en händelse?"
+          },
+          "search": {
+            "headline": "Sök i nyheterna",
+            "body": "Med sökikonen högst upp i fliken Berättelser söker du bland nyheterna Mera har hittat. Den är till för ”vad hände med det där?”, inte för research."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Jag flyger ofta med {blank}",
       "phone": "Min telefon är {blank}",
       "train": "Jag tränar inför {blank}",
-      "grow": "Jag odlar {blank}"
+      "grow": "Jag odlar {blank}",
+      "tellMe": "Berätta om {blank}",
+      "showNews": "Visa mig nyheter om {blank}",
+      "care": "Jag bryr mig om {blank}"
     },
     "starterHint": "Fyller i starten så att du kan avsluta meningen",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "rosor",
         "c": "örter",
         "d": "chili"
+      },
+      "tellMe": {
+        "a": "nederländskt väder",
+        "b": "elbilar",
+        "c": "Formel 1",
+        "d": "bostadspriser"
+      },
+      "showNews": {
+        "a": "artificiell intelligens",
+        "b": "rymdresor",
+        "c": "filmfestivaler",
+        "d": "tågförseningar"
+      },
+      "care": {
+        "a": "djurens välfärd",
+        "b": "ren luft",
+        "c": "kollektivtrafik",
+        "d": "mänskliga rättigheter"
       }
     }
   },

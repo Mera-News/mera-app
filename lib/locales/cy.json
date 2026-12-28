@@ -627,7 +627,16 @@
       "field": "Dinas, tref, pentref neu wlad"
     },
     "pageRemoved": "Tynnwyd {{name}} o Archwilio",
-    "noPublications": "Dim cyhoeddiad wedi'i ddewis"
+    "noPublications": "Dim cyhoeddiad wedi'i ddewis",
+    "regionNamed": "{{name}} a'r cylch",
+    "placeEmpty": "Dim byd newydd yma heddiw",
+    "sides": {
+      "places": "Lleoedd",
+      "publications": "Cyhoeddiadau"
+    },
+    "findPublication": "Dod o hyd i gyhoeddiad",
+    "addPlace": "Ychwanegu lle",
+    "addPublication": "Ychwanegu cyhoeddiad"
   },
   "forYou": {
     "emptySection": {
@@ -844,8 +853,8 @@
       },
       "country": {
         "sentence": "Rwy'n byw yn y wlad hon: {blank}",
-        "townNoMatch": "Ni chafwyd hyd i ddinas, dref na gwlad",
-        "newsSentence": "Dangoswch newyddion o'r lle hwn i mi: {blank}"
+        "townNoMatch": "Heb ganfod unrhyw le",
+        "newsSentence": "O ble hoffech chi gael newyddion? {blank}"
       },
       "follow": {
         "sentence": "Dilyn stori",
@@ -855,10 +864,10 @@
       },
       "facts": {
         "suggestedByMera": "Awgrymwyd gan Mera",
-        "sentence": "Amdanaf i: {blank}",
-        "field": "Ffaith amdanoch chi",
+        "sentence": "Beth ddylai Mera ei wybod? {blank}",
+        "field": "Rhywbeth i Mera ei wybod",
         "saveFailed": "Methu cadw'r ffaith hon. Rhowch gynnig arall arni.",
-        "sentenceMore": "Gadewch i ni ychwanegu un arall. Amdanaf i: {blank}",
+        "sentenceMore": "Beth arall ddylai Mera ei wybod? {blank}",
         "secured": "Wedi'i ddiogelu gyda {{protocol}}",
         "securedBody": "Mae eich proffil yn aros ar eich ffôn",
         "didYouMean": "Ydych chi'n golygu",
@@ -914,7 +923,9 @@
         "published_few": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_many": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_other": "erthygl a gyhoeddwyd ledled y byd heddiw",
-        "titleMore": "gyda nodwedd fwyaf pwerus Mera"
+        "titleMore": "gyda nodwedd fwyaf pwerus Mera",
+        "planTitle": "Mae Mera AI ymlaen",
+        "planButton": "Gosodwch eich proffil"
       },
       "ending": {
         "title": "Rydych chi'n barod",
@@ -2004,7 +2015,7 @@
     "pleaseWait": "Arhoswch ychydig"
   },
   "facts": {
-    "addFact": "Ychwanegwch ffaith",
+    "addFact": "Beth ddylai Mera ei wybod?",
     "page": {
       "edit": "Golygu",
       "impactfulEmpty": "Dim straeon ar gyfer y ffaith hon yn y 48 awr diwethaf eto.",
@@ -2437,6 +2448,10 @@
             "headline": "Mae stopio yn un tap",
             "body": "Agorwch y stori a rhowch y gorau i'w dilyn. Mae'r llinell amser a gasglwyd yn mynd gyda hi, felly os mai seibiant oeddech ei eisiau, mae'n werth gwybod mai dileu yw hyn ac nid oedi.",
             "ask": "Beth sy'n digwydd i'r llinell amser os rhoddaf y gorau i ddilyn stori?"
+          },
+          "search": {
+            "headline": "Chwilio'r newyddion",
+            "body": "Mae'r eicon chwilio ar frig y tab Straeon yn chwilio drwy'r newyddion y daeth Mera o hyd iddyn nhw. Mae ar gyfer \"beth ddigwyddodd gyda'r peth yna\", nid ar gyfer ymchwil."
           }
         }
       },
@@ -3740,7 +3755,10 @@
       "fly": "Rwy'n hedfan yn aml gyda {blank}",
       "phone": "Mae gen i ffôn {blank}",
       "train": "Rwy'n ymarfer ar gyfer {blank}",
-      "grow": "Yn fy amser sbâr rwy'n tyfu {blank}"
+      "grow": "Yn fy amser sbâr rwy'n tyfu {blank}",
+      "tellMe": "Dywedwch wrtha i am hyn: {blank}",
+      "showNews": "Dangoswch newyddion i mi am hyn: {blank}",
+      "care": "Mae hyn yn bwysig i mi: {blank}"
     },
     "starterHint": "Yn llenwi'r dechrau er mwyn i chi allu gorffen y frawddeg",
     "starterEnds": {
@@ -3809,6 +3827,24 @@
         "b": "rhosod",
         "c": "perlysiau",
         "d": "tsilis"
+      },
+      "tellMe": {
+        "a": "tywydd yr Iseldiroedd",
+        "b": "ceir trydan",
+        "c": "Fformiwla 1",
+        "d": "prisiau tai"
+      },
+      "showNews": {
+        "a": "deallusrwydd artiffisial",
+        "b": "teithio i'r gofod",
+        "c": "gwyliau ffilm",
+        "d": "oedi i drenau"
+      },
+      "care": {
+        "a": "lles anifeiliaid",
+        "b": "aer glân",
+        "c": "trafnidiaeth gyhoeddus",
+        "d": "hawliau dynol"
       }
     }
   },

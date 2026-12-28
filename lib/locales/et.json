@@ -539,7 +539,16 @@
       "field": "Linn, alev, küla või riik"
     },
     "pageRemoved": "{{name}} eemaldati jaotisest Avasta",
-    "noPublications": "Väljaannet pole veel valitud"
+    "noPublications": "Väljaannet pole veel valitud",
+    "regionNamed": "Piirkond: {{name}}",
+    "placeEmpty": "Täna pole siin midagi uut",
+    "sides": {
+      "places": "Kohad",
+      "publications": "Väljaanded"
+    },
+    "findPublication": "Leia väljaanne",
+    "addPlace": "Lisa koht",
+    "addPublication": "Lisa väljaanne"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Minu elukoht: {blank}",
-        "townNoMatch": "Linna ega riiki ei leitud",
-        "newsSentence": "Näita mulle uudiseid: {blank}"
+        "townNoMatch": "Kohta ei leitud",
+        "newsSentence": "Millistest kohtadest soovid uudiseid? {blank}"
       },
       "follow": {
         "sentence": "Jälgi lugu",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Mera soovitab",
-        "sentence": "Minust: {blank}",
-        "field": "Fakt sinu kohta",
+        "sentence": "Mida Mera peaks teadma? {blank}",
+        "field": "Midagi, mida Mera peaks teadma",
         "saveFailed": "Seda fakti ei õnnestunud salvestada. Proovi uuesti.",
-        "sentenceMore": "Lisame veel ühe. Minust: {blank}",
+        "sentenceMore": "Mida veel Mera peaks teadma? {blank}",
         "secured": "Kaitse: {{protocol}}",
         "securedBody": "Sinu profiil jääb telefoni",
         "didYouMean": "Kas mõtlesid",
@@ -790,7 +799,9 @@
         "noCard": "Pangakaarti pole prooviks vaja.",
         "published_one": "artikkel avaldati täna üle maailma",
         "published_other": "artiklit avaldati täna üle maailma",
-        "titleMore": "Mera kõige võimsama funktsiooniga"
+        "titleMore": "Mera kõige võimsama funktsiooniga",
+        "planTitle": "Mera AI on sisse lülitatud",
+        "planButton": "Seadista oma profiil"
       },
       "ending": {
         "title": "Kõik on valmis",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Palun oota"
   },
   "facts": {
-    "addFact": "Lisa fakt",
+    "addFact": "Mida Mera peaks teadma?",
     "page": {
       "edit": "Muuda",
       "impactfulEmpty": "Selle fakti kohta pole viimase 48 tunni jooksul veel lugusid.",
@@ -2225,6 +2236,10 @@
             "headline": "Lõpetamine on üks puudutus",
             "body": "Ava lugu ja lõpeta jälgimine. Kogutud ajajoon kaob koos sellega, nii et kui tahtsid ainult pausi, arvesta, et see on kustutamine, mitte peatus.",
             "ask": "Mis saab ajajoonega, kui lõpetan loo jälgimise?"
+          },
+          "search": {
+            "headline": "Uudiste otsimine",
+            "body": "Vahekaardi Lood ülaosas olev otsinguikoon otsib Mera leitud uudiste hulgast. See on mõeldud küsimusele „mis sellest asjast sai?“, mitte uurimistööks."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Ma lendan sageli {blank}",
       "phone": "Minu telefon on {blank}",
       "train": "Ma treenin {blank}",
-      "grow": "Ma kasvatan {blank}"
+      "grow": "Ma kasvatan {blank}",
+      "tellMe": "Räägi mulle {blank}",
+      "showNews": "Näita mulle uudiseid: {blank}",
+      "care": "Mulle on oluline: {blank}"
     },
     "starterHint": "Lisab lause alguse, et saaksid selle ise lõpetada",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "roose",
         "c": "ürte",
         "d": "tšillisid"
+      },
+      "tellMe": {
+        "a": "Hollandi ilmast",
+        "b": "elektriautodest",
+        "c": "vormel 1-st",
+        "d": "majahindadest"
+      },
+      "showNews": {
+        "a": "tehisintellekt",
+        "b": "kosmosereisid",
+        "c": "filmifestivalid",
+        "d": "rongihilinemised"
+      },
+      "care": {
+        "a": "loomade heaolu",
+        "b": "puhas õhk",
+        "c": "ühistransport",
+        "d": "inimõigused"
       }
     }
   },

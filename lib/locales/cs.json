@@ -585,7 +585,16 @@
       "field": "Město, obec nebo země"
     },
     "pageRemoved": "{{name}} byl odebrán z Průzkumu.",
-    "noPublications": "Není vybrané žádné vydavatelství"
+    "noPublications": "Není vybrané žádné vydavatelství",
+    "regionNamed": "Region {{name}}",
+    "placeEmpty": "Dnes tu nic nového není",
+    "sides": {
+      "places": "Místa",
+      "publications": "Zdroje"
+    },
+    "findPublication": "Najdi zdroj",
+    "addPlace": "Přidat místo",
+    "addPublication": "Přidat zdroj"
   },
   "forYou": {
     "emptySection": {
@@ -786,8 +795,8 @@
       },
       "country": {
         "sentence": "Kde bydlím: {blank}",
-        "townNoMatch": "Nenalezeno žádné město ani země",
-        "newsSentence": "Ukažte mi zprávy z místa: {blank}"
+        "townNoMatch": "Žádné místo nenalezeno",
+        "newsSentence": "Odkud chceš mít zprávy? {blank}"
       },
       "follow": {
         "sentence": "Sledovat příběh",
@@ -797,10 +806,10 @@
       },
       "facts": {
         "suggestedByMera": "Navrhla Mera",
-        "sentence": "O mně: {blank}",
-        "field": "Fakt o tobě",
+        "sentence": "Co má Mera vědět? {blank}",
+        "field": "Něco, co má Mera vědět",
         "saveFailed": "Nepodařilo se uložit tenhle fakt. Zkus to znovu.",
-        "sentenceMore": "Přidejme ještě jeden. O mně: {blank}",
+        "sentenceMore": "Co dalšího má Mera vědět? {blank}",
         "secured": "Ochrana: {{protocol}}",
         "securedBody": "Tvůj profil zůstává v telefonu",
         "didYouMean": "Myslel jsi",
@@ -854,7 +863,9 @@
         "published_few": "články publikovány dnes na celém světě",
         "published_many": "článků publikováno dnes na celém světě",
         "published_other": "článků publikováno dnes na celém světě",
-        "titleMore": "s nejvýkonnější funkcí Mera"
+        "titleMore": "s nejvýkonnější funkcí Mera",
+        "planTitle": "Funkce Mera AI je zapnutá",
+        "planButton": "Nastav si profil"
       },
       "ending": {
         "title": "Vše je nastaveno",
@@ -1906,7 +1917,7 @@
     "pleaseWait": "Počkejte prosím"
   },
   "facts": {
-    "addFact": "Přidat fakt",
+    "addFact": "Co má Mera vědět?",
     "page": {
       "edit": "Upravit",
       "impactfulEmpty": "Zatím žádné zprávy k tomuto faktu za posledních 48 hodin.",
@@ -2333,6 +2344,10 @@
             "headline": "Zastavení je jedno klepnutí",
             "body": "Otevřete příběh a zrušte sledování. Shromážděná časová osa zmizí spolu s ním, takže pokud jste chtěl jen pauzu, je dobré vědět, že jde o smazání, ne o pozastavení.",
             "ask": "Co se stane s časovou osou, když přestanu sledovat příběh?"
+          },
+          "search": {
+            "headline": "Hledání ve zprávách",
+            "body": "Ikona hledání nahoře na kartě Příběhy prohledá zprávy, které Mera našla. Hodí se na otázky typu „jak to dopadlo s tou věcí“, ne na rešerše."
           }
         }
       },
@@ -3592,7 +3607,10 @@
       "fly": "Často létám se společností {blank}",
       "phone": "Můj telefon je {blank}",
       "train": "Trénuji na {blank}",
-      "grow": "Pěstuji {blank}"
+      "grow": "Pěstuji {blank}",
+      "tellMe": "Řekni mi něco o tématu: {blank}",
+      "showNews": "Ukaž mi zprávy na téma: {blank}",
+      "care": "Záleží mi na tématu: {blank}"
     },
     "starterHint": "Doplní začátek věty, abyste ji mohli dokončit",
     "starterEnds": {
@@ -3661,6 +3679,24 @@
         "b": "růže",
         "c": "bylinky",
         "d": "chilli papričky"
+      },
+      "tellMe": {
+        "a": "nizozemské počasí",
+        "b": "elektromobily",
+        "c": "Formule 1",
+        "d": "ceny domů"
+      },
+      "showNews": {
+        "a": "umělá inteligence",
+        "b": "vesmírné cesty",
+        "c": "filmové festivaly",
+        "d": "zpoždění vlaků"
+      },
+      "care": {
+        "a": "blaho zvířat",
+        "b": "čistý vzduch",
+        "c": "veřejná doprava",
+        "d": "lidská práva"
       }
     }
   },

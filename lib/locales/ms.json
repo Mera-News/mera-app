@@ -519,7 +519,16 @@
       "field": "Bandar, pekan, kampung atau negara"
     },
     "pageRemoved": "{{name}} dibuang daripada Explore",
-    "noPublications": "Tiada penerbitan dipilih"
+    "noPublications": "Tiada penerbitan dipilih",
+    "regionNamed": "Kawasan {{name}}",
+    "placeEmpty": "Tiada yang baharu hari ini",
+    "sides": {
+      "places": "Tempat",
+      "publications": "Penerbitan"
+    },
+    "findPublication": "Cari penerbitan",
+    "addPlace": "Tambah tempat",
+    "addPublication": "Tambah penerbitan"
   },
   "forYou": {
     "emptySection": {
@@ -697,8 +706,8 @@
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",
-        "townNoMatch": "Tiada bandar atau negara ditemui",
-        "newsSentence": "Tunjukkan berita dari {blank}"
+        "townNoMatch": "Tempat tidak dijumpai",
+        "newsSentence": "Anda mahu berita dari mana? {blank}"
       },
       "follow": {
         "sentence": "Ikuti satu cerita",
@@ -708,10 +717,10 @@
       },
       "facts": {
         "suggestedByMera": "Dicadangkan oleh Mera",
-        "sentence": "Tentang saya: {blank}",
-        "field": "Fakta tentang anda",
+        "sentence": "Apa yang Mera perlu tahu? {blank}",
+        "field": "Sesuatu untuk Mera tahu",
         "saveFailed": "Tidak dapat menyimpan fakta ini. Cuba lagi.",
-        "sentenceMore": "Mari tambah satu lagi. Tentang saya: {blank}",
+        "sentenceMore": "Apa lagi yang Mera perlu tahu? {blank}",
         "secured": "Dilindungi dengan {{protocol}}",
         "securedBody": "Profil anda kekal di telefon anda",
         "didYouMean": "Maksud anda",
@@ -762,7 +771,9 @@
         "without": "Teruskan tanpa Mera AI",
         "noCard": "Kad tidak diperlukan untuk percubaan.",
         "published_other": "artikel diterbitkan di seluruh dunia hari ini",
-        "titleMore": "dengan ciri Mera yang paling berkuasa"
+        "titleMore": "dengan ciri Mera yang paling berkuasa",
+        "planTitle": "Mera AI sudah dihidupkan",
+        "planButton": "Sediakan profil anda"
       },
       "ending": {
         "title": "Anda sudah sedia",
@@ -1757,7 +1768,7 @@
     "pleaseWait": "Sila tunggu"
   },
   "facts": {
-    "addFact": "Tambah fakta",
+    "addFact": "Apa yang Mera perlu tahu?",
     "page": {
       "edit": "Sunting",
       "impactfulEmpty": "Belum ada berita untuk fakta ini dalam 48 jam terakhir.",
@@ -2175,6 +2186,10 @@
             "headline": "Berhenti mengikuti hanya satu ketikan",
             "body": "Buka cerita dan berhenti mengikuti. Garis masa yang terkumpul turut dipadam, jadi jika anda hanya mahu berehat, perlu tahu ini ialah pemadaman dan bukan jeda.",
             "ask": "Apa yang berlaku kepada garis masa jika saya berhenti mengikuti cerita?"
+          },
+          "search": {
+            "headline": "Mencari berita",
+            "body": "Ikon carian di bahagian atas tab Cerita mencari dalam berita yang Mera jumpai. Ia untuk \"apa yang berlaku dengan perkara itu\", bukan untuk penyelidikan."
           }
         }
       },
@@ -3368,7 +3383,10 @@
       "fly": "Saya kerap terbang dengan {blank}",
       "phone": "Telefon saya ialah {blank}",
       "train": "Saya sedang berlatih untuk {blank}",
-      "grow": "Saya suka menanam {blank}"
+      "grow": "Saya suka menanam {blank}",
+      "tellMe": "Beritahu saya tentang {blank}",
+      "showNews": "Tunjukkan berita tentang {blank}",
+      "care": "Saya ambil berat tentang {blank}"
     },
     "starterHint": "Mengisi permulaan ayat supaya anda boleh melengkapkannya",
     "starterEnds": {
@@ -3437,6 +3455,24 @@
         "b": "bunga mawar",
         "c": "herba",
         "d": "cili"
+      },
+      "tellMe": {
+        "a": "cuaca Belanda",
+        "b": "kereta elektrik",
+        "c": "Formula 1",
+        "d": "harga rumah"
+      },
+      "showNews": {
+        "a": "kecerdasan buatan",
+        "b": "perjalanan angkasa lepas",
+        "c": "festival filem",
+        "d": "kelewatan kereta api"
+      },
+      "care": {
+        "a": "kebajikan haiwan",
+        "b": "udara bersih",
+        "c": "pengangkutan awam",
+        "d": "hak asasi manusia"
       }
     }
   },

@@ -345,8 +345,8 @@
       },
       "country": {
         "sentence": "Yaşadığım yer: {blank}",
-        "townNoMatch": "Şehir veya ülke bulunamadı",
-        "newsSentence": "Haberlerini görmek istediğim yer: {blank}"
+        "townNoMatch": "Yer bulunamadı",
+        "newsSentence": "Nerenin haberlerini istersin? {blank}"
       },
       "follow": {
         "sentence": "Bir hikayeyi takip et",
@@ -356,10 +356,10 @@
       },
       "facts": {
         "suggestedByMera": "Mera'nın önerisi",
-        "sentence": "Hakkımda: {blank}",
-        "field": "Sen hakkında bir bilgi",
+        "sentence": "Mera neyi bilmeli? {blank}",
+        "field": "Mera için bir bilgi",
         "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene.",
-        "sentenceMore": "Bir tane daha ekleyelim. Hakkımda: {blank}",
+        "sentenceMore": "Mera başka neyi bilmeli? {blank}",
         "secured": "Koruma: {{protocol}}",
         "securedBody": "Profilin telefonunda kalır",
         "didYouMean": "Bunu mu kastettin",
@@ -411,7 +411,9 @@
         "noCard": "Deneme için kart gerekmez.",
         "published_one": "makale dünya genelinde bugün yayımlandı",
         "published_other": "makale dünya genelinde bugün yayımlandı",
-        "titleMore": "en güçlü Mera özelliğiyle"
+        "titleMore": "en güçlü Mera özelliğiyle",
+        "planTitle": "Mera AI etkin",
+        "planButton": "Profilini oluştur"
       },
       "ending": {
         "title": "Her şey hazır",
@@ -1115,7 +1117,16 @@
       "field": "Şehir, ilçe, köy veya ülke"
     },
     "pageRemoved": "{{name}}, Keşfet'ten kaldırıldı",
-    "noPublications": "Yayın seçilmedi"
+    "noPublications": "Yayın seçilmedi",
+    "regionNamed": "{{name}} bölgesi",
+    "placeEmpty": "Bugün burada yeni bir şey yok",
+    "sides": {
+      "places": "Yerler",
+      "publications": "Yayınlar"
+    },
+    "findPublication": "Yayın bul",
+    "addPlace": "Yer ekle",
+    "addPublication": "Yayın ekle"
   },
   "forYou": {
     "emptySection": {
@@ -1563,7 +1574,7 @@
     "pleaseWait": "Lütfen bekleyin"
   },
   "facts": {
-    "addFact": "Bilgi ekle",
+    "addFact": "Mera neyi bilmeli?",
     "page": {
       "edit": "Düzenle",
       "impactfulEmpty": "Son 48 saatte bu bilgi için henüz haber yok.",
@@ -2100,6 +2111,10 @@
             "headline": "Durdurmak bir dokunuş",
             "body": "Hikayeyi açın ve takip etmeyi durdurun. Toplanan zaman çizelgesi onunla gider, bu yüzden sadece kırılma isterseydi bunun silme olduğunu biliyor, sadece duraklatma.",
             "ask": "Bir hikayeyi takip etmeyi bırakırsam zaman çizelgelerine ne oluyor?"
+          },
+          "search": {
+            "headline": "Haberlerde arama",
+            "body": "Haberler sekmesinin üstündeki arama simgesi, Mera tarafından bulunan haberleri tarar. Araştırma yapmak için değil, \"şu olayda ne oldu\" diye bakmak içindir."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Sık uçtuğum havayolu: {blank}",
       "phone": "Telefonum: {blank}",
       "train": "Antrenman hedefim: {blank}",
-      "grow": "Yetiştirdiğim bitkiler: {blank}"
+      "grow": "Yetiştirdiğim bitkiler: {blank}",
+      "tellMe": "Bana anlatmanı istediğim konu: {blank}",
+      "showNews": "Haberlerini görmek istediğim konu: {blank}",
+      "care": "Önemsediğim konu: {blank}"
     },
     "starterHint": "Cümleyi tamamlayabilmeniz için başlangıcını alana yazar",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "gül",
         "c": "aromatik otlar",
         "d": "acı biber"
+      },
+      "tellMe": {
+        "a": "Hollanda'da hava durumu",
+        "b": "elektrikli arabalar",
+        "c": "Formula 1",
+        "d": "ev fiyatları"
+      },
+      "showNews": {
+        "a": "yapay zeka",
+        "b": "uzay yolculuğu",
+        "c": "film festivalleri",
+        "d": "tren gecikmeleri"
+      },
+      "care": {
+        "a": "hayvan refahı",
+        "b": "temiz hava",
+        "c": "toplu taşıma",
+        "d": "insan hakları"
       }
     }
   },

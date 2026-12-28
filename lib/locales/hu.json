@@ -539,7 +539,16 @@
       "field": "Város, község, falu vagy ország"
     },
     "pageRemoved": "A {{name}} eltávolítva a Felfedezésből",
-    "noPublications": "Nincs kiválasztott kiadvány"
+    "noPublications": "Nincs kiválasztott kiadvány",
+    "regionNamed": "{{name}} régió",
+    "placeEmpty": "Ma nincs itt új hír",
+    "sides": {
+      "places": "Helyek",
+      "publications": "Kiadványok"
+    },
+    "findPublication": "Kiadvány keresése",
+    "addPlace": "Hely hozzáadása",
+    "addPublication": "Kiadvány hozzáadása"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Lakóhelyem: {blank}",
-        "townNoMatch": "Nincs ilyen város vagy ország",
-        "newsSentence": "Hírek innen: {blank}"
+        "townNoMatch": "Nem található ilyen hely",
+        "newsSentence": "Honnan szeretnél híreket? {blank}"
       },
       "follow": {
         "sentence": "Történet követése",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "A Mera javasolta",
-        "sentence": "Rólam: {blank}",
-        "field": "Egy tény rólad",
+        "sentence": "Mit tudjon rólad a Mera? {blank}",
+        "field": "Valami, amit a Mera tudjon rólad",
         "saveFailed": "Nem sikerült menteni ezt a tényt. Próbáld újra.",
-        "sentenceMore": "Adjunk hozzá még egyet. Rólam: {blank}",
+        "sentenceMore": "Mit tudjon még rólad a Mera? {blank}",
         "secured": "Védelem: {{protocol}}",
         "securedBody": "A profilod a telefonodon marad",
         "didYouMean": "Erre gondoltál",
@@ -790,7 +799,9 @@
         "noCard": "A próbaidőszakhoz nem kell bankkártya.",
         "published_one": "cikk jelent meg ma világszerte",
         "published_other": "cikk jelent meg ma világszerte",
-        "titleMore": "a Mera legerősebb funkciójával"
+        "titleMore": "a Mera legerősebb funkciójával",
+        "planTitle": "A Mera AI be van kapcsolva",
+        "planButton": "Állítsd be a profilodat"
       },
       "ending": {
         "title": "Minden kész",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Kérlek, várj"
   },
   "facts": {
-    "addFact": "Tény hozzáadása",
+    "addFact": "Mit tudjon rólad a Mera?",
     "page": {
       "edit": "Szerkesztés",
       "impactfulEmpty": "Az elmúlt 48 órában még nincs cikk ehhez a tényhez.",
@@ -2225,6 +2236,10 @@
             "headline": "A leállítás egy koppintás",
             "body": "Nyisd meg a történetet, és állítsd le a követést. A gyűjtött idővonal ezzel együtt törlődik, ezért ha csak szünetet akartál, érdemes tudni, hogy ez törlés, nem szünet.",
             "ask": "Mi lesz az idővonallal, ha leállítom a történet követését?"
+          },
+          "search": {
+            "headline": "Hírek keresése",
+            "body": "A Történetek fül tetején lévő keresés ikonnal a Mera által talált hírek között kereshetsz. Arra való, hogy megtudd, mi történt azzal a bizonyos dologgal, nem pedig kutatásra."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Gyakori légitársaságom: {blank}",
       "phone": "A telefonom: {blank}",
       "train": "Sporteseményre készülök: {blank}",
-      "grow": "Otthon termesztek: {blank}"
+      "grow": "Otthon termesztek: {blank}",
+      "tellMe": "Mesélj nekem erről: {blank}",
+      "showNews": "Mutass híreket a témában: {blank}",
+      "care": "Fontos számomra: {blank}"
     },
     "starterHint": "Beírja a mondat elejét, hogy befejezhesd",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "rózsákat",
         "c": "fűszernövényeket",
         "d": "csilipaprikát"
+      },
+      "tellMe": {
+        "a": "holland időjárás",
+        "b": "elektromos autók",
+        "c": "Forma-1",
+        "d": "lakásárak"
+      },
+      "showNews": {
+        "a": "mesterséges intelligencia",
+        "b": "űrutazás",
+        "c": "filmfesztiválok",
+        "d": "vonatkésések"
+      },
+      "care": {
+        "a": "állatjólét",
+        "b": "tiszta levegő",
+        "c": "tömegközlekedés",
+        "d": "emberi jogok"
       }
     }
   },

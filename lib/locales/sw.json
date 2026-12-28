@@ -539,7 +539,16 @@
       "field": "Jiji, mji, kijiji au nchi"
     },
     "pageRemoved": "{{name}} imeondolewa kwenye Gundua",
-    "noPublications": "Hakuna chapisho lililochaguliwa"
+    "noPublications": "Hakuna chapisho lililochaguliwa",
+    "regionNamed": "Eneo la {{name}}",
+    "placeEmpty": "Hakuna habari mpya leo",
+    "sides": {
+      "places": "Maeneo",
+      "publications": "Machapisho"
+    },
+    "findPublication": "Tafuta chapisho",
+    "addPlace": "Ongeza eneo",
+    "addPublication": "Ongeza chapisho"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Ninaishi {blank}",
-        "townNoMatch": "Hakuna mji au nchi iliyopatikana",
-        "newsSentence": "Nionyeshe habari kutoka {blank}"
+        "townNoMatch": "Hakuna eneo lililopatikana",
+        "newsSentence": "Unataka habari kutoka wapi? {blank}"
       },
       "follow": {
         "sentence": "Fuatilia hadithi",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Imependekezwa na Mera",
-        "sentence": "Kuhusu mimi: {blank}",
-        "field": "Ukweli kukuhusu",
+        "sentence": "Mera inapaswa kujua nini? {blank}",
+        "field": "Kitu ambacho Mera inapaswa kujua",
         "saveFailed": "Imeshindwa kuhifadhi ukweli huu. Jaribu tena.",
-        "sentenceMore": "Tuongeze moja zaidi. Kuhusu mimi: {blank}",
+        "sentenceMore": "Mera inapaswa kujua nini kingine? {blank}",
         "secured": "Imelindwa kwa {{protocol}}",
         "securedBody": "Wasifu wako unabaki kwenye simu yako",
         "didYouMean": "Labda ulimaanisha",
@@ -790,7 +799,9 @@
         "noCard": "Huhitaji kadi ya benki kwa jaribio.",
         "published_one": "makala iliyochapishwa duniani kote leo",
         "published_other": "makala zilizochapishwa duniani kote leo",
-        "titleMore": "kwa kutumia kipengele chenye nguvu zaidi cha Mera"
+        "titleMore": "kwa kutumia kipengele chenye nguvu zaidi cha Mera",
+        "planTitle": "Mera AI imewashwa",
+        "planButton": "Weka wasifu wako"
       },
       "ending": {
         "title": "Uko tayari",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Tafadhali subiri"
   },
   "facts": {
-    "addFact": "Ongeza taarifa",
+    "addFact": "Mera inapaswa kujua nini?",
     "page": {
       "edit": "Hariri",
       "impactfulEmpty": "Bado hakuna habari za taarifa hii katika saa 48 zilizopita.",
@@ -2225,6 +2236,10 @@
             "headline": "Kuacha ni gusa moja",
             "body": "Fungua hadithi kisha acha kufuata. Ratiba iliyokusanywa huondoka nayo, kwa hiyo ukitaka mapumziko tu ni vyema kujua kwamba hiki ni kufuta, si kusitisha.",
             "ask": "Ratiba itakuwaje nikiacha kufuata hadithi?"
+          },
+          "search": {
+            "headline": "Kutafuta habari",
+            "body": "Aikoni ya utafutaji iliyo sehemu ya juu ya kichupo cha Habari hutafuta katika habari ambazo Mera imepata. Ni kwa ajili ya \"nini kilitokea kuhusu jambo hilo\", si kwa utafiti."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Mara nyingi ninapanda ndege za {blank}",
       "phone": "Simu yangu ni {blank}",
       "train": "Ninafanya mazoezi kwa ajili ya {blank}",
-      "grow": "Bustanini ninapanda {blank}"
+      "grow": "Bustanini ninapanda {blank}",
+      "tellMe": "Niambie kuhusu {blank}",
+      "showNews": "Nionyeshe habari kuhusu {blank}",
+      "care": "Ninajali {blank}"
     },
     "starterHint": "Inajaza mwanzo wa sentensi ili uweze kumaliza sentensi",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "maua ya waridi",
         "c": "mimea ya viungo",
         "d": "pilipili"
+      },
+      "tellMe": {
+        "a": "hali ya hewa ya Uholanzi",
+        "b": "magari ya umeme",
+        "c": "Formula 1",
+        "d": "bei za nyumba"
+      },
+      "showNews": {
+        "a": "akili bandia",
+        "b": "safari za angani",
+        "c": "tamasha za filamu",
+        "d": "ucheleweshaji wa treni"
+      },
+      "care": {
+        "a": "ustawi wa wanyama",
+        "b": "hewa safi",
+        "c": "usafiri wa umma",
+        "d": "haki za binadamu"
       }
     }
   },

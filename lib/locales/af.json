@@ -539,7 +539,16 @@
       "field": "Stad, dorp, dorpie of land"
     },
     "pageRemoved": "{{name}} is uit Verken verwyder",
-    "noPublications": "Geen publikasie gekies nie"
+    "noPublications": "Geen publikasie gekies nie",
+    "regionNamed": "{{name}}-streek",
+    "placeEmpty": "Niks nuut hier vandag nie",
+    "sides": {
+      "places": "Plekke",
+      "publications": "Publikasies"
+    },
+    "findPublication": "Vind 'n publikasie",
+    "addPlace": "Voeg 'n plek by",
+    "addPublication": "Voeg 'n publikasie by"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Ek woon in {blank}",
-        "townNoMatch": "Geen stad of land gevind nie",
-        "newsSentence": "Wys my nuus uit {blank}"
+        "townNoMatch": "Geen plek gevind nie",
+        "newsSentence": "Waar wil jy nuus van hê? {blank}"
       },
       "follow": {
         "sentence": "Volg 'n verhaal",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Deur Mera voorgestel",
-        "sentence": "Oor my: {blank}",
-        "field": "'n Feit oor jou",
+        "sentence": "Wat moet Mera weet? {blank}",
+        "field": "Iets vir Mera om te weet",
         "saveFailed": "Kon nie hierdie feit stoor nie. Probeer weer.",
-        "sentenceMore": "Kom ons voeg nog een by. Oor my: {blank}",
+        "sentenceMore": "Wat moet Mera verder weet? {blank}",
         "secured": "Beveilig met {{protocol}}",
         "securedBody": "Jou profiel bly op jou foon",
         "didYouMean": "Het jy bedoel",
@@ -790,7 +799,9 @@
         "noCard": "Geen kaart nodig vir die proef nie.",
         "published_one": "artikel wat vandag wêreldwyd gepubliseer is",
         "published_other": "artikels wat vandag wêreldwyd gepubliseer is",
-        "titleMore": "met die kragtigste kenmerk van Mera"
+        "titleMore": "met die kragtigste kenmerk van Mera",
+        "planTitle": "Mera KI is aan",
+        "planButton": "Stel jou profiel op"
       },
       "ending": {
         "title": "Alles is gereed",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Wag asseblief"
   },
   "facts": {
-    "addFact": "Voeg 'n feit by",
+    "addFact": "Wat moet Mera weet?",
     "page": {
       "edit": "Wysig",
       "impactfulEmpty": "Nog geen stories vir hierdie feit in die afgelope 48 uur nie.",
@@ -2225,6 +2236,10 @@
             "headline": "Ophou volg is een tik",
             "body": "Maak die storie oop en hou op om te volg. Die versamelde tydlyn gaan saam, so as jy net 'n breek wou hê, is dit goed om te weet dat dit 'n uitvee is en nie 'n pouse nie.",
             "ask": "Wat gebeur met die tydlyn as ek ophou om 'n storie te volg?"
+          },
+          "search": {
+            "headline": "Soek nuus",
+            "body": "Die soekikoon bo-aan die Verhale-oortjie soek deur die nuus wat Mera gevind het. Dit is vir 'wat het met daardie ding gebeur', nie vir navorsing nie."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Ek vlieg dikwels met {blank}",
       "phone": "My foon is {blank}",
       "train": "Ek oefen vir {blank}",
-      "grow": "Ek kweek {blank}"
+      "grow": "Ek kweek {blank}",
+      "tellMe": "Vertel my oor {blank}",
+      "showNews": "Wys my nuus oor {blank}",
+      "care": "Ek gee om vir {blank}"
     },
     "starterHint": "Vul die begin in sodat jy die sin kan voltooi",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "rose",
         "c": "kruie",
         "d": "brandrissies"
+      },
+      "tellMe": {
+        "a": "Nederlandse weer",
+        "b": "elektriese motors",
+        "c": "Formule 1",
+        "d": "huispryse"
+      },
+      "showNews": {
+        "a": "kunsmatige intelligensie",
+        "b": "ruimtereise",
+        "c": "rolprentfeeste",
+        "d": "treinvertragings"
+      },
+      "care": {
+        "a": "dierewelsyn",
+        "b": "skoon lug",
+        "c": "openbare vervoer",
+        "d": "menseregte"
       }
     }
   },

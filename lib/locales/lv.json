@@ -558,7 +558,16 @@
       "field": "Pilsēta, mazpilsēta, ciems vai valsts"
     },
     "pageRemoved": "{{name}} noņemts no sadaļas Izpēte",
-    "noPublications": "Nav izvēlēts neviens izdevums"
+    "noPublications": "Nav izvēlēts neviens izdevums",
+    "regionNamed": "Reģions: {{name}}",
+    "placeEmpty": "Šodien šeit nekā jauna",
+    "sides": {
+      "places": "Vietas",
+      "publications": "Izdevumi"
+    },
+    "findPublication": "Atrast izdevumu",
+    "addPlace": "Pievienot vietu",
+    "addPublication": "Pievienot izdevumu"
   },
   "forYou": {
     "emptySection": {
@@ -751,8 +760,8 @@
       },
       "country": {
         "sentence": "Kur es dzīvoju: {blank}",
-        "townNoMatch": "Pilsēta vai valsts nav atrasta",
-        "newsSentence": "Vieta, kuras ziņas man rādīt: {blank}"
+        "townNoMatch": "Neviena vieta nav atrasta",
+        "newsSentence": "No kurienes vēlies ziņas? {blank}"
       },
       "follow": {
         "sentence": "Sekot stāstam",
@@ -762,10 +771,10 @@
       },
       "facts": {
         "suggestedByMera": "Mera ieteikta",
-        "sentence": "Par mani: {blank}",
-        "field": "Fakts par tevi",
+        "sentence": "Kas Mera jāzina? {blank}",
+        "field": "Kaut kas, kas Mera jāzina",
         "saveFailed": "Nevarēja saglabāt šo faktu. Mēģini vēlreiz.",
-        "sentenceMore": "Pievienosim vēl vienu. Par mani: {blank}",
+        "sentenceMore": "Kas vēl Mera jāzina? {blank}",
         "secured": "Aizsardzība: {{protocol}}",
         "securedBody": "Tavs profils paliek tavā tālrunī",
         "didYouMean": "Varbūt tu domāji",
@@ -818,7 +827,9 @@
         "published_zero": "rakstu šodien publicēti visā pasaulē",
         "published_one": "raksts šodien publicēts visā pasaulē",
         "published_other": "raksti šodien publicēti visā pasaulē",
-        "titleMore": "ar Mera jaudīgāko funkciju"
+        "titleMore": "ar Mera jaudīgāko funkciju",
+        "planTitle": "Mera AI ir aktivizēts",
+        "planButton": "Iestatīt profilu"
       },
       "ending": {
         "title": "Viss gatavs",
@@ -1851,7 +1862,7 @@
     "pleaseWait": "Lūdzu, uzgaidi"
   },
   "facts": {
-    "addFact": "Pievienot faktu",
+    "addFact": "Kas Mera jāzina?",
     "page": {
       "edit": "Rediģēt",
       "impactfulEmpty": "Pēdējo 48 stundu laikā šim faktam vēl nav stāstu.",
@@ -2275,6 +2286,10 @@
             "headline": "Pārtraukt var ar vienu pieskārienu",
             "body": "Atver stāstu un pārtrauc sekošanu. Sakrātā laika līnija pazūd kopā ar to, tāpēc, ja vēlies tikai pauzi, ievēro, ka tā ir dzēšana, nevis pauze.",
             "ask": "Kas notiek ar laika līniju, ja pārtraucu sekot stāstam?"
+          },
+          "search": {
+            "headline": "Meklēšana ziņās",
+            "body": "Meklēšanas ikona cilnes „Stāsti” augšdaļā pārmeklē Mera atrastās ziņas. Tā noder, lai uzzinātu, „kas notika ar to lietu”, nevis pētniecībai."
           }
         }
       },
@@ -3512,7 +3527,10 @@
       "fly": "Es bieži lidoju ar {blank}",
       "phone": "Mans telefons ir {blank}",
       "train": "Es trenējos {blank}",
-      "grow": "Es audzēju {blank}"
+      "grow": "Es audzēju {blank}",
+      "tellMe": "Pastāsti man par tēmu: {blank}",
+      "showNews": "Parādi man ziņas par tēmu: {blank}",
+      "care": "Man rūp: {blank}"
     },
     "starterHint": "Ievada sākumu, lai jūs varētu pabeigt teikumu",
     "starterEnds": {
@@ -3581,6 +3599,24 @@
         "b": "rozes",
         "c": "garšaugus",
         "d": "čili piparus"
+      },
+      "tellMe": {
+        "a": "Nīderlandes laikapstākļi",
+        "b": "elektroauto",
+        "c": "Formula 1",
+        "d": "mājokļu cenas"
+      },
+      "showNews": {
+        "a": "mākslīgais intelekts",
+        "b": "kosmosa ceļojumi",
+        "c": "kinofestivāli",
+        "d": "vilcienu kavēšanās"
+      },
+      "care": {
+        "a": "dzīvnieku labturība",
+        "b": "tīrs gaiss",
+        "c": "sabiedriskais transports",
+        "d": "cilvēktiesības"
       }
     }
   },

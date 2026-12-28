@@ -1,0 +1,4322 @@
+{
+  "en": {
+    "facts": {
+      "addFact": "What should Mera know?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Where do you want news from? {blank}",
+          "townNoMatch": "No place found"
+        },
+        "facts": {
+          "field": "Something for Mera to know",
+          "sentence": "What should Mera know? {blank}",
+          "sentenceMore": "What else should Mera know? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI is on",
+          "planButton": "Set up your profile"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} region",
+      "placeEmpty": "Nothing new here today",
+      "sides": {
+        "places": "Places",
+        "publications": "Publications"
+      },
+      "findPublication": "Find a publication",
+      "addPlace": "Add a place",
+      "addPublication": "Add a publication"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Searching the news",
+              "body": "The search icon at the top of the Stories tab looks through the news Mera found. It is for \"what happened with that thing\", not for research."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Tell me about {blank}",
+        "showNews": "Show me news on {blank}",
+        "care": "I care about {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "Dutch weather",
+          "b": "electric cars",
+          "c": "Formula 1",
+          "d": "house prices"
+        },
+        "showNews": {
+          "a": "artificial intelligence",
+          "b": "space travel",
+          "c": "film festivals",
+          "d": "train delays"
+        },
+        "care": {
+          "a": "animal welfare",
+          "b": "clean air",
+          "c": "public transport",
+          "d": "human rights"
+        }
+      }
+    }
+  },
+  "ar": {
+    "facts": {
+      "addFact": "ماذا يجب أن تعرف ميرا عنك؟"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "من أين تريد أن تصلك الأخبار؟ {blank}",
+          "townNoMatch": "لم يتم العثور على أي مكان"
+        },
+        "facts": {
+          "field": "شيء تريد أن تعرفه ميرا",
+          "sentence": "ماذا يجب أن تعرف ميرا؟ {blank}",
+          "sentenceMore": "ماذا يجب أن تعرف ميرا أيضًا؟ {blank}"
+        },
+        "trial": {
+          "planTitle": "ميرا AI مفعّل",
+          "planButton": "أعدّ ملفك الشخصي"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "منطقة {{name}}",
+      "placeEmpty": "لا جديد هنا اليوم",
+      "sides": {
+        "places": "الأماكن",
+        "publications": "المنشورات"
+      },
+      "findPublication": "ابحث عن منشور",
+      "addPlace": "أضف مكانًا",
+      "addPublication": "أضف منشورًا"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "البحث في الأخبار",
+              "body": "أيقونة البحث في أعلى تبويب القصص تبحث في الأخبار التي وجدتها ميرا. وهي مخصصة لمعرفة «ما الذي حدث مع ذلك الشيء»، وليست للأبحاث المتعمقة."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "أخبرني عن {blank}",
+        "showNews": "أرني أخبارًا عن {blank}",
+        "care": "من اهتماماتي: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "الطقس الهولندي",
+          "b": "السيارات الكهربائية",
+          "c": "الفورمولا 1",
+          "d": "أسعار المنازل"
+        },
+        "showNews": {
+          "a": "الذكاء الاصطناعي",
+          "b": "رحلات الفضاء",
+          "c": "مهرجانات السينما",
+          "d": "تأخر القطارات"
+        },
+        "care": {
+          "a": "الرفق بالحيوان",
+          "b": "الهواء النظيف",
+          "c": "النقل العام",
+          "d": "حقوق الإنسان"
+        }
+      }
+    }
+  },
+  "de": {
+    "facts": {
+      "addFact": "Was soll Mera wissen?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Woher willst du Nachrichten? {blank}",
+          "townNoMatch": "Kein Ort gefunden"
+        },
+        "facts": {
+          "field": "Etwas, das Mera über dich wissen soll",
+          "sentence": "Was soll Mera wissen? {blank}",
+          "sentenceMore": "Was soll Mera sonst noch wissen? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI ist aktiviert",
+          "planButton": "Profil einrichten"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Region {{name}}",
+      "placeEmpty": "Heute gibt es hier nichts Neues",
+      "sides": {
+        "places": "Orte",
+        "publications": "Publikationen"
+      },
+      "findPublication": "Publikation finden",
+      "addPlace": "Ort hinzufügen",
+      "addPublication": "Publikation hinzufügen"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Nachrichten suchen",
+              "body": "Das Suchsymbol oben im Tab Geschichten durchsucht die Nachrichten, die Mera gefunden hat. Es ist für „Was war noch mal mit dieser Sache?“ gedacht, nicht für Recherche."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Erzähl mir etwas über {blank}",
+        "showNews": "Zeig mir Nachrichten zu {blank}",
+        "care": "Mir geht es um {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "niederländisches Wetter",
+          "b": "Elektroautos",
+          "c": "die Formel 1",
+          "d": "Immobilienpreise"
+        },
+        "showNews": {
+          "a": "künstlicher Intelligenz",
+          "b": "Raumfahrt",
+          "c": "Filmfestivals",
+          "d": "Zugverspätungen"
+        },
+        "care": {
+          "a": "Tierschutz",
+          "b": "saubere Luft",
+          "c": "öffentlichen Nahverkehr",
+          "d": "Menschenrechte"
+        }
+      }
+    }
+  },
+  "ja": {
+    "facts": {
+      "addFact": "メラに知っておいてほしいことは？"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "どの地域のニュースが読みたいですか？ {blank}",
+          "townNoMatch": "場所が見つかりません"
+        },
+        "facts": {
+          "field": "メラに知ってほしいこと",
+          "sentence": "メラに知っておいてほしいことは？ {blank}",
+          "sentenceMore": "ほかにメラに知っておいてほしいことは？ {blank}"
+        },
+        "trial": {
+          "planTitle": "メラ AIが有効になりました",
+          "planButton": "プロフィールを設定"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}}周辺",
+      "placeEmpty": "今日は新しい記事はありません",
+      "sides": {
+        "places": "場所",
+        "publications": "メディア"
+      },
+      "findPublication": "メディアを探す",
+      "addPlace": "場所を追加",
+      "addPublication": "メディアを追加"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "ニュースを検索",
+              "body": "ストーリータブ上部の検索アイコンから、メラが見つけたニュースを検索できます。「あの件はどうなった？」を確かめるためのもので、本格的なリサーチ向けではありません。"
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "教えて：{blank}",
+        "showNews": "ニュースを見せて：{blank}",
+        "care": "私が気にかけていること：{blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "オランダの天気",
+          "b": "電気自動車",
+          "c": "F1",
+          "d": "住宅価格"
+        },
+        "showNews": {
+          "a": "人工知能",
+          "b": "宇宙旅行",
+          "c": "映画祭",
+          "d": "電車の遅延"
+        },
+        "care": {
+          "a": "動物福祉",
+          "b": "きれいな空気",
+          "c": "公共交通機関",
+          "d": "人権"
+        }
+      }
+    }
+  },
+  "af": {
+    "facts": {
+      "addFact": "Wat moet Mera weet?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Waar wil jy nuus van hê? {blank}",
+          "townNoMatch": "Geen plek gevind nie"
+        },
+        "facts": {
+          "field": "Iets vir Mera om te weet",
+          "sentence": "Wat moet Mera weet? {blank}",
+          "sentenceMore": "Wat moet Mera verder weet? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera KI is aan",
+          "planButton": "Stel jou profiel op"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}}-streek",
+      "placeEmpty": "Niks nuut hier vandag nie",
+      "sides": {
+        "places": "Plekke",
+        "publications": "Publikasies"
+      },
+      "findPublication": "Vind 'n publikasie",
+      "addPlace": "Voeg 'n plek by",
+      "addPublication": "Voeg 'n publikasie by"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Soek nuus",
+              "body": "Die soekikoon bo-aan die Verhale-oortjie soek deur die nuus wat Mera gevind het. Dit is vir 'wat het met daardie ding gebeur', nie vir navorsing nie."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Vertel my oor {blank}",
+        "showNews": "Wys my nuus oor {blank}",
+        "care": "Ek gee om vir {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "Nederlandse weer",
+          "b": "elektriese motors",
+          "c": "Formule 1",
+          "d": "huispryse"
+        },
+        "showNews": {
+          "a": "kunsmatige intelligensie",
+          "b": "ruimtereise",
+          "c": "rolprentfeeste",
+          "d": "treinvertragings"
+        },
+        "care": {
+          "a": "dierewelsyn",
+          "b": "skoon lug",
+          "c": "openbare vervoer",
+          "d": "menseregte"
+        }
+      }
+    }
+  },
+  "cy": {
+    "facts": {
+      "addFact": "Beth ddylai Mera ei wybod?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "O ble hoffech chi gael newyddion? {blank}",
+          "townNoMatch": "Heb ganfod unrhyw le"
+        },
+        "facts": {
+          "field": "Rhywbeth i Mera ei wybod",
+          "sentence": "Beth ddylai Mera ei wybod? {blank}",
+          "sentenceMore": "Beth arall ddylai Mera ei wybod? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mae Mera AI ymlaen",
+          "planButton": "Gosodwch eich proffil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} a'r cylch",
+      "placeEmpty": "Dim byd newydd yma heddiw",
+      "sides": {
+        "places": "Lleoedd",
+        "publications": "Cyhoeddiadau"
+      },
+      "findPublication": "Dod o hyd i gyhoeddiad",
+      "addPlace": "Ychwanegu lle",
+      "addPublication": "Ychwanegu cyhoeddiad"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Chwilio'r newyddion",
+              "body": "Mae'r eicon chwilio ar frig y tab Straeon yn chwilio drwy'r newyddion y daeth Mera o hyd iddyn nhw. Mae ar gyfer \"beth ddigwyddodd gyda'r peth yna\", nid ar gyfer ymchwil."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Dywedwch wrtha i am hyn: {blank}",
+        "showNews": "Dangoswch newyddion i mi am hyn: {blank}",
+        "care": "Mae hyn yn bwysig i mi: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "tywydd yr Iseldiroedd",
+          "b": "ceir trydan",
+          "c": "Fformiwla 1",
+          "d": "prisiau tai"
+        },
+        "showNews": {
+          "a": "deallusrwydd artiffisial",
+          "b": "teithio i'r gofod",
+          "c": "gwyliau ffilm",
+          "d": "oedi i drenau"
+        },
+        "care": {
+          "a": "lles anifeiliaid",
+          "b": "aer glân",
+          "c": "trafnidiaeth gyhoeddus",
+          "d": "hawliau dynol"
+        }
+      }
+    }
+  },
+  "bg": {
+    "facts": {
+      "addFact": "Какво да знае Мера?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Откъде искаш новини? {blank}",
+          "townNoMatch": "Няма намерено място"
+        },
+        "facts": {
+          "field": "Нещо, което Мера да знае",
+          "sentence": "Какво да знае Мера? {blank}",
+          "sentenceMore": "Какво друго да знае Мера? {blank}"
+        },
+        "trial": {
+          "planTitle": "Мера AI е включен",
+          "planButton": "Настрой профила си"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Регион {{name}}",
+      "placeEmpty": "Няма нищо ново днес",
+      "sides": {
+        "places": "Места",
+        "publications": "Издания"
+      },
+      "findPublication": "Намери издание",
+      "addPlace": "Добави място",
+      "addPublication": "Добави издание"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Търсене в новините",
+              "body": "Иконата за търсене в горната част на раздела Истории търси в новините, намерени от Мера. Тя е за „какво се случи с това“, а не за изследвания."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Разкажи ми за {blank}",
+        "showNews": "Покажи ми новини за {blank}",
+        "care": "Интересувам се от {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "холандското време",
+          "b": "електрическите коли",
+          "c": "Формула 1",
+          "d": "цените на жилищата"
+        },
+        "showNews": {
+          "a": "изкуствения интелект",
+          "b": "космическите полети",
+          "c": "филмовите фестивали",
+          "d": "закъсненията на влаковете"
+        },
+        "care": {
+          "a": "благосъстоянието на животните",
+          "b": "чистия въздух",
+          "c": "обществения транспорт",
+          "d": "правата на човека"
+        }
+      }
+    }
+  },
+  "ca": {
+    "facts": {
+      "addFact": "Què ha de saber Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "D'on vols notícies? {blank}",
+          "townNoMatch": "No s'ha trobat cap lloc"
+        },
+        "facts": {
+          "field": "Alguna cosa que Mera hagi de saber",
+          "sentence": "Què ha de saber Mera? {blank}",
+          "sentenceMore": "Què més ha de saber Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI està activat",
+          "planButton": "Configura el teu perfil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Regió: {{name}}",
+      "placeEmpty": "Avui no hi ha res de nou",
+      "sides": {
+        "places": "Llocs",
+        "publications": "Publicacions"
+      },
+      "findPublication": "Troba una publicació",
+      "addPlace": "Afegeix un lloc",
+      "addPublication": "Afegeix una publicació"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Cerca de notícies",
+              "body": "La icona de cerca a la part superior de la pestanya Històries busca entre les notícies que Mera ha trobat. És per a «què ha passat amb això», no per fer recerca."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Explica'm coses sobre {blank}",
+        "showNews": "Mostra'm notícies sobre {blank}",
+        "care": "Un tema que m'importa: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "el temps als Països Baixos",
+          "b": "cotxes elèctrics",
+          "c": "la Fórmula 1",
+          "d": "el preu de l'habitatge"
+        },
+        "showNews": {
+          "a": "intel·ligència artificial",
+          "b": "viatges espacials",
+          "c": "festivals de cinema",
+          "d": "retards dels trens"
+        },
+        "care": {
+          "a": "el benestar animal",
+          "b": "l'aire net",
+          "c": "el transport públic",
+          "d": "els drets humans"
+        }
+      }
+    }
+  },
+  "es": {
+    "facts": {
+      "addFact": "¿Qué debería saber Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "¿De dónde quieres noticias? {blank}",
+          "townNoMatch": "No se ha encontrado ningún lugar"
+        },
+        "facts": {
+          "field": "Algo que Mera deba saber",
+          "sentence": "¿Qué debería saber Mera? {blank}",
+          "sentenceMore": "¿Qué más debería saber Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI está activado",
+          "planButton": "Configura tu perfil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Región: {{name}}",
+      "placeEmpty": "Hoy no hay nada nuevo aquí",
+      "sides": {
+        "places": "Lugares",
+        "publications": "Publicaciones"
+      },
+      "findPublication": "Buscar una publicación",
+      "addPlace": "Añadir un lugar",
+      "addPublication": "Añadir una publicación"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Buscar noticias",
+              "body": "El icono de búsqueda de la parte superior de la pestaña Historias busca entre las noticias que Mera ha encontrado. Sirve para saber qué ha pasado con algo, no para investigar."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Háblame de {blank}",
+        "showNews": "Muéstrame noticias sobre {blank}",
+        "care": "Me preocupo por {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "la previsión meteorológica en Países Bajos",
+          "b": "los coches eléctricos",
+          "c": "la Fórmula 1",
+          "d": "los precios de la vivienda"
+        },
+        "showNews": {
+          "a": "la inteligencia artificial",
+          "b": "los viajes espaciales",
+          "c": "los festivales de cine",
+          "d": "los retrasos de los trenes"
+        },
+        "care": {
+          "a": "el bienestar animal",
+          "b": "el aire limpio",
+          "c": "el transporte público",
+          "d": "los derechos humanos"
+        }
+      }
+    }
+  },
+  "eo": {
+    "facts": {
+      "addFact": "Kion Mera devus scii?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "De kie vi volas havi novaĵojn? {blank}",
+          "townNoMatch": "Neniu loko troviĝis"
+        },
+        "facts": {
+          "field": "Io, kion Mera devus scii",
+          "sentence": "Kion Mera devus scii? {blank}",
+          "sentenceMore": "Kion alian Mera devus scii? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI estas ŝaltita",
+          "planButton": "Agordi vian profilon"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Regiono ĉirkaŭ {{name}}",
+      "placeEmpty": "Hodiaŭ nenio nova ĉi tie",
+      "sides": {
+        "places": "Lokoj",
+        "publications": "Gazetoj"
+      },
+      "findPublication": "Trovi gazeton",
+      "addPlace": "Aldoni lokon",
+      "addPublication": "Aldoni gazeton"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Serĉado de novaĵoj",
+              "body": "La serĉilo ĉe la supro de la langeto Rakontoj serĉas en la novaĵoj, kiujn Mera trovis. Ĝi estas por «kio okazis kun tiu afero», ne por esplorado."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Rakontu al mi pri {blank}",
+        "showNews": "Montru al mi novaĵojn pri {blank}",
+        "care": "Mi zorgas pri {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "nederlanda vetero",
+          "b": "elektraj aŭtoj",
+          "c": "Formulo 1",
+          "d": "domprezoj"
+        },
+        "showNews": {
+          "a": "artefarita inteligenteco",
+          "b": "kosmovojaĝado",
+          "c": "filmfestivaloj",
+          "d": "malfruoj de trajnoj"
+        },
+        "care": {
+          "a": "bonstato de bestoj",
+          "b": "pura aero",
+          "c": "publika transporto",
+          "d": "homaj rajtoj"
+        }
+      }
+    }
+  },
+  "be": {
+    "facts": {
+      "addFact": "Што Мера павінна ведаць?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Адкуль вы хочаце атрымліваць навіны? {blank}",
+          "townNoMatch": "Месца не знойдзена"
+        },
+        "facts": {
+          "field": "Што Мера павінна ведаць",
+          "sentence": "Што Мера павінна ведаць? {blank}",
+          "sentenceMore": "Што яшчэ Мера павінна ведаць? {blank}"
+        },
+        "trial": {
+          "planTitle": "Мера AI уключаны",
+          "planButton": "Наладзіць профіль"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Рэгіён {{name}}",
+      "placeEmpty": "Сёння тут нічога новага",
+      "sides": {
+        "places": "Месцы",
+        "publications": "Выданні"
+      },
+      "findPublication": "Знайсці выданне",
+      "addPlace": "Дадаць месца",
+      "addPublication": "Дадаць выданне"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Пошук навін",
+              "body": "Значок пошуку ўверсе ўкладкі «Гісторыі» шукае сярод навін, якія знайшла Мера. Ён для пытання «што адбылося з гэтым», а не для даследаванняў."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Раскажыце мне пра {blank}",
+        "showNews": "Пакажыце навіны пра {blank}",
+        "care": "Для мяне важна: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "нідэрландскае надвор'е",
+          "b": "электрамабілі",
+          "c": "Формулу 1",
+          "d": "цэны на жыллё"
+        },
+        "showNews": {
+          "a": "штучны інтэлект",
+          "b": "космічныя падарожжы",
+          "c": "кінафестывалі",
+          "d": "затрымкі цягнікоў"
+        },
+        "care": {
+          "a": "дабрабыт жывёл",
+          "b": "чыстае паветра",
+          "c": "грамадскі транспарт",
+          "d": "правы чалавека"
+        }
+      }
+    }
+  },
+  "bn": {
+    "facts": {
+      "addFact": "মেরার কী জানা দরকার?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "আপনি কোথা থেকে খবর চান? {blank}",
+          "townNoMatch": "কোনো জায়গা পাওয়া যায়নি"
+        },
+        "facts": {
+          "field": "মেরার জানার মতো কিছু",
+          "sentence": "মেরার কী জানা দরকার? {blank}",
+          "sentenceMore": "মেরার আর কী জানা দরকার? {blank}"
+        },
+        "trial": {
+          "planTitle": "মেরা AI চালু আছে",
+          "planButton": "আপনার প্রোফাইল সাজান"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} অঞ্চল",
+      "placeEmpty": "আজ এখানে নতুন কিছু নেই",
+      "sides": {
+        "places": "জায়গা",
+        "publications": "প্রকাশনা"
+      },
+      "findPublication": "একটি প্রকাশনা খুঁজুন",
+      "addPlace": "জায়গা যোগ করুন",
+      "addPublication": "প্রকাশনা যোগ করুন"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "খবর খোঁজা",
+              "body": "গল্প ট্যাবের উপরের সার্চ আইকন দিয়ে মেরার খুঁজে পাওয়া খবরের মধ্যে খোঁজা যায়। এটি “ওই ব্যাপারটার কী হলো” জানার জন্য, গবেষণার জন্য নয়।"
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "আমাকে এই বিষয়ে বলুন: {blank}",
+        "showNews": "আমাকে এই বিষয়ের খবর দেখান: {blank}",
+        "care": "আমার কাছে গুরুত্বপূর্ণ বিষয়: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "নেদারল্যান্ডসের আবহাওয়া",
+          "b": "বৈদ্যুতিক গাড়ি",
+          "c": "ফর্মুলা ওয়ান",
+          "d": "বাড়ির দাম"
+        },
+        "showNews": {
+          "a": "কৃত্রিম বুদ্ধিমত্তা",
+          "b": "মহাকাশ ভ্রমণ",
+          "c": "চলচ্চিত্র উৎসব",
+          "d": "ট্রেনের দেরি"
+        },
+        "care": {
+          "a": "প্রাণীর কল্যাণ",
+          "b": "পরিষ্কার বাতাস",
+          "c": "গণপরিবহন",
+          "d": "মানবাধিকার"
+        }
+      }
+    }
+  },
+  "cs": {
+    "facts": {
+      "addFact": "Co má Mera vědět?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Odkud chceš mít zprávy? {blank}",
+          "townNoMatch": "Žádné místo nenalezeno"
+        },
+        "facts": {
+          "field": "Něco, co má Mera vědět",
+          "sentence": "Co má Mera vědět? {blank}",
+          "sentenceMore": "Co dalšího má Mera vědět? {blank}"
+        },
+        "trial": {
+          "planTitle": "Funkce Mera AI je zapnutá",
+          "planButton": "Nastav si profil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Region {{name}}",
+      "placeEmpty": "Dnes tu nic nového není",
+      "sides": {
+        "places": "Místa",
+        "publications": "Zdroje"
+      },
+      "findPublication": "Najdi zdroj",
+      "addPlace": "Přidat místo",
+      "addPublication": "Přidat zdroj"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Hledání ve zprávách",
+              "body": "Ikona hledání nahoře na kartě Příběhy prohledá zprávy, které Mera našla. Hodí se na otázky typu „jak to dopadlo s tou věcí“, ne na rešerše."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Řekni mi něco o tématu: {blank}",
+        "showNews": "Ukaž mi zprávy na téma: {blank}",
+        "care": "Záleží mi na tématu: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "nizozemské počasí",
+          "b": "elektromobily",
+          "c": "Formule 1",
+          "d": "ceny domů"
+        },
+        "showNews": {
+          "a": "umělá inteligence",
+          "b": "vesmírné cesty",
+          "c": "filmové festivaly",
+          "d": "zpoždění vlaků"
+        },
+        "care": {
+          "a": "blaho zvířat",
+          "b": "čistý vzduch",
+          "c": "veřejná doprava",
+          "d": "lidská práva"
+        }
+      }
+    }
+  },
+  "fr": {
+    "facts": {
+      "addFact": "Que doit savoir Mera ?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "D'où voulez-vous recevoir des actus ? {blank}",
+          "townNoMatch": "Aucun lieu trouvé"
+        },
+        "facts": {
+          "field": "Quelque chose que Mera doit savoir",
+          "sentence": "Que doit savoir Mera ? {blank}",
+          "sentenceMore": "Que doit encore savoir Mera ? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI est activé",
+          "planButton": "Configurer votre profil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Région {{name}}",
+      "placeEmpty": "Rien de nouveau aujourd'hui",
+      "sides": {
+        "places": "Lieux",
+        "publications": "Publications"
+      },
+      "findPublication": "Trouver une publication",
+      "addPlace": "Ajouter un lieu",
+      "addPublication": "Ajouter une publication"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Rechercher dans les actus",
+              "body": "L'icône de recherche en haut de l'onglet Actualités permet de chercher dans les actus trouvées par Mera. Elle sert à savoir « ce qui s'est passé avec cette histoire », pas à faire des recherches approfondies."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Parlez-moi de ce sujet : {blank}",
+        "showNews": "Montrez-moi des actus sur {blank}",
+        "care": "Ce qui me tient à cœur : {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "la météo aux Pays-Bas",
+          "b": "les voitures électriques",
+          "c": "la Formule 1",
+          "d": "le prix des logements"
+        },
+        "showNews": {
+          "a": "l'intelligence artificielle",
+          "b": "les voyages dans l'espace",
+          "c": "les festivals de cinéma",
+          "d": "les retards des trains"
+        },
+        "care": {
+          "a": "le bien-être animal",
+          "b": "l'air propre",
+          "c": "les transports en commun",
+          "d": "les droits humains"
+        }
+      }
+    }
+  },
+  "et": {
+    "facts": {
+      "addFact": "Mida Mera peaks teadma?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Millistest kohtadest soovid uudiseid? {blank}",
+          "townNoMatch": "Kohta ei leitud"
+        },
+        "facts": {
+          "field": "Midagi, mida Mera peaks teadma",
+          "sentence": "Mida Mera peaks teadma? {blank}",
+          "sentenceMore": "Mida veel Mera peaks teadma? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI on sisse lülitatud",
+          "planButton": "Seadista oma profiil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Piirkond: {{name}}",
+      "placeEmpty": "Täna pole siin midagi uut",
+      "sides": {
+        "places": "Kohad",
+        "publications": "Väljaanded"
+      },
+      "findPublication": "Leia väljaanne",
+      "addPlace": "Lisa koht",
+      "addPublication": "Lisa väljaanne"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Uudiste otsimine",
+              "body": "Vahekaardi Lood ülaosas olev otsinguikoon otsib Mera leitud uudiste hulgast. See on mõeldud küsimusele „mis sellest asjast sai?“, mitte uurimistööks."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Räägi mulle {blank}",
+        "showNews": "Näita mulle uudiseid: {blank}",
+        "care": "Mulle on oluline: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "Hollandi ilmast",
+          "b": "elektriautodest",
+          "c": "vormel 1-st",
+          "d": "majahindadest"
+        },
+        "showNews": {
+          "a": "tehisintellekt",
+          "b": "kosmosereisid",
+          "c": "filmifestivalid",
+          "d": "rongihilinemised"
+        },
+        "care": {
+          "a": "loomade heaolu",
+          "b": "puhas õhk",
+          "c": "ühistransport",
+          "d": "inimõigused"
+        }
+      }
+    }
+  },
+  "ht": {
+    "facts": {
+      "addFact": "Kisa Mera ta dwe konnen?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Ki kote ou vle jwenn nouvèl? {blank}",
+          "townNoMatch": "Pa jwenn okenn kote"
+        },
+        "facts": {
+          "field": "Yon bagay pou Mera konnen",
+          "sentence": "Kisa Mera ta dwe konnen? {blank}",
+          "sentenceMore": "Kisa ankò Mera ta dwe konnen? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI aktive",
+          "planButton": "Prepare profil ou"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Rejyon {{name}}",
+      "placeEmpty": "Pa gen anyen nouvo isit la jodi a",
+      "sides": {
+        "places": "Kote",
+        "publications": "Piblikasyon"
+      },
+      "findPublication": "Chèche yon piblikasyon",
+      "addPlace": "Ajoute yon kote",
+      "addPublication": "Ajoute yon piblikasyon"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Chèche nan nouvèl yo",
+              "body": "Ikòn rechèch ki anlè nan onglè Istwa a chèche nan nouvèl Mera te jwenn yo. Li fèt pou \"kisa ki te pase ak zafè sa a\", pa pou fè rechèch apwofondi."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Pale m de {blank}",
+        "showNews": "Montre m nouvèl sou {blank}",
+        "care": "Sa ki enpòtan pou mwen: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "tan an nan Peyiba",
+          "b": "machin elektrik",
+          "c": "Formula 1",
+          "d": "pri kay"
+        },
+        "showNews": {
+          "a": "entèlijans atifisyèl",
+          "b": "vwayaj nan lespas",
+          "c": "festival fim",
+          "d": "reta tren"
+        },
+        "care": {
+          "a": "byennèt bèt",
+          "b": "lè pwòp",
+          "c": "transpò piblik",
+          "d": "dwa moun"
+        }
+      }
+    }
+  },
+  "ga": {
+    "facts": {
+      "addFact": "Cad ba cheart a bheith ar eolas ag Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Cad as a bhfuil nuacht uait? {blank}",
+          "townNoMatch": "Níor aimsíodh aon áit"
+        },
+        "facts": {
+          "field": "Rud le hinsint do Mera",
+          "sentence": "Cad ba cheart a bheith ar eolas ag Mera? {blank}",
+          "sentenceMore": "Cad eile ba cheart a bheith ar eolas ag Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Tá Mera AI ar siúl",
+          "planButton": "Socraigh do phróifíl"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Réigiún: {{name}}",
+      "placeEmpty": "Níl aon rud nua anseo inniu",
+      "sides": {
+        "places": "Áiteanna",
+        "publications": "Foilseacháin"
+      },
+      "findPublication": "Aimsigh foilseachán",
+      "addPlace": "Cuir áit leis",
+      "addPublication": "Cuir foilseachán leis"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Cuardach sa nuacht",
+              "body": "Cuardaíonn an deilbhín cuardaigh ag barr an chluaisín Scéalta tríd an nuacht a d’aimsigh Mera. Is do cheisteanna ar nós \"cad a tharla leis an rud úd\" atá sé, ní do thaighde."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Inis dom faoi seo: {blank}",
+        "showNews": "Taispeáin dom nuacht faoi seo: {blank}",
+        "care": "Rud is cás liom: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "aimsir na hÍsiltíre",
+          "b": "carranna leictreacha",
+          "c": "Formula 1",
+          "d": "praghsanna tithe"
+        },
+        "showNews": {
+          "a": "intleacht shaorga",
+          "b": "taisteal spáis",
+          "c": "féilte scannán",
+          "d": "moilleanna traenach"
+        },
+        "care": {
+          "a": "leas ainmhithe",
+          "b": "aer glan",
+          "c": "iompar poiblí",
+          "d": "cearta an duine"
+        }
+      }
+    }
+  },
+  "fa": {
+    "facts": {
+      "addFact": "میرا چه چیزی باید بداند؟"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "اخبار کجا را می‌خواهید بخوانید؟ {blank}",
+          "townNoMatch": "مکانی پیدا نشد"
+        },
+        "facts": {
+          "field": "چیزی که میرا باید بداند",
+          "sentence": "میرا چه چیزی باید بداند؟ {blank}",
+          "sentenceMore": "میرا چه چیز دیگری باید بداند؟ {blank}"
+        },
+        "trial": {
+          "planTitle": "میرا AI فعال است",
+          "planButton": "تنظیم پروفایل"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "منطقه {{name}}",
+      "placeEmpty": "امروز خبر تازه‌ای اینجا نیست",
+      "sides": {
+        "places": "مکان‌ها",
+        "publications": "رسانه‌ها"
+      },
+      "findPublication": "یافتن رسانه",
+      "addPlace": "افزودن مکان",
+      "addPublication": "افزودن رسانه"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "جستجوی اخبار",
+              "body": "با نماد جستجو در بالای تب داستان‌ها می‌توانید در خبرهایی که میرا پیدا کرده بگردید. این جستجو برای وقتی است که می‌خواهید بدانید «فلان ماجرا چه شد»، نه برای تحقیق."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "درباره {blank} به من بگویید",
+        "showNews": "اخبار مربوط به {blank} را به من نشان بدهید",
+        "care": "به {blank} اهمیت می‌دهم"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "آب‌وهوای هلند",
+          "b": "خودروهای برقی",
+          "c": "فرمول یک",
+          "d": "قیمت خانه"
+        },
+        "showNews": {
+          "a": "هوش مصنوعی",
+          "b": "سفر فضایی",
+          "c": "جشنواره‌های فیلم",
+          "d": "تأخیر قطارها"
+        },
+        "care": {
+          "a": "رفاه حیوانات",
+          "b": "هوای پاک",
+          "c": "حمل‌ونقل عمومی",
+          "d": "حقوق بشر"
+        }
+      }
+    }
+  },
+  "hr": {
+    "facts": {
+      "addFact": "Što Mera treba znati?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Odakle želiš vijesti? {blank}",
+          "townNoMatch": "Mjesto nije pronađeno"
+        },
+        "facts": {
+          "field": "Nešto što Mera treba znati",
+          "sentence": "Što Mera treba znati? {blank}",
+          "sentenceMore": "Što još Mera treba znati? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI je uključen",
+          "planButton": "Postavi svoj profil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Regija {{name}}",
+      "placeEmpty": "Danas ovdje nema ništa novo",
+      "sides": {
+        "places": "Mjesta",
+        "publications": "Izvori"
+      },
+      "findPublication": "Pronađi izvor",
+      "addPlace": "Dodaj mjesto",
+      "addPublication": "Dodaj izvor"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Pretraživanje vijesti",
+              "body": "Ikona za pretraživanje na vrhu kartice Priče pretražuje vijesti koje je Mera pronašla. Služi za pitanje „što se dogodilo s tom stvari“, a ne za istraživanje."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Reci mi nešto o {blank}",
+        "showNews": "Pokaži mi vijesti o {blank}",
+        "care": "Stalo mi je do {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "nizozemskom vremenu",
+          "b": "električnim automobilima",
+          "c": "Formuli 1",
+          "d": "cijenama kuća"
+        },
+        "showNews": {
+          "a": "umjetnoj inteligenciji",
+          "b": "svemirskim putovanjima",
+          "c": "filmskim festivalima",
+          "d": "kašnjenjima vlakova"
+        },
+        "care": {
+          "a": "dobrobiti životinja",
+          "b": "čistog zraka",
+          "c": "javnog prijevoza",
+          "d": "ljudskih prava"
+        }
+      }
+    }
+  },
+  "fi": {
+    "facts": {
+      "addFact": "Mitä Mera saisi tietää sinusta?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Mistä haluat uutisia? {blank}",
+          "townNoMatch": "Paikkaa ei löytynyt"
+        },
+        "facts": {
+          "field": "Jotain, mitä Mera saa tietää",
+          "sentence": "Mitä Mera saisi tietää? {blank}",
+          "sentenceMore": "Mitä muuta Mera saisi tietää? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI on mukana",
+          "planButton": "Luo profiilisi"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Alue: {{name}}",
+      "placeEmpty": "Ei uutta tänään",
+      "sides": {
+        "places": "Paikat",
+        "publications": "Julkaisut"
+      },
+      "findPublication": "Etsi julkaisu",
+      "addPlace": "Lisää paikka",
+      "addPublication": "Lisää julkaisu"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Uutisten haku",
+              "body": "Jutut-välilehden yläreunan hakukuvake hakee niistä uutisista, jotka Mera on löytänyt. Se on tarkoitettu hetkiin, kun mietit, miten siinä yhdessä jutussa kävikään, ei tutkimustyöhön."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Kerro minulle aiheesta: {blank}",
+        "showNews": "Näytä uutisia: {blank}",
+        "care": "Minulle on tärkeää: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "Hollannin sää",
+          "b": "sähköautot",
+          "c": "Formula 1",
+          "d": "asuntojen hinnat"
+        },
+        "showNews": {
+          "a": "tekoäly",
+          "b": "avaruusmatkailu",
+          "c": "elokuvafestivaalit",
+          "d": "junien myöhästelyt"
+        },
+        "care": {
+          "a": "eläinten hyvinvointi",
+          "b": "puhdas ilma",
+          "c": "joukkoliikenne",
+          "d": "ihmisoikeudet"
+        }
+      }
+    }
+  },
+  "el": {
+    "facts": {
+      "addFact": "Τι να ξέρει η Μέρα?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Από πού θες ειδήσεις? {blank}",
+          "townNoMatch": "Δεν βρέθηκε τοποθεσία"
+        },
+        "facts": {
+          "field": "Κάτι που πρέπει να ξέρει η Μέρα",
+          "sentence": "Τι πρέπει να ξέρει η Μέρα? {blank}",
+          "sentenceMore": "Τι άλλο πρέπει να ξέρει η Μέρα? {blank}"
+        },
+        "trial": {
+          "planTitle": "Η Μέρα AI είναι ενεργή",
+          "planButton": "Φτιάξε το προφίλ σου"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Περιοχή {{name}}",
+      "placeEmpty": "Τίποτα νέο εδώ σήμερα",
+      "sides": {
+        "places": "Τοποθεσίες",
+        "publications": "Πηγές"
+      },
+      "findPublication": "Βρες μια πηγή",
+      "addPlace": "Πρόσθεσε τοποθεσία",
+      "addPublication": "Πρόσθεσε πηγή"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Αναζήτηση ειδήσεων",
+              "body": "Το εικονίδιο αναζήτησης στο πάνω μέρος της καρτέλας Ιστορίες ψάχνει στις ειδήσεις που βρήκε η Μέρα. Είναι για το «τι έγινε με εκείνο το θέμα», όχι για έρευνα."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Πες μου για {blank}",
+        "showNews": "Δείξε μου ειδήσεις για {blank}",
+        "care": "Ενδιαφέρομαι για {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "τον καιρό στην Ολλανδία",
+          "b": "τα ηλεκτρικά αυτοκίνητα",
+          "c": "τη Formula 1",
+          "d": "τις τιμές των σπιτιών"
+        },
+        "showNews": {
+          "a": "την τεχνητή νοημοσύνη",
+          "b": "τα ταξίδια στο διάστημα",
+          "c": "τα φεστιβάλ κινηματογράφου",
+          "d": "τις καθυστερήσεις των τρένων"
+        },
+        "care": {
+          "a": "την ευζωία των ζώων",
+          "b": "τον καθαρό αέρα",
+          "c": "τις δημόσιες συγκοινωνίες",
+          "d": "τα ανθρώπινα δικαιώματα"
+        }
+      }
+    }
+  },
+  "id": {
+    "facts": {
+      "addFact": "Apa yang perlu Mera ketahui?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Anda ingin berita dari mana? {blank}",
+          "townNoMatch": "Tempat tidak ditemukan"
+        },
+        "facts": {
+          "field": "Sesuatu yang perlu Mera ketahui",
+          "sentence": "Apa yang perlu Mera ketahui? {blank}",
+          "sentenceMore": "Apa lagi yang perlu Mera ketahui? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI sudah aktif",
+          "planButton": "Atur profil Anda"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Wilayah {{name}}",
+      "placeEmpty": "Belum ada berita baru hari ini",
+      "sides": {
+        "places": "Tempat",
+        "publications": "Media"
+      },
+      "findPublication": "Cari media",
+      "addPlace": "Tambah tempat",
+      "addPublication": "Tambah media"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Mencari berita",
+              "body": "Ikon pencarian di bagian atas tab Cerita mencari berita yang sudah ditemukan Mera. Fungsinya untuk melihat \"apa yang terjadi dengan hal itu\", bukan untuk riset."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Ceritakan tentang {blank}",
+        "showNews": "Tampilkan berita tentang {blank}",
+        "care": "Saya peduli dengan {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "cuaca Belanda",
+          "b": "mobil listrik",
+          "c": "Formula 1",
+          "d": "harga rumah"
+        },
+        "showNews": {
+          "a": "kecerdasan buatan",
+          "b": "perjalanan luar angkasa",
+          "c": "festival film",
+          "d": "keterlambatan kereta"
+        },
+        "care": {
+          "a": "kesejahteraan hewan",
+          "b": "udara bersih",
+          "c": "transportasi umum",
+          "d": "hak asasi manusia"
+        }
+      }
+    }
+  },
+  "gl": {
+    "facts": {
+      "addFact": "Que debe saber Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "De onde queres as noticias? {blank}",
+          "townNoMatch": "Non se atopou ningún lugar"
+        },
+        "facts": {
+          "field": "Algo que Mera deba saber",
+          "sentence": "Que debe saber Mera? {blank}",
+          "sentenceMore": "Que máis debe saber Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI está activado",
+          "planButton": "Configura o teu perfil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Rexión de {{name}}",
+      "placeEmpty": "Hoxe non hai nada novo aquí",
+      "sides": {
+        "places": "Lugares",
+        "publications": "Publicacións"
+      },
+      "findPublication": "Atopa unha publicación",
+      "addPlace": "Engadir un lugar",
+      "addPublication": "Engadir unha publicación"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Buscar nas noticias",
+              "body": "A icona de busca na parte superior da pestana Historias busca nas noticias que atopou Mera. Serve para saber \"que pasou con iso\", non para investigar."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Fálame sobre {blank}",
+        "showNews": "Móstrame noticias sobre {blank}",
+        "care": "Impórtame isto: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "o tempo neerlandés",
+          "b": "os coches eléctricos",
+          "c": "a Fórmula 1",
+          "d": "os prezos da vivenda"
+        },
+        "showNews": {
+          "a": "a intelixencia artificial",
+          "b": "as viaxes espaciais",
+          "c": "os festivais de cine",
+          "d": "os atrasos dos trens"
+        },
+        "care": {
+          "a": "o benestar animal",
+          "b": "o aire limpo",
+          "c": "o transporte público",
+          "d": "os dereitos humanos"
+        }
+      }
+    }
+  },
+  "he": {
+    "facts": {
+      "addFact": "מה מירה צריכה לדעת?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "מאיזה מקום אתה רוצה לקבל חדשות? {blank}",
+          "townNoMatch": "לא נמצא מקום כזה"
+        },
+        "facts": {
+          "field": "משהו שמירה צריכה לדעת",
+          "sentence": "מה מירה צריכה לדעת? {blank}",
+          "sentenceMore": "מה עוד מירה צריכה לדעת? {blank}"
+        },
+        "trial": {
+          "planTitle": "מירה AI פועלת",
+          "planButton": "הגדרת הפרופיל שלך"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "אזור {{name}}",
+      "placeEmpty": "אין כאן חדש היום",
+      "sides": {
+        "places": "מקומות",
+        "publications": "כלי תקשורת"
+      },
+      "findPublication": "חיפוש כלי תקשורת",
+      "addPlace": "הוספת מקום",
+      "addPublication": "הוספת כלי תקשורת"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "חיפוש חדשות",
+              "body": "סמל החיפוש בראש הלשונית כתבות מחפש בחדשות שמירה מצאה. הוא נועד לבדוק \"מה קרה עם הדבר ההוא\", ולא למחקר."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "ספר לי על {blank}",
+        "showNews": "הראה לי חדשות על {blank}",
+        "care": "חשוב לי: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "מזג האוויר בהולנד",
+          "b": "מכוניות חשמליות",
+          "c": "פורמולה 1",
+          "d": "מחירי הדירות"
+        },
+        "showNews": {
+          "a": "בינה מלאכותית",
+          "b": "טיסות לחלל",
+          "c": "פסטיבלי קולנוע",
+          "d": "עיכובים ברכבות"
+        },
+        "care": {
+          "a": "רווחת בעלי חיים",
+          "b": "אוויר נקי",
+          "c": "תחבורה ציבורית",
+          "d": "זכויות אדם"
+        }
+      }
+    }
+  },
+  "is": {
+    "facts": {
+      "addFact": "Hvað ætti Mera að vita?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Hvaðan viltu fá fréttir? {blank}",
+          "townNoMatch": "Enginn staður fannst"
+        },
+        "facts": {
+          "field": "Eitthvað sem Mera ætti að vita",
+          "sentence": "Hvað ætti Mera að vita? {blank}",
+          "sentenceMore": "Hvað annað ætti Mera að vita? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI er virkt",
+          "planButton": "Settu upp prófílinn þinn"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}}-svæðið",
+      "placeEmpty": "Ekkert nýtt hér í dag",
+      "sides": {
+        "places": "Staðir",
+        "publications": "Miðlar"
+      },
+      "findPublication": "Finndu miðil",
+      "addPlace": "Bæta við stað",
+      "addPublication": "Bæta við miðli"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Leit í fréttum",
+              "body": "Leitartáknið efst á flipanum Sögur leitar í fréttunum sem Mera fann. Það er fyrir „hvað gerðist aftur með þetta mál“, ekki fyrir rannsóknarvinnu."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Segðu mér frá {blank}",
+        "showNews": "Sýndu mér fréttir um {blank}",
+        "care": "Mér er annt um {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "hollensku veðri",
+          "b": "rafmagnsbílum",
+          "c": "Formúlu 1",
+          "d": "húsnæðisverði"
+        },
+        "showNews": {
+          "a": "gervigreind",
+          "b": "geimferðir",
+          "c": "kvikmyndahátíðir",
+          "d": "seinkanir lesta"
+        },
+        "care": {
+          "a": "velferð dýra",
+          "b": "hreint loft",
+          "c": "almenningssamgöngur",
+          "d": "mannréttindi"
+        }
+      }
+    }
+  },
+  "ko": {
+    "facts": {
+      "addFact": "메라가 무엇을 알면 좋을까요?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "어느 곳의 뉴스를 보고 싶으세요? {blank}",
+          "townNoMatch": "장소를 찾을 수 없어요"
+        },
+        "facts": {
+          "field": "메라가 알았으면 하는 것",
+          "sentence": "메라가 무엇을 알면 좋을까요? {blank}",
+          "sentenceMore": "메라가 또 무엇을 알면 좋을까요? {blank}"
+        },
+        "trial": {
+          "planTitle": "메라 AI가 켜졌어요",
+          "planButton": "프로필 설정하기"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} 지역",
+      "placeEmpty": "오늘은 새로운 소식이 없어요",
+      "sides": {
+        "places": "장소",
+        "publications": "매체"
+      },
+      "findPublication": "매체 찾기",
+      "addPlace": "장소 추가",
+      "addPublication": "매체 추가"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "뉴스 검색",
+              "body": "스토리 탭 맨 위의 검색 아이콘으로 메라가 찾은 뉴스를 검색할 수 있어요. 본격적인 자료 조사보다는 '그 일은 어떻게 됐지?' 싶을 때 쓰는 기능이에요."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "{blank}에 대해 알려 주세요",
+        "showNews": "{blank} 관련 뉴스를 보여 주세요",
+        "care": "저는 {blank}에 관심이 있어요"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "네덜란드 날씨",
+          "b": "전기차",
+          "c": "포뮬러 1",
+          "d": "집값"
+        },
+        "showNews": {
+          "a": "인공지능",
+          "b": "우주여행",
+          "c": "영화제",
+          "d": "열차 지연"
+        },
+        "care": {
+          "a": "동물 복지",
+          "b": "깨끗한 공기",
+          "c": "대중교통",
+          "d": "인권"
+        }
+      }
+    }
+  },
+  "hu": {
+    "facts": {
+      "addFact": "Mit tudjon rólad a Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Honnan szeretnél híreket? {blank}",
+          "townNoMatch": "Nem található ilyen hely"
+        },
+        "facts": {
+          "field": "Valami, amit a Mera tudjon rólad",
+          "sentence": "Mit tudjon rólad a Mera? {blank}",
+          "sentenceMore": "Mit tudjon még rólad a Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "A Mera AI be van kapcsolva",
+          "planButton": "Állítsd be a profilodat"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} régió",
+      "placeEmpty": "Ma nincs itt új hír",
+      "sides": {
+        "places": "Helyek",
+        "publications": "Kiadványok"
+      },
+      "findPublication": "Kiadvány keresése",
+      "addPlace": "Hely hozzáadása",
+      "addPublication": "Kiadvány hozzáadása"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Hírek keresése",
+              "body": "A Történetek fül tetején lévő keresés ikonnal a Mera által talált hírek között kereshetsz. Arra való, hogy megtudd, mi történt azzal a bizonyos dologgal, nem pedig kutatásra."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Mesélj nekem erről: {blank}",
+        "showNews": "Mutass híreket a témában: {blank}",
+        "care": "Fontos számomra: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "holland időjárás",
+          "b": "elektromos autók",
+          "c": "Forma-1",
+          "d": "lakásárak"
+        },
+        "showNews": {
+          "a": "mesterséges intelligencia",
+          "b": "űrutazás",
+          "c": "filmfesztiválok",
+          "d": "vonatkésések"
+        },
+        "care": {
+          "a": "állatjólét",
+          "b": "tiszta levegő",
+          "c": "tömegközlekedés",
+          "d": "emberi jogok"
+        }
+      }
+    }
+  },
+  "gu": {
+    "facts": {
+      "addFact": "મેરાને શું જાણવું જોઈએ?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "તમને ક્યાંના સમાચાર જોઈએ છે? {blank}",
+          "townNoMatch": "કોઈ સ્થળ મળ્યું નથી"
+        },
+        "facts": {
+          "field": "મેરાને જણાવવા જેવું કંઈક",
+          "sentence": "મેરાને શું જાણવું જોઈએ? {blank}",
+          "sentenceMore": "મેરાને બીજું શું જાણવું જોઈએ? {blank}"
+        },
+        "trial": {
+          "planTitle": "મેરા AI ચાલુ છે",
+          "planButton": "તમારી પ્રોફાઇલ સેટ કરો"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} વિસ્તાર",
+      "placeEmpty": "આજે અહીં કંઈ નવું નથી",
+      "sides": {
+        "places": "સ્થળો",
+        "publications": "પ્રકાશનો"
+      },
+      "findPublication": "પ્રકાશન શોધો",
+      "addPlace": "સ્થળ ઉમેરો",
+      "addPublication": "પ્રકાશન ઉમેરો"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "સમાચાર શોધવા",
+              "body": "વાર્તાઓ ટૅબમાં ઉપરના શોધ આઇકનથી મેરાએ શોધેલા સમાચારમાં શોધી શકાય છે, તે \"પેલી વાતનું શું થયું\" જાણવા માટે છે, સંશોધન માટે નહીં."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "મને {blank} વિશે કહો",
+        "showNews": "મને {blank} વિશેના સમાચાર બતાવો",
+        "care": "હું {blank}ને મહત્ત્વ આપું છું"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "ડચ હવામાન",
+          "b": "ઇલેક્ટ્રિક કાર",
+          "c": "ફોર્મ્યુલા 1",
+          "d": "મકાનના ભાવ"
+        },
+        "showNews": {
+          "a": "કૃત્રિમ બુદ્ધિ",
+          "b": "અવકાશ યાત્રા",
+          "c": "ફિલ્મ મહોત્સવ",
+          "d": "ટ્રેનમાં વિલંબ"
+        },
+        "care": {
+          "a": "પ્રાણી કલ્યાણ",
+          "b": "સ્વચ્છ હવા",
+          "c": "જાહેર પરિવહન",
+          "d": "માનવ અધિકારો"
+        }
+      }
+    }
+  },
+  "lv": {
+    "facts": {
+      "addFact": "Kas Mera jāzina?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "No kurienes vēlies ziņas? {blank}",
+          "townNoMatch": "Neviena vieta nav atrasta"
+        },
+        "facts": {
+          "field": "Kaut kas, kas Mera jāzina",
+          "sentence": "Kas Mera jāzina? {blank}",
+          "sentenceMore": "Kas vēl Mera jāzina? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI ir aktivizēts",
+          "planButton": "Iestatīt profilu"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Reģions: {{name}}",
+      "placeEmpty": "Šodien šeit nekā jauna",
+      "sides": {
+        "places": "Vietas",
+        "publications": "Izdevumi"
+      },
+      "findPublication": "Atrast izdevumu",
+      "addPlace": "Pievienot vietu",
+      "addPublication": "Pievienot izdevumu"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Meklēšana ziņās",
+              "body": "Meklēšanas ikona cilnes „Stāsti” augšdaļā pārmeklē Mera atrastās ziņas. Tā noder, lai uzzinātu, „kas notika ar to lietu”, nevis pētniecībai."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Pastāsti man par tēmu: {blank}",
+        "showNews": "Parādi man ziņas par tēmu: {blank}",
+        "care": "Man rūp: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "Nīderlandes laikapstākļi",
+          "b": "elektroauto",
+          "c": "Formula 1",
+          "d": "mājokļu cenas"
+        },
+        "showNews": {
+          "a": "mākslīgais intelekts",
+          "b": "kosmosa ceļojumi",
+          "c": "kinofestivāli",
+          "d": "vilcienu kavēšanās"
+        },
+        "care": {
+          "a": "dzīvnieku labturība",
+          "b": "tīrs gaiss",
+          "c": "sabiedriskais transports",
+          "d": "cilvēktiesības"
+        }
+      }
+    }
+  },
+  "ms": {
+    "facts": {
+      "addFact": "Apa yang Mera perlu tahu?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Anda mahu berita dari mana? {blank}",
+          "townNoMatch": "Tempat tidak dijumpai"
+        },
+        "facts": {
+          "field": "Sesuatu untuk Mera tahu",
+          "sentence": "Apa yang Mera perlu tahu? {blank}",
+          "sentenceMore": "Apa lagi yang Mera perlu tahu? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI sudah dihidupkan",
+          "planButton": "Sediakan profil anda"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Kawasan {{name}}",
+      "placeEmpty": "Tiada yang baharu hari ini",
+      "sides": {
+        "places": "Tempat",
+        "publications": "Penerbitan"
+      },
+      "findPublication": "Cari penerbitan",
+      "addPlace": "Tambah tempat",
+      "addPublication": "Tambah penerbitan"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Mencari berita",
+              "body": "Ikon carian di bahagian atas tab Cerita mencari dalam berita yang Mera jumpai. Ia untuk \"apa yang berlaku dengan perkara itu\", bukan untuk penyelidikan."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Beritahu saya tentang {blank}",
+        "showNews": "Tunjukkan berita tentang {blank}",
+        "care": "Saya ambil berat tentang {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "cuaca Belanda",
+          "b": "kereta elektrik",
+          "c": "Formula 1",
+          "d": "harga rumah"
+        },
+        "showNews": {
+          "a": "kecerdasan buatan",
+          "b": "perjalanan angkasa lepas",
+          "c": "festival filem",
+          "d": "kelewatan kereta api"
+        },
+        "care": {
+          "a": "kebajikan haiwan",
+          "b": "udara bersih",
+          "c": "pengangkutan awam",
+          "d": "hak asasi manusia"
+        }
+      }
+    }
+  },
+  "it": {
+    "facts": {
+      "addFact": "Cosa dovrebbe sapere Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Di quali luoghi vuoi leggere le notizie? {blank}",
+          "townNoMatch": "Nessun luogo trovato"
+        },
+        "facts": {
+          "field": "Qualcosa che Mera dovrebbe sapere",
+          "sentence": "Cosa dovrebbe sapere Mera? {blank}",
+          "sentenceMore": "Cos'altro dovrebbe sapere Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI è attiva",
+          "planButton": "Configura il tuo profilo"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Area di {{name}}",
+      "placeEmpty": "Nessuna novità oggi",
+      "sides": {
+        "places": "Luoghi",
+        "publications": "Testate"
+      },
+      "findPublication": "Trova una testata",
+      "addPlace": "Aggiungi un luogo",
+      "addPublication": "Aggiungi una testata"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Cercare nelle notizie",
+              "body": "L'icona di ricerca in alto nella scheda Storie cerca tra le notizie trovate da Mera. Serve per capire \"come è andata con quella cosa\", non per fare ricerche approfondite."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Parlami di {blank}",
+        "showNews": "Mostrami notizie su {blank}",
+        "care": "Mi sta a cuore {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "meteo olandese",
+          "b": "auto elettriche",
+          "c": "Formula 1",
+          "d": "prezzi delle case"
+        },
+        "showNews": {
+          "a": "intelligenza artificiale",
+          "b": "viaggi spaziali",
+          "c": "festival del cinema",
+          "d": "ritardi dei treni"
+        },
+        "care": {
+          "a": "il benessere animale",
+          "b": "l'aria pulita",
+          "c": "il trasporto pubblico",
+          "d": "il rispetto dei diritti umani"
+        }
+      }
+    }
+  },
+  "mk": {
+    "facts": {
+      "addFact": "Што треба да знае Мера?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Од кое место сакаш вести? {blank}",
+          "townNoMatch": "Не е пронајдено место"
+        },
+        "facts": {
+          "field": "Нешто што Мера треба да знае",
+          "sentence": "Што треба да знае Мера? {blank}",
+          "sentenceMore": "Што уште треба да знае Мера? {blank}"
+        },
+        "trial": {
+          "planTitle": "Мера AI е вклучена",
+          "planButton": "Постави го својот профил"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Регион {{name}}",
+      "placeEmpty": "Денес нема ништо ново овде",
+      "sides": {
+        "places": "Места",
+        "publications": "Изданија"
+      },
+      "findPublication": "Најди издание",
+      "addPlace": "Додај место",
+      "addPublication": "Додај издание"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Пребарување на вести",
+              "body": "Иконата за пребарување горе во табот Приказни пребарува низ вестите што ги пронашла Мера. Служи за „што се случи со таа работа“, а не за истражување."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Кажи ми за {blank}",
+        "showNews": "Покажи ми вести за {blank}",
+        "care": "Важно ми е: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "времето во Холандија",
+          "b": "електричните автомобили",
+          "c": "Формула 1",
+          "d": "цените на становите"
+        },
+        "showNews": {
+          "a": "вештачката интелигенција",
+          "b": "патувањата во вселената",
+          "c": "филмските фестивали",
+          "d": "доцнењата на возовите"
+        },
+        "care": {
+          "a": "добросостојбата на животните",
+          "b": "чистиот воздух",
+          "c": "јавниот превоз",
+          "d": "човековите права"
+        }
+      }
+    }
+  },
+  "nl": {
+    "facts": {
+      "addFact": "Wat moet Mera weten?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Waar wil je nieuws van? {blank}",
+          "townNoMatch": "Geen plaats gevonden"
+        },
+        "facts": {
+          "field": "Iets wat Mera moet weten",
+          "sentence": "Wat moet Mera weten? {blank}",
+          "sentenceMore": "Wat moet Mera nog meer weten? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI staat aan",
+          "planButton": "Stel je profiel in"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Regio {{name}}",
+      "placeEmpty": "Vandaag is hier niets nieuws",
+      "sides": {
+        "places": "Plaatsen",
+        "publications": "Media"
+      },
+      "findPublication": "Zoek naar media",
+      "addPlace": "Plaats toevoegen",
+      "addPublication": "Media toevoegen"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Nieuws zoeken",
+              "body": "Het zoekicoon bovenaan het tabblad Verhalen zoekt in het nieuws dat Mera heeft gevonden. Het is bedoeld voor 'hoe is dat ook alweer afgelopen', niet voor onderzoek."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Vertel me over {blank}",
+        "showNews": "Toon me nieuws over {blank}",
+        "care": "Ik geef om {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "het Nederlandse weer",
+          "b": "elektrische auto's",
+          "c": "Formule 1",
+          "d": "huizenprijzen"
+        },
+        "showNews": {
+          "a": "kunstmatige intelligentie",
+          "b": "ruimtevaart",
+          "c": "filmfestivals",
+          "d": "treinvertragingen"
+        },
+        "care": {
+          "a": "dierenwelzijn",
+          "b": "schone lucht",
+          "c": "openbaar vervoer",
+          "d": "mensenrechten"
+        }
+      }
+    }
+  },
+  "lt": {
+    "facts": {
+      "addFact": "Ką Mera turėtų žinoti?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Iš kur nori gauti naujienų? {blank}",
+          "townNoMatch": "Vieta nerasta"
+        },
+        "facts": {
+          "field": "Kažkas, ką Mera turėtų žinoti",
+          "sentence": "Ką Mera turėtų žinoti? {blank}",
+          "sentenceMore": "Ko dar Mera turėtų žinoti? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI įjungta",
+          "planButton": "Susikurk profilį"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Regionas: {{name}}",
+      "placeEmpty": "Šiandien čia nieko naujo nėra",
+      "sides": {
+        "places": "Vietos",
+        "publications": "Leidiniai"
+      },
+      "findPublication": "Rasti leidinį",
+      "addPlace": "Pridėti vietą",
+      "addPublication": "Pridėti leidinį"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Naujienų paieška",
+              "body": "Paieškos piktograma skirtuko „Istorijos“ viršuje ieško tarp Mera surastų naujienų. Ji skirta klausimui „kas ten nutiko su tuo reikalu“, o ne išsamiems tyrimams."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Papasakok apie {blank}",
+        "showNews": "Rodyk man naujienas apie {blank}",
+        "care": "Man rūpi {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "Nyderlandų orus",
+          "b": "elektromobilius",
+          "c": "Formulę 1",
+          "d": "būsto kainas"
+        },
+        "showNews": {
+          "a": "dirbtinį intelektą",
+          "b": "kosmines keliones",
+          "c": "kino festivalius",
+          "d": "traukinių vėlavimus"
+        },
+        "care": {
+          "a": "gyvūnų gerovė",
+          "b": "švarus oras",
+          "c": "viešasis transportas",
+          "d": "žmogaus teisės"
+        }
+      }
+    }
+  },
+  "mt": {
+    "facts": {
+      "addFact": "X'għandha tkun taf Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Minn fejn tixtieq aħbarijiet? {blank}",
+          "townNoMatch": "Ma nstab ebda post"
+        },
+        "facts": {
+          "field": "Xi ħaġa li Mera għandha tkun taf",
+          "sentence": "X'għandha tkun taf Mera? {blank}",
+          "sentenceMore": "X'aktar għandha tkun taf Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI mixgħul",
+          "planButton": "Issettja l-profil tiegħek"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Reġjun: {{name}}",
+      "placeEmpty": "Xejn ġdid hawn illum",
+      "sides": {
+        "places": "Postijiet",
+        "publications": "Pubblikazzjonijiet"
+      },
+      "findPublication": "Sib pubblikazzjoni",
+      "addPlace": "Żid post",
+      "addPublication": "Żid pubblikazzjoni"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Tiftix fl-aħbarijiet",
+              "body": "L-ikona tat-tiftix fil-quċċata tat-tab Stejjer tfittex fl-aħbarijiet li sabet Mera. Hija maħsuba għal \"x'ġara minn dik il-ħaġa\", mhux għar-riċerka."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Għidli dwar {blank}",
+        "showNews": "Urini aħbarijiet dwar {blank}",
+        "care": "Importanti għalija: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "it-temp fl-Olanda",
+          "b": "il-karozzi elettriċi",
+          "c": "il-Formula 1",
+          "d": "il-prezzijiet tad-djar"
+        },
+        "showNews": {
+          "a": "l-intelliġenza artifiċjali",
+          "b": "l-ivvjaġġar fl-ispazju",
+          "c": "il-festivals tal-films",
+          "d": "id-dewmien tal-ferroviji"
+        },
+        "care": {
+          "a": "il-benessri tal-annimali",
+          "b": "l-arja nadifa",
+          "c": "it-trasport pubbliku",
+          "d": "id-drittijiet tal-bniedem"
+        }
+      }
+    }
+  },
+  "no": {
+    "facts": {
+      "addFact": "Hva bør Mera vite?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Hvor vil du ha nyheter fra? {blank}",
+          "townNoMatch": "Fant ingen treff"
+        },
+        "facts": {
+          "field": "Noe Mera bør vite",
+          "sentence": "Hva bør Mera vite? {blank}",
+          "sentenceMore": "Hva mer bør Mera vite? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI er på",
+          "planButton": "Sett opp profilen din"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Region {{name}}",
+      "placeEmpty": "Ingen nye saker her i dag",
+      "sides": {
+        "places": "Steder",
+        "publications": "Publikasjoner"
+      },
+      "findPublication": "Finn en publikasjon",
+      "addPlace": "Legg til sted",
+      "addPublication": "Legg til publikasjon"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Søke i nyhetene",
+              "body": "Søkeikonet øverst i Saker-fanen søker i nyhetene Mera har funnet. Det er for å finne ut hva som skjedde med noe, ikke for research."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Fortell meg om {blank}",
+        "showNews": "Vis meg nyheter om {blank}",
+        "care": "Jeg bryr meg om {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "nederlandsk vær",
+          "b": "elbiler",
+          "c": "Formel 1",
+          "d": "boligpriser"
+        },
+        "showNews": {
+          "a": "kunstig intelligens",
+          "b": "romfart",
+          "c": "filmfestivaler",
+          "d": "togforsinkelser"
+        },
+        "care": {
+          "a": "dyrevelferd",
+          "b": "ren luft",
+          "c": "kollektivtransport",
+          "d": "menneskerettigheter"
+        }
+      }
+    }
+  },
+  "ro": {
+    "facts": {
+      "addFact": "Ce ar trebui să știe Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "De unde vrei să citești știri? {blank}",
+          "townNoMatch": "Nu s-a găsit niciun loc"
+        },
+        "facts": {
+          "field": "Ceva ce ar trebui să știe Mera",
+          "sentence": "Ce ar trebui să știe Mera? {blank}",
+          "sentenceMore": "Ce altceva ar trebui să știe Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI este activat",
+          "planButton": "Configurează-ți profilul"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Regiunea {{name}}",
+      "placeEmpty": "Nimic nou azi aici",
+      "sides": {
+        "places": "Locuri",
+        "publications": "Publicații"
+      },
+      "findPublication": "Găsește o publicație",
+      "addPlace": "Adaugă un loc",
+      "addPublication": "Adaugă o publicație"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Căutarea în știri",
+              "body": "Pictograma de căutare din partea de sus a filei Povești caută în știrile pe care le-a găsit Mera. Este pentru „ce s-a întâmplat cu lucrul acela”, nu pentru cercetare."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Spune-mi despre {blank}",
+        "showNews": "Arată-mi știri despre {blank}",
+        "care": "Îmi pasă de {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "vremea din Olanda",
+          "b": "mașinile electrice",
+          "c": "Formula 1",
+          "d": "prețurile locuințelor"
+        },
+        "showNews": {
+          "a": "inteligența artificială",
+          "b": "călătoriile spațiale",
+          "c": "festivalurile de film",
+          "d": "întârzierile trenurilor"
+        },
+        "care": {
+          "a": "bunăstarea animalelor",
+          "b": "aerul curat",
+          "c": "transportul public",
+          "d": "drepturile omului"
+        }
+      }
+    }
+  },
+  "ka": {
+    "facts": {
+      "addFact": "რა უნდა იცოდეს მერა ასისტენტმა?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "საიდან გსურთ სიახლეები? {blank}",
+          "townNoMatch": "ადგილი ვერ მოიძებნა"
+        },
+        "facts": {
+          "field": "რამე, რაც მერა ასისტენტმა უნდა იცოდეს",
+          "sentence": "რა უნდა იცოდეს მერა ასისტენტმა? {blank}",
+          "sentenceMore": "კიდევ რა უნდა იცოდეს მერა ასისტენტმა? {blank}"
+        },
+        "trial": {
+          "planTitle": "მერა AI ჩართულია",
+          "planButton": "დააყენეთ თქვენი პროფილი"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "რეგიონი: {{name}}",
+      "placeEmpty": "დღეს აქ ახალი არაფერია",
+      "sides": {
+        "places": "ადგილები",
+        "publications": "გამოცემები"
+      },
+      "findPublication": "გამოცემის ძებნა",
+      "addPlace": "ადგილის დამატება",
+      "addPublication": "გამოცემის დამატება"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "სიახლეების ძებნა",
+              "body": "ჩანართ „სიუჟეტები“ ზემოთ არსებული ძიების ხატულა ეძებს მერა ასისტენტის ნაპოვნ სიახლეებში. ის განკუთვნილია კითხვისთვის „რა მოხდა იმ ამბავში?“ და არა კვლევისთვის."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "მიამბეთ თემაზე: {blank}",
+        "showNews": "მაჩვენეთ სიახლეები: {blank}",
+        "care": "ჩემთვის მნიშვნელოვანია: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "ჰოლანდიური ამინდი",
+          "b": "ელექტრომობილები",
+          "c": "ფორმულა 1",
+          "d": "ბინების ფასები"
+        },
+        "showNews": {
+          "a": "ხელოვნური ინტელექტი",
+          "b": "კოსმოსური მოგზაურობა",
+          "c": "კინოფესტივალები",
+          "d": "მატარებლების შეფერხებები"
+        },
+        "care": {
+          "a": "ცხოველთა კეთილდღეობა",
+          "b": "სუფთა ჰაერი",
+          "c": "საზოგადოებრივი ტრანსპორტი",
+          "d": "ადამიანის უფლებები"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "facts": {
+      "addFact": "O que a Mera deve saber?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "De onde você quer receber notícias? {blank}",
+          "townNoMatch": "Nenhum lugar encontrado"
+        },
+        "facts": {
+          "field": "Algo para a Mera saber",
+          "sentence": "O que a Mera deve saber? {blank}",
+          "sentenceMore": "O que mais a Mera deve saber? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI está ativada",
+          "planButton": "Configurar seu perfil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Região: {{name}}",
+      "placeEmpty": "Nada de novo por aqui hoje",
+      "sides": {
+        "places": "Lugares",
+        "publications": "Publicações"
+      },
+      "findPublication": "Encontrar uma publicação",
+      "addPlace": "Adicionar lugar",
+      "addPublication": "Adicionar publicação"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Buscando notícias",
+              "body": "O ícone de busca no topo da aba Histórias procura nas notícias que a Mera encontrou. Ele serve para saber \"o que aconteceu com aquilo\", não para fazer pesquisas."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Me fale sobre {blank}",
+        "showNews": "Me mostre notícias sobre {blank}",
+        "care": "Me importo com {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "o clima na Holanda",
+          "b": "carros elétricos",
+          "c": "a Fórmula 1",
+          "d": "os preços dos imóveis"
+        },
+        "showNews": {
+          "a": "inteligência artificial",
+          "b": "viagens espaciais",
+          "c": "festivais de cinema",
+          "d": "atrasos de trens"
+        },
+        "care": {
+          "a": "o bem-estar animal",
+          "b": "o ar limpo",
+          "c": "o transporte público",
+          "d": "os direitos humanos"
+        }
+      }
+    }
+  },
+  "pl": {
+    "facts": {
+      "addFact": "Co Mera powinna wiedzieć?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Z jakich miejsc chcesz czytać wiadomości? {blank}",
+          "townNoMatch": "Nie znaleziono takiego miejsca"
+        },
+        "facts": {
+          "field": "Coś, o czym Mera powinna wiedzieć",
+          "sentence": "Co Mera powinna wiedzieć? {blank}",
+          "sentenceMore": "Co jeszcze Mera powinna wiedzieć? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI jest włączona",
+          "planButton": "Skonfiguruj swój profil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Region: {{name}}",
+      "placeEmpty": "Dziś nie ma tu nic nowego",
+      "sides": {
+        "places": "Miejsca",
+        "publications": "Portale"
+      },
+      "findPublication": "Znajdź portal",
+      "addPlace": "Dodaj miejsce",
+      "addPublication": "Dodaj portal"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Wyszukiwanie wiadomości",
+              "body": "Ikona wyszukiwania u góry zakładki Historie przeszukuje wiadomości, które znalazła Mera. Służy do sprawdzenia, co się stało w danej sprawie, a nie do badań."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Opowiedz mi o {blank}",
+        "showNews": "Pokaż mi wiadomości o {blank}",
+        "care": "Zależy mi na {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "holenderskiej pogodzie",
+          "b": "samochodach elektrycznych",
+          "c": "Formule 1",
+          "d": "cenach mieszkań"
+        },
+        "showNews": {
+          "a": "sztucznej inteligencji",
+          "b": "podróżach kosmicznych",
+          "c": "festiwalach filmowych",
+          "d": "opóźnieniach pociągów"
+        },
+        "care": {
+          "a": "dobrostanie zwierząt",
+          "b": "czystym powietrzu",
+          "c": "transporcie publicznym",
+          "d": "prawach człowieka"
+        }
+      }
+    }
+  },
+  "kn": {
+    "facts": {
+      "addFact": "ಮೇರಾ ಏನು ತಿಳಿದುಕೊಳ್ಳಬೇಕು?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "ನಿಮಗೆ ಯಾವ ಸ್ಥಳದ ಸುದ್ದಿ ಬೇಕು? {blank}",
+          "townNoMatch": "ಯಾವ ಸ್ಥಳವೂ ಸಿಗಲಿಲ್ಲ"
+        },
+        "facts": {
+          "field": "ಮೇರಾ ತಿಳಿದುಕೊಳ್ಳಬೇಕಾದ ವಿಷಯ",
+          "sentence": "ಮೇರಾ ಏನು ತಿಳಿದುಕೊಳ್ಳಬೇಕು? {blank}",
+          "sentenceMore": "ಮೇರಾ ಇನ್ನೇನು ತಿಳಿದುಕೊಳ್ಳಬೇಕು? {blank}"
+        },
+        "trial": {
+          "planTitle": "ಮೇರಾ AI ಚಾಲನೆಯಲ್ಲಿದೆ",
+          "planButton": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಸಿದ್ಧಪಡಿಸಿ"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} ಪ್ರದೇಶ",
+      "placeEmpty": "ಇಂದು ಇಲ್ಲಿ ಹೊಸ ಸುದ್ದಿ ಇಲ್ಲ",
+      "sides": {
+        "places": "ಸ್ಥಳಗಳು",
+        "publications": "ಪ್ರಕಟಣೆಗಳು"
+      },
+      "findPublication": "ಪ್ರಕಟಣೆಯನ್ನು ಹುಡುಕಿ",
+      "addPlace": "ಸ್ಥಳ ಸೇರಿಸಿ",
+      "addPublication": "ಪ್ರಕಟಣೆ ಸೇರಿಸಿ"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "ಸುದ್ದಿಯನ್ನು ಹುಡುಕುವುದು",
+              "body": "ಕಥೆಗಳು ಟ್ಯಾಬ್‌ನ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ ಹುಡುಕಾಟ ಐಕಾನ್ ಮೇರಾ ಕಂಡುಹಿಡಿದ ಸುದ್ದಿಗಳಲ್ಲಿ ಹುಡುಕುತ್ತದೆ. ಇದು \"ಆ ವಿಷಯದಲ್ಲಿ ಏನಾಯಿತು\" ಎಂದು ತಿಳಿಯಲು ಇದೆ, ಸಂಶೋಧನೆಗಾಗಿ ಅಲ್ಲ."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "ಈ ವಿಷಯದ ಬಗ್ಗೆ ನನಗೆ ಹೇಳಿ: {blank}",
+        "showNews": "ಈ ವಿಷಯದ ಸುದ್ದಿ ತೋರಿಸಿ: {blank}",
+        "care": "ನನಗೆ ಕಾಳಜಿ ಇರುವ ವಿಷಯ: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "ಡಚ್ ಹವಾಮಾನ",
+          "b": "ವಿದ್ಯುತ್ ಕಾರುಗಳು",
+          "c": "ಫಾರ್ಮುಲಾ 1",
+          "d": "ಮನೆ ಬೆಲೆಗಳು"
+        },
+        "showNews": {
+          "a": "ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ",
+          "b": "ಬಾಹ್ಯಾಕಾಶ ಪ್ರಯಾಣ",
+          "c": "ಚಲನಚಿತ್ರೋತ್ಸವಗಳು",
+          "d": "ರೈಲು ವಿಳಂಬ"
+        },
+        "care": {
+          "a": "ಪ್ರಾಣಿ ಕಲ್ಯಾಣ",
+          "b": "ಶುದ್ಧ ಗಾಳಿ",
+          "c": "ಸಾರ್ವಜನಿಕ ಸಾರಿಗೆ",
+          "d": "ಮಾನವ ಹಕ್ಕುಗಳು"
+        }
+      }
+    }
+  },
+  "mr": {
+    "facts": {
+      "addFact": "मेरा असिस्टंटला काय माहीत असावे?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "तुम्हाला कुठल्या ठिकाणच्या बातम्या हव्यात? {blank}",
+          "townNoMatch": "ठिकाण सापडले नाही"
+        },
+        "facts": {
+          "field": "मेरा असिस्टंटसाठी माहिती",
+          "sentence": "मेरा असिस्टंटला काय माहीत असावे? {blank}",
+          "sentenceMore": "मेरा असिस्टंटला आणखी काय माहीत असावे? {blank}"
+        },
+        "trial": {
+          "planTitle": "मेरा AI सुरू आहे",
+          "planButton": "तुमचे प्रोफाइल सेट करा"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} परिसर",
+      "placeEmpty": "आज येथे नवीन काही नाही",
+      "sides": {
+        "places": "ठिकाणे",
+        "publications": "प्रकाशने"
+      },
+      "findPublication": "प्रकाशन शोधा",
+      "addPlace": "ठिकाण जोडा",
+      "addPublication": "प्रकाशन जोडा"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "बातम्या शोधणे",
+              "body": "कथा टॅबमध्ये वर असलेल्या शोध चिन्हाने मेरा असिस्टंटला सापडलेल्या बातम्यांमध्ये शोधता येते. ते “त्या गोष्टीचे काय झाले” हे पाहण्यासाठी आहे, संशोधनासाठी नाही."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "मला याबद्दल सांगा: {blank}",
+        "showNews": "मला यावरील बातम्या दाखवा: {blank}",
+        "care": "माझ्यासाठी महत्त्वाचे: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "डच हवामान",
+          "b": "इलेक्ट्रिक कार",
+          "c": "फॉर्म्युला 1",
+          "d": "घरांच्या किमती"
+        },
+        "showNews": {
+          "a": "कृत्रिम बुद्धिमत्ता",
+          "b": "अंतराळ प्रवास",
+          "c": "चित्रपट महोत्सव",
+          "d": "रेल्वेचा उशीर"
+        },
+        "care": {
+          "a": "प्राण्यांचे कल्याण",
+          "b": "स्वच्छ हवा",
+          "c": "सार्वजनिक वाहतूक",
+          "d": "मानवी हक्क"
+        }
+      }
+    }
+  },
+  "sv": {
+    "facts": {
+      "addFact": "Vad ska Mera veta?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Varifrån vill du ha nyheter? {blank}",
+          "townNoMatch": "Hittade ingen plats"
+        },
+        "facts": {
+          "field": "Något Mera ska veta",
+          "sentence": "Vad ska Mera veta? {blank}",
+          "sentenceMore": "Vad mer ska Mera veta? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI är på",
+          "planButton": "Ställ in din profil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Regionen kring {{name}}",
+      "placeEmpty": "Inget nytt här idag",
+      "sides": {
+        "places": "Platser",
+        "publications": "Publikationer"
+      },
+      "findPublication": "Hitta en publikation",
+      "addPlace": "Lägg till plats",
+      "addPublication": "Lägg till publikation"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Sök i nyheterna",
+              "body": "Med sökikonen högst upp i fliken Berättelser söker du bland nyheterna Mera har hittat. Den är till för ”vad hände med det där?”, inte för research."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Berätta om {blank}",
+        "showNews": "Visa mig nyheter om {blank}",
+        "care": "Jag bryr mig om {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "nederländskt väder",
+          "b": "elbilar",
+          "c": "Formel 1",
+          "d": "bostadspriser"
+        },
+        "showNews": {
+          "a": "artificiell intelligens",
+          "b": "rymdresor",
+          "c": "filmfestivaler",
+          "d": "tågförseningar"
+        },
+        "care": {
+          "a": "djurens välfärd",
+          "b": "ren luft",
+          "c": "kollektivtrafik",
+          "d": "mänskliga rättigheter"
+        }
+      }
+    }
+  },
+  "sw": {
+    "facts": {
+      "addFact": "Mera inapaswa kujua nini?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Unataka habari kutoka wapi? {blank}",
+          "townNoMatch": "Hakuna eneo lililopatikana"
+        },
+        "facts": {
+          "field": "Kitu ambacho Mera inapaswa kujua",
+          "sentence": "Mera inapaswa kujua nini? {blank}",
+          "sentenceMore": "Mera inapaswa kujua nini kingine? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI imewashwa",
+          "planButton": "Weka wasifu wako"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Eneo la {{name}}",
+      "placeEmpty": "Hakuna habari mpya leo",
+      "sides": {
+        "places": "Maeneo",
+        "publications": "Machapisho"
+      },
+      "findPublication": "Tafuta chapisho",
+      "addPlace": "Ongeza eneo",
+      "addPublication": "Ongeza chapisho"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Kutafuta habari",
+              "body": "Aikoni ya utafutaji iliyo sehemu ya juu ya kichupo cha Habari hutafuta katika habari ambazo Mera imepata. Ni kwa ajili ya \"nini kilitokea kuhusu jambo hilo\", si kwa utafiti."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Niambie kuhusu {blank}",
+        "showNews": "Nionyeshe habari kuhusu {blank}",
+        "care": "Ninajali {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "hali ya hewa ya Uholanzi",
+          "b": "magari ya umeme",
+          "c": "Formula 1",
+          "d": "bei za nyumba"
+        },
+        "showNews": {
+          "a": "akili bandia",
+          "b": "safari za angani",
+          "c": "tamasha za filamu",
+          "d": "ucheleweshaji wa treni"
+        },
+        "care": {
+          "a": "ustawi wa wanyama",
+          "b": "hewa safi",
+          "c": "usafiri wa umma",
+          "d": "haki za binadamu"
+        }
+      }
+    }
+  },
+  "sl": {
+    "facts": {
+      "addFact": "Kaj naj Mera ve o vas?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Od kod želite novice? {blank}",
+          "townNoMatch": "Kraja ni bilo mogoče najti"
+        },
+        "facts": {
+          "field": "Nekaj, kar naj Mera ve",
+          "sentence": "Kaj naj Mera ve? {blank}",
+          "sentenceMore": "Kaj še naj Mera ve? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI je vklopljen",
+          "planButton": "Nastavite svoj profil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Regija {{name}}",
+      "placeEmpty": "Danes tukaj ni nič novega",
+      "sides": {
+        "places": "Kraji",
+        "publications": "Mediji"
+      },
+      "findPublication": "Poiščite medij",
+      "addPlace": "Dodajte kraj",
+      "addPublication": "Dodajte medij"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Iskanje po novicah",
+              "body": "Ikona za iskanje na vrhu zavihka Zgodbe išče med novicami, ki jih je našla Mera. Namenjena je vprašanjem o tem, kaj se je zgodilo z neko stvarjo, ne raziskovanju."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Povejte mi o temi: {blank}",
+        "showNews": "Pokažite mi novice: {blank}",
+        "care": "Zanima me: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "nizozemsko vreme",
+          "b": "električni avtomobili",
+          "c": "Formula 1",
+          "d": "cene stanovanj"
+        },
+        "showNews": {
+          "a": "umetna inteligenca",
+          "b": "vesoljska potovanja",
+          "c": "filmski festivali",
+          "d": "zamude vlakov"
+        },
+        "care": {
+          "a": "dobrobit živali",
+          "b": "čist zrak",
+          "c": "javni prevoz",
+          "d": "človekove pravice"
+        }
+      }
+    }
+  },
+  "ta": {
+    "facts": {
+      "addFact": "மேரா என்ன அறிய வேண்டும்?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "எந்த இடத்துச் செய்திகள் வேண்டும்? {blank}",
+          "townNoMatch": "எந்த இடமும் கிடைக்கவில்லை"
+        },
+        "facts": {
+          "field": "மேரா அறிய வேண்டிய ஒன்று",
+          "sentence": "மேரா என்ன அறிய வேண்டும்? {blank}",
+          "sentenceMore": "மேரா வேறு என்ன அறிய வேண்டும்? {blank}"
+        },
+        "trial": {
+          "planTitle": "மேரா AI இயக்கத்தில் உள்ளது",
+          "planButton": "சுயவிவரத்தை அமையுங்கள்"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} பகுதி",
+      "placeEmpty": "இன்று இங்கே புதிதாக எதுவும் இல்லை",
+      "sides": {
+        "places": "இடங்கள்",
+        "publications": "வெளியீடுகள்"
+      },
+      "findPublication": "வெளியீட்டைத் தேடுங்கள்",
+      "addPlace": "இடத்தைச் சேர்க்கவும்",
+      "addPublication": "வெளியீட்டைச் சேர்க்கவும்"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "செய்திகளைத் தேடுதல்",
+              "body": "கதைகள் தாவலின் மேலே உள்ள தேடல் ஐகான் மூலம் மேரா கண்டறிந்த செய்திகளில் தேடலாம். இது \"அந்த விஷயம் என்ன ஆனது\" என்று பார்ப்பதற்கு, ஆராய்ச்சிக்கு அல்ல."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "இதைப் பற்றிச் சொல்லுங்கள்: {blank}",
+        "showNews": "இது குறித்த செய்திகளைக் காட்டுங்கள்: {blank}",
+        "care": "நான் அக்கறை கொள்ளும் விஷயம்: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "டச்சு வானிலை",
+          "b": "மின்சாரக் கார்கள்",
+          "c": "ஃபார்முலா 1",
+          "d": "வீட்டு விலைகள்"
+        },
+        "showNews": {
+          "a": "செயற்கை நுண்ணறிவு",
+          "b": "விண்வெளிப் பயணம்",
+          "c": "திரைப்பட விழாக்கள்",
+          "d": "ரயில் தாமதங்கள்"
+        },
+        "care": {
+          "a": "விலங்கு நலன்",
+          "b": "தூய காற்று",
+          "c": "பொதுப் போக்குவரத்து",
+          "d": "மனித உரிமைகள்"
+        }
+      }
+    }
+  },
+  "ru": {
+    "facts": {
+      "addFact": "Что Мера должна знать?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Откуда вы хотите читать новости? {blank}",
+          "townNoMatch": "Место не найдено"
+        },
+        "facts": {
+          "field": "Что Мера должна знать",
+          "sentence": "Что Мера должна знать? {blank}",
+          "sentenceMore": "Что ещё Мера должна знать? {blank}"
+        },
+        "trial": {
+          "planTitle": "Мера AI включена",
+          "planButton": "Настроить профиль"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} и окрестности",
+      "placeEmpty": "Сегодня здесь ничего нового",
+      "sides": {
+        "places": "Места",
+        "publications": "Издания"
+      },
+      "findPublication": "Найти издание",
+      "addPlace": "Добавить место",
+      "addPublication": "Добавить издание"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Поиск новостей",
+              "body": "Значок поиска вверху вкладки «Истории» ищет по новостям, которые нашла Мера. Он для вопросов вроде «что там было с той историей?», а не для исследований."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Расскажи про {blank}",
+        "showNews": "Покажи новости про {blank}",
+        "care": "Мне важно: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "голландскую погоду",
+          "b": "электромобили",
+          "c": "Формулу 1",
+          "d": "цены на жильё"
+        },
+        "showNews": {
+          "a": "искусственный интеллект",
+          "b": "космические полёты",
+          "c": "кинофестивали",
+          "d": "задержки поездов"
+        },
+        "care": {
+          "a": "благополучие животных",
+          "b": "чистый воздух",
+          "c": "общественный транспорт",
+          "d": "права человека"
+        }
+      }
+    }
+  },
+  "sk": {
+    "facts": {
+      "addFact": "Čo má Mera vedieť?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Odkiaľ chcete mať správy? {blank}",
+          "townNoMatch": "Miesto sa nenašlo"
+        },
+        "facts": {
+          "field": "Niečo, čo má Mera vedieť",
+          "sentence": "Čo má Mera vedieť? {blank}",
+          "sentenceMore": "Čo ešte má Mera vedieť? {blank}"
+        },
+        "trial": {
+          "planTitle": "Plán Mera AI je zapnutý",
+          "planButton": "Nastavte si profil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Región {{name}}",
+      "placeEmpty": "Dnes tu nie je nič nové",
+      "sides": {
+        "places": "Miesta",
+        "publications": "Médiá"
+      },
+      "findPublication": "Nájsť médium",
+      "addPlace": "Pridať miesto",
+      "addPublication": "Pridať médium"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Vyhľadávanie správ",
+              "body": "Ikona hľadania v hornej časti karty Príbehy prehľadá správy, ktoré Mera našla. Slúži na zistenie, čo sa stalo s nejakou vecou, nie na výskum."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Povedzte mi o téme: {blank}",
+        "showNews": "Ukážte mi správy na tému: {blank}",
+        "care": "Záleží mi na téme: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "holandské počasie",
+          "b": "elektromobily",
+          "c": "Formula 1",
+          "d": "ceny domov"
+        },
+        "showNews": {
+          "a": "umelá inteligencia",
+          "b": "vesmírne lety",
+          "c": "filmové festivaly",
+          "d": "meškania vlakov"
+        },
+        "care": {
+          "a": "ochrana zvierat",
+          "b": "čisté ovzdušie",
+          "c": "verejná doprava",
+          "d": "ľudské práva"
+        }
+      }
+    }
+  },
+  "sq": {
+    "facts": {
+      "addFact": "Çfarë duhet të dijë Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Nga ku dëshiron lajme? {blank}",
+          "townNoMatch": "Nuk u gjet asnjë vend"
+        },
+        "facts": {
+          "field": "Diçka që Mera duhet të dijë",
+          "sentence": "Çfarë duhet të dijë Mera? {blank}",
+          "sentenceMore": "Çfarë tjetër duhet të dijë Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI është aktiv",
+          "planButton": "Konfiguro profilin tënd"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Rajoni {{name}}",
+      "placeEmpty": "Asgjë e re sot këtu",
+      "sides": {
+        "places": "Vende",
+        "publications": "Publikime"
+      },
+      "findPublication": "Gjej një publikim",
+      "addPlace": "Shto një vend",
+      "addPublication": "Shto një publikim"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Kërkimi i lajmeve",
+              "body": "Ikona e kërkimit në krye të skedës Histori kërkon në lajmet që ka gjetur Mera. Është për \"çfarë ndodhi me atë gjë\", jo për hulumtime."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Më trego për {blank}",
+        "showNews": "Më trego lajme për {blank}",
+        "care": "Kujdesem për {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "motin në Holandë",
+          "b": "makinat elektrike",
+          "c": "Formulën 1",
+          "d": "çmimet e shtëpive"
+        },
+        "showNews": {
+          "a": "inteligjencën artificiale",
+          "b": "udhëtimet në hapësirë",
+          "c": "festivalet e filmit",
+          "d": "vonesat e trenave"
+        },
+        "care": {
+          "a": "mirëqenien e kafshëve",
+          "b": "ajrin e pastër",
+          "c": "transportin publik",
+          "d": "të drejtat e njeriut"
+        }
+      }
+    }
+  },
+  "da": {
+    "facts": {
+      "addFact": "Hvad skal Mera vide?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Hvor vil du have nyheder fra? {blank}",
+          "townNoMatch": "Intet sted fundet"
+        },
+        "facts": {
+          "field": "Noget Mera skal vide",
+          "sentence": "Hvad skal Mera vide? {blank}",
+          "sentenceMore": "Hvad skal Mera ellers vide? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI er slået til",
+          "planButton": "Opsæt din profil"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} og omegn",
+      "placeEmpty": "Intet nyt her i dag",
+      "sides": {
+        "places": "Steder",
+        "publications": "Medier"
+      },
+      "findPublication": "Find et medie",
+      "addPlace": "Tilføj sted",
+      "addPublication": "Tilføj medie"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Søg i nyhederne",
+              "body": "Søgeikonet øverst i fanen Historier søger i de nyheder, Mera har fundet. Det er til \"hvad skete der med den sag\", ikke til research."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Fortæl mig om {blank}",
+        "showNews": "Vis mig nyheder om {blank}",
+        "care": "Jeg går op i {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "hollandsk vejr",
+          "b": "elbiler",
+          "c": "Formel 1",
+          "d": "boligpriser"
+        },
+        "showNews": {
+          "a": "kunstig intelligens",
+          "b": "rumrejser",
+          "c": "filmfestivaler",
+          "d": "togforsinkelser"
+        },
+        "care": {
+          "a": "dyrevelfærd",
+          "b": "ren luft",
+          "c": "offentlig transport",
+          "d": "menneskerettigheder"
+        }
+      }
+    }
+  },
+  "tr": {
+    "facts": {
+      "addFact": "Mera neyi bilmeli?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Nerenin haberlerini istersin? {blank}",
+          "townNoMatch": "Yer bulunamadı"
+        },
+        "facts": {
+          "field": "Mera için bir bilgi",
+          "sentence": "Mera neyi bilmeli? {blank}",
+          "sentenceMore": "Mera başka neyi bilmeli? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI etkin",
+          "planButton": "Profilini oluştur"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} bölgesi",
+      "placeEmpty": "Bugün burada yeni bir şey yok",
+      "sides": {
+        "places": "Yerler",
+        "publications": "Yayınlar"
+      },
+      "findPublication": "Yayın bul",
+      "addPlace": "Yer ekle",
+      "addPublication": "Yayın ekle"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Haberlerde arama",
+              "body": "Haberler sekmesinin üstündeki arama simgesi, Mera tarafından bulunan haberleri tarar. Araştırma yapmak için değil, \"şu olayda ne oldu\" diye bakmak içindir."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Bana anlatmanı istediğim konu: {blank}",
+        "showNews": "Haberlerini görmek istediğim konu: {blank}",
+        "care": "Önemsediğim konu: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "Hollanda'da hava durumu",
+          "b": "elektrikli arabalar",
+          "c": "Formula 1",
+          "d": "ev fiyatları"
+        },
+        "showNews": {
+          "a": "yapay zeka",
+          "b": "uzay yolculuğu",
+          "c": "film festivalleri",
+          "d": "tren gecikmeleri"
+        },
+        "care": {
+          "a": "hayvan refahı",
+          "b": "temiz hava",
+          "c": "toplu taşıma",
+          "d": "insan hakları"
+        }
+      }
+    }
+  },
+  "th": {
+    "facts": {
+      "addFact": "เมร่าควรรู้อะไรบ้าง?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "คุณอยากอ่านข่าวจากที่ไหน? {blank}",
+          "townNoMatch": "ไม่พบสถานที่นี้"
+        },
+        "facts": {
+          "field": "บอกอะไรบางอย่างให้เมร่ารู้",
+          "sentence": "เมร่าควรรู้อะไรบ้าง? {blank}",
+          "sentenceMore": "เมร่าควรรู้อะไรเพิ่มเติมอีกบ้าง? {blank}"
+        },
+        "trial": {
+          "planTitle": "เมร่า AI เปิดใช้งานแล้ว",
+          "planButton": "ตั้งค่าโปรไฟล์ของคุณ"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "พื้นที่ {{name}}",
+      "placeEmpty": "วันนี้ยังไม่มีข่าวใหม่",
+      "sides": {
+        "places": "สถานที่",
+        "publications": "สื่อ"
+      },
+      "findPublication": "ค้นหาสื่อ",
+      "addPlace": "เพิ่มสถานที่",
+      "addPublication": "เพิ่มสื่อ"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "การค้นหาข่าว",
+              "body": "ไอคอนค้นหาที่ด้านบนของแท็บเรื่องราวใช้ค้นหาข่าวที่เมร่าพบแล้ว ใช้เพื่อดูว่า \"เกิดอะไรขึ้นกับเรื่องนั้น\" ไม่ได้มีไว้สำหรับงานวิจัย"
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "บอกฉันเกี่ยวกับ {blank}",
+        "showNews": "แสดงข่าวเกี่ยวกับ {blank}",
+        "care": "ฉันใส่ใจเรื่อง {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "อากาศในเนเธอร์แลนด์",
+          "b": "รถยนต์ไฟฟ้า",
+          "c": "Formula 1",
+          "d": "ราคาบ้าน"
+        },
+        "showNews": {
+          "a": "ปัญญาประดิษฐ์",
+          "b": "การท่องอวกาศ",
+          "c": "เทศกาลภาพยนตร์",
+          "d": "รถไฟล่าช้า"
+        },
+        "care": {
+          "a": "สวัสดิภาพสัตว์",
+          "b": "อากาศสะอาด",
+          "c": "การขนส่งสาธารณะ",
+          "d": "สิทธิมนุษยชน"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "facts": {
+      "addFact": "梅拉应该了解什么？"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "你想看哪里的新闻？{blank}",
+          "townNoMatch": "未找到该地点"
+        },
+        "facts": {
+          "field": "告诉梅拉一些你的情况",
+          "sentence": "梅拉应该了解什么？{blank}",
+          "sentenceMore": "梅拉还应该了解什么？{blank}"
+        },
+        "trial": {
+          "planTitle": "梅拉 AI 已开启",
+          "planButton": "设置个人资料"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}}地区",
+      "placeEmpty": "今天这里没有新内容",
+      "sides": {
+        "places": "地点",
+        "publications": "媒体"
+      },
+      "findPublication": "查找媒体",
+      "addPlace": "添加地点",
+      "addPublication": "添加媒体"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "搜索新闻",
+              "body": "点“报道”标签页顶部的搜索图标，即可搜索梅拉找到的新闻。它适合查“那件事后来怎么样了”，不适合做研究。"
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "跟我讲讲{blank}",
+        "showNews": "给我看看关于{blank}的新闻",
+        "care": "我关心{blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "荷兰天气",
+          "b": "电动汽车",
+          "c": "一级方程式赛车",
+          "d": "房价"
+        },
+        "showNews": {
+          "a": "人工智能",
+          "b": "太空旅行",
+          "c": "电影节",
+          "d": "火车晚点"
+        },
+        "care": {
+          "a": "动物福利",
+          "b": "清洁空气",
+          "c": "公共交通",
+          "d": "人权"
+        }
+      }
+    }
+  },
+  "vi": {
+    "facts": {
+      "addFact": "Mera nên biết gì?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Bạn muốn đọc tin tức từ đâu? {blank}",
+          "townNoMatch": "Không tìm thấy địa điểm nào"
+        },
+        "facts": {
+          "field": "Điều Mera nên biết",
+          "sentence": "Mera nên biết gì? {blank}",
+          "sentenceMore": "Mera nên biết thêm gì? {blank}"
+        },
+        "trial": {
+          "planTitle": "Mera AI đã bật",
+          "planButton": "Thiết lập hồ sơ của bạn"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Khu vực {{name}}",
+      "placeEmpty": "Hôm nay chưa có tin mới",
+      "sides": {
+        "places": "Địa điểm",
+        "publications": "Báo"
+      },
+      "findPublication": "Tìm báo",
+      "addPlace": "Thêm địa điểm",
+      "addPublication": "Thêm báo"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Tìm kiếm tin tức",
+              "body": "Biểu tượng tìm kiếm ở đầu tab Câu chuyện giúp bạn tìm trong số tin Mera đã thu thập. Tính năng này dùng để xem lại \"vụ đó đã xảy ra chuyện gì\", không phải để nghiên cứu."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Kể cho tôi nghe về {blank}",
+        "showNews": "Cho tôi xem tin tức về {blank}",
+        "care": "Tôi quan tâm đến {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "thời tiết Hà Lan",
+          "b": "xe điện",
+          "c": "Công thức 1",
+          "d": "giá nhà"
+        },
+        "showNews": {
+          "a": "trí tuệ nhân tạo",
+          "b": "du hành vũ trụ",
+          "c": "liên hoan phim",
+          "d": "tàu hỏa trễ giờ"
+        },
+        "care": {
+          "a": "phúc lợi động vật",
+          "b": "không khí sạch",
+          "c": "giao thông công cộng",
+          "d": "nhân quyền"
+        }
+      }
+    }
+  },
+  "te": {
+    "facts": {
+      "addFact": "మేరాకు ఏం తెలియాలి?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "మీకు ఎక్కడి నుండి వార్తలు కావాలి? {blank}",
+          "townNoMatch": "ప్రాంతం దొరకలేదు"
+        },
+        "facts": {
+          "field": "మేరాకు తెలియాల్సిన విషయం",
+          "sentence": "మేరాకు ఏం తెలియాలి? {blank}",
+          "sentenceMore": "మేరాకు ఇంకా ఏం తెలియాలి? {blank}"
+        },
+        "trial": {
+          "planTitle": "మేరా AI ఆన్‌లో ఉంది",
+          "planButton": "మీ ప్రొఫైల్‌ను సెటప్ చేయండి"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} ప్రాంతం",
+      "placeEmpty": "ఈ రోజు ఇక్కడ కొత్తగా ఏమీ లేదు",
+      "sides": {
+        "places": "ప్రాంతాలు",
+        "publications": "ప్రచురణలు"
+      },
+      "findPublication": "ప్రచురణను వెతకండి",
+      "addPlace": "ప్రాంతాన్ని జోడించండి",
+      "addPublication": "ప్రచురణను జోడించండి"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "వార్తల్లో వెతకడం",
+              "body": "కథనాలు ట్యాబ్ పైభాగంలో ఉన్న సెర్చ్ ఐకాన్, మేరా కనుగొన్న వార్తల్లో వెతుకుతుంది. ఇది \"ఆ విషయం ఏమైంది\" అని తెలుసుకోవడానికి, పరిశోధన కోసం కాదు."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "నేను తెలుసుకోవాలనుకునేది: {blank}",
+        "showNews": "నాకు కావలసిన వార్తలు: {blank}",
+        "care": "నాకు ముఖ్యమైనది: {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "డచ్ వాతావరణం",
+          "b": "ఎలక్ట్రిక్ కార్లు",
+          "c": "ఫార్ములా 1",
+          "d": "ఇళ్ల ధరలు"
+        },
+        "showNews": {
+          "a": "కృత్రిమ మేధ",
+          "b": "అంతరిక్ష ప్రయాణం",
+          "c": "చలనచిత్రోత్సవాలు",
+          "d": "రైళ్ల ఆలస్యాలు"
+        },
+        "care": {
+          "a": "జంతు సంక్షేమం",
+          "b": "స్వచ్ఛమైన గాలి",
+          "c": "ప్రజా రవాణా",
+          "d": "మానవ హక్కులు"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "facts": {
+      "addFact": "梅拉應該知道什麼？"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "你想看哪裡的新聞？{blank}",
+          "townNoMatch": "找不到這個地點"
+        },
+        "facts": {
+          "field": "想讓梅拉知道的事",
+          "sentence": "梅拉應該知道什麼？{blank}",
+          "sentenceMore": "梅拉還應該知道什麼？{blank}"
+        },
+        "trial": {
+          "planTitle": "梅拉 AI 已開啟",
+          "planButton": "設定你的個人資料"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}}地區",
+      "placeEmpty": "今天這裡沒有新內容",
+      "sides": {
+        "places": "地點",
+        "publications": "媒體"
+      },
+      "findPublication": "尋找媒體",
+      "addPlace": "新增地點",
+      "addPublication": "新增媒體"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "搜尋新聞",
+              "body": "「報導」分頁頂端的搜尋圖示可以搜尋梅拉找到的新聞。適合查「某件事後來怎麼了」，不適合用來做研究。"
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "跟我說說{blank}",
+        "showNews": "給我看{blank}的新聞",
+        "care": "我關心{blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "荷蘭的天氣",
+          "b": "電動車",
+          "c": "一級方程式賽車",
+          "d": "房價"
+        },
+        "showNews": {
+          "a": "人工智慧",
+          "b": "太空旅遊",
+          "c": "影展",
+          "d": "火車誤點"
+        },
+        "care": {
+          "a": "動物福利",
+          "b": "乾淨的空氣",
+          "c": "大眾運輸",
+          "d": "人權"
+        }
+      }
+    }
+  },
+  "tl": {
+    "facts": {
+      "addFact": "Ano ang dapat malaman ng Mera?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Saan mo gustong manggaling ang balita? {blank}",
+          "townNoMatch": "Walang nahanap na lugar"
+        },
+        "facts": {
+          "field": "Isang bagay na dapat malaman ng Mera",
+          "sentence": "Ano ang dapat malaman ng Mera? {blank}",
+          "sentenceMore": "Ano pa ang dapat malaman ng Mera? {blank}"
+        },
+        "trial": {
+          "planTitle": "Naka-on na ang Mera AI",
+          "planButton": "I-set up ang profile mo"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Rehiyon ng {{name}}",
+      "placeEmpty": "Walang bago rito ngayon",
+      "sides": {
+        "places": "Mga Lugar",
+        "publications": "Mga Publikasyon"
+      },
+      "findPublication": "Maghanap ng publikasyon",
+      "addPlace": "Magdagdag ng lugar",
+      "addPublication": "Magdagdag ng publikasyon"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Paghahanap sa balita",
+              "body": "Gamit ang search icon sa itaas ng tab na Mga Kuwento, makakapaghanap ka sa mga balitang nakita ng Mera. Para ito sa \"ano na ang nangyari doon\", hindi para sa pananaliksik."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Magkuwento ka tungkol sa {blank}",
+        "showNews": "Ipakita mo sa akin ang balita tungkol sa {blank}",
+        "care": "Mahalaga sa akin ang {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "lagay ng panahon sa Netherlands",
+          "b": "mga de-kuryenteng sasakyan",
+          "c": "Formula 1",
+          "d": "presyo ng mga bahay"
+        },
+        "showNews": {
+          "a": "artipisyal na intelihensiya",
+          "b": "paglalakbay sa kalawakan",
+          "c": "mga film festival",
+          "d": "mga pagkaantala ng tren"
+        },
+        "care": {
+          "a": "kapakanan ng mga hayop",
+          "b": "malinis na hangin",
+          "c": "pampublikong transportasyon",
+          "d": "karapatang pantao"
+        }
+      }
+    }
+  },
+  "ur": {
+    "facts": {
+      "addFact": "میرا کو کیا جاننا چاہیے؟"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "آپ کہاں کی خبریں چاہتے ہیں؟ {blank}",
+          "townNoMatch": "کوئی جگہ نہیں ملی"
+        },
+        "facts": {
+          "field": "میرا کو کچھ بتائیں",
+          "sentence": "میرا کو کیا جاننا چاہیے؟ {blank}",
+          "sentenceMore": "میرا کو اور کیا جاننا چاہیے؟ {blank}"
+        },
+        "trial": {
+          "planTitle": "میرا AI چالو ہے",
+          "planButton": "اپنا پروفائل ترتیب دیں"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} کا علاقہ",
+      "placeEmpty": "آج یہاں کوئی نئی خبر نہیں",
+      "sides": {
+        "places": "جگہیں",
+        "publications": "اشاعتیں"
+      },
+      "findPublication": "اشاعت تلاش کریں",
+      "addPlace": "جگہ شامل کریں",
+      "addPublication": "اشاعت شامل کریں"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "خبریں تلاش کرنا",
+              "body": "کہانیاں ٹیب میں سب سے اوپر موجود تلاش کا آئیکن میرا کی ڈھونڈی ہوئی خبروں میں تلاش کرتا ہے۔ یہ \"اُس چیز کا کیا بنا\" جاننے کے لیے ہے، تحقیق کے لیے نہیں۔"
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "مجھے {blank} کے بارے میں بتائیں",
+        "showNews": "مجھے {blank} کی خبریں دکھائیں",
+        "care": "مجھے {blank} کی فکر ہے"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "ڈچ موسم",
+          "b": "برقی گاڑیوں",
+          "c": "فارمولا 1",
+          "d": "مکانوں کی قیمتوں"
+        },
+        "showNews": {
+          "a": "مصنوعی ذہانت",
+          "b": "خلائی سفر",
+          "c": "فلمی میلوں",
+          "d": "ٹرینوں کی تاخیر"
+        },
+        "care": {
+          "a": "جانوروں کی بہبود",
+          "b": "صاف ہوا",
+          "c": "عوامی ٹرانسپورٹ",
+          "d": "انسانی حقوق"
+        }
+      }
+    }
+  },
+  "uk": {
+    "facts": {
+      "addFact": "Що Мера має знати?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "З яких місць ти хочеш бачити новини? {blank}",
+          "townNoMatch": "Місце не знайдено"
+        },
+        "facts": {
+          "field": "Те, що Мера має знати",
+          "sentence": "Що Мера має знати? {blank}",
+          "sentenceMore": "Що ще Мера має знати? {blank}"
+        },
+        "trial": {
+          "planTitle": "Мера AI увімкнено",
+          "planButton": "Налаштуй свій профіль"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "Регіон {{name}}",
+      "placeEmpty": "Сьогодні тут нічого нового",
+      "sides": {
+        "places": "Місця",
+        "publications": "Видання"
+      },
+      "findPublication": "Знайти видання",
+      "addPlace": "Додати місце",
+      "addPublication": "Додати видання"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "Пошук новин",
+              "body": "Значок пошуку вгорі вкладки «Історії» шукає серед новин, які знайшла Мера. Він для запитань на кшталт «що там було з цим», а не для досліджень."
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "Розкажи мені про {blank}",
+        "showNews": "Покажи новини про {blank}",
+        "care": "Мені не байдуже до {blank}"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "погоду в Нідерландах",
+          "b": "електромобілі",
+          "c": "Формулу 1",
+          "d": "ціни на житло"
+        },
+        "showNews": {
+          "a": "штучний інтелект",
+          "b": "космічні подорожі",
+          "c": "кінофестивалі",
+          "d": "затримки поїздів"
+        },
+        "care": {
+          "a": "добробуту тварин",
+          "b": "чистого повітря",
+          "c": "громадського транспорту",
+          "d": "прав людини"
+        }
+      }
+    }
+  },
+  "hi": {
+    "facts": {
+      "addFact": "मेरा को क्या जानना चाहिए?"
+    },
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "आप किन जगहों से खबरें चाहते हैं? {blank}",
+          "townNoMatch": "कोई स्थान नहीं मिला"
+        },
+        "facts": {
+          "field": "कोई बात जो मेरा को पता होनी चाहिए",
+          "sentence": "मेरा को क्या जानना चाहिए? {blank}",
+          "sentenceMore": "मेरा को और क्या जानना चाहिए? {blank}"
+        },
+        "trial": {
+          "planTitle": "मेरा AI चालू है",
+          "planButton": "अपनी प्रोफ़ाइल सेट करें"
+        }
+      }
+    },
+    "explore": {
+      "regionNamed": "{{name}} क्षेत्र",
+      "placeEmpty": "आज यहाँ कुछ नया नहीं है",
+      "sides": {
+        "places": "स्थान",
+        "publications": "प्रकाशन"
+      },
+      "findPublication": "प्रकाशन खोजें",
+      "addPlace": "स्थान जोड़ें",
+      "addPublication": "प्रकाशन जोड़ें"
+    },
+    "tutorials": {
+      "chapters": {
+        "following": {
+          "slides": {
+            "search": {
+              "headline": "खबरें खोजना",
+              "body": "स्टोरीज़ टैब में सबसे ऊपर का खोज आइकन उन खबरों में खोजता है जो मेरा ने ढूँढी हैं। यह \"उस बात का क्या हुआ\" जानने के लिए है, रिसर्च के लिए नहीं।"
+            }
+          }
+        }
+      }
+    },
+    "sheets": {
+      "starters": {
+        "tellMe": "मुझे {blank} के बारे में बताएँ",
+        "showNews": "मुझे {blank} पर खबरें दिखाएँ",
+        "care": "मुझे {blank} की परवाह है"
+      },
+      "starterEnds": {
+        "tellMe": {
+          "a": "डच मौसम",
+          "b": "इलेक्ट्रिक कारों",
+          "c": "फ़ॉर्मूला 1",
+          "d": "घरों की कीमतों"
+        },
+        "showNews": {
+          "a": "कृत्रिम बुद्धिमत्ता",
+          "b": "अंतरिक्ष यात्रा",
+          "c": "फ़िल्म महोत्सवों",
+          "d": "ट्रेन में देरी"
+        },
+        "care": {
+          "a": "पशु कल्याण",
+          "b": "स्वच्छ हवा",
+          "c": "सार्वजनिक परिवहन",
+          "d": "मानवाधिकारों"
+        }
+      }
+    }
+  }
+}

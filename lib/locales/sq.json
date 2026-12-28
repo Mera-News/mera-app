@@ -539,7 +539,16 @@
       "field": "Qytet, qytezë, fshat ose vend"
     },
     "pageRemoved": "{{name}} u hoq nga Eksploro",
-    "noPublications": "Asnjë publikim nuk është zgjedhur"
+    "noPublications": "Asnjë publikim nuk është zgjedhur",
+    "regionNamed": "Rajoni {{name}}",
+    "placeEmpty": "Asgjë e re sot këtu",
+    "sides": {
+      "places": "Vende",
+      "publications": "Publikime"
+    },
+    "findPublication": "Gjej një publikim",
+    "addPlace": "Shto një vend",
+    "addPublication": "Shto një publikim"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Jetoj në {blank}",
-        "townNoMatch": "Nuk u gjet asnjë qytet ose vend",
-        "newsSentence": "Më trego lajme nga {blank}"
+        "townNoMatch": "Nuk u gjet asnjë vend",
+        "newsSentence": "Nga ku dëshiron lajme? {blank}"
       },
       "follow": {
         "sentence": "Ndiq një histori",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Sugjeruar nga Mera",
-        "sentence": "Për mua: {blank}",
-        "field": "Një fakt për ty",
+        "sentence": "Çfarë duhet të dijë Mera? {blank}",
+        "field": "Diçka që Mera duhet të dijë",
         "saveFailed": "Nuk mundëm ta ruajmë këtë fakt. Provo përsëri.",
-        "sentenceMore": "Le të shtojmë edhe një. Për mua: {blank}",
+        "sentenceMore": "Çfarë tjetër duhet të dijë Mera? {blank}",
         "secured": "Të siguruar me {{protocol}}",
         "securedBody": "Profili yt qëndron në telefonin tënd",
         "didYouMean": "Ndoshta do të thoje",
@@ -790,7 +799,9 @@
         "noCard": "Nuk të duhet kartë pagese për provën.",
         "published_one": "artikull i publikuar në mbarë botën sot",
         "published_other": "artikuj të publikuar në mbarë botën sot",
-        "titleMore": "me veçorinë më të fuqishme nga Mera"
+        "titleMore": "me veçorinë më të fuqishme nga Mera",
+        "planTitle": "Mera AI është aktiv",
+        "planButton": "Konfiguro profilin tënd"
       },
       "ending": {
         "title": "Je gati",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Prit pak, ju lutem"
   },
   "facts": {
-    "addFact": "Shto një fakt",
+    "addFact": "Çfarë duhet të dijë Mera?",
     "page": {
       "edit": "Ndrysho",
       "impactfulEmpty": "Ende nuk ka histori për këtë fakt në 48 orët e fundit.",
@@ -2225,6 +2236,10 @@
             "headline": "Ndalimi është një prekje",
             "body": "Hap historinë dhe ndal ndjekjen. Kronologjia e mbledhur shkon me të, prandaj nëse dëshiron vetëm një pushim, vlen ta dish që kjo është fshirje e jo pauzë.",
             "ask": "Çfarë ndodh me kronologjinë nëse ndal ndjekjen e një historie?"
+          },
+          "search": {
+            "headline": "Kërkimi i lajmeve",
+            "body": "Ikona e kërkimit në krye të skedës Histori kërkon në lajmet që ka gjetur Mera. Është për \"çfarë ndodhi me atë gjë\", jo për hulumtime."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Shpesh fluturoj me {blank}",
       "phone": "Telefoni im është {blank}",
       "train": "Po stërvitem për {blank}",
-      "grow": "Unë rris {blank}"
+      "grow": "Unë rris {blank}",
+      "tellMe": "Më trego për {blank}",
+      "showNews": "Më trego lajme për {blank}",
+      "care": "Kujdesem për {blank}"
     },
     "starterHint": "Shton fillimin, që ta përfundosh ti fjalinë",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "trëndafila",
         "c": "bimë aromatike",
         "d": "speca djegës"
+      },
+      "tellMe": {
+        "a": "motin në Holandë",
+        "b": "makinat elektrike",
+        "c": "Formulën 1",
+        "d": "çmimet e shtëpive"
+      },
+      "showNews": {
+        "a": "inteligjencën artificiale",
+        "b": "udhëtimet në hapësirë",
+        "c": "festivalet e filmit",
+        "d": "vonesat e trenave"
+      },
+      "care": {
+        "a": "mirëqenien e kafshëve",
+        "b": "ajrin e pastër",
+        "c": "transportin publik",
+        "d": "të drejtat e njeriut"
       }
     }
   },

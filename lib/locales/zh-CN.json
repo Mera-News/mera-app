@@ -334,8 +334,8 @@
       },
       "country": {
         "sentence": "我住在{blank}",
-        "townNoMatch": "未找到城市或国家",
-        "newsSentence": "显示来自{blank}的新闻"
+        "townNoMatch": "未找到该地点",
+        "newsSentence": "你想看哪里的新闻？{blank}"
       },
       "follow": {
         "sentence": "关注报道",
@@ -345,10 +345,10 @@
       },
       "facts": {
         "suggestedByMera": "梅拉推荐",
-        "sentence": "关于我：{blank}",
-        "field": "关于你的一件事",
+        "sentence": "梅拉应该了解什么？{blank}",
+        "field": "告诉梅拉一些你的情况",
         "saveFailed": "无法保存这条事实。请再试一次。",
-        "sentenceMore": "再添一条吧。关于我：{blank}",
+        "sentenceMore": "梅拉还应该了解什么？{blank}",
         "secured": "已通过{{protocol}}加密保护",
         "securedBody": "你的个人资料保存在你的手⁠机上",
         "didYouMean": "你是想说",
@@ -399,7 +399,9 @@
         "without": "不使用梅拉 AI 继续",
         "noCard": "试用无需绑定银行卡。",
         "published_other": "篇文章今天在全球发布",
-        "titleMore": "借助梅拉最强大的功能"
+        "titleMore": "借助梅拉最强大的功能",
+        "planTitle": "梅拉 AI 已开启",
+        "planButton": "设置个人资料"
       },
       "ending": {
         "title": "一切就绪",
@@ -1094,7 +1096,16 @@
       "field": "城市、乡镇、村庄或国家"
     },
     "pageRemoved": "已从探索中移除{{name}}",
-    "noPublications": "还没有选择媒体"
+    "noPublications": "还没有选择媒体",
+    "regionNamed": "{{name}}地区",
+    "placeEmpty": "今天这里没有新内容",
+    "sides": {
+      "places": "地点",
+      "publications": "媒体"
+    },
+    "findPublication": "查找媒体",
+    "addPlace": "添加地点",
+    "addPublication": "添加媒体"
   },
   "forYou": {
     "emptySection": {
@@ -1534,7 +1545,7 @@
     "pleaseWait": "请稍候"
   },
   "facts": {
-    "addFact": "添加事实",
+    "addFact": "梅拉应该了解什么？",
     "page": {
       "edit": "编辑",
       "impactfulEmpty": "过去48小时内还没有与此事实相关的报道。",
@@ -2070,6 +2081,10 @@
             "headline": "停止是一个点击",
             "body": "打开故事并停止跟踪。收集的时间线随之而来，所以如果您只想休息一下，值得知道这是删除而不是暂停。",
             "ask": "如果我停止关注一则报道，时间线会发生什么？"
+          },
+          "search": {
+            "headline": "搜索新闻",
+            "body": "点“报道”标签页顶部的搜索图标，即可搜索梅拉找到的新闻。它适合查“那件事后来怎么样了”，不适合做研究。"
           }
         }
       },
@@ -3409,7 +3424,10 @@
       "fly": "我经常乘坐{blank}出行",
       "phone": "我的手机是{blank}",
       "train": "我正在为{blank}训练",
-      "grow": "我在家种{blank}"
+      "grow": "我在家种{blank}",
+      "tellMe": "跟我讲讲{blank}",
+      "showNews": "给我看看关于{blank}的新闻",
+      "care": "我关心{blank}"
     },
     "starterHint": "填入句子开头，方便你补完句子",
     "starterEnds": {
@@ -3478,6 +3496,24 @@
         "b": "玫瑰",
         "c": "香草",
         "d": "辣椒"
+      },
+      "tellMe": {
+        "a": "荷兰天气",
+        "b": "电动汽车",
+        "c": "一级方程式赛车",
+        "d": "房价"
+      },
+      "showNews": {
+        "a": "人工智能",
+        "b": "太空旅行",
+        "c": "电影节",
+        "d": "火车晚点"
+      },
+      "care": {
+        "a": "动物福利",
+        "b": "清洁空气",
+        "c": "公共交通",
+        "d": "人权"
       }
     }
   },

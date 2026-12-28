@@ -539,7 +539,16 @@
       "field": "By, tettsted, landsby eller land"
     },
     "pageRemoved": "Fjernet {{name}} fra Utforsk",
-    "noPublications": "Ingen publikasjon valgt"
+    "noPublications": "Ingen publikasjon valgt",
+    "regionNamed": "Region {{name}}",
+    "placeEmpty": "Ingen nye saker her i dag",
+    "sides": {
+      "places": "Steder",
+      "publications": "Publikasjoner"
+    },
+    "findPublication": "Finn en publikasjon",
+    "addPlace": "Legg til sted",
+    "addPublication": "Legg til publikasjon"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Jeg bor i {blank}",
-        "townNoMatch": "Fant ikke noen by eller noe land",
-        "newsSentence": "Vis meg nyheter fra {blank}"
+        "townNoMatch": "Fant ingen treff",
+        "newsSentence": "Hvor vil du ha nyheter fra? {blank}"
       },
       "follow": {
         "sentence": "Følg en sak",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Foreslått av Mera",
-        "sentence": "Om meg: {blank}",
-        "field": "Et faktum om deg",
+        "sentence": "Hva bør Mera vite? {blank}",
+        "field": "Noe Mera bør vite",
         "saveFailed": "Kunne ikke lagre dette faktumet. Prøv igjen.",
-        "sentenceMore": "La oss legge til én til. Om meg: {blank}",
+        "sentenceMore": "Hva mer bør Mera vite? {blank}",
         "secured": "Sikret med {{protocol}}",
         "securedBody": "Profilen din blir på telefonen din",
         "didYouMean": "Mente du",
@@ -790,7 +799,9 @@
         "noCard": "Du trenger ikke bankkort for prøveperioden.",
         "published_one": "artikkel publisert over hele verden i dag",
         "published_other": "artikler publisert over hele verden i dag",
-        "titleMore": "med den kraftigste funksjonen i Mera"
+        "titleMore": "med den kraftigste funksjonen i Mera",
+        "planTitle": "Mera AI er på",
+        "planButton": "Sett opp profilen din"
       },
       "ending": {
         "title": "Du er klar",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Vent litt"
   },
   "facts": {
-    "addFact": "Legg til et faktum",
+    "addFact": "Hva bør Mera vite?",
     "page": {
       "edit": "Rediger",
       "impactfulEmpty": "Ingen saker for dette faktumet de siste 48 timene ennå.",
@@ -2225,6 +2236,10 @@
             "headline": "Å slutte er ett trykk",
             "body": "Åpne saken og slutt å følge. Tidslinjen som er samlet, følger med, så hvis du bare ville ta en pause, er det greit å vite at dette er en sletting og ikke en pause.",
             "ask": "Hva skjer med tidslinjen hvis jeg slutter å følge en sak?"
+          },
+          "search": {
+            "headline": "Søke i nyhetene",
+            "body": "Søkeikonet øverst i Saker-fanen søker i nyhetene Mera har funnet. Det er for å finne ut hva som skjedde med noe, ikke for research."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Jeg flyr ofte med {blank}",
       "phone": "Telefonen min er {blank}",
       "train": "Jeg trener til {blank}",
-      "grow": "Jeg dyrker {blank}"
+      "grow": "Jeg dyrker {blank}",
+      "tellMe": "Fortell meg om {blank}",
+      "showNews": "Vis meg nyheter om {blank}",
+      "care": "Jeg bryr meg om {blank}"
     },
     "starterHint": "Fyller inn starten, så du kan fullføre setningen",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "roser",
         "c": "urter",
         "d": "chili"
+      },
+      "tellMe": {
+        "a": "nederlandsk vær",
+        "b": "elbiler",
+        "c": "Formel 1",
+        "d": "boligpriser"
+      },
+      "showNews": {
+        "a": "kunstig intelligens",
+        "b": "romfart",
+        "c": "filmfestivaler",
+        "d": "togforsinkelser"
+      },
+      "care": {
+        "a": "dyrevelferd",
+        "b": "ren luft",
+        "c": "kollektivtransport",
+        "d": "menneskerettigheter"
       }
     }
   },

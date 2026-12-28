@@ -562,7 +562,16 @@
       "field": "Ciutat, poble, vila o país"
     },
     "pageRemoved": "{{name}} s'ha tret d'Explora",
-    "noPublications": "Cap publicació seleccionada"
+    "noPublications": "Cap publicació seleccionada",
+    "regionNamed": "Regió: {{name}}",
+    "placeEmpty": "Avui no hi ha res de nou",
+    "sides": {
+      "places": "Llocs",
+      "publications": "Publicacions"
+    },
+    "findPublication": "Troba una publicació",
+    "addPlace": "Afegeix un lloc",
+    "addPublication": "Afegeix una publicació"
   },
   "forYou": {
     "emptySection": {
@@ -755,8 +764,8 @@
       },
       "country": {
         "sentence": "Lloc de residència: {blank}",
-        "townNoMatch": "No s'ha trobat cap població ni país",
-        "newsSentence": "Mostra'm notícies d'aquest lloc: {blank}"
+        "townNoMatch": "No s'ha trobat cap lloc",
+        "newsSentence": "D'on vols notícies? {blank}"
       },
       "follow": {
         "sentence": "Segueix una història",
@@ -766,10 +775,10 @@
       },
       "facts": {
         "suggestedByMera": "Suggerit per Mera",
-        "sentence": "Sobre mi: {blank}",
-        "field": "Un fet sobre mi",
+        "sentence": "Què ha de saber Mera? {blank}",
+        "field": "Alguna cosa que Mera hagi de saber",
         "saveFailed": "No s'ha pogut desar aquest fet. Torna-ho a provar.",
-        "sentenceMore": "N'afegim un més. Sobre mi: {blank}",
+        "sentenceMore": "Què més ha de saber Mera? {blank}",
         "secured": "Protegit amb {{protocol}}",
         "securedBody": "El teu perfil es queda al telèfon",
         "didYouMean": "Vols dir",
@@ -822,7 +831,9 @@
         "published_one": "article publicat arreu del món avui",
         "published_many": "d'articles publicats arreu del món avui",
         "published_other": "articles publicats arreu del món avui",
-        "titleMore": "amb la funció més potent de Mera"
+        "titleMore": "amb la funció més potent de Mera",
+        "planTitle": "Mera AI està activat",
+        "planButton": "Configura el teu perfil"
       },
       "ending": {
         "title": "Ja ho tens tot a punt",
@@ -1855,7 +1866,7 @@
     "pleaseWait": "Espera un moment"
   },
   "facts": {
-    "addFact": "Afegeix un fet",
+    "addFact": "Què ha de saber Mera?",
     "page": {
       "edit": "Edita",
       "impactfulEmpty": "Encara no hi ha notícies per a aquest fet en les últimes 48 hores.",
@@ -2279,6 +2290,10 @@
             "headline": "Deixar de seguir és un toc",
             "body": "Obre la notícia i deixa de seguir-la. La línia de temps recollida se'n va amb ella, així que si només volies fer una pausa, convé saber que això és un esborrat i no una pausa.",
             "ask": "Què passa amb la línia de temps si deixo de seguir una notícia?"
+          },
+          "search": {
+            "headline": "Cerca de notícies",
+            "body": "La icona de cerca a la part superior de la pestanya Històries busca entre les notícies que Mera ha trobat. És per a «què ha passat amb això», no per fer recerca."
           }
         }
       },
@@ -3516,7 +3531,10 @@
       "fly": "Sovint volo amb {blank}",
       "phone": "El meu mòbil és {blank}",
       "train": "M'estic entrenant per a {blank}",
-      "grow": "Com a afició, cultivo {blank}"
+      "grow": "Com a afició, cultivo {blank}",
+      "tellMe": "Explica'm coses sobre {blank}",
+      "showNews": "Mostra'm notícies sobre {blank}",
+      "care": "Un tema que m'importa: {blank}"
     },
     "starterHint": "Omple l'inici de la frase perquè puguis acabar-la tu",
     "starterEnds": {
@@ -3585,6 +3603,24 @@
         "b": "roses",
         "c": "herbes aromàtiques",
         "d": "bitxos"
+      },
+      "tellMe": {
+        "a": "el temps als Països Baixos",
+        "b": "cotxes elèctrics",
+        "c": "la Fórmula 1",
+        "d": "el preu de l'habitatge"
+      },
+      "showNews": {
+        "a": "intel·ligència artificial",
+        "b": "viatges espacials",
+        "c": "festivals de cinema",
+        "d": "retards dels trens"
+      },
+      "care": {
+        "a": "el benestar animal",
+        "b": "l'aire net",
+        "c": "el transport públic",
+        "d": "els drets humans"
       }
     }
   },

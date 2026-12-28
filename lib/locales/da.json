@@ -539,7 +539,16 @@
       "field": "Storby, by, landsby eller land"
     },
     "pageRemoved": "{{name}} er fjernet fra Udforsk",
-    "noPublications": "Ingen publikation valgt"
+    "noPublications": "Ingen publikation valgt",
+    "regionNamed": "{{name}} og omegn",
+    "placeEmpty": "Intet nyt her i dag",
+    "sides": {
+      "places": "Steder",
+      "publications": "Medier"
+    },
+    "findPublication": "Find et medie",
+    "addPlace": "Tilføj sted",
+    "addPublication": "Tilføj medie"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Jeg bor i {blank}",
-        "townNoMatch": "Ingen byer eller lande fundet",
-        "newsSentence": "Vis mig nyheder fra {blank}"
+        "townNoMatch": "Intet sted fundet",
+        "newsSentence": "Hvor vil du have nyheder fra? {blank}"
       },
       "follow": {
         "sentence": "Følg en historie",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Foreslået af Mera",
-        "sentence": "Om mig: {blank}",
-        "field": "Et faktum om dig",
+        "sentence": "Hvad skal Mera vide? {blank}",
+        "field": "Noget Mera skal vide",
         "saveFailed": "Kunne ikke gemme det faktum. Prøv igen.",
-        "sentenceMore": "Lad os tilføje en til. Om mig: {blank}",
+        "sentenceMore": "Hvad skal Mera ellers vide? {blank}",
         "secured": "Sikret med {{protocol}}",
         "securedBody": "Din profil bliver på din telefon",
         "didYouMean": "Mente du",
@@ -790,7 +799,9 @@
         "noCard": "Intet kort nødvendigt til prøveperioden.",
         "published_one": "artikel udgivet i hele verden i dag",
         "published_other": "artikler udgivet i hele verden i dag",
-        "titleMore": "med den mest kraftfulde funktion i Mera"
+        "titleMore": "med den mest kraftfulde funktion i Mera",
+        "planTitle": "Mera AI er slået til",
+        "planButton": "Opsæt din profil"
       },
       "ending": {
         "title": "Alt er klar",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Vent venligst"
   },
   "facts": {
-    "addFact": "Tilføj et faktum",
+    "addFact": "Hvad skal Mera vide?",
     "page": {
       "edit": "Rediger",
       "impactfulEmpty": "Ingen historier om dette faktum de sidste 48 timer endnu.",
@@ -2225,6 +2236,10 @@
             "headline": "At stoppe er ét tryk",
             "body": "Åbn historien og stop med at følge den. Den samlede tidslinje forsvinder med den, så hvis du bare ville have en pause, er det godt at vide, at det er en sletning og ikke en pause.",
             "ask": "Hvad sker der med tidslinjen, hvis jeg stopper med at følge en historie?"
+          },
+          "search": {
+            "headline": "Søg i nyhederne",
+            "body": "Søgeikonet øverst i fanen Historier søger i de nyheder, Mera har fundet. Det er til \"hvad skete der med den sag\", ikke til research."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Jeg flyver ofte med {blank}",
       "phone": "Min telefon er {blank}",
       "train": "Jeg træner til {blank}",
-      "grow": "I min have dyrker jeg {blank}"
+      "grow": "I min have dyrker jeg {blank}",
+      "tellMe": "Fortæl mig om {blank}",
+      "showNews": "Vis mig nyheder om {blank}",
+      "care": "Jeg går op i {blank}"
     },
     "starterHint": "Udfylder starten, så du kan afslutte sætningen",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "roser",
         "c": "urter",
         "d": "chilier"
+      },
+      "tellMe": {
+        "a": "hollandsk vejr",
+        "b": "elbiler",
+        "c": "Formel 1",
+        "d": "boligpriser"
+      },
+      "showNews": {
+        "a": "kunstig intelligens",
+        "b": "rumrejser",
+        "c": "filmfestivaler",
+        "d": "togforsinkelser"
+      },
+      "care": {
+        "a": "dyrevelfærd",
+        "b": "ren luft",
+        "c": "offentlig transport",
+        "d": "menneskerettigheder"
       }
     }
   },

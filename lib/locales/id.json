@@ -334,8 +334,8 @@
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",
-        "townNoMatch": "Kota atau negara tidak ditemukan",
-        "newsSentence": "Tampilkan berita dari {blank}"
+        "townNoMatch": "Tempat tidak ditemukan",
+        "newsSentence": "Anda ingin berita dari mana? {blank}"
       },
       "follow": {
         "sentence": "Ikuti cerita",
@@ -345,10 +345,10 @@
       },
       "facts": {
         "suggestedByMera": "Disarankan oleh Mera",
-        "sentence": "Tentang saya: {blank}",
-        "field": "Fakta tentang Anda",
+        "sentence": "Apa yang perlu Mera ketahui? {blank}",
+        "field": "Sesuatu yang perlu Mera ketahui",
         "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi.",
-        "sentenceMore": "Tambah satu fakta lagi, yuk. Tentang saya: {blank}",
+        "sentenceMore": "Apa lagi yang perlu Mera ketahui? {blank}",
         "secured": "Diamankan dengan {{protocol}}",
         "securedBody": "Profil kamu tetap tersimpan di ponsel kamu",
         "didYouMean": "Maksud Anda",
@@ -399,7 +399,9 @@
         "without": "Lanjutkan tanpa Mera AI",
         "noCard": "Tidak perlu kartu pembayaran untuk uji coba.",
         "published_other": "artikel diterbitkan di seluruh dunia hari ini",
-        "titleMore": "dengan fitur paling canggih dari Mera"
+        "titleMore": "dengan fitur paling canggih dari Mera",
+        "planTitle": "Mera AI sudah aktif",
+        "planButton": "Atur profil Anda"
       },
       "ending": {
         "title": "Semua sudah siap",
@@ -1094,7 +1096,16 @@
       "field": "Kota, kota kecil, desa, atau negara"
     },
     "pageRemoved": "{{name}} dihapus dari Jelajah",
-    "noPublications": "Belum ada publikasi yang dipilih"
+    "noPublications": "Belum ada publikasi yang dipilih",
+    "regionNamed": "Wilayah {{name}}",
+    "placeEmpty": "Belum ada berita baru hari ini",
+    "sides": {
+      "places": "Tempat",
+      "publications": "Media"
+    },
+    "findPublication": "Cari media",
+    "addPlace": "Tambah tempat",
+    "addPublication": "Tambah media"
   },
   "forYou": {
     "emptySection": {
@@ -1534,7 +1545,7 @@
     "pleaseWait": "Harap tunggu"
   },
   "facts": {
-    "addFact": "Tambah fakta",
+    "addFact": "Apa yang perlu Mera ketahui?",
     "page": {
       "edit": "Ubah",
       "impactfulEmpty": "Belum ada cerita untuk fakta ini dalam 48 jam terakhir.",
@@ -2070,6 +2081,10 @@
             "headline": "Berhenti adalah satu ketukan",
             "body": "Buka cerita dan berhenti mengikuti. Garis waktu yang dikumpulkan pergi dengannya, jadi jika Anda hanya menginginkan istirahat layak diketahui ini adalah penghapusan daripada jeda.",
             "ask": "Apa yang terjadi pada garis waktu jika saya berhenti mengikuti cerita?"
+          },
+          "search": {
+            "headline": "Mencari berita",
+            "body": "Ikon pencarian di bagian atas tab Cerita mencari berita yang sudah ditemukan Mera. Fungsinya untuk melihat \"apa yang terjadi dengan hal itu\", bukan untuk riset."
           }
         }
       },
@@ -3409,7 +3424,10 @@
       "fly": "Saya sering terbang dengan {blank}",
       "phone": "Ponsel saya adalah {blank}",
       "train": "Saya sedang berlatih untuk {blank}",
-      "grow": "Saya menanam {blank}"
+      "grow": "Saya menanam {blank}",
+      "tellMe": "Ceritakan tentang {blank}",
+      "showNews": "Tampilkan berita tentang {blank}",
+      "care": "Saya peduli dengan {blank}"
     },
     "starterHint": "Mengisi awal kalimat agar Anda bisa melengkapinya",
     "starterEnds": {
@@ -3478,6 +3496,24 @@
         "b": "mawar",
         "c": "tanaman herbal",
         "d": "cabai"
+      },
+      "tellMe": {
+        "a": "cuaca Belanda",
+        "b": "mobil listrik",
+        "c": "Formula 1",
+        "d": "harga rumah"
+      },
+      "showNews": {
+        "a": "kecerdasan buatan",
+        "b": "perjalanan luar angkasa",
+        "c": "festival film",
+        "d": "keterlambatan kereta"
+      },
+      "care": {
+        "a": "kesejahteraan hewan",
+        "b": "udara bersih",
+        "c": "transportasi umum",
+        "d": "hak asasi manusia"
       }
     }
   },

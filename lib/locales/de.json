@@ -345,8 +345,8 @@
       },
       "country": {
         "sentence": "Wo ich wohne: {blank}",
-        "townNoMatch": "Kein Ort oder Land gefunden",
-        "newsSentence": "Zeig mir Nachrichten aus: {blank}"
+        "townNoMatch": "Kein Ort gefunden",
+        "newsSentence": "Woher willst du Nachrichten? {blank}"
       },
       "follow": {
         "sentence": "Folge einer Geschichte",
@@ -356,10 +356,10 @@
       },
       "facts": {
         "suggestedByMera": "Von Mera vorgeschlagen",
-        "sentence": "Über mich: {blank}",
-        "field": "Ein Fakt über dich",
+        "sentence": "Was soll Mera wissen? {blank}",
+        "field": "Etwas, das Mera über dich wissen soll",
         "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal.",
-        "sentenceMore": "Lass uns noch einen hinzufügen. Über mich: {blank}",
+        "sentenceMore": "Was soll Mera sonst noch wissen? {blank}",
         "secured": "Gesichert mit {{protocol}}",
         "securedBody": "Dein Profil bleibt auf deinem Handy",
         "didYouMean": "Meintest du",
@@ -411,7 +411,9 @@
         "noCard": "Für den Test brauchst du keine Zahlungskarte.",
         "published_one": "Artikel heute weltweit veröffentlicht",
         "published_other": "Artikel heute weltweit veröffentlicht",
-        "titleMore": "mit der stärksten Funktion von Mera"
+        "titleMore": "mit der stärksten Funktion von Mera",
+        "planTitle": "Mera AI ist aktiviert",
+        "planButton": "Profil einrichten"
       },
       "ending": {
         "title": "Du bist startklar",
@@ -1115,7 +1117,16 @@
       "field": "Stadt, Ort, Dorf oder Land"
     },
     "pageRemoved": "{{name}} wurde aus Explore entfernt",
-    "noPublications": "Kein Medium ausgewählt"
+    "noPublications": "Kein Medium ausgewählt",
+    "regionNamed": "Region {{name}}",
+    "placeEmpty": "Heute gibt es hier nichts Neues",
+    "sides": {
+      "places": "Orte",
+      "publications": "Publikationen"
+    },
+    "findPublication": "Publikation finden",
+    "addPlace": "Ort hinzufügen",
+    "addPublication": "Publikation hinzufügen"
   },
   "forYou": {
     "emptySection": {
@@ -1563,7 +1574,7 @@
     "pleaseWait": "Bitte warten"
   },
   "facts": {
-    "addFact": "Fakt hinzufügen",
+    "addFact": "Was soll Mera wissen?",
     "page": {
       "edit": "Bearbeiten",
       "impactfulEmpty": "In den letzten 48 Stunden gibt es noch keine Geschichten zu diesem Fakt.",
@@ -2100,6 +2111,10 @@
             "headline": "Stoppen ist ein Tippen",
             "body": "Öffne die Geschichte und höre auf zu folgen. Die gesammelte Zeitreihe geht damit, so dass wenn du nur eine Pause wolltest, es es wert ist, dies zu wissen ist ein Löschen statt einer Pause.",
             "ask": "Was passiert mit der Zeitreihe, wenn ich aufhöre, einer Geschichte zu folgen?"
+          },
+          "search": {
+            "headline": "Nachrichten suchen",
+            "body": "Das Suchsymbol oben im Tab Geschichten durchsucht die Nachrichten, die Mera gefunden hat. Es ist für „Was war noch mal mit dieser Sache?“ gedacht, nicht für Recherche."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Ich fliege oft mit {blank}",
       "phone": "Mein Handy ist {blank}",
       "train": "Ich trainiere für {blank}",
-      "grow": "Bei mir wachsen {blank}"
+      "grow": "Bei mir wachsen {blank}",
+      "tellMe": "Erzähl mir etwas über {blank}",
+      "showNews": "Zeig mir Nachrichten zu {blank}",
+      "care": "Mir geht es um {blank}"
     },
     "starterHint": "Setzt den Anfang ein, damit du den Satz beenden kannst",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "Rosen",
         "c": "Kräuter",
         "d": "Chilis"
+      },
+      "tellMe": {
+        "a": "niederländisches Wetter",
+        "b": "Elektroautos",
+        "c": "die Formel 1",
+        "d": "Immobilienpreise"
+      },
+      "showNews": {
+        "a": "künstlicher Intelligenz",
+        "b": "Raumfahrt",
+        "c": "Filmfestivals",
+        "d": "Zugverspätungen"
+      },
+      "care": {
+        "a": "Tierschutz",
+        "b": "saubere Luft",
+        "c": "öffentlichen Nahverkehr",
+        "d": "Menschenrechte"
       }
     }
   },

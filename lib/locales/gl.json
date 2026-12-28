@@ -560,7 +560,16 @@
       "field": "Cidade, vila, aldea ou país"
     },
     "pageRemoved": "{{name}} eliminado de Explorar",
-    "noPublications": "Non se seleccionou ningunha publicación"
+    "noPublications": "Non se seleccionou ningunha publicación",
+    "regionNamed": "Rexión de {{name}}",
+    "placeEmpty": "Hoxe non hai nada novo aquí",
+    "sides": {
+      "places": "Lugares",
+      "publications": "Publicacións"
+    },
+    "findPublication": "Atopa unha publicación",
+    "addPlace": "Engadir un lugar",
+    "addPublication": "Engadir unha publicación"
   },
   "forYou": {
     "emptySection": {
@@ -750,8 +759,8 @@
       },
       "country": {
         "sentence": "Vivo en {blank}",
-        "townNoMatch": "Non se atopou ningunha localidade nin ningún país",
-        "newsSentence": "Móstrame noticias deste lugar: {blank}"
+        "townNoMatch": "Non se atopou ningún lugar",
+        "newsSentence": "De onde queres as noticias? {blank}"
       },
       "follow": {
         "sentence": "Segue unha historia",
@@ -761,10 +770,10 @@
       },
       "facts": {
         "suggestedByMera": "Suxerido por Mera",
-        "sentence": "Sobre min: {blank}",
-        "field": "Un dato sobre ti",
+        "sentence": "Que debe saber Mera? {blank}",
+        "field": "Algo que Mera deba saber",
         "saveFailed": "Non se puido gardar este dato. Tenta de novo.",
-        "sentenceMore": "Engadamos un máis. Sobre min: {blank}",
+        "sentenceMore": "Que máis debe saber Mera? {blank}",
         "secured": "Asegurado con {{protocol}}",
         "securedBody": "O teu perfil queda no teu teléfono",
         "didYouMean": "Querías dicir",
@@ -816,7 +825,9 @@
         "noCard": "Non fai falta tarxeta para a proba.",
         "published_one": "artigo publicado hoxe en todo o mundo",
         "published_other": "artigos publicados hoxe en todo o mundo",
-        "titleMore": "coa función máis potente de Mera"
+        "titleMore": "coa función máis potente de Mera",
+        "planTitle": "Mera AI está activado",
+        "planButton": "Configura o teu perfil"
       },
       "ending": {
         "title": "Xa está todo listo",
@@ -1845,7 +1856,7 @@
     "pleaseWait": "Agarda un momento"
   },
   "facts": {
-    "addFact": "Engadir un dato",
+    "addFact": "Que debe saber Mera?",
     "page": {
       "edit": "Editar",
       "impactfulEmpty": "Aínda non hai noticias para este dato nas últimas 48 horas.",
@@ -2269,6 +2280,10 @@
             "headline": "Deixar de seguir é un toque",
             "body": "Abre a noticia e deixa de seguila. A cronoloxía reunida vai con ela, así que se só querías unha pausa, convén saber que isto é un borrado e non unha pausa.",
             "ask": "Que pasa coa cronoloxía se deixo de seguir unha noticia?"
+          },
+          "search": {
+            "headline": "Buscar nas noticias",
+            "body": "A icona de busca na parte superior da pestana Historias busca nas noticias que atopou Mera. Serve para saber \"que pasou con iso\", non para investigar."
           }
         }
       },
@@ -3506,7 +3521,10 @@
       "fly": "Adoito voar con {blank}",
       "phone": "O meu móbil é {blank}",
       "train": "Estou a adestrar para {blank}",
-      "grow": "Na miña horta cultivo {blank}"
+      "grow": "Na miña horta cultivo {blank}",
+      "tellMe": "Fálame sobre {blank}",
+      "showNews": "Móstrame noticias sobre {blank}",
+      "care": "Impórtame isto: {blank}"
     },
     "starterHint": "Escribe o comezo para que poidas completar a frase",
     "starterEnds": {
@@ -3575,6 +3593,24 @@
         "b": "rosas",
         "c": "herbas aromáticas",
         "d": "pementos picantes"
+      },
+      "tellMe": {
+        "a": "o tempo neerlandés",
+        "b": "os coches eléctricos",
+        "c": "a Fórmula 1",
+        "d": "os prezos da vivenda"
+      },
+      "showNews": {
+        "a": "a intelixencia artificial",
+        "b": "as viaxes espaciais",
+        "c": "os festivais de cine",
+        "d": "os atrasos dos trens"
+      },
+      "care": {
+        "a": "o benestar animal",
+        "b": "o aire limpo",
+        "c": "o transporte público",
+        "d": "os dereitos humanos"
       }
     }
   },

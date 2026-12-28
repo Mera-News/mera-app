@@ -334,8 +334,8 @@
       },
       "country": {
         "sentence": "我住在{blank}",
-        "townNoMatch": "找不到城鎮或國家",
-        "newsSentence": "顯示{blank}的新聞"
+        "townNoMatch": "找不到這個地點",
+        "newsSentence": "你想看哪裡的新聞？{blank}"
       },
       "follow": {
         "sentence": "追蹤報導",
@@ -345,10 +345,10 @@
       },
       "facts": {
         "suggestedByMera": "梅拉建議",
-        "sentence": "關於我：{blank}",
-        "field": "關於你的一項事實",
+        "sentence": "梅拉應該知道什麼？{blank}",
+        "field": "想讓梅拉知道的事",
         "saveFailed": "無法儲存這項事實。請再試一次。",
-        "sentenceMore": "再補充一項吧。關於我：{blank}",
+        "sentenceMore": "梅拉還應該知道什麼？{blank}",
         "secured": "已透過{{protocol}}加密保護",
         "securedBody": "你的個人資料會留在你的手⁠機上",
         "didYouMean": "你是不是要說",
@@ -399,7 +399,9 @@
         "without": "不用梅拉 AI 繼續",
         "noCard": "試用不需要信用卡。",
         "published_other": "篇文章今天在全球發布",
-        "titleMore": "靠梅拉最強大的功能"
+        "titleMore": "靠梅拉最強大的功能",
+        "planTitle": "梅拉 AI 已開啟",
+        "planButton": "設定你的個人資料"
       },
       "ending": {
         "title": "都準備好了",
@@ -1094,7 +1096,16 @@
       "field": "城市、城鎮、村莊或國家"
     },
     "pageRemoved": "已從探索移除{{name}}",
-    "noPublications": "尚未選擇媒體"
+    "noPublications": "尚未選擇媒體",
+    "regionNamed": "{{name}}地區",
+    "placeEmpty": "今天這裡沒有新內容",
+    "sides": {
+      "places": "地點",
+      "publications": "媒體"
+    },
+    "findPublication": "尋找媒體",
+    "addPlace": "新增地點",
+    "addPublication": "新增媒體"
   },
   "forYou": {
     "emptySection": {
@@ -1534,7 +1545,7 @@
     "pleaseWait": "請稍候"
   },
   "facts": {
-    "addFact": "新增事實",
+    "addFact": "梅拉應該知道什麼？",
     "page": {
       "edit": "編輯",
       "impactfulEmpty": "過去 48 小時內還沒有與這項事實相關的報導。",
@@ -2070,6 +2081,10 @@
             "headline": "停止是一個點擊",
             "body": "打開故事並停止追蹤。聚集的時間軸與其一起消失，所以如果你只是想要一個休息，知道這是一個刪除而不是暫停是值得的。",
             "ask": "如果我停止追蹤一個故事，時間軸會發生什麼？"
+          },
+          "search": {
+            "headline": "搜尋新聞",
+            "body": "「報導」分頁頂端的搜尋圖示可以搜尋梅拉找到的新聞。適合查「某件事後來怎麼了」，不適合用來做研究。"
           }
         }
       },
@@ -3409,7 +3424,10 @@
       "fly": "我常搭{blank}",
       "phone": "我的手機是{blank}",
       "train": "我正在為{blank}訓練",
-      "grow": "我在家種{blank}"
+      "grow": "我在家種{blank}",
+      "tellMe": "跟我說說{blank}",
+      "showNews": "給我看{blank}的新聞",
+      "care": "我關心{blank}"
     },
     "starterHint": "填入開頭，讓你接著完成句子",
     "starterEnds": {
@@ -3478,6 +3496,24 @@
         "b": "玫瑰",
         "c": "各種香草",
         "d": "辣椒"
+      },
+      "tellMe": {
+        "a": "荷蘭的天氣",
+        "b": "電動車",
+        "c": "一級方程式賽車",
+        "d": "房價"
+      },
+      "showNews": {
+        "a": "人工智慧",
+        "b": "太空旅遊",
+        "c": "影展",
+        "d": "火車誤點"
+      },
+      "care": {
+        "a": "動物福利",
+        "b": "乾淨的空氣",
+        "c": "大眾運輸",
+        "d": "人權"
       }
     }
   },

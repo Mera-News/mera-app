@@ -345,8 +345,8 @@
       },
       "country": {
         "sentence": "Ik woon in {blank}",
-        "townNoMatch": "Geen plaats of land gevonden",
-        "newsSentence": "Laat me nieuws zien uit {blank}"
+        "townNoMatch": "Geen plaats gevonden",
+        "newsSentence": "Waar wil je nieuws van? {blank}"
       },
       "follow": {
         "sentence": "Een verhaal volgen",
@@ -356,10 +356,10 @@
       },
       "facts": {
         "suggestedByMera": "Voorgesteld door Mera",
-        "sentence": "Over mij: {blank}",
-        "field": "Een feit over jou",
+        "sentence": "Wat moet Mera weten? {blank}",
+        "field": "Iets wat Mera moet weten",
         "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw.",
-        "sentenceMore": "Nog een feitje erbij. Over mij: {blank}",
+        "sentenceMore": "Wat moet Mera nog meer weten? {blank}",
         "secured": "Beveiligd met {{protocol}}",
         "securedBody": "Je profiel blijft op je telefoon",
         "didYouMean": "Bedoel je",
@@ -411,7 +411,9 @@
         "noCard": "Geen betaalkaart nodig voor de proefperiode.",
         "published_one": "artikel wereldwijd vandaag gepubliceerd",
         "published_other": "artikelen wereldwijd vandaag gepubliceerd",
-        "titleMore": "met Mera's krachtigste functie"
+        "titleMore": "met Mera's krachtigste functie",
+        "planTitle": "Mera AI staat aan",
+        "planButton": "Stel je profiel in"
       },
       "ending": {
         "title": "Je bent helemaal klaar",
@@ -1115,7 +1117,16 @@
       "field": "Stad, stadje, dorp of land"
     },
     "pageRemoved": "{{name}} is uit Explore verwijderd",
-    "noPublications": "Geen publicatie geselecteerd"
+    "noPublications": "Geen publicatie geselecteerd",
+    "regionNamed": "Regio {{name}}",
+    "placeEmpty": "Vandaag is hier niets nieuws",
+    "sides": {
+      "places": "Plaatsen",
+      "publications": "Media"
+    },
+    "findPublication": "Zoek naar media",
+    "addPlace": "Plaats toevoegen",
+    "addPublication": "Media toevoegen"
   },
   "forYou": {
     "emptySection": {
@@ -1563,7 +1574,7 @@
     "pleaseWait": "Even geduld"
   },
   "facts": {
-    "addFact": "Feit toevoegen",
+    "addFact": "Wat moet Mera weten?",
     "page": {
       "edit": "Bewerken",
       "impactfulEmpty": "Nog geen verhalen voor dit feit in de laatste 48 uur.",
@@ -2100,6 +2111,10 @@
             "headline": "Stoppen is één tik",
             "body": "Open het verhaal en stop met volgen. De verzamelde tijdlijn gaat mee, dus als je alleen een pauze wilde, is het waard dit als verwijdering in plaats van pauze te weten.",
             "ask": "Wat gebeurt er met de tijdlijn als ik stop met volgen van een verhaal?"
+          },
+          "search": {
+            "headline": "Nieuws zoeken",
+            "body": "Het zoekicoon bovenaan het tabblad Verhalen zoekt in het nieuws dat Mera heeft gevonden. Het is bedoeld voor 'hoe is dat ook alweer afgelopen', niet voor onderzoek."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Ik vlieg vaak met {blank}",
       "phone": "Mijn telefoon is {blank}",
       "train": "Ik train voor {blank}",
-      "grow": "Ik kweek {blank}"
+      "grow": "Ik kweek {blank}",
+      "tellMe": "Vertel me over {blank}",
+      "showNews": "Toon me nieuws over {blank}",
+      "care": "Ik geef om {blank}"
     },
     "starterHint": "Vult het begin in, zodat je de zin zelf kunt afmaken",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "rozen",
         "c": "kruiden",
         "d": "chilipepers"
+      },
+      "tellMe": {
+        "a": "het Nederlandse weer",
+        "b": "elektrische auto's",
+        "c": "Formule 1",
+        "d": "huizenprijzen"
+      },
+      "showNews": {
+        "a": "kunstmatige intelligentie",
+        "b": "ruimtevaart",
+        "c": "filmfestivals",
+        "d": "treinvertragingen"
+      },
+      "care": {
+        "a": "dierenwelzijn",
+        "b": "schone lucht",
+        "c": "openbaar vervoer",
+        "d": "mensenrechten"
       }
     }
   },

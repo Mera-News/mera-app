@@ -363,8 +363,8 @@
       },
       "country": {
         "sentence": "Lieu de résidence : {blank}",
-        "townNoMatch": "Aucune ville ni aucun pays trouvé",
-        "newsSentence": "Montrez-moi l'actualité pour {blank}"
+        "townNoMatch": "Aucun lieu trouvé",
+        "newsSentence": "D'où voulez-vous recevoir des actus ? {blank}"
       },
       "follow": {
         "sentence": "Suivre une histoire",
@@ -374,10 +374,10 @@
       },
       "facts": {
         "suggestedByMera": "Suggéré par Mera",
-        "sentence": "À propos de moi : {blank}",
-        "field": "Un fait sur vous",
+        "sentence": "Que doit savoir Mera ? {blank}",
+        "field": "Quelque chose que Mera doit savoir",
         "saveFailed": "Impossible d'enregistrer ce fait. Réessayez.",
-        "sentenceMore": "Ajoutons-en un autre. À propos de moi : {blank}",
+        "sentenceMore": "Que doit encore savoir Mera ? {blank}",
         "secured": "Sécurisé avec {{protocol}}",
         "securedBody": "Votre profil reste sur votre téléphone",
         "didYouMean": "Vouliez-vous dire",
@@ -430,7 +430,9 @@
         "published_one": "article publié dans le monde entier aujourd'hui",
         "published_many": "d'articles publiés dans le monde entier aujourd'hui",
         "published_other": "articles publiés dans le monde entier aujourd'hui",
-        "titleMore": "avec la fonctionnalité la plus puissante de Mera"
+        "titleMore": "avec la fonctionnalité la plus puissante de Mera",
+        "planTitle": "Mera AI est activé",
+        "planButton": "Configurer votre profil"
       },
       "ending": {
         "title": "Tout est prêt",
@@ -1144,7 +1146,16 @@
       "field": "Ville, commune, village ou pays"
     },
     "pageRemoved": "{{name}} retiré d'Explorer",
-    "noPublications": "Aucune publication sélectionnée"
+    "noPublications": "Aucune publication sélectionnée",
+    "regionNamed": "Région {{name}}",
+    "placeEmpty": "Rien de nouveau aujourd'hui",
+    "sides": {
+      "places": "Lieux",
+      "publications": "Publications"
+    },
+    "findPublication": "Trouver une publication",
+    "addPlace": "Ajouter un lieu",
+    "addPublication": "Ajouter une publication"
   },
   "forYou": {
     "emptySection": {
@@ -1607,7 +1618,7 @@
     "pleaseWait": "Veuillez patienter"
   },
   "facts": {
-    "addFact": "Ajouter un fait",
+    "addFact": "Que doit savoir Mera ?",
     "page": {
       "edit": "Modifier",
       "impactfulEmpty": "Aucune histoire pour ce fait dans les 48 dernières heures pour l'instant.",
@@ -2146,6 +2157,10 @@
             "headline": "L'arrêt est un seul appui",
             "body": "Ouvrez l'histoire et arrêtez de la suivre. La chronologie rassemblée s'y va, donc si vous vouliez juste une pause, c'est le savoir que c'est une suppression plutôt qu'une pause.",
             "ask": "Qu'advient-il de la chronologie si j'arrête de suivre une histoire ?"
+          },
+          "search": {
+            "headline": "Rechercher dans les actus",
+            "body": "L'icône de recherche en haut de l'onglet Actualités permet de chercher dans les actus trouvées par Mera. Elle sert à savoir « ce qui s'est passé avec cette histoire », pas à faire des recherches approfondies."
           }
         }
       },
@@ -3513,7 +3528,10 @@
       "fly": "Je prends souvent l'avion avec {blank}",
       "phone": "Mon téléphone est {blank}",
       "train": "Je m'entraîne pour {blank}",
-      "grow": "Je fais pousser {blank}"
+      "grow": "Je fais pousser {blank}",
+      "tellMe": "Parlez-moi de ce sujet : {blank}",
+      "showNews": "Montrez-moi des actus sur {blank}",
+      "care": "Ce qui me tient à cœur : {blank}"
     },
     "starterHint": "Insère le début pour que vous puissiez terminer la phrase",
     "starterEnds": {
@@ -3582,6 +3600,24 @@
         "b": "des roses",
         "c": "des herbes aromatiques",
         "d": "des piments"
+      },
+      "tellMe": {
+        "a": "la météo aux Pays-Bas",
+        "b": "les voitures électriques",
+        "c": "la Formule 1",
+        "d": "le prix des logements"
+      },
+      "showNews": {
+        "a": "l'intelligence artificielle",
+        "b": "les voyages dans l'espace",
+        "c": "les festivals de cinéma",
+        "d": "les retards des trains"
+      },
+      "care": {
+        "a": "le bien-être animal",
+        "b": "l'air propre",
+        "c": "les transports en commun",
+        "d": "les droits humains"
       }
     }
   },

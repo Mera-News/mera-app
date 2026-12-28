@@ -608,7 +608,16 @@
       "field": "Cathair, baile, sráidbhaile nó tír"
     },
     "pageRemoved": "Bainte {{name}} as Explore",
-    "noPublications": "Níor roghnaíodh aon fhoilseachán"
+    "noPublications": "Níor roghnaíodh aon fhoilseachán",
+    "regionNamed": "Réigiún: {{name}}",
+    "placeEmpty": "Níl aon rud nua anseo inniu",
+    "sides": {
+      "places": "Áiteanna",
+      "publications": "Foilseacháin"
+    },
+    "findPublication": "Aimsigh foilseachán",
+    "addPlace": "Cuir áit leis",
+    "addPublication": "Cuir foilseachán leis"
   },
   "forYou": {
     "emptySection": {
@@ -817,8 +826,8 @@
       },
       "country": {
         "sentence": "Áit a bhfuil mo chónaí: {blank}",
-        "townNoMatch": "Níor aimsíodh baile ná tír",
-        "newsSentence": "Taispeáin nuacht dom ón áit seo: {blank}"
+        "townNoMatch": "Níor aimsíodh aon áit",
+        "newsSentence": "Cad as a bhfuil nuacht uait? {blank}"
       },
       "follow": {
         "sentence": "Lean scéal",
@@ -828,10 +837,10 @@
       },
       "facts": {
         "suggestedByMera": "Molta ag Mera",
-        "sentence": "Fúmsa: {blank}",
-        "field": "Fíric fúmsa",
+        "sentence": "Cad ba cheart a bheith ar eolas ag Mera? {blank}",
+        "field": "Rud le hinsint do Mera",
         "saveFailed": "Níorbh fhéidir an fhíric seo a shábháil. Bain triail eile as.",
-        "sentenceMore": "Cuirimis ceann eile leis. Fúmsa: {blank}",
+        "sentenceMore": "Cad eile ba cheart a bheith ar eolas ag Mera? {blank}",
         "secured": "Daingnithe le {{protocol}}",
         "securedBody": "Fanann do phróifíl ar do ghuthán",
         "didYouMean": "An é seo atá i gceist agat?",
@@ -886,7 +895,9 @@
         "published_few": "alt foilsithe ar fud an domhain inniu",
         "published_many": "n-alt foilsithe ar fud an domhain inniu",
         "published_other": "alt foilsithe ar fud an domhain inniu",
-        "titleMore": "leis an ngné is cumhachtaí de chuid Mera"
+        "titleMore": "leis an ngné is cumhachtaí de chuid Mera",
+        "planTitle": "Tá Mera AI ar siúl",
+        "planButton": "Socraigh do phróifíl"
       },
       "ending": {
         "title": "Tá tú réidh",
@@ -1957,7 +1968,7 @@
     "pleaseWait": "Fan go fóill, le do thoil"
   },
   "facts": {
-    "addFact": "Cuir fíric leis",
+    "addFact": "Cad ba cheart a bheith ar eolas ag Mera?",
     "page": {
       "edit": "Cuir in eagar",
       "impactfulEmpty": "Níl scéalta don fhíric seo sna 48 uair an chloig seo caite fós.",
@@ -2387,6 +2398,10 @@
             "headline": "Stopadh le tapáil amháin",
             "body": "Oscail an scéal agus stop ag leanúint. Téann an amlíne bailithe leis, mar sin más sos amháin a theastaigh uait is fiú a fhios a bheith agat gur scriosadh atá ann seachas cur ar sos.",
             "ask": "Cad a tharlaíonn don amlíne má stopaim de scéal a leanúint?"
+          },
+          "search": {
+            "headline": "Cuardach sa nuacht",
+            "body": "Cuardaíonn an deilbhín cuardaigh ag barr an chluaisín Scéalta tríd an nuacht a d’aimsigh Mera. Is do cheisteanna ar nós \"cad a tharla leis an rud úd\" atá sé, ní do thaighde."
           }
         }
       },
@@ -3668,7 +3683,10 @@
       "fly": "Is minic a eitlím le {blank}",
       "phone": "M’fhón póca: {blank}",
       "train": "Táim ag traenáil do {blank}",
-      "grow": "Fásaim {blank}"
+      "grow": "Fásaim {blank}",
+      "tellMe": "Inis dom faoi seo: {blank}",
+      "showNews": "Taispeáin dom nuacht faoi seo: {blank}",
+      "care": "Rud is cás liom: {blank}"
     },
     "starterHint": "Líonann sé seo isteach an tús ionas gur féidir leat an abairt a chríochnú",
     "starterEnds": {
@@ -3737,6 +3755,24 @@
         "b": "rósanna",
         "c": "luibheanna",
         "d": "piobair chilí"
+      },
+      "tellMe": {
+        "a": "aimsir na hÍsiltíre",
+        "b": "carranna leictreacha",
+        "c": "Formula 1",
+        "d": "praghsanna tithe"
+      },
+      "showNews": {
+        "a": "intleacht shaorga",
+        "b": "taisteal spáis",
+        "c": "féilte scannán",
+        "d": "moilleanna traenach"
+      },
+      "care": {
+        "a": "leas ainmhithe",
+        "b": "aer glan",
+        "c": "iompar poiblí",
+        "d": "cearta an duine"
       }
     }
   },

@@ -562,7 +562,16 @@
       "field": "Oraș, localitate, sat sau țară"
     },
     "pageRemoved": "{{name}} a fost eliminat din Explorare.",
-    "noPublications": "Nicio publicație selectată"
+    "noPublications": "Nicio publicație selectată",
+    "regionNamed": "Regiunea {{name}}",
+    "placeEmpty": "Nimic nou azi aici",
+    "sides": {
+      "places": "Locuri",
+      "publications": "Publicații"
+    },
+    "findPublication": "Găsește o publicație",
+    "addPlace": "Adaugă un loc",
+    "addPublication": "Adaugă o publicație"
   },
   "forYou": {
     "emptySection": {
@@ -755,8 +764,8 @@
       },
       "country": {
         "sentence": "Locuiesc în {blank}",
-        "townNoMatch": "Nu am găsit niciun oraș sau nicio țară",
-        "newsSentence": "Arată-mi știri din {blank}"
+        "townNoMatch": "Nu s-a găsit niciun loc",
+        "newsSentence": "De unde vrei să citești știri? {blank}"
       },
       "follow": {
         "sentence": "Urmărește o poveste",
@@ -766,10 +775,10 @@
       },
       "facts": {
         "suggestedByMera": "Sugerat de Mera",
-        "sentence": "Despre mine: {blank}",
-        "field": "Un lucru despre tine",
+        "sentence": "Ce ar trebui să știe Mera? {blank}",
+        "field": "Ceva ce ar trebui să știe Mera",
         "saveFailed": "Nu am putut salva acest fapt. Încearcă din nou.",
-        "sentenceMore": "Hai să mai adăugăm unul. Despre mine: {blank}",
+        "sentenceMore": "Ce altceva ar trebui să știe Mera? {blank}",
         "secured": "Protejat cu {{protocol}}",
         "securedBody": "Profilul tău rămâne pe telefonul tău",
         "didYouMean": "Ai vrut să spui:",
@@ -822,7 +831,9 @@
         "published_one": "articol publicat azi în toată lumea",
         "published_few": "articole publicate azi în toată lumea",
         "published_other": "de articole publicate azi în toată lumea",
-        "titleMore": "cu cea mai puternică funcție a lui Mera"
+        "titleMore": "cu cea mai puternică funcție a lui Mera",
+        "planTitle": "Mera AI este activat",
+        "planButton": "Configurează-ți profilul"
       },
       "ending": {
         "title": "Totul e gata",
@@ -1855,7 +1866,7 @@
     "pleaseWait": "Te rugăm să aștepți"
   },
   "facts": {
-    "addFact": "Adaugă un fapt",
+    "addFact": "Ce ar trebui să știe Mera?",
     "page": {
       "edit": "Editează",
       "impactfulEmpty": "Încă nu există știri pentru acest fapt în ultimele 48 de ore.",
@@ -2279,6 +2290,10 @@
             "headline": "Oprirea se face dintr-o atingere",
             "body": "Deschide povestea și oprește urmărirea. Cronologia adunată pleacă odată cu ea, așa că, dacă voiai doar o pauză, merită să știi că este o ștergere, nu o pauză.",
             "ask": "Ce se întâmplă cu cronologia dacă opresc urmărirea unei povești?"
+          },
+          "search": {
+            "headline": "Căutarea în știri",
+            "body": "Pictograma de căutare din partea de sus a filei Povești caută în știrile pe care le-a găsit Mera. Este pentru „ce s-a întâmplat cu lucrul acela”, nu pentru cercetare."
           }
         }
       },
@@ -3516,7 +3531,10 @@
       "fly": "Zbor des cu {blank}",
       "phone": "Telefonul meu este {blank}",
       "train": "Mă antrenez pentru {blank}",
-      "grow": "Cultiv {blank}"
+      "grow": "Cultiv {blank}",
+      "tellMe": "Spune-mi despre {blank}",
+      "showNews": "Arată-mi știri despre {blank}",
+      "care": "Îmi pasă de {blank}"
     },
     "starterHint": "Completează începutul ca să poți termina propoziția",
     "starterEnds": {
@@ -3585,6 +3603,24 @@
         "b": "trandafiri",
         "c": "plante aromatice",
         "d": "ardei iute"
+      },
+      "tellMe": {
+        "a": "vremea din Olanda",
+        "b": "mașinile electrice",
+        "c": "Formula 1",
+        "d": "prețurile locuințelor"
+      },
+      "showNews": {
+        "a": "inteligența artificială",
+        "b": "călătoriile spațiale",
+        "c": "festivalurile de film",
+        "d": "întârzierile trenurilor"
+      },
+      "care": {
+        "a": "bunăstarea animalelor",
+        "b": "aerul curat",
+        "c": "transportul public",
+        "d": "drepturile omului"
       }
     }
   },

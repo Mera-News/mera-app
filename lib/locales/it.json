@@ -363,8 +363,8 @@
       },
       "country": {
         "sentence": "Dove vivo: {blank}",
-        "townNoMatch": "Non abbiamo trovato località o Paesi",
-        "newsSentence": "Mostrami le notizie di: {blank}"
+        "townNoMatch": "Nessun luogo trovato",
+        "newsSentence": "Di quali luoghi vuoi leggere le notizie? {blank}"
       },
       "follow": {
         "sentence": "Segui una storia",
@@ -374,10 +374,10 @@
       },
       "facts": {
         "suggestedByMera": "Suggerito da Mera",
-        "sentence": "Su di me: {blank}",
-        "field": "Un fatto su di te",
+        "sentence": "Cosa dovrebbe sapere Mera? {blank}",
+        "field": "Qualcosa che Mera dovrebbe sapere",
         "saveFailed": "Non è stato possibile salvare questo fatto. Riprova.",
-        "sentenceMore": "Aggiungiamone un altro. Su di me: {blank}",
+        "sentenceMore": "Cos'altro dovrebbe sapere Mera? {blank}",
         "secured": "Protetto con {{protocol}}",
         "securedBody": "Il tuo profilo resta sul tuo telefono",
         "didYouMean": "Forse intendevi",
@@ -430,7 +430,9 @@
         "published_one": "articolo pubblicato oggi in tutto il mondo",
         "published_many": "di articoli pubblicati oggi in tutto il mondo",
         "published_other": "articoli pubblicati oggi in tutto il mondo",
-        "titleMore": "con la funzione più potente di Mera"
+        "titleMore": "con la funzione più potente di Mera",
+        "planTitle": "Mera AI è attiva",
+        "planButton": "Configura il tuo profilo"
       },
       "ending": {
         "title": "Tutto pronto",
@@ -1144,7 +1146,16 @@
       "field": "Città, cittadina, paese o nazione"
     },
     "pageRemoved": "{{name}} rimosso da Esplora",
-    "noPublications": "Nessuna testata selezionata"
+    "noPublications": "Nessuna testata selezionata",
+    "regionNamed": "Area di {{name}}",
+    "placeEmpty": "Nessuna novità oggi",
+    "sides": {
+      "places": "Luoghi",
+      "publications": "Testate"
+    },
+    "findPublication": "Trova una testata",
+    "addPlace": "Aggiungi un luogo",
+    "addPublication": "Aggiungi una testata"
   },
   "forYou": {
     "emptySection": {
@@ -1607,7 +1618,7 @@
     "pleaseWait": "Attendi"
   },
   "facts": {
-    "addFact": "Aggiungi un fatto",
+    "addFact": "Cosa dovrebbe sapere Mera?",
     "page": {
       "edit": "Modifica",
       "impactfulEmpty": "Nessuna storia per questo fatto nelle ultime 48 ore per ora.",
@@ -2146,6 +2157,10 @@
             "headline": "Fermarsi è un tocco",
             "body": "Apri la storia e smetti di seguire. La cronologia raccolta va con essa, così se volevi solo una pausa vale la pena sapere che questo è un elimina piuttosto che una pausa.",
             "ask": "Cosa succede alla cronologia se smetto di seguire una storia?"
+          },
+          "search": {
+            "headline": "Cercare nelle notizie",
+            "body": "L'icona di ricerca in alto nella scheda Storie cerca tra le notizie trovate da Mera. Serve per capire \"come è andata con quella cosa\", non per fare ricerche approfondite."
           }
         }
       },
@@ -3513,7 +3528,10 @@
       "fly": "Spesso volo con {blank}",
       "phone": "Il mio telefono è {blank}",
       "train": "Mi sto allenando per {blank}",
-      "grow": "Per hobby coltivo {blank}"
+      "grow": "Per hobby coltivo {blank}",
+      "tellMe": "Parlami di {blank}",
+      "showNews": "Mostrami notizie su {blank}",
+      "care": "Mi sta a cuore {blank}"
     },
     "starterHint": "Inserisce l'inizio così puoi completare la frase",
     "starterEnds": {
@@ -3582,6 +3600,24 @@
         "b": "rose",
         "c": "erbe aromatiche",
         "d": "peperoncini"
+      },
+      "tellMe": {
+        "a": "meteo olandese",
+        "b": "auto elettriche",
+        "c": "Formula 1",
+        "d": "prezzi delle case"
+      },
+      "showNews": {
+        "a": "intelligenza artificiale",
+        "b": "viaggi spaziali",
+        "c": "festival del cinema",
+        "d": "ritardi dei treni"
+      },
+      "care": {
+        "a": "il benessere animale",
+        "b": "l'aria pulita",
+        "c": "il trasporto pubblico",
+        "d": "il rispetto dei diritti umani"
       }
     }
   },

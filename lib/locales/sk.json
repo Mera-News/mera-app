@@ -585,7 +585,16 @@
       "field": "Mesto, mestečko, dedina alebo krajina"
     },
     "pageRemoved": "{{name}} bol odstránený z Explore",
-    "noPublications": "Nie je vybrané žiadne médium"
+    "noPublications": "Nie je vybrané žiadne médium",
+    "regionNamed": "Región {{name}}",
+    "placeEmpty": "Dnes tu nie je nič nové",
+    "sides": {
+      "places": "Miesta",
+      "publications": "Médiá"
+    },
+    "findPublication": "Nájsť médium",
+    "addPlace": "Pridať miesto",
+    "addPublication": "Pridať médium"
   },
   "forYou": {
     "emptySection": {
@@ -786,8 +795,8 @@
       },
       "country": {
         "sentence": "Kde bývam: {blank}",
-        "townNoMatch": "Nenašlo sa žiadne mesto ani krajina",
-        "newsSentence": "Ukážte mi správy z miesta: {blank}"
+        "townNoMatch": "Miesto sa nenašlo",
+        "newsSentence": "Odkiaľ chcete mať správy? {blank}"
       },
       "follow": {
         "sentence": "Sledovať príbeh",
@@ -797,10 +806,10 @@
       },
       "facts": {
         "suggestedByMera": "Navrhla Mera",
-        "sentence": "O mne: {blank}",
-        "field": "Fakt o vás",
+        "sentence": "Čo má Mera vedieť? {blank}",
+        "field": "Niečo, čo má Mera vedieť",
         "saveFailed": "Tento fakt sa nepodarilo uložiť. Skúste to znova.",
-        "sentenceMore": "Pridajme ešte jeden. O mne: {blank}",
+        "sentenceMore": "Čo ešte má Mera vedieť? {blank}",
         "secured": "Ochrana: {{protocol}}",
         "securedBody": "Váš profil zostáva vo vašom telefóne",
         "didYouMean": "Mysleli ste",
@@ -854,7 +863,9 @@
         "published_few": "články publikované dnes na celom svete",
         "published_many": "článkov publikovaných dnes na celom svete",
         "published_other": "článkov publikovaných dnes na celom svete",
-        "titleMore": "s najvýkonnejšou funkciou, akú Mera má"
+        "titleMore": "s najvýkonnejšou funkciou, akú Mera má",
+        "planTitle": "Plán Mera AI je zapnutý",
+        "planButton": "Nastavte si profil"
       },
       "ending": {
         "title": "Všetko je pripravené",
@@ -1906,7 +1917,7 @@
     "pleaseWait": "Počkaj prosím"
   },
   "facts": {
-    "addFact": "Pridať fakt",
+    "addFact": "Čo má Mera vedieť?",
     "page": {
       "edit": "Upraviť",
       "impactfulEmpty": "Za posledných 48 hodín zatiaľ nie sú žiadne správy k tomuto faktu.",
@@ -2333,6 +2344,10 @@
             "headline": "Prestať sledovať je jedno ťuknutie",
             "body": "Otvorte príbeh a prestaňte ho sledovať. Zhromaždená časová os odíde spolu s ním, takže ak ste chceli len pauzu, treba vedieť, že ide o vymazanie, nie o pozastavenie.",
             "ask": "Čo sa stane s časovou osou, ak prestanem sledovať príbeh?"
+          },
+          "search": {
+            "headline": "Vyhľadávanie správ",
+            "body": "Ikona hľadania v hornej časti karty Príbehy prehľadá správy, ktoré Mera našla. Slúži na zistenie, čo sa stalo s nejakou vecou, nie na výskum."
           }
         }
       },
@@ -3592,7 +3607,10 @@
       "fly": "Najčastejšie lietam so spoločnosťou {blank}",
       "phone": "Môj telefón je {blank}",
       "train": "Trénujem na {blank}",
-      "grow": "Pestujem {blank}"
+      "grow": "Pestujem {blank}",
+      "tellMe": "Povedzte mi o téme: {blank}",
+      "showNews": "Ukážte mi správy na tému: {blank}",
+      "care": "Záleží mi na téme: {blank}"
     },
     "starterHint": "Vloží začiatok vety, ktorú potom môžete dokončiť.",
     "starterEnds": {
@@ -3661,6 +3679,24 @@
         "b": "ruže",
         "c": "bylinky",
         "d": "čili papričky"
+      },
+      "tellMe": {
+        "a": "holandské počasie",
+        "b": "elektromobily",
+        "c": "Formula 1",
+        "d": "ceny domov"
+      },
+      "showNews": {
+        "a": "umelá inteligencia",
+        "b": "vesmírne lety",
+        "c": "filmové festivaly",
+        "d": "meškania vlakov"
+      },
+      "care": {
+        "a": "ochrana zvierat",
+        "b": "čisté ovzdušie",
+        "c": "verejná doprava",
+        "d": "ľudské práva"
       }
     }
   },

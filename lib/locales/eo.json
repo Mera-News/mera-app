@@ -539,7 +539,16 @@
       "field": "Urbo, urbeto, vilaĝo aŭ lando"
     },
     "pageRemoved": "Forigis {{name}} el Esplori",
-    "noPublications": "Neniu gazeto elektita"
+    "noPublications": "Neniu gazeto elektita",
+    "regionNamed": "Regiono ĉirkaŭ {{name}}",
+    "placeEmpty": "Hodiaŭ nenio nova ĉi tie",
+    "sides": {
+      "places": "Lokoj",
+      "publications": "Gazetoj"
+    },
+    "findPublication": "Trovi gazeton",
+    "addPlace": "Aldoni lokon",
+    "addPublication": "Aldoni gazeton"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Mi loĝas en {blank}",
-        "townNoMatch": "Neniu urbo aŭ lando trovita",
-        "newsSentence": "Montru al mi novaĵojn el {blank}"
+        "townNoMatch": "Neniu loko troviĝis",
+        "newsSentence": "De kie vi volas havi novaĵojn? {blank}"
       },
       "follow": {
         "sentence": "Sekvi rakonton",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Proponite de Mera",
-        "sentence": "Pri mi: {blank}",
-        "field": "Fakto pri vi",
+        "sentence": "Kion Mera devus scii? {blank}",
+        "field": "Io, kion Mera devus scii",
         "saveFailed": "Ne eblis konservi ĉi tiun faktron. Provu denove.",
-        "sentenceMore": "Ni aldonu ankoraŭ unu. Pri mi: {blank}",
+        "sentenceMore": "Kion alian Mera devus scii? {blank}",
         "secured": "Sekurigita per {{protocol}}",
         "securedBody": "Via profilo restas en via telefono",
         "didYouMean": "Ĉu vi volis diri",
@@ -790,7 +799,9 @@
         "noCard": "Por la provo ne necesas bankkarto.",
         "published_one": "artikolo publikigita tutmonde hodiaŭ",
         "published_other": "artikoloj publikigitaj tutmonde hodiaŭ",
-        "titleMore": "kun la plej potenca trajto de Mera"
+        "titleMore": "kun la plej potenca trajto de Mera",
+        "planTitle": "Mera AI estas ŝaltita",
+        "planButton": "Agordi vian profilon"
       },
       "ending": {
         "title": "Ĉio pretas",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Bonvolu atendi"
   },
   "facts": {
-    "addFact": "Aldoni faktoon",
+    "addFact": "Kion Mera devus scii?",
     "page": {
       "edit": "Redakti",
       "impactfulEmpty": "Ankoraŭ neniuj rakontoj por ĉi tiu fakto en la lastaj 48 horoj.",
@@ -2225,6 +2236,10 @@
             "headline": "Ĉesigo estas unu tuŝo",
             "body": "Malfermu la rakonton kaj ĉesu sekvi. La kolektita historia linio foriras kune kun ĝi, do se vi nur volis paŭzon, gravas scii, ke tio estas forigo kaj ne paŭzo.",
             "ask": "Kio okazas al la historia linio, se mi ĉesas sekvi rakonton?"
+          },
+          "search": {
+            "headline": "Serĉado de novaĵoj",
+            "body": "La serĉilo ĉe la supro de la langeto Rakontoj serĉas en la novaĵoj, kiujn Mera trovis. Ĝi estas por «kio okazis kun tiu afero», ne por esplorado."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Mi ofte flugas per {blank}",
       "phone": "Mia telefono estas {blank}",
       "train": "Mi trejniĝas por {blank}",
-      "grow": "Mi kultivas {blank}"
+      "grow": "Mi kultivas {blank}",
+      "tellMe": "Rakontu al mi pri {blank}",
+      "showNews": "Montru al mi novaĵojn pri {blank}",
+      "care": "Mi zorgas pri {blank}"
     },
     "starterHint": "Enmetas la komencon, por ke vi povu fini la frazon",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "rozojn",
         "c": "spicherbojn",
         "d": "kapsiketojn"
+      },
+      "tellMe": {
+        "a": "nederlanda vetero",
+        "b": "elektraj aŭtoj",
+        "c": "Formulo 1",
+        "d": "domprezoj"
+      },
+      "showNews": {
+        "a": "artefarita inteligenteco",
+        "b": "kosmovojaĝado",
+        "c": "filmfestivaloj",
+        "d": "malfruoj de trajnoj"
+      },
+      "care": {
+        "a": "bonstato de bestoj",
+        "b": "pura aero",
+        "c": "publika transporto",
+        "d": "homaj rajtoj"
       }
     }
   },

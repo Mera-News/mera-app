@@ -585,7 +585,16 @@
       "field": "Miestas, miestelis, kaimas ar šalis"
     },
     "pageRemoved": "{{name}} pašalintas iš Naršyti",
-    "noPublications": "Leidinys nepasirinktas"
+    "noPublications": "Leidinys nepasirinktas",
+    "regionNamed": "Regionas: {{name}}",
+    "placeEmpty": "Šiandien čia nieko naujo nėra",
+    "sides": {
+      "places": "Vietos",
+      "publications": "Leidiniai"
+    },
+    "findPublication": "Rasti leidinį",
+    "addPlace": "Pridėti vietą",
+    "addPublication": "Pridėti leidinį"
   },
   "forYou": {
     "emptySection": {
@@ -786,8 +795,8 @@
       },
       "country": {
         "sentence": "Kur gyvenu: {blank}",
-        "townNoMatch": "Tokio miesto ar šalies nerasta",
-        "newsSentence": "Rodyti naujienas: {blank}"
+        "townNoMatch": "Vieta nerasta",
+        "newsSentence": "Iš kur nori gauti naujienų? {blank}"
       },
       "follow": {
         "sentence": "Sekti istoriją",
@@ -797,10 +806,10 @@
       },
       "facts": {
         "suggestedByMera": "Mera siūlo",
-        "sentence": "Apie mane: {blank}",
-        "field": "Faktas apie tave",
+        "sentence": "Ką Mera turėtų žinoti? {blank}",
+        "field": "Kažkas, ką Mera turėtų žinoti",
         "saveFailed": "Nepavyko išsaugoti šio fakto. Bandykite dar kartą.",
-        "sentenceMore": "Pridėkime dar vieną. Apie mane: {blank}",
+        "sentenceMore": "Ko dar Mera turėtų žinoti? {blank}",
         "secured": "Apsauga: {{protocol}}",
         "securedBody": "Tavo profilis lieka tavo telefone",
         "didYouMean": "Turbūt turėjote omenyje",
@@ -854,7 +863,9 @@
         "published_few": "straipsniai, paskelbti visame pasaulyje šiandien",
         "published_many": "straipsnių, paskelbtų visame pasaulyje šiandien",
         "published_other": "straipsnių, paskelbtų visame pasaulyje šiandien",
-        "titleMore": "su galingiausia Mera funkcija"
+        "titleMore": "su galingiausia Mera funkcija",
+        "planTitle": "Mera AI įjungta",
+        "planButton": "Susikurk profilį"
       },
       "ending": {
         "title": "Viskas paruošta",
@@ -1906,7 +1917,7 @@
     "pleaseWait": "Palaukite"
   },
   "facts": {
-    "addFact": "Pridėti faktą",
+    "addFact": "Ką Mera turėtų žinoti?",
     "page": {
       "edit": "Redaguoti",
       "impactfulEmpty": "Per paskutines 48 valandas šiam faktui naujienų dar nėra.",
@@ -2333,6 +2344,10 @@
             "headline": "Nustoti sekti vienu paspaudimu",
             "body": "Atidarykite istoriją ir nustokite sekti. Kartu dingsta ir surinkta laiko juosta, todėl jei tik norite pertraukos, verta žinoti, kad tai ištrynimas, o ne pauzė.",
             "ask": "Kas nutinka laiko juostai, jei nustoju sekti istoriją?"
+          },
+          "search": {
+            "headline": "Naujienų paieška",
+            "body": "Paieškos piktograma skirtuko „Istorijos“ viršuje ieško tarp Mera surastų naujienų. Ji skirta klausimui „kas ten nutiko su tuo reikalu“, o ne išsamiems tyrimams."
           }
         }
       },
@@ -3592,7 +3607,10 @@
       "fly": "Dažnai skraidau su {blank}",
       "phone": "Mano telefonas yra {blank}",
       "train": "Treniruojuosi {blank}",
-      "grow": "Auginu {blank}"
+      "grow": "Auginu {blank}",
+      "tellMe": "Papasakok apie {blank}",
+      "showNews": "Rodyk man naujienas apie {blank}",
+      "care": "Man rūpi {blank}"
     },
     "starterHint": "Įrašo pradžią, kad galėtum baigti sakinį",
     "starterEnds": {
@@ -3661,6 +3679,24 @@
         "b": "rožes",
         "c": "prieskonines žoleles",
         "d": "čili pipirus"
+      },
+      "tellMe": {
+        "a": "Nyderlandų orus",
+        "b": "elektromobilius",
+        "c": "Formulę 1",
+        "d": "būsto kainas"
+      },
+      "showNews": {
+        "a": "dirbtinį intelektą",
+        "b": "kosmines keliones",
+        "c": "kino festivalius",
+        "d": "traukinių vėlavimus"
+      },
+      "care": {
+        "a": "gyvūnų gerovė",
+        "b": "švarus oras",
+        "c": "viešasis transportas",
+        "d": "žmogaus teisės"
       }
     }
   },

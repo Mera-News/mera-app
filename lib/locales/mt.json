@@ -608,7 +608,16 @@
       "field": "Belt, belt żgħira, raħal jew pajjiż"
     },
     "pageRemoved": "Tneħħa {{name}} minn Explore",
-    "noPublications": "Ma ntgħażlet l-ebda pubblikazzjoni"
+    "noPublications": "Ma ntgħażlet l-ebda pubblikazzjoni",
+    "regionNamed": "Reġjun: {{name}}",
+    "placeEmpty": "Xejn ġdid hawn illum",
+    "sides": {
+      "places": "Postijiet",
+      "publications": "Pubblikazzjonijiet"
+    },
+    "findPublication": "Sib pubblikazzjoni",
+    "addPlace": "Żid post",
+    "addPublication": "Żid pubblikazzjoni"
   },
   "forYou": {
     "emptySection": {
@@ -817,8 +826,8 @@
       },
       "country": {
         "sentence": "Fejn ngħix: {blank}",
-        "townNoMatch": "Ma nstabet l-ebda belt jew pajjiż",
-        "newsSentence": "Urini aħbarijiet minn: {blank}"
+        "townNoMatch": "Ma nstab ebda post",
+        "newsSentence": "Minn fejn tixtieq aħbarijiet? {blank}"
       },
       "follow": {
         "sentence": "Segwi storja",
@@ -828,10 +837,10 @@
       },
       "facts": {
         "suggestedByMera": "Issuġġerit minn Mera",
-        "sentence": "Dwari: {blank}",
-        "field": "Fatt dwarek",
+        "sentence": "X'għandha tkun taf Mera? {blank}",
+        "field": "Xi ħaġa li Mera għandha tkun taf",
         "saveFailed": "Ma stajniex nisalvaw dan il-fatt. Erġa' pprova.",
-        "sentenceMore": "Ejja nżidu wieħed ieħor. Dwari: {blank}",
+        "sentenceMore": "X'aktar għandha tkun taf Mera? {blank}",
         "secured": "Protett b'{{protocol}}",
         "securedBody": "Il-profil tiegħek jibqa' fuq it-telefon tiegħek",
         "didYouMean": "Ridt tgħid",
@@ -886,7 +895,9 @@
         "published_few": "artikli ppubblikati madwar id-dinja illum",
         "published_many": "artiklu ppubblikat madwar id-dinja illum",
         "published_other": "artiklu ppubblikat madwar id-dinja illum",
-        "titleMore": "bl-aktar karatteristika qawwija ta' Mera"
+        "titleMore": "bl-aktar karatteristika qawwija ta' Mera",
+        "planTitle": "Mera AI mixgħul",
+        "planButton": "Issettja l-profil tiegħek"
       },
       "ending": {
         "title": "Kollox lest",
@@ -1957,7 +1968,7 @@
     "pleaseWait": "Jekk jogħġbok stenna"
   },
   "facts": {
-    "addFact": "Żid fatt",
+    "addFact": "X'għandha tkun taf Mera?",
     "page": {
       "edit": "Editja",
       "impactfulEmpty": "Għadu ma hemm l-ebda storja għal dan il-fatt fl-aħħar 48 siegħa.",
@@ -2387,6 +2398,10 @@
             "headline": "It-twaqqif huwa taptap wieħed",
             "body": "Iftaħ l-istorja u waqqaf is-segwitu. Il-kronoloġija miġbura titlef miegħu, allura jekk ridt biss pawża, għandek tkun taf li dan huwa tħassir u mhux waqfa.",
             "ask": "X'jiġri lill-kronoloġija jekk nieqaf nissegwi storja?"
+          },
+          "search": {
+            "headline": "Tiftix fl-aħbarijiet",
+            "body": "L-ikona tat-tiftix fil-quċċata tat-tab Stejjer tfittex fl-aħbarijiet li sabet Mera. Hija maħsuba għal \"x'ġara minn dik il-ħaġa\", mhux għar-riċerka."
           }
         }
       },
@@ -3668,7 +3683,10 @@
       "fly": "Spiss insiefer ma’ {blank}",
       "phone": "It-telefown tiegħi huwa {blank}",
       "train": "Qed nitħarreġ għal {blank}",
-      "grow": "Inkabbar {blank}"
+      "grow": "Inkabbar {blank}",
+      "tellMe": "Għidli dwar {blank}",
+      "showNews": "Urini aħbarijiet dwar {blank}",
+      "care": "Importanti għalija: {blank}"
     },
     "starterHint": "Jimla l-bidu biex tkun tista' tlesti s-sentenza",
     "starterEnds": {
@@ -3737,6 +3755,24 @@
         "b": "ward",
         "c": "ħxejjex aromatiċi",
         "d": "bżar jaħraq"
+      },
+      "tellMe": {
+        "a": "it-temp fl-Olanda",
+        "b": "il-karozzi elettriċi",
+        "c": "il-Formula 1",
+        "d": "il-prezzijiet tad-djar"
+      },
+      "showNews": {
+        "a": "l-intelliġenza artifiċjali",
+        "b": "l-ivvjaġġar fl-ispazju",
+        "c": "il-festivals tal-films",
+        "d": "id-dewmien tal-ferroviji"
+      },
+      "care": {
+        "a": "il-benessri tal-annimali",
+        "b": "l-arja nadifa",
+        "c": "it-trasport pubbliku",
+        "d": "id-drittijiet tal-bniedem"
       }
     }
   },

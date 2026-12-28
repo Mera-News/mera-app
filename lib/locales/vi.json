@@ -335,8 +335,8 @@
       },
       "country": {
         "sentence": "Tôi sống ở {blank}",
-        "townNoMatch": "Không tìm thấy thành phố hoặc quốc gia nào",
-        "newsSentence": "Cho tôi xem tin tức từ {blank}"
+        "townNoMatch": "Không tìm thấy địa điểm nào",
+        "newsSentence": "Bạn muốn đọc tin tức từ đâu? {blank}"
       },
       "follow": {
         "sentence": "Theo dõi một câu chuyện",
@@ -346,10 +346,10 @@
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
-        "sentence": "Về tôi: {blank}",
-        "field": "Một điều về bạn",
+        "sentence": "Mera nên biết gì? {blank}",
+        "field": "Điều Mera nên biết",
         "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại.",
-        "sentenceMore": "Thêm một điều nữa nhé. Về tôi: {blank}",
+        "sentenceMore": "Mera nên biết thêm gì? {blank}",
         "secured": "Được bảo vệ bởi {{protocol}}",
         "securedBody": "Hồ sơ của bạn được lưu trên điện thoại",
         "didYouMean": "Ý bạn là",
@@ -400,7 +400,9 @@
         "without": "Tiếp tục không dùng Mera AI",
         "noCard": "Không cần thẻ thanh toán để dùng thử.",
         "published_other": "bài báo được đăng trên toàn thế giới hôm nay",
-        "titleMore": "với tính năng mạnh nhất của Mera"
+        "titleMore": "với tính năng mạnh nhất của Mera",
+        "planTitle": "Mera AI đã bật",
+        "planButton": "Thiết lập hồ sơ của bạn"
       },
       "ending": {
         "title": "Bạn đã sẵn sàng",
@@ -1097,7 +1099,16 @@
       "field": "Thành phố, thị trấn, làng hoặc quốc gia"
     },
     "pageRemoved": "Đã xóa {{name}} khỏi Khám phá",
-    "noPublications": "Chưa chọn nguồn tin nào"
+    "noPublications": "Chưa chọn nguồn tin nào",
+    "regionNamed": "Khu vực {{name}}",
+    "placeEmpty": "Hôm nay chưa có tin mới",
+    "sides": {
+      "places": "Địa điểm",
+      "publications": "Báo"
+    },
+    "findPublication": "Tìm báo",
+    "addPlace": "Thêm địa điểm",
+    "addPublication": "Thêm báo"
   },
   "forYou": {
     "emptySection": {
@@ -1537,7 +1548,7 @@
     "pleaseWait": "Vui lòng đợi"
   },
   "facts": {
-    "addFact": "Thêm một dữ kiện",
+    "addFact": "Mera nên biết gì?",
     "page": {
       "edit": "Sửa",
       "impactfulEmpty": "Chưa có câu chuyện nào cho dữ kiện này trong 48 giờ qua.",
@@ -2073,6 +2084,10 @@
             "headline": "Dừng là một nhấn",
             "body": "Mở câu chuyện và dừng theo dõi. Dòng thời gian được tập hợp đi cùng với nó, vì vậy nếu bạn chỉ muốn một khoảng nghỉ nó đáng biết đây là xóa chứ không phải một tạm dừng.",
             "ask": "Điều gì xảy ra với dòng thời gian nếu tôi ngừng theo dõi một câu chuyện?"
+          },
+          "search": {
+            "headline": "Tìm kiếm tin tức",
+            "body": "Biểu tượng tìm kiếm ở đầu tab Câu chuyện giúp bạn tìm trong số tin Mera đã thu thập. Tính năng này dùng để xem lại \"vụ đó đã xảy ra chuyện gì\", không phải để nghiên cứu."
           }
         }
       },
@@ -3412,7 +3427,10 @@
       "fly": "Tôi thường bay với {blank}",
       "phone": "Điện thoại của tôi là {blank}",
       "train": "Tôi đang tập luyện cho {blank}",
-      "grow": "Tôi trồng {blank}"
+      "grow": "Tôi trồng {blank}",
+      "tellMe": "Kể cho tôi nghe về {blank}",
+      "showNews": "Cho tôi xem tin tức về {blank}",
+      "care": "Tôi quan tâm đến {blank}"
     },
     "starterHint": "Điền phần đầu câu để bạn có thể hoàn thành câu",
     "starterEnds": {
@@ -3481,6 +3499,24 @@
         "b": "hoa hồng",
         "c": "rau thơm",
         "d": "ớt"
+      },
+      "tellMe": {
+        "a": "thời tiết Hà Lan",
+        "b": "xe điện",
+        "c": "Công thức 1",
+        "d": "giá nhà"
+      },
+      "showNews": {
+        "a": "trí tuệ nhân tạo",
+        "b": "du hành vũ trụ",
+        "c": "liên hoan phim",
+        "d": "tàu hỏa trễ giờ"
+      },
+      "care": {
+        "a": "phúc lợi động vật",
+        "b": "không khí sạch",
+        "c": "giao thông công cộng",
+        "d": "nhân quyền"
       }
     }
   },

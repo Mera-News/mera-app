@@ -562,7 +562,16 @@
       "field": "Grad, mjesto, selo ili država"
     },
     "pageRemoved": "Uklonjeno {{name}} iz odjeljka Istraži",
-    "noPublications": "Nije odabran nijedan izvor"
+    "noPublications": "Nije odabran nijedan izvor",
+    "regionNamed": "Regija {{name}}",
+    "placeEmpty": "Danas ovdje nema ništa novo",
+    "sides": {
+      "places": "Mjesta",
+      "publications": "Izvori"
+    },
+    "findPublication": "Pronađi izvor",
+    "addPlace": "Dodaj mjesto",
+    "addPublication": "Dodaj izvor"
   },
   "forYou": {
     "emptySection": {
@@ -755,8 +764,8 @@
       },
       "country": {
         "sentence": "Gdje živim: {blank}",
-        "townNoMatch": "Nije pronađeno nijedno mjesto ni država",
-        "newsSentence": "Pokaži mi vijesti iz: {blank}"
+        "townNoMatch": "Mjesto nije pronađeno",
+        "newsSentence": "Odakle želiš vijesti? {blank}"
       },
       "follow": {
         "sentence": "Prati priču",
@@ -766,10 +775,10 @@
       },
       "facts": {
         "suggestedByMera": "Predložila Mera",
-        "sentence": "O meni: {blank}",
-        "field": "Činjenica o tebi",
+        "sentence": "Što Mera treba znati? {blank}",
+        "field": "Nešto što Mera treba znati",
         "saveFailed": "Nije moguće spremiti tu činjenicu. Pokušaj ponovno.",
-        "sentenceMore": "Dodajmo još jednu. O meni: {blank}",
+        "sentenceMore": "Što još Mera treba znati? {blank}",
         "secured": "Zaštita: {{protocol}}",
         "securedBody": "Vaš profil ostaje na vašem telefonu",
         "didYouMean": "Jesi li mislio:",
@@ -822,7 +831,9 @@
         "published_one": "članak objavljen diljem svijeta danas",
         "published_few": "članka objavljena diljem svijeta danas",
         "published_other": "članaka objavljeno diljem svijeta danas",
-        "titleMore": "uz najmoćniju značajku koju Mera nudi"
+        "titleMore": "uz najmoćniju značajku koju Mera nudi",
+        "planTitle": "Mera AI je uključen",
+        "planButton": "Postavi svoj profil"
       },
       "ending": {
         "title": "Sve je spremno",
@@ -1855,7 +1866,7 @@
     "pleaseWait": "Pričekaj"
   },
   "facts": {
-    "addFact": "Dodaj činjenicu",
+    "addFact": "Što Mera treba znati?",
     "page": {
       "edit": "Uredi",
       "impactfulEmpty": "Za ovu činjenicu još nema priča u posljednjih 48 sati.",
@@ -2279,6 +2290,10 @@
             "headline": "Prestanak praćenja je jedan dodir",
             "body": "Otvori priču i prestani pratiti. Vremenska crta ide s njom, pa ako si samo htio pauzu, dobro je znati da je to brisanje, a ne pauza.",
             "ask": "Što se događa s vremenskom crtom ako prestanem pratiti priču?"
+          },
+          "search": {
+            "headline": "Pretraživanje vijesti",
+            "body": "Ikona za pretraživanje na vrhu kartice Priče pretražuje vijesti koje je Mera pronašla. Služi za pitanje „što se dogodilo s tom stvari“, a ne za istraživanje."
           }
         }
       },
@@ -3516,7 +3531,10 @@
       "fly": "Često letim avionom kompanije {blank}",
       "phone": "Moj telefon je {blank}",
       "train": "Treniram za {blank}",
-      "grow": "Kod kuće uzgajam {blank}"
+      "grow": "Kod kuće uzgajam {blank}",
+      "tellMe": "Reci mi nešto o {blank}",
+      "showNews": "Pokaži mi vijesti o {blank}",
+      "care": "Stalo mi je do {blank}"
     },
     "starterHint": "Upisuje početak da možeš dovršiti rečenicu",
     "starterEnds": {
@@ -3585,6 +3603,24 @@
         "b": "ruže",
         "c": "začinsko bilje",
         "d": "čili papričice"
+      },
+      "tellMe": {
+        "a": "nizozemskom vremenu",
+        "b": "električnim automobilima",
+        "c": "Formuli 1",
+        "d": "cijenama kuća"
+      },
+      "showNews": {
+        "a": "umjetnoj inteligenciji",
+        "b": "svemirskim putovanjima",
+        "c": "filmskim festivalima",
+        "d": "kašnjenjima vlakova"
+      },
+      "care": {
+        "a": "dobrobiti životinja",
+        "b": "čistog zraka",
+        "c": "javnog prijevoza",
+        "d": "ljudskih prava"
       }
     }
   },

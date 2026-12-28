@@ -397,8 +397,8 @@
       },
       "country": {
         "sentence": "Miejsce zamieszkania: {blank}",
-        "townNoMatch": "Nie znaleziono miasta ani kraju",
-        "newsSentence": "Pokaż wiadomości z miejsca: {blank}"
+        "townNoMatch": "Nie znaleziono takiego miejsca",
+        "newsSentence": "Z jakich miejsc chcesz czytać wiadomości? {blank}"
       },
       "follow": {
         "sentence": "Śledź historię",
@@ -408,10 +408,10 @@
       },
       "facts": {
         "suggestedByMera": "Podpowiedź Mery",
-        "sentence": "O mnie: {blank}",
-        "field": "Fakt o Tobie",
+        "sentence": "Co Mera powinna wiedzieć? {blank}",
+        "field": "Coś, o czym Mera powinna wiedzieć",
         "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie.",
-        "sentenceMore": "Dodajmy jeszcze jeden fakt. O mnie: {blank}",
+        "sentenceMore": "Co jeszcze Mera powinna wiedzieć? {blank}",
         "secured": "Ochrona: {{protocol}}",
         "securedBody": "Twój profil zostaje na Twoim telefonie",
         "didYouMean": "Czy chodziło o",
@@ -465,7 +465,9 @@
         "published_few": "artykuły opublikowane dziś na całym świecie",
         "published_many": "artykułów opublikowanych dziś na całym świecie",
         "published_other": "artykułów opublikowanych dziś na całym świecie",
-        "titleMore": "z najmocniejszą funkcją Mera"
+        "titleMore": "z najmocniejszą funkcją Mera",
+        "planTitle": "Mera AI jest włączona",
+        "planButton": "Skonfiguruj swój profil"
       },
       "ending": {
         "title": "Wszystko gotowe",
@@ -1189,7 +1191,16 @@
       "field": "Miasto, miejscowość, wieś lub kraj"
     },
     "pageRemoved": "Usunięto {{name}} z sekcji Odkrywaj",
-    "noPublications": "Nie wybrano źródła"
+    "noPublications": "Nie wybrano źródła",
+    "regionNamed": "Region: {{name}}",
+    "placeEmpty": "Dziś nie ma tu nic nowego",
+    "sides": {
+      "places": "Miejsca",
+      "publications": "Portale"
+    },
+    "findPublication": "Znajdź portal",
+    "addPlace": "Dodaj miejsce",
+    "addPublication": "Dodaj portal"
   },
   "forYou": {
     "emptySection": {
@@ -1667,7 +1678,7 @@
     "pleaseWait": "Proszę czekać"
   },
   "facts": {
-    "addFact": "Dodaj fakt",
+    "addFact": "Co Mera powinna wiedzieć?",
     "page": {
       "edit": "Edytuj",
       "impactfulEmpty": "Na razie brak historii dla tego faktu w ciągu ostatnich 48 godzin.",
@@ -2208,6 +2219,10 @@
             "headline": "Zatrzymanie to jeden dotyk",
             "body": "Otwórz historię i przestań śledzić. Zebrana oś czasu idzie z tym, więc jeśli chciałeś tylko przerwy, warto wiedzieć, że to jest usunięcie, a nie pauza.",
             "ask": "Co się stanie z osią czasu, jeśli przestanę śledzić historię?"
+          },
+          "search": {
+            "headline": "Wyszukiwanie wiadomości",
+            "body": "Ikona wyszukiwania u góry zakładki Historie przeszukuje wiadomości, które znalazła Mera. Służy do sprawdzenia, co się stało w danej sprawie, a nie do badań."
           }
         }
       },
@@ -3602,7 +3617,10 @@
       "fly": "Często latam {blank}",
       "phone": "Mój telefon to {blank}",
       "train": "Trenuję do {blank}",
-      "grow": "W ogrodzie hoduję {blank}"
+      "grow": "W ogrodzie hoduję {blank}",
+      "tellMe": "Opowiedz mi o {blank}",
+      "showNews": "Pokaż mi wiadomości o {blank}",
+      "care": "Zależy mi na {blank}"
     },
     "starterHint": "Wstawia początek zdania, aby można było je samodzielnie dokończyć",
     "starterEnds": {
@@ -3671,6 +3689,24 @@
         "b": "róże",
         "c": "zioła",
         "d": "papryczki chili"
+      },
+      "tellMe": {
+        "a": "holenderskiej pogodzie",
+        "b": "samochodach elektrycznych",
+        "c": "Formule 1",
+        "d": "cenach mieszkań"
+      },
+      "showNews": {
+        "a": "sztucznej inteligencji",
+        "b": "podróżach kosmicznych",
+        "c": "festiwalach filmowych",
+        "d": "opóźnieniach pociągów"
+      },
+      "care": {
+        "a": "dobrostanie zwierząt",
+        "b": "czystym powietrzu",
+        "c": "transporcie publicznym",
+        "d": "prawach człowieka"
       }
     }
   },

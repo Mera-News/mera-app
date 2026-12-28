@@ -585,7 +585,16 @@
       "field": "Mesto, kraj, vas ali država"
     },
     "pageRemoved": "{{name}} je odstranjen iz Raziskovanja",
-    "noPublications": "Ni izbranega medija"
+    "noPublications": "Ni izbranega medija",
+    "regionNamed": "Regija {{name}}",
+    "placeEmpty": "Danes tukaj ni nič novega",
+    "sides": {
+      "places": "Kraji",
+      "publications": "Mediji"
+    },
+    "findPublication": "Poiščite medij",
+    "addPlace": "Dodajte kraj",
+    "addPublication": "Dodajte medij"
   },
   "forYou": {
     "emptySection": {
@@ -786,8 +795,8 @@
       },
       "country": {
         "sentence": "Kje živim: {blank}",
-        "townNoMatch": "Mesta ali države ni mogoče najti",
-        "newsSentence": "Pokaži mi novice iz: {blank}"
+        "townNoMatch": "Kraja ni bilo mogoče najti",
+        "newsSentence": "Od kod želite novice? {blank}"
       },
       "follow": {
         "sentence": "Spremljaj zgodbo",
@@ -797,10 +806,10 @@
       },
       "facts": {
         "suggestedByMera": "Predlaga Mera",
-        "sentence": "O meni: {blank}",
-        "field": "Dejstvo o vas",
+        "sentence": "Kaj naj Mera ve? {blank}",
+        "field": "Nekaj, kar naj Mera ve",
         "saveFailed": "Tega dejstva ni bilo mogoče shraniti. Poskusite znova.",
-        "sentenceMore": "Dodajmo še eno. O meni: {blank}",
+        "sentenceMore": "Kaj še naj Mera ve? {blank}",
         "secured": "Zaščita: {{protocol}}",
         "securedBody": "Vaš profil ostane na vašem telefonu",
         "didYouMean": "Ali si mislil?",
@@ -854,7 +863,9 @@
         "published_two": "članka, objavljena po vsem svetu danes",
         "published_few": "članki, objavljeni po vsem svetu danes",
         "published_other": "člankov, objavljenih po vsem svetu danes",
-        "titleMore": "z najmočnejšo funkcijo, ki jo ponuja Mera"
+        "titleMore": "z najmočnejšo funkcijo, ki jo ponuja Mera",
+        "planTitle": "Mera AI je vklopljen",
+        "planButton": "Nastavite svoj profil"
       },
       "ending": {
         "title": "Vse je pripravljeno",
@@ -1906,7 +1917,7 @@
     "pleaseWait": "Počakajte"
   },
   "facts": {
-    "addFact": "Dodaj dejstvo",
+    "addFact": "Kaj naj Mera ve o vas?",
     "page": {
       "edit": "Uredi",
       "impactfulEmpty": "Za to dejstvo v zadnjih 48 urah še ni zgodb.",
@@ -2333,6 +2344,10 @@
             "headline": "Prenehanje je en tap",
             "body": "Odprite zgodbo in prenehajte slediti. Zbrana časovnica gre z njo, zato je dobro vedeti, da je to brisanje in ne pavza, če ste želeli le odmor.",
             "ask": "Kaj se zgodi s časovnico, če prenehate slediti zgodbi?"
+          },
+          "search": {
+            "headline": "Iskanje po novicah",
+            "body": "Ikona za iskanje na vrhu zavihka Zgodbe išče med novicami, ki jih je našla Mera. Namenjena je vprašanjem o tem, kaj se je zgodilo z neko stvarjo, ne raziskovanju."
           }
         }
       },
@@ -3592,7 +3607,10 @@
       "fly": "Pogosto letim z letalsko družbo {blank}",
       "phone": "Moj telefon je {blank}",
       "train": "Treniram za {blank}",
-      "grow": "Doma gojim {blank}"
+      "grow": "Doma gojim {blank}",
+      "tellMe": "Povejte mi o temi: {blank}",
+      "showNews": "Pokažite mi novice: {blank}",
+      "care": "Zanima me: {blank}"
     },
     "starterHint": "Vnese začetek stavka, da ga lahko dokončate",
     "starterEnds": {
@@ -3661,6 +3679,24 @@
         "b": "vrtnice",
         "c": "zelišča",
         "d": "čili paprike"
+      },
+      "tellMe": {
+        "a": "nizozemsko vreme",
+        "b": "električni avtomobili",
+        "c": "Formula 1",
+        "d": "cene stanovanj"
+      },
+      "showNews": {
+        "a": "umetna inteligenca",
+        "b": "vesoljska potovanja",
+        "c": "filmski festivali",
+        "d": "zamude vlakov"
+      },
+      "care": {
+        "a": "dobrobit živali",
+        "b": "čist zrak",
+        "c": "javni prevoz",
+        "d": "človekove pravice"
       }
     }
   },

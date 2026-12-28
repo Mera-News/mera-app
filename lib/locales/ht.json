@@ -539,7 +539,16 @@
       "field": "Vil, bouk, vilaj oswa peyi"
     },
     "pageRemoved": "{{name}} retire nan Explore",
-    "noPublications": "Ou poko chwazi okenn piblikasyon"
+    "noPublications": "Ou poko chwazi okenn piblikasyon",
+    "regionNamed": "Rejyon {{name}}",
+    "placeEmpty": "Pa gen anyen nouvo isit la jodi a",
+    "sides": {
+      "places": "Kote",
+      "publications": "Piblikasyon"
+    },
+    "findPublication": "Chèche yon piblikasyon",
+    "addPlace": "Ajoute yon kote",
+    "addPublication": "Ajoute yon piblikasyon"
   },
   "forYou": {
     "emptySection": {
@@ -724,8 +733,8 @@
       },
       "country": {
         "sentence": "Mwen rete nan {blank}",
-        "townNoMatch": "Pa jwenn okenn vil oswa peyi",
-        "newsSentence": "Montre m nouvèl ki soti nan {blank}"
+        "townNoMatch": "Pa jwenn okenn kote",
+        "newsSentence": "Ki kote ou vle jwenn nouvèl? {blank}"
       },
       "follow": {
         "sentence": "Swiv yon istwa",
@@ -735,10 +744,10 @@
       },
       "facts": {
         "suggestedByMera": "Mera sijere",
-        "sentence": "Sou mwen: {blank}",
-        "field": "Yon detay sou ou",
+        "sentence": "Kisa Mera ta dwe konnen? {blank}",
+        "field": "Yon bagay pou Mera konnen",
         "saveFailed": "Pa t ka sove detay sa a. Eseye ankò.",
-        "sentenceMore": "Ann ajoute yon lòt. Sou mwen: {blank}",
+        "sentenceMore": "Kisa ankò Mera ta dwe konnen? {blank}",
         "secured": "Sekirize ak {{protocol}}",
         "securedBody": "Pwofil ou rete sou telefon ou",
         "didYouMean": "Èske ou te vle di",
@@ -790,7 +799,9 @@
         "noCard": "Pa bezwen kat bank pou esè gratis la.",
         "published_one": "atik pibliye atravè mond lan jodi a",
         "published_other": "atik pibliye atravè mond lan jodi a",
-        "titleMore": "ak fonksyon Mera ki pi pwisan an"
+        "titleMore": "ak fonksyon Mera ki pi pwisan an",
+        "planTitle": "Mera AI aktive",
+        "planButton": "Prepare profil ou"
       },
       "ending": {
         "title": "Ou fin pare!",
@@ -1804,7 +1815,7 @@
     "pleaseWait": "Tanpri tann yon ti moman"
   },
   "facts": {
-    "addFact": "Ajoute yon reyalite",
+    "addFact": "Kisa Mera ta dwe konnen?",
     "page": {
       "edit": "Modifye",
       "impactfulEmpty": "Pa gen istwa pou reyalite sa a nan 48 dènye èdtan yo ankò.",
@@ -2225,6 +2236,10 @@
             "headline": "Kanpe swiv se yon sèl tap",
             "body": "Louvri istwa a epi kanpe swiv li. Kwonoloji ranmase a ale avèk li, kidonk si w sèlman te vle yon repo, sonje se yon efasman e non yon pòz.",
             "ask": "Kisa k rive ak kwonoloji a si mwen kanpe swiv yon istwa?"
+          },
+          "search": {
+            "headline": "Chèche nan nouvèl yo",
+            "body": "Ikòn rechèch ki anlè nan onglè Istwa a chèche nan nouvèl Mera te jwenn yo. Li fèt pou \"kisa ki te pase ak zafè sa a\", pa pou fè rechèch apwofondi."
           }
         }
       },
@@ -3440,7 +3455,10 @@
       "fly": "Mwen souvan vwayaje ak {blank}",
       "phone": "Telefòn mwen se {blank}",
       "train": "Mwen ap antrene pou {blank}",
-      "grow": "Mwen renmen plante {blank}"
+      "grow": "Mwen renmen plante {blank}",
+      "tellMe": "Pale m de {blank}",
+      "showNews": "Montre m nouvèl sou {blank}",
+      "care": "Sa ki enpòtan pou mwen: {blank}"
     },
     "starterHint": "Li ranpli kòmansman an pou ou ka fini fraz la",
     "starterEnds": {
@@ -3509,6 +3527,24 @@
         "b": "woz",
         "c": "fèy santi bon",
         "d": "piman"
+      },
+      "tellMe": {
+        "a": "tan an nan Peyiba",
+        "b": "machin elektrik",
+        "c": "Formula 1",
+        "d": "pri kay"
+      },
+      "showNews": {
+        "a": "entèlijans atifisyèl",
+        "b": "vwayaj nan lespas",
+        "c": "festival fim",
+        "d": "reta tren"
+      },
+      "care": {
+        "a": "byennèt bèt",
+        "b": "lè pwòp",
+        "c": "transpò piblik",
+        "d": "dwa moun"
       }
     }
   },
