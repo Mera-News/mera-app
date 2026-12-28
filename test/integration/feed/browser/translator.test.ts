@@ -29,6 +29,23 @@ describe('resolveSource', () => {
     expect(await make({ sourceHint: 'fr' }).tr.resolveSource(page({ declaredLanguage: 'de' }))).toBe('fr');
   });
 
+  // prahaar.in sends a phone to /amp/, and its Marathi article was left alone as Hindi (owner's phone).
+  it.each(['https://www.pub.com/article/amp/', 'https://pub.com/article/', 'https://m.pub.com/article?utm=1', 'https://amp.pub.com/article'])(
+    'knows the article on the copy a site sends phones to: %s',
+    async (url) => {
+      detect.mockResolvedValue('hi');
+      expect(await make({ sourceHint: 'mr' }).tr.resolveSource(page({ url }))).toBe('mr');
+      expect(await make({ sourceHint: 'mr' }).tr.resolveSource(page({ url: 'https://pub.com/amplifier' }))).toBe('hi');
+    },
+  );
+
+  it('between two languages the detector mixes up, the declared one decides', async () => {
+    const { tr } = make();
+    detect.mockResolvedValue('hi');
+    expect(await tr.resolveSource(page({ url: 'https://pub.com/other', declaredLanguage: 'mr-IN' }))).toBe('mr');
+    expect(await tr.resolveSource(page({ url: 'https://pub.com/other', declaredLanguage: 'en' }))).toBe('hi');
+  });
+
   it('detects the language on any other page, and falls back to the declared one only when detection cannot say', async () => {
     const { tr } = make({ sourceHint: 'fr' });
     expect(await tr.resolveSource(page({ url: 'https://pub.com/other' }))).toBe('de');

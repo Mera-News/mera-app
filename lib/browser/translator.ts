@@ -104,15 +104,28 @@ function chunksFor(texts: string[], maxItems: number, maxChars: number): string[
   return out;
 }
 
-const sameUrl = (a: string, b: string | undefined) => {
+// Sites send a phone to their mobile or AMP copy of the article: still the article.
+const bare = (url: string) => {
+  const u = new URL(url);
+  return u.hostname.replace(/^(www|m|mobile|amp)\./, '') + u.pathname.replace(/(\/amp)?\/*$/, '');
+};
+const sameArticle = (a: string, b: string | undefined) => {
   if (!b) return false;
   try {
-    const x = new URL(a), y = new URL(b);
-    return x.origin + x.pathname === y.origin + y.pathname;
+    return bare(a) === bare(b);
   } catch {
     return false;
   }
 };
+
+/** Languages the phone's detector takes for one another (Marathi came back as Hindi). There, and only there, the
+ *  page's own declared language decides: a template that declares the wrong one says "en", which is in no group. */
+const LOOK_ALIKE = [['hi', 'mr', 'ne'], ['id', 'ms'], ['bs', 'hr', 'sr'], ['da', 'no'], ['cs', 'sk']];
+function pageLanguage(detected: string | null, declared: string | null | undefined): string | null {
+  if (!detected || !declared) return detected ?? declared ?? null;
+  const [a, b] = [detected, declared].map((c) => primarySubtag(canonicalizeLanguageCode(c) ?? c));
+  return LOOK_ALIKE.some((g) => g.includes(a) && g.includes(b)) ? declared : detected;
+}
 
 // ML Kit only knows bare tags ('zh', not 'zh-Hans'); iOS keeps the script to tell the Chinese scripts apart.
 export const nativeCode = (code: string) => (Platform.OS === 'android' ? primarySubtag(canonicalizeLanguageCode(code) ?? code) : code);
@@ -334,7 +347,7 @@ export function createPageTranslator(o: {
       page = freshPage();
       const p = page;
       // The page's text before its declared lang: site templates often declare "en" over other languages.
-      const raw = (sameUrl(info.url, o.articleUrl) ? o.sourceHint : null) ?? (await detectLanguage(info.sample)) ?? info.declaredLanguage;
+      const raw = (sameArticle(info.url, o.articleUrl) ? o.sourceHint : null) ?? pageLanguage(await detectLanguage(info.sample), info.declaredLanguage);
       const source = raw ? (canonicalizeLanguageCode(raw) ?? raw) : null;
       if (!source) {
         o.onNote({ kind: 'cannotTranslate' });
