@@ -22,6 +22,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Text } from '@/components/ui/text';
 import type TrackedStoryModel from '@/lib/database/models/TrackedStory';
 import { hapticLight } from '@/lib/haptics';
+import { setupNotice } from '@/components/custom/setup/setup-notice';
 import { useSetupOn } from '@/lib/setup/setup-store';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { storiesNotTrending } from '@/lib/onboarding-data/hot-topics';
@@ -30,7 +31,7 @@ import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type ListRenderItem, StyleSheet, View } from 'react-native';
+import { type ListRenderItem, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import FollowedStoryCard from './FollowedStoryCard';
 import { markStoriesOpened } from './use-stories-unopened';
@@ -80,22 +81,32 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     const counts = useOnboardingCounts();
 
     const renderItem: ListRenderItem<TrackedStoryModel> = useCallback(
-        ({ item }) => (
-            <FollowedStoryCard
-                story={item}
-                showCount
-                onPress={inSetup ? undefined : () => openTimeline(item)}
-                onLongPress={
-                    inSetup
-                        ? undefined
-                        : () => {
-                              hapticLight();
-                              setMenuTarget(item);
-                          }
-                }
-                onRemove={() => setConfirmTarget(item)}
-            />
-        ),
+        ({ item }) => {
+            const card = (
+                <FollowedStoryCard
+                    story={item}
+                    showCount
+                    onPress={inSetup ? undefined : () => openTimeline(item)}
+                    onLongPress={
+                        inSetup
+                            ? undefined
+                            : () => {
+                                  hapticLight();
+                                  setMenuTarget(item);
+                              }
+                    }
+                    onRemove={() => setConfirmTarget(item)}
+                />
+            );
+            // Round the card, so to a screen reader it stays text with its remove button.
+            return inSetup ? (
+                <Pressable accessible={false} onPress={() => setupNotice('story')} testID={`story-locked-${item.id}`}>
+                    {card}
+                </Pressable>
+            ) : (
+                card
+            );
+        },
         [inSetup, openTimeline, setMenuTarget, setConfirmTarget],
     );
 

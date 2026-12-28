@@ -17,6 +17,7 @@ import * as geo from '@/lib/database/services/geo-derivation-service';
 import { observeActive, trackStory } from '@/lib/database/services/tracked-story-service';
 import * as answers from '@/lib/onboarding-data/answers';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { beginSetup, endSetup } from '@/lib/setup/setup-store';
 import { toastManager } from '@/lib/toast-manager';
 import { setStoryKeepFor } from '@/lib/tracking/track-actions';
 import { initI18nEn } from '@/test/helpers';
@@ -86,6 +87,7 @@ beforeEach(() => {
     error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
 });
 afterEach(async () => {
+    await act(async () => endSetup());
     await settleWrites();
     jest.restoreAllMocks();
 });
@@ -134,6 +136,19 @@ it('a story with no articles yet says when it was followed, not when it was upda
     await render(<TrackedStoriesScreen />);
     expect(await screen.findByText(/^Followed since /)).toBeTruthy();
     expect(screen.queryByText(/^updated /)).toBeNull();
+});
+
+it('in setup a tap on a story says it opens later; it is still text to a screen reader, and its minus is its own', async () => {
+    const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
+    beginSetup('user-1');
+    await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'ECB rate decision' });
+    await render(page());
+    const card = await screen.findByTestId(/^story-locked-/);
+    expect(card.props.accessible).toBe(false);
+    await fireEvent.press(card);
+    expect(info.mock.calls.map(([line]) => line)).toEqual(['You can open this story after setup.']);
+    await fireEvent.press(screen.getByTestId(/^tracked-story-unfollow-/));
+    expect(info).toHaveBeenCalledTimes(1);
 });
 
 const tapFirstTrending = async () => {

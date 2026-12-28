@@ -11,6 +11,7 @@ import { HUNG_LOAD_MS } from '@/components/custom/explore/useScopeArticleList';
 import { __resetExploreWindowSupport, __resetWorldTopicsSupport } from '@/lib/article-service';
 import type { ExploreScope } from '@/lib/explore/scopes';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { beginSetup, endSetup } from '@/lib/setup/setup-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { initI18nEn, mockGql, mockGqlError, server, useStrictClock } from '@/test/helpers';
 import { articlesForCountry, newsArticle, pageOf, stableClusterId } from '@/test/mock-backend/fixtures/articles';
@@ -124,6 +125,22 @@ describe('preview cards', () => {
     expect(list().pointerEvents).toBeUndefined();
     await view.rerender(ui(false));
     expect(StyleSheet.flatten(list().contentContainerStyle).pointerEvents).toBe('auto');
+  });
+
+  it('in setup the cards take the tap and what stands round them does not; with no cards nothing does', async () => {
+    beginSetup('user-1');
+    serve([]);
+    const view = await render(<ScopeArticleList scope={WORLD} />);
+    const list = () => screen.getByTestId('explore-list', { includeHiddenElements: true }).props;
+    expect(StyleSheet.flatten(list().contentContainerStyle).pointerEvents).toBe('none');
+    await view.unmount();
+    serve(articlesForCountry(null).slice(0, 1));
+    await render(<ScopeArticleList scope={WORLD} />);
+    await waitFor(() => expect(screen.getByTestId('compact-card-more', { includeHiddenElements: true })).toBeTruthy());
+    expect(StyleSheet.flatten(list().contentContainerStyle).pointerEvents).toBe('auto');
+    expect(list().ListHeaderComponentStyle).toEqual({ pointerEvents: 'none' });
+    expect(list().ListFooterComponentStyle).toEqual({ pointerEvents: 'none' });
+    await act(async () => endSetup());
   });
 
   it('preview off keeps the ••• and publisher buttons', async () => {

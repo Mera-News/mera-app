@@ -7,7 +7,7 @@
 // usePageScrollTarget, and it paginates only while active. No link to the full publication page: each row's
 // publication name opens it.
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, View, type ListRenderItem } from 'react-native';
 import Animated, { runOnJS, useAnimatedScrollHandler, useComposedEventHandler, useSharedValue } from 'react-native-reanimated';
@@ -15,7 +15,7 @@ import Animated, { runOnJS, useAnimatedScrollHandler, useComposedEventHandler, u
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import type { ScopeListStatus } from '@/components/custom/explore/ScopeArticleList';
 import { HUNG_LOAD_MS } from '@/components/custom/explore/useScopeArticleList';
-import { PageTapsOffContext } from '@/components/custom/nav/page-active';
+import { useListTaps } from '@/components/custom/setup/setup-notice';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET, PAGE_TITLE_GAP } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { Box } from '@/components/ui/box';
@@ -108,9 +108,9 @@ export function ArticleList({
 }) {
     const { t } = useTranslation();
     const colors = useColors();
-    const tapsOff = useContext(PageTapsOffContext);
     const openArticle = useOpenArticle();
     const { articles, state, loadMoreState, hasMore, refreshing, loadMore, refresh, orderApplied } = result;
+    const taps = useListTaps(articles.length);
     useEffect(() => {
         if (active) onActive?.();
     }, [active, onActive]);
@@ -207,7 +207,7 @@ export function ArticleList({
                 paddingTop: headerHeight + PAGE_CONTENT_GAP,
                 paddingBottom: bottomClearance,
                 flexGrow: 1,
-                pointerEvents: tapsOff ? 'none' : 'auto',
+                pointerEvents: taps.content,
             }}
             refreshControl={
                 onPreviewPress ? undefined : <RefreshControl
@@ -225,8 +225,10 @@ export function ArticleList({
             onEndReachedThreshold={0.5}
             onContentSizeChange={notifyScrollTick}
             ListHeaderComponent={leading && orderApplied ? <View style={{ marginBottom: PAGE_TITLE_GAP }}>{leading}</View> : undefined}
+            ListHeaderComponentStyle={{ pointerEvents: taps.around }}
             ListEmptyComponent={empty}
             ListFooterComponent={footer}
+            ListFooterComponentStyle={{ pointerEvents: taps.around }}
         />
     );
 }

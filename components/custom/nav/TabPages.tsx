@@ -360,7 +360,8 @@ const TabPages: React.FC<TabPagesProps> = ({
   return (
     <View ref={rootRef} onLayout={measureRoot} style={styles.fill} testID={testID}>
       {/* Remove mode and the add field: a touch on the page ends them. A tap opens nothing under it, and the
-          page still scrolls: nothing may lie over it or claim its touch (PageTapsOffContext). Never
+          page still scrolls: nothing may lie over it or claim its touch (PageTapsOffContext). Where setup's
+          cover leaves the page open, the cards take the tap and say why they stay closed. Never
           collapsed: a view that comes and goes around the page would cut a scroll short. */}
       <View
         style={styles.fill}
@@ -369,7 +370,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         {...(removing || adding ? { onTouchEnd: endModes, onTouchCancel: endModes } : null)}
         {...(dead ? ({ accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const) : null)}
       >
-      <PageTapsOffContext.Provider value={removing || !!adding || dead}>
+      <PageTapsOffContext.Provider value={removing || (!!adding && !(setupOn && pageOpen))}>
       <SpotTopContext.Provider value={headerHeight}>
       <PagePager
           // A new set of pages is not a slide between two of them.

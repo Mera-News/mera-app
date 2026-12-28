@@ -50,6 +50,8 @@ export interface NotifiedToastOptions {
  * method here joins the one stack behind whatever card is already showing.
  */
 export interface ToastShowOptions {
+    /** Shown again with the same id, a card takes the old one's place. */
+    id?: string;
     /** null = persistent lane: stays until dismissed (toast-queue). */
     duration?: number | null;
     onClosed?: () => void;
@@ -171,11 +173,12 @@ class ToastManager {
     }
 
     /** Shared renderer for the simple title (+ body) toasts. Required at call time, like every toast module here. */
-    private showPlainToast(tone: ToastTone, title: string, message: string | undefined, duration: number) {
+    private showPlainToast(tone: ToastTone, title: string, message: string | undefined, duration: number, id?: string) {
         const React = require('react');
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         const MeraToast = require('@/components/custom/toast/MeraToast').default;
         this.toastInstance!.show({
+            id,
             duration,
             render: () => React.createElement(MeraToast, { tone, title, body: message || undefined }),
         });
@@ -216,13 +219,13 @@ class ToastManager {
      * Not debounced — these are short-lived, low-frequency UI hints, not error
      * spam. `message` is optional since some hints are label-only.
      */
-    showInfo(title: string, message?: string) {
+    showInfo(title: string, message?: string, id?: string) {
         if (!this.toastInstance) {
             logger.warn('[ToastManager] Toast instance not initialized. Call setToastInstance() first.');
             return;
         }
 
-        this.showPlainToast('info', title, message, TOAST_MIN_DURATION_MS);
+        this.showPlainToast('info', title, message, TOAST_MIN_DURATION_MS, id);
     }
 
     /**

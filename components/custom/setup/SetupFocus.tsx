@@ -1,7 +1,7 @@
 // Where the reader looks during a setup question: the dark cover with a hole round each thing that works, their
 // glows, the bubble at the button that adds more, and the tab bar's touches. The host draws it over the real screen.
 import React, { useEffect, useRef } from 'react';
-import { AccessibilityInfo, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
@@ -22,6 +22,7 @@ import {
 
 import SetupBubble, { hasBubble } from './SetupBubble';
 import SetupGlow, { useBreath } from './SetupGlow';
+import { setupNotice } from './setup-notice';
 
 const FADE_MS = 200;
 /** Then the bubble goes by itself, unless a screen reader is on. */
@@ -120,8 +121,8 @@ export default function SetupFocus({ step, added, sheet }: SetupFocusProps) {
             {/* Window points: a right-to-left layout would turn `left` round. */}
             <View style={[StyleSheet.absoluteFill, styles.window]}>{lights ? <Glows breath={breath} /> : null}</View>
             {pointed && top !== null ? <SetupBubble step={pointed} top={top} breath={breath} /> : null}
-            {/* The closed tabs answer nothing, and a tap on them must not reach the page under a floating bar. */}
-            <View style={[styles.tabs, { height: barTop }]} onStartShouldSetResponder={() => true} testID="setup-tabs-off" />
+            {/* Over the closed tabs: a tap says so, and does not reach the page under a floating bar. */}
+            <Pressable accessible={false} style={[styles.tabs, { height: barTop }]} onPress={() => setupNotice('tab')} testID="setup-tabs-off" />
         </>
     );
 }

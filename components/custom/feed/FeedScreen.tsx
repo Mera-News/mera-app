@@ -92,7 +92,7 @@ import { useLeaveFallback } from '@/components/custom/for-you/fact-list-rows';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { formatCount } from '@/lib/algorithms/format-count';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
-import { PageTapsOffContext } from '@/components/custom/nav/page-active';
+import { useListTaps } from '@/components/custom/setup/setup-notice';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import FeedShortcuts from '@/components/custom/feed/FeedShortcuts';
 import { ArticleSuggestionCard } from '@/components/custom/cards/ArticleSuggestionCard';
@@ -115,10 +115,11 @@ import type { FeedListItem } from '@/lib/stores/feed-list-selector';
 import { useFeedOrderStore, type Verdict } from '@/lib/stores/feed-order-store';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
+import { useSetupOn } from '@/lib/setup/setup-store';
 import { MOTION } from '@/lib/motion';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
-import React, { useCallback, useContext, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, View, type LayoutChangeEvent } from 'react-native';
 import { useIsFocused } from 'expo-router';
@@ -272,7 +273,6 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   const { t } = useTranslation();
   const colors = useColors();
   const listEndClearance = useListEndClearance();
-  const tapsOff = useContext(PageTapsOffContext);
   // "Focused" for everything this screen used to gate on the tab: the visible
   // page of the focused tab. Leaving the page is a blur (skips flush, ingest
   // pauses), exactly as switching away from the old Feed tab was.
@@ -335,6 +335,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   const appLanguage = useAppLanguage();
   const hasNotRead = notReadCount != null && notReadCount > 0;
   const tailUpgrade = upgradeFrom !== null && hasNotRead;
+  const inSetup = useSetupOn();
   // The Unread section's header names how many articles it holds, live. It stays for the session,
   // so at 0 it says they are read instead.
   const allRead = notReadCount === 0;
@@ -356,8 +357,8 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
       ? t('feed.notRead.divider')
       : undefined;
   const notReadDividerAction = useMemo(
-    () => (tailUpgrade ? <ReadHoldUpgradeButton testID="feed-tail-upgrade" align="center" /> : undefined),
-    [tailUpgrade],
+    () => (tailUpgrade && !inSetup ? <ReadHoldUpgradeButton testID="feed-tail-upgrade" align="center" /> : undefined),
+    [tailUpgrade, inSetup],
   );
   // A not-read story Mera discards flies down and its slot closes (LeavingCard); this drops it even when its
   // row never mounted.
@@ -421,6 +422,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     [openSuggestion, markOpenedByLink, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, picksCount, notReadDivider, notReadDividerBody, allRead, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, onLeaveGone],
   );
 
+  const taps = useListTaps(listData.length);
   const keyExtractor = useCallback((item: FeedEntry) => item.id, []);
 
   // The footer is the end card (Add a fact, then Refresh), then the shortcut
@@ -638,11 +640,13 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
           // Clear of the Mera button (derived; see tab-bar.ts).
           paddingBottom: listEndClearance,
           flexGrow: 1,
-          pointerEvents: tapsOff ? 'none' : 'auto',
+          pointerEvents: taps.content,
         }}
         ListHeaderComponent={headerNode ?? undefined}
+        ListHeaderComponentStyle={{ pointerEvents: taps.around }}
         ListEmptyComponent={renderEmpty() ?? undefined}
         ListFooterComponent={listFooter ?? undefined}
+        ListFooterComponentStyle={{ pointerEvents: taps.around }}
         initialNumToRender={4}
         // 7 → 5 (Area B). Feed cards are tall — roughly one per screen — so 7
         // screens of retained cells is far more than scrolling needs, and every

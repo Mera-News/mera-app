@@ -186,8 +186,10 @@ it('the Feed opens nothing and still scrolls, clear of the card', async () => {
     await waitFor(() => expect(line()).toBe(FEED()));
     await waitFor(() => expect(list().data).toHaveLength(2));
     await act(async () => reportSetupCardHeight(300));
-    // The taps are off on the content only: on the list itself it would stop scrolling.
-    expect(StyleSheet.flatten(list().contentContainerStyle).pointerEvents).toBe('none');
+    // The cards answer, what stands round them does not; the list itself is never touched, or it would not scroll.
+    expect(StyleSheet.flatten(list().contentContainerStyle).pointerEvents).toBe('auto');
+    expect(list().ListHeaderComponentStyle).toEqual({ pointerEvents: 'none' });
+    expect(list().ListFooterComponentStyle).toEqual({ pointerEvents: 'none' });
     expect(list().pointerEvents).toBeUndefined();
     expect(list().scrollEnabled).not.toBe(false);
     expect(StyleSheet.flatten(list().contentContainerStyle).paddingBottom).toBeGreaterThan(300);
@@ -196,7 +198,7 @@ it('the Feed opens nothing and still scrolls, clear of the card', async () => {
     await act(async () => void fireEvent.press(screen.getByTestId('page-pill-profile', HIDDEN)));
     expect(screen.getByTestId('feed-pages-pager-panel-feed', HIDDEN).props.pointerEvents).toBe('auto');
     await act(async () => endSetup());
-    expect(StyleSheet.flatten(list().contentContainerStyle).pointerEvents).toBe('auto');
+    expect(list().ListHeaderComponentStyle).toEqual({ pointerEvents: 'auto' });
 });
 
 it('seconds after the first fact, it says it is finding stories, and the first ones land under setup', async () => {

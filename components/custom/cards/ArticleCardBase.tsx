@@ -25,6 +25,7 @@ import { HERO_TARGET_PX } from '@/lib/images/upgrade-image-url';
 import { recordHeroLoad } from '@/lib/images/image-resolution-stats';
 import { useTranslation } from 'react-i18next';
 import SimilarArticlesRow from '@/components/custom/cards/SimilarArticlesRow';
+import { useCardTaps } from '@/components/custom/setup/setup-notice';
 
 /**
  * ArticleCardBase — the full-size feed card CHROME, extracted verbatim from
@@ -151,15 +152,15 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   publicationName,
   countryCode,
   place,
-  onPublicationPress,
+  onPublicationPress: ownPublicationPress,
   isNew = false,
   recyclingKey,
   dimmed = false,
   read = false,
   showRecency = true,
   flat = false,
-  onPress,
-  zoomHref,
+  onPress: ownPress,
+  zoomHref: ownHref,
   children,
   footer,
   testID,
@@ -172,6 +173,11 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   similarVariant = 'similar',
 }) => {
   const { t } = useTranslation();
+  const { onPress, zoomHref, onPublicationPress, locked } = useCardTaps({
+    onPress: ownPress,
+    zoomHref: ownHref,
+    onPublicationPress: ownPublicationPress,
+  });
   // The similar-articles line is off (owner) until it says something the order does not.
   const reports = similarVariant === 'reports';
   const similarCount = SIMILAR_ARTICLES_LINE_ENABLED || reports ? similarCountProp : undefined;
@@ -319,7 +325,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
           </Box>
           {/* No title at all: the app's own fallback copy, already in the
               reader's language, never runtime-translated. */}
-          <View ref={titleRef} collapsable={false} testID="headline-box" style={{ minHeight: headline.minHeight }}>
+          <View ref={titleRef} collapsable={false} testID="headline-box" style={{ minHeight: headline.minHeight, pointerEvents: locked ? 'none' : 'auto' }}>
             <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
               <View style={glyph ? { flexShrink: 1 } : { flex: 1 }}>
                 {headline.swapped ? <Appear>{titleText}</Appear> : titleText}
@@ -334,7 +340,12 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
           {children}
         </VStack>
       </Box>
-      {footer ? <Box className={similarCount != null ? 'px-4 pt-2' : 'px-4 pb-4 pt-2'}>{footer}</Box> : null}
+      {footer ? (
+        // In setup a tap on the row is a tap on the card.
+        <Box testID="card-footer" className={similarCount != null ? 'px-4 pt-2' : 'px-4 pb-4 pt-2'} style={{ pointerEvents: locked ? 'none' : 'auto' }}>
+          {footer}
+        </Box>
+      ) : null}
       {similarCount != null ? (
         <Box className="px-4 pb-4 pt-1">
           <SimilarArticlesRow count={similarCount} variant={similarVariant} />

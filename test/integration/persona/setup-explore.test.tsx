@@ -138,9 +138,10 @@ const focus = () => act(async () => void fireEvent(field()!, 'focus'));
 const done = () => screen.queryByTestId('explore-add-done');
 const tip = () => screen.queryByTestId('setup-bubble');
 const body = () => screen.getByTestId('world-pages-body', hidden).props;
-/** The news takes no taps, and nothing round it claims the touch: on iOS that would stop the list scrolling. */
+/** The news answers a tap itself (it says it is locked), and nothing round it claims the touch: on iOS that would
+ *  stop the list scrolling. */
 const onlyScrolls = () => {
-    expect(screen.getAllByTestId('scope-list', hidden)[0].props.tapsOff).toBe(true);
+    expect(screen.getAllByTestId('scope-list', hidden)[0].props.tapsOff).toBe(false);
     expect(Object.keys(body()).filter((k) => k.includes('Responder'))).toEqual([]);
 };
 const step = (to: Parameters<typeof setSetupStep>[0]) => act(async () => setSetupStep(to));
@@ -262,6 +263,8 @@ it('Places opens on its field with the keyboard down, only that row and the news
     await type('zzm');
     await screen.findByTestId('explore-add-town-0');
     await waitFor(() => expect(lit()).toEqual({ field: 'marked', check: 'marked', list: 'next' }));
+    // Under the cover it answers nothing.
+    expect(screen.getAllByTestId('scope-list', hidden)[0].props.tapsOff).toBe(true);
     await press('explore-add-clear');
     expect(field()!.props.value).toBe('');
     await waitFor(() => expect(lit()).toEqual({ field: 'next', check: 'marked', page: null }));

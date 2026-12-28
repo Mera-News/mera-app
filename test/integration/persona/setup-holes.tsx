@@ -3,6 +3,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import { useSetupHoles, type SetupHole } from '@/lib/setup/setup-store';
+import { useToastQueue } from '@/lib/toast/toast-queue';
 
 export const seen: { holes: Readonly<Record<string, SetupHole>> } = { holes: {} };
 /** Rendered beside the screen. */
@@ -22,3 +23,6 @@ export function measureAt(x: number, y: number, w: number, h: number) {
     seen.holes = {};
     measureInWindow().mockImplementation((cb: (...at: number[]) => void) => cb(x, y, w, h));
 }
+
+/** What every toast in the deck says. */
+export const toastLines = () => useToastQueue.getState().entries.map((e) => (e.render({ id: e.id }) as React.ReactElement<{ title: string }>).props.title);

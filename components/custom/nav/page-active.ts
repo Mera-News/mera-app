@@ -18,7 +18,7 @@ export interface PageActiveSource {
 /** Outside TabPages a screen is always the visible one. */
 const ALWAYS_ACTIVE: PageActiveSource = { isActive: () => true, subscribe: () => () => {} };
 
-/** Set by TabPages while a tap on the page must open nothing (setup, Explore's remove mode and add field).
+/** Set by TabPages while a tap on the page must open nothing (Explore's remove mode and add field).
  *  The lists take the taps off their CONTENT, so they still scroll: on iOS a view round a list that
  *  claims the touch (the JS responder) stops the list scrolling. */
 export const PageTapsOffContext = createContext(false);

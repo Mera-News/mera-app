@@ -28,6 +28,7 @@ import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
 import { COMPACT_TARGET_PX } from '@/lib/images/upgrade-image-url';
 import { useColors } from '@/lib/theme/tokens';
 import SimilarArticlesRow from '@/components/custom/cards/SimilarArticlesRow';
+import { useCardTaps } from '@/components/custom/setup/setup-notice';
 
 /**
  * ArticleCompactCardBase — the compact card CHROME. Purely presentational:
@@ -200,14 +201,14 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   recyclingKey,
   dimmed = false,
   read = false,
-  onPress,
-  zoomHref,
-  onLongPress,
+  onPress: ownPress,
+  zoomHref: ownHref,
+  onLongPress: ownLongPress,
   metaAccessory,
   priorityAccessory,
   testID,
-  onOverflow,
-  onPublicationPress,
+  onOverflow: ownOverflow,
+  onPublicationPress: ownPublicationPress,
   accessibilityActions,
   onAccessibilityAction,
   spokenPriority,
@@ -218,6 +219,13 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   showRecency = true,
 }) => {
   const { t } = useTranslation();
+  const { onPress, zoomHref, onLongPress, onOverflow, onPublicationPress, locked } = useCardTaps({
+    onPress: ownPress,
+    zoomHref: ownHref,
+    onLongPress: ownLongPress,
+    onOverflow: ownOverflow,
+    onPublicationPress: ownPublicationPress,
+  });
   // The similar-articles line is off (owner) until it says something the order does not.
   const reports = similarVariant === 'reports';
   const similarCount = SIMILAR_ARTICLES_LINE_ENABLED || reports ? similarCountProp : undefined;
@@ -358,7 +366,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
                   image's height when there is. */}
               {/* Half a headline line of space above and below the headline (owner). */}
               <Box className="justify-center" style={{ flexGrow: 1, paddingVertical: HEADLINE_LINE_BOX / 2 }}>
-                <View ref={titleRef} collapsable={false} testID="headline-box" style={{ minHeight: headline.minHeight }}>
+                <View ref={titleRef} collapsable={false} testID="headline-box" style={{ minHeight: headline.minHeight, pointerEvents: locked ? 'none' : 'auto' }}>
                   <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
                     <View style={glyph ? { flexShrink: 1 } : { flex: 1 }}>
                       {headline.swapped ? <Appear>{titleText}</Appear> : titleText}

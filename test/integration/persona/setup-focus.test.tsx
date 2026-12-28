@@ -1,6 +1,6 @@
 // Where the reader looks during a setup question: the cover and its holes, and the bubble. Real: the host's
 // layer over a screen and the setup store. The screens' own reports are tested with each screen.
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
@@ -23,7 +23,10 @@ import {
     type SetupHole,
     type SetupStep,
 } from '@/lib/setup/setup-store';
+import { toastManager } from '@/lib/toast-manager';
+import { resetToastQueue, toastApi } from '@/lib/toast/toast-queue';
 import { initI18nEn, useFakeClock } from '@/test/helpers';
+import { toastLines } from './setup-holes';
 
 const hidden = { includeHiddenElements: true };
 const hole = (at: Partial<SetupHole> = {}): SetupHole => ({ x: 14, y: 60, w: 374, h: 46, r: 23, level: 'next', ...at });
@@ -61,6 +64,15 @@ describe('the cover', () => {
         await render(focus());
         expect(screen.getByTestId('setup-cover', hidden).props).toMatchObject({ pointerEvents: 'none', accessibilityElementsHidden: true });
         expect(styleOf('setup-tabs-off')).toMatchObject({ bottom: 0, height: 83 });
+    });
+
+    it('says so when a closed tab is tapped, one line at a time', async () => {
+        toastManager.setToastInstance(toastApi);
+        await render(focus());
+        await fireEvent.press(screen.getByTestId('setup-tabs-off'));
+        await fireEvent.press(screen.getByTestId('setup-tabs-off'));
+        expect(toastLines()).toEqual(['You can use this tab after setup.']);
+        resetToastQueue();
     });
 
     it('opens where a thing is reported, and closes with it or with the question', async () => {
