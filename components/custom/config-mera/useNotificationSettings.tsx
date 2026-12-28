@@ -14,14 +14,14 @@ const AUTO_SAVE_DELAY_MS = 800;
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 interface UseNotificationSettingsOptions {
-    /** Onboarding reads only the on/off state and never saves hours (the step owns them). */
-    isOnboarding: boolean;
+    /** Setup's reminder question: no "enabled" message, it would only repeat the phone's own dialog. */
+    inSetup: boolean;
     toast: ReturnType<typeof useToast>;
 }
 
-export function useNotificationSettings({ isOnboarding, toast }: UseNotificationSettingsOptions) {
+export function useNotificationSettings({ inSetup, toast }: UseNotificationSettingsOptions) {
     const { t } = useTranslation();
-    const [isLoading, setIsLoading] = useState(!isOnboarding);
+    const [isLoading, setIsLoading] = useState(true);
     const [saveState, setSaveState] = useState<SaveState>('idle');
     const [isEnabling, setIsEnabling] = useState(false);
     const [isDisabling, setIsDisabling] = useState(false);
@@ -30,17 +30,11 @@ export function useNotificationSettings({ isOnboarding, toast }: UseNotification
     const [osRefused, setOsRefused] = useState(false);
     const [selectedHours, setSelectedHours] = useState<number[]>([]);
 
-    // Load all notification settings on mount (preferences mode only)
     useEffect(() => {
-        if (isOnboarding) {
-            checkPushStatus();
-            return;
-        }
         loadAllSettings();
-        // Run-once-on-mount branch keyed by isOnboarding; the loader/status
-        // helpers are stable and excluded to keep this a mount-time effect.
+        // A mount-time read; the loader is left out on purpose.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isOnboarding]);
+    }, []);
 
     const readOsRefused = async (enabled: boolean) => {
         if (enabled) return;
@@ -48,17 +42,6 @@ export function useNotificationSettings({ isOnboarding, toast }: UseNotification
             setOsRefused(await hasUserDeniedPermissions());
         } catch {
             // Unknown: show nothing rather than a wrong claim.
-        }
-    };
-
-    const checkPushStatus = async () => {
-        try {
-            const userId = await resolveCurrentUserId();
-            const userPersona = await AccountService.getUserPersona(userId);
-            setNotificationsEnabled(!!userPersona?.notificationsEnabled);
-            void readOsRefused(!!userPersona?.notificationsEnabled);
-        } catch {
-            // Silently handle
         }
     };
 
@@ -135,8 +118,7 @@ export function useNotificationSettings({ isOnboarding, toast }: UseNotification
             setOsRefused(false);
             setNotificationsEnabled(true);
 
-            // In onboarding iOS has just asked: the message would only repeat the answer.
-            if (isOnboarding && !fromSettingsReturn) return;
+            if (inSetup && !fromSettingsReturn) return;
             toast.show({
                 render: () => (
                     <MeraToast
@@ -217,7 +199,7 @@ export function useNotificationSettings({ isOnboarding, toast }: UseNotification
         }
     };
 
-    // ── Auto-save (preferences mode) ────────────────────────────────────
+    // ── Auto-save ────────────────────────────────────
     //
     // The hours save on their own, AUTO_SAVE_DELAY_MS after the last change.
     // There used to be a "Save Preferences" button far below the toggle, and
@@ -268,7 +250,7 @@ export function useNotificationSettings({ isOnboarding, toast }: UseNotification
 
     const handleHoursChange = (hours: number[]) => {
         setSelectedHours(hours);
-        if (isOnboarding || !notificationsEnabled) return;
+        if (!notificationsEnabled) return;
         if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
         if (hours.length === 0) {
             // Nothing to save: an enabled notification needs at least one hour.

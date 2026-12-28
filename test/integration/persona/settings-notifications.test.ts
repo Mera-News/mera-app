@@ -75,9 +75,9 @@ const toastTitles = () =>
 
 type Options = Partial<Parameters<typeof useNotificationSettings>[0]>;
 async function mount(options: Options = {}) {
-    const props = { isOnboarding: false, toast: toastApi, ...options };
+    const props = { inSetup: false, toast: toastApi, ...options };
     const hook = await renderHook((p: Options) => useNotificationSettings({ ...props, ...p }), { initialProps: {} as Options });
-    if (!props.isOnboarding) await waitFor(() => expect(hook.result.current.isLoading).toBe(false));
+    await waitFor(() => expect(hook.result.current.isLoading).toBe(false));
     return hook;
 }
 
@@ -153,14 +153,6 @@ describe('notification settings', () => {
             expect(toastTitles()).toEqual(['Load Failed']);
         });
 
-        it('onboarding mode reads only the enabled flag and is never "loading"', async () => {
-            serverPersona({ notificationsEnabled: true, window: [3] });
-            const { result } = await mount({ isOnboarding: true });
-
-            expect(result.current.isLoading).toBe(false);
-            await waitFor(() => expect(result.current.notificationsEnabled).toBe(true));
-            expect(result.current.selectedHours).toEqual([]);
-        });
     });
 
     // ---------------------------------------------------------------------------------------------
@@ -272,19 +264,6 @@ describe('notification settings', () => {
             expect(sent).toEqual([]);
         });
 
-        it('onboarding never auto-saves', async () => {
-            const sent = recordWindows();
-            const { result } = await mount({ isOnboarding: true });
-            useFakeClock(NOW);
-
-            await act(() => result.current.handleHoursChange([6]));
-            await act(async () => {
-                await jest.advanceTimersByTimeAsync(AUTO_SAVE_DELAY_MS * 2);
-            });
-
-            expect(sent).toEqual([]);
-        });
-
         it('a failed save shows "Save Failed" and the error state', async () => {
             server.use(mockGqlError('UpdateNotificationWindow', 'INTERNAL_SERVER_ERROR'));
             const { result } = await mount();
@@ -321,9 +300,9 @@ describe('notification settings', () => {
             expect(toastTitles()).toEqual(['Notifications Enabled']);
         });
 
-        it('onboarding turns them on without the message: iOS has only just asked', async () => {
+        it('setup turns them on without the message: the phone has only just asked', async () => {
             const sent = recordMutation('UpdateNotificationsEnabled', 'updateNotificationsEnabled');
-            const { result } = await mount({ isOnboarding: true });
+            const { result } = await mount({ inSetup: true });
 
             await act(async () => {
                 await result.current.handleEnableNotifications();

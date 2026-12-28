@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { useToast } from '@/components/ui/toast';
 import { VStack } from '@/components/ui/vstack';
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +16,11 @@ import HourPicker from '@/components/custom/notifications/HourPicker';
 import { useNotificationSettings } from './useNotificationSettings';
 import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-panel/DrillDownHeader';
 import { useColors } from '@/lib/theme/tokens';
+import * as Notifications from 'expo-notifications';
+import { View } from 'react-native';
+import { savePendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
+import { useReportSetupBand } from '@/components/custom/setup/use-setup-band';
+import { advanceSetup, useSetupStep } from '@/lib/setup/setup-store';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 
 
@@ -25,8 +30,12 @@ interface NotificationSettingsScreenProps {
 
 /**
  * Settings > Notifications. Two controls: the push switch, and when Mera may
- * notify (the onboarding step's `HourPicker`, owner). The hours save on their
- * own through `useNotificationSettings`.
+ * notify (`HourPicker`, owner). The hours save on their own through
+ * `useNotificationSettings`.
+ *
+ * Setup's reminder question is this same screen: the wheel stands even with the
+ * switch off, nothing is written until Save, and Save keeps the hour, asks the
+ * phone and goes on whatever it answers.
  */
 const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({ onBack }) => {
     const { t } = useTranslation();
@@ -34,6 +43,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
     const toast = useToast();
     const insets = useSafeAreaInsets();
     const endClearance = useListEndClearance();
+    const inSetup = useSetupStep() === 'notifications';
     const {
         isLoading,
         saveState,
@@ -46,11 +56,42 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
         openDeviceSettings,
         handleDisableNotifications,
         handleHoursChange,
-    } = useNotificationSettings({ isOnboarding: false, toast });
+    } = useNotificationSettings({ inSetup, toast });
+
+    // Setup's hours, held until Save.
+    const [picked, setPicked] = useState<number[] | null>(null);
+    const latest = useRef<number[] | null>(null);
+    const hours = !inSetup ? selectedHours : (picked ?? (notificationsEnabled ? selectedHours : []));
+    const band = useReportSetupBand(inSetup && !isLoading);
+    const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+    const saving = useRef(false);
+    useEffect(() => {
+        if (!inSetup) saving.current = false;
+    }, [inSetup]);
+
+    const changeSetupHours = (next: number[]) => {
+        latest.current = next;
+        setPicked(next);
+    };
+
+    const saveInSetup = async () => {
+        if (saving.current) return;
+        saving.current = true;
+        // The wheel's hour may already be there, and then there was no change to remember. 8 is the wheel's own start.
+        const chosen = latest.current ?? (hours.length > 0 ? hours : [8]);
+        await savePendingNotificationHours(chosen);
+        handleHoursChange(chosen);
+        if (!notificationsEnabled) {
+            // Only the phone's own question holds the reader; a phone already asked answers at once.
+            const status = await Notifications.requestPermissionsAsync().then((r) => r.status, () => null);
+            if (status === 'granted') void handleEnableNotifications();
+        }
+        advanceSetup();
+    };
 
     const saveStatusLine = () => {
         // Nothing picked: the server takes no empty list, so say what to do.
-        if (selectedHours.length === 0) {
+        if (hours.length === 0) {
             return (
                 <Text
                     testID="notifications-zero-times"
@@ -136,19 +177,31 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
 
     const body = () => (
         <ScrollView
+            ref={scroll}
+            // In setup the page rests at its end, so Save stands above the card.
+            onContentSizeChange={inSetup ? () => scroll.current?.scrollToEnd({ animated: false }) : undefined}
+            onScroll={inSetup ? band.onLayout : undefined}
+            scrollEventThrottle={16}
             testID="notifications-scroll"
             className="flex-1"
             contentContainerStyle={{ paddingTop: SUBPAGE_TOP_GAP, paddingBottom: endClearance }}
             showsVerticalScrollIndicator={false}
         >
             {pushRow()}
-            {notificationsEnabled ? (
+            {notificationsEnabled || inSetup ? (
                 <VStack className="mx-4" space="md">
                     <Text className="font-semibold" size="md" style={{ color: colors.ink }} accessibilityRole="header">
                         {t('you.notifications.when')}
                     </Text>
-                    <HourPicker hours={selectedHours} onChange={handleHoursChange} />
-                    <Box style={{ minHeight: 24 }}>{saveStatusLine()}</Box>
+                    {/* The setup card's bright thing. */}
+                    <View ref={band.ref} onLayout={band.onLayout} collapsable={false}>
+                        <HourPicker
+                            hours={hours}
+                            onChange={inSetup ? changeSetupHours : handleHoursChange}
+                            onSave={inSetup ? () => void saveInSetup() : undefined}
+                        />
+                    </View>
+                    <Box style={{ minHeight: 24 }}>{inSetup ? null : saveStatusLine()}</Box>
                 </VStack>
             ) : null}
         </ScrollView>

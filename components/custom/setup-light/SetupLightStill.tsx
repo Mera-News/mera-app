@@ -20,8 +20,8 @@ export const CHECK: [y: number, x: number[]][] = [
 ];
 const LIT = new Set(CHECK.flatMap(([y, xs]) => xs.map((x) => `${x - 195},${y - 188.5}`)));
 
-const UNIT = 12.4; // a field shape's unit at size 1, as in the light's loop
-const KIND = [3, 0, 1, 2]; // hexagon, dot, card, triangle
+export const UNIT = 12.4; // a field shape's unit at size 1, as in the light's loop
+export const KIND = [3, 0, 1, 2]; // hexagon, dot, card, triangle
 const sizeAt = (strength: number) => UNIT * (0.38 + 0.72 * strength);
 
 /** The field round a middle: shapes 15 apart, rows 13 apart, every second row moved 7.5. */
@@ -49,14 +49,14 @@ export function stillPaths(midX: number, midY: number): { field: [strength: stri
 }
 
 /** `middle`: the y of the field's middle, 188.5 on an iPhone 13 and 136 on a small one. */
-export default function SetupLightStill({ width, middle }: { width: number; middle: number }) {
+export default function SetupLightStill({ width, middle, part }: { width: number; middle: number; part?: 'field' | 'check' }) {
     const dark = useThemeMode() === 'dark';
     const ink = useColors().ink;
     const color = dark ? '#EDEDED' : ink;
     const { field, check } = useMemo(() => stillPaths(width / 2, middle), [width, middle]);
     return (
         <Svg
-            testID="setup-light-still"
+            testID={part ? `setup-light-still-${part}` : 'setup-light-still'}
             pointerEvents="none"
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
@@ -64,8 +64,8 @@ export default function SetupLightStill({ width, middle }: { width: number; midd
             height={middle + 131}
         >
             {/* The drawing's middle is 32% of near white on dark, 24% of ink on light. */}
-            {field.map(([step, d]) => <Path key={step} d={d} fill={color} fillOpacity={Number(step) * (dark ? 1 : 0.75)} fillRule="evenodd" />)}
-            <Path testID="setup-light-check" d={check} fill={color} fillRule="evenodd" />
+            {part === 'check' ? null : field.map(([step, d]) => <Path key={step} d={d} fill={color} fillOpacity={Number(step) * (dark ? 1 : 0.75)} fillRule="evenodd" />)}
+            {part === 'field' ? null : <Path testID="setup-light-check" d={check} fill={color} fillRule="evenodd" />}
         </Svg>
     );
 }

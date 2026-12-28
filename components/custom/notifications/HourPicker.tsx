@@ -1,11 +1,10 @@
-// When Mera may notify, for the onboarding step and Settings > Notifications (owner: one picker). One
+// When Mera may notify, in Settings > Notifications, which is also setup's reminder question. One
 // hour wheel with Save under it; Save works at once for the hour shown, adds it and closes the
-// wheel. Saved hours show as chips ending in "+ Add", which reopens the wheel on the next free hour (in
-// setup a second tap closes it); a
+// wheel. Saved hours show as chips ending in "+ Add", which reopens the wheel on the next free hour; a
 // tapped chip offers Remove. It saves nothing itself: the host gets the new sorted list, and `onSave`
-// after each Save (onboarding asks for permission there).
+// after each Save (setup asks for permission there).
 // Times show in the phone's 12 or 24 hour setting and the language's digits.
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -24,12 +23,9 @@ interface HourPickerProps {
   hours: readonly number[];
   onChange: (hours: number[]) => void;
   onSave?: () => void;
-  /** Given by the setup step, whose own Continue stands down while the wheel is open. With it, times
-   *  already stored also start the wheel closed. */
-  onWheelChange?: (open: boolean) => void;
 }
 
-export default function HourPicker({ hours, onChange, onSave, onWheelChange }: HourPickerProps) {
+export default function HourPicker({ hours, onChange, onSave }: HourPickerProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const language = useAppLanguage();
@@ -38,10 +34,7 @@ export default function HourPicker({ hours, onChange, onSave, onWheelChange }: H
   // Null until the reader saves or adds.
   const [asked, setWheelOpen] = useState<boolean | null>(null);
   // With no time there are no chips and no "+ Add", so the wheel stands.
-  const wheelOpen = hours.length === 0 || (asked ?? !onWheelChange);
-  useEffect(() => {
-    onWheelChange?.(wheelOpen);
-  }, [wheelOpen, onWheelChange]);
+  const wheelOpen = hours.length === 0 || (asked ?? true);
 
   const format = (h: number) =>
     formatClockTime(new Date(2000, 0, 1, h).getTime(), language) ?? `${h}:00`;
@@ -55,8 +48,6 @@ export default function HourPicker({ hours, onChange, onSave, onWheelChange }: H
 
   // "+ Add" reopens the wheel on the wheel's hour, or the next free hour after it when that one is taken.
   const add = () => {
-    // Setup only: its Continue is away while the wheel is open, so "+ Add" also closes it.
-    if (onWheelChange && wheelOpen) return setWheelOpen(false);
     const free = Array.from({ length: 24 }, (_, i) => (wheelHour + i) % 24).find((h) => !hours.includes(h));
     if (free === undefined) return;
     setWheelHour(free);
