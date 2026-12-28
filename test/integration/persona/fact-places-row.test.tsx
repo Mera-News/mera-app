@@ -1,5 +1,6 @@
 /** The fact page's About row at its component seam: chips, remove, Anywhere, and the country picker. */
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import i18n from 'i18next';
 import React from 'react';
 import { FactPlacesRow } from '@/components/custom/facts/FactPlacesRow';
 import { setFactPlaces } from '@/lib/database/services/fact-service';
@@ -35,9 +36,21 @@ describe('FactPlacesRow', () => {
         expect(screen.getByLabelText('Bhopal, Madhya Pradesh, India')).toBeTruthy();
     });
 
+    it('reads places out in the app language', async () => {
+        await i18n.changeLanguage('de');
+        try {
+            await mount(['NL', 'IN|Madhya Pradesh|Bhopal', 'GLOBAL']);
+            expect(screen.getByText('Niederlande')).toBeTruthy();
+            expect(screen.getByLabelText('Bhopal, Madhya Pradesh, Indien')).toBeTruthy();
+            expect(screen.queryByLabelText(/anywhere in the world/)).toBeNull();
+        } finally {
+            await i18n.changeLanguage('en');
+        }
+    });
+
     it('removes a chip with its x, as the user', async () => {
         await mount(['IN|Madhya Pradesh|Bhopal', 'FR']);
-        await fireEvent.press(screen.getByTestId('fact-place-remove-FR'));
+        await fireEvent.press(screen.getByTestId('fact-place-remove-1'));
         expect(setFactPlaces).toHaveBeenCalledWith('f1', ['IN|Madhya Pradesh|Bhopal'], 'user');
     });
 
