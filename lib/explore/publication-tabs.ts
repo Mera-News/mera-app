@@ -22,6 +22,7 @@ import {
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { getActive as getActiveSubscriptions } from '@/lib/database/services/user-publication-subscription-service';
 import logger from '@/lib/logger';
+import { useWipeEpoch } from '@/lib/stores/wipe-epoch';
 
 const KEY = 'explore_publications';
 
@@ -160,6 +161,7 @@ export function usePublicationTabs(): readonly FollowablePublication[] | null {
     const { publications } = useAdjustedSources();
     const [row, setRow] = useState<{ value: string | null }>();
 
+    const wipes = useWipeEpoch();
     useEffect(() => {
         // The names row is watched too: a kept name gets its tab when its publisher becomes known.
         const sub = database
@@ -168,7 +170,7 @@ export function usePublicationTabs(): readonly FollowablePublication[] | null {
             .observeWithColumns(['value'])
             .subscribe((rows) => setRow({ value: rows.find((r) => r.key === KEY)?.value ?? null }));
         return () => sub.unsubscribe();
-    }, []);
+    }, [wipes]);
 
     return useMemo(() => {
         if (!row) return null;

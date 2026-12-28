@@ -31,6 +31,7 @@ import { removePlacePage } from '@/lib/explore/place-pages';
 import logger from '@/lib/logger';
 import { readHomeTown, writeHomeTown } from '@/lib/subscription/ensure-country-fact';
 import { applyPageOrder, usePageOrderStore, type CountryPageId } from '@/lib/navigation/page-order';
+import { useWipeEpoch } from '@/lib/stores/wipe-epoch';
 import { addBrowseCountry, getBrowseCountries, removeBrowseCountry } from '@/lib/explore/browse-countries';
 import { getDeviceCountryAlpha2 } from '@/lib/explore/device-country';
 import {
@@ -203,6 +204,7 @@ export function useWorldPages(): { pages: WorldPage[]; loaded: boolean; countrie
     const [browseCountries, setBrowseCountries] = useState<string[]>([]);
     const [suppressedScopeIds, setSuppressedScopeIds] = useState<string[]>([]);
     const storedOrder = usePageOrderStore((s) => s.stored);
+    const wipes = useWipeEpoch();
     const deviceCountryAlpha2 = useMemo(() => getDeviceCountryAlpha2(), []);
 
     const readSettings = useCallback(() => {
@@ -235,7 +237,8 @@ export function useWorldPages(): { pages: WorldPage[]; loaded: boolean; countrie
                 },
             );
             return () => sub.unsubscribe();
-        }, [readSettings]),
+            // eslint-disable-next-line react-hooks/exhaustive-deps -- wipes: a wipe kills the subscription.
+        }, [readSettings, wipes]),
     );
 
     const pages = useMemo(

@@ -34,6 +34,11 @@ import appSchema from '@/lib/database/schema';
 import { useAppRoot } from '@/lib/hooks/use-app-root';
 import { clearAllStores } from '@/lib/stores';
 import * as expoRouter from 'expo-router';
+import React from 'react';
+
+import { useExplorePages } from '@/components/custom/explore/use-explore-pages';
+import { addBrowsePlace } from '@/lib/explore/browse-places';
+import { upsertLocation } from '@/lib/database/services/location-service';
 import { exportDevice, importInto, rawRows } from '../backup/support';
 import { flush } from '../stores/hydrate-and-wipe/support';
 
@@ -427,4 +432,44 @@ it('the reset after a wipe stays on the phone: a paired pod is never written', a
     sent.mockClear();
     await resetPublicationTabs();
     expect(sent).not.toHaveBeenCalled();
+});
+
+// unsafeResetDatabase() keeps a live query's old records and never sends it another one.
+describe('an Explore that stays mounted across a wipe', () => {
+    const useFocusEffect = expoRouter.useFocusEffect as unknown as jest.Mock;
+    beforeEach(() => {
+        useFocusEffect.mockImplementation((cb: () => void | (() => void)) => React.useEffect(cb, [cb]));
+    });
+    afterEach(() => {
+        useFocusEffect.mockReset();
+    });
+
+    it('shows nothing of the old account, and follows the new one', async () => {
+        await starKnown('Alpha');
+        await hide('Echo');
+        await ensurePublicationTabs();
+        await upsertLocation({ countryCode: 'DE' });
+        await addBrowsePlace({ countryCode: 'NL', region: null, city: 'Deventer', normalized: 'deventer' });
+        const hook = await renderHook(() => useExplorePages());
+        const ids = () => hook.result.current.pages.map((p) => p.id as string);
+        await waitFor(() => expect(ids()).toHaveLength(4));
+        expect(hook.result.current.muted.size).toBeGreaterThan(0);
+
+        await act(async () => {
+            await clearAllStores();
+        });
+
+        await waitFor(() => expect(ids()).toEqual(['world']), { timeout: 2000 });
+        expect(hook.result.current.places).toEqual([]);
+        expect(hook.result.current.muted.size).toBe(0);
+
+        await act(async () => {
+            await upsertLocation({ countryCode: 'FR' });
+            await hide('Foxtrot');
+            await addPublicationTab({ publisherId: 'pub-Golf', rawName: 'Golf', countryCode: null });
+        });
+        await waitFor(() => expect(ids()).toEqual(['world', 'country:FR', 'pub:pub-Golf']));
+        expect(hook.result.current.muted.size).toBeGreaterThan(0);
+        await hook.unmount();
+    });
 });

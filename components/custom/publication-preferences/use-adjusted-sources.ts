@@ -19,6 +19,7 @@ import {
     observeActive as observeActiveSubscriptions,
     parseSourceNames,
 } from '@/lib/database/services/user-publication-subscription-service';
+import { useWipeEpoch } from '@/lib/stores/wipe-epoch';
 
 /** A country scope ("More from Germany"): no publication page, so it keeps
  *  its in-place row. */
@@ -132,6 +133,7 @@ export function useAdjustedSources(): {
     const [items, setItems] = useState<PublicationPreferenceModel[]>([]);
     const [subscriptions, setSubscriptions] = useState<UserPublicationSubscriptionModel[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const wipes = useWipeEpoch();
 
     // OBSERVED, both tables: removing a subscription touches only
     // `user_publication_subscriptions`, so a refetch keyed on the preference
@@ -139,7 +141,7 @@ export function useAdjustedSources(): {
     useEffect(() => {
         const sub = observeActiveSubscriptions().subscribe(setSubscriptions);
         return () => sub.unsubscribe();
-    }, []);
+    }, [wipes]);
 
     useEffect(() => {
         const sub = observeActive().subscribe((rows) => {
@@ -147,7 +149,7 @@ export function useAdjustedSources(): {
             setIsLoading(false);
         });
         return () => sub.unsubscribe();
-    }, []);
+    }, [wipes]);
 
     const { publications, scopes } = useMemo(() => buildTaggedSources(items, subscriptions), [items, subscriptions]);
     return { publications, scopes, isLoading };

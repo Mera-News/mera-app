@@ -17,6 +17,7 @@ import {
     type ExplorePlace,
 } from '@/lib/explore/browse-places';
 import logger from '@/lib/logger';
+import { useWipeEpoch } from '@/lib/stores/wipe-epoch';
 import { searchPlaces } from '@/lib/place-service';
 
 const NONE: readonly ExplorePlace[] = [];
@@ -25,6 +26,7 @@ const listeners = new Set<() => void>();
 /** Null until first read. */
 export function usePlacePages(): readonly ExplorePlace[] | null {
     const [places, setPlaces] = useState<readonly ExplorePlace[] | null>(null);
+    const wipes = useWipeEpoch();
     const read = useCallback(() => {
         if (!PLACE_TABS_ENABLED) return;
         getBrowsePlaces().then(
@@ -48,7 +50,7 @@ export function usePlacePages(): readonly ExplorePlace[] | null {
         return () => {
             listeners.delete(read);
         };
-    }, [read]);
+    }, [read, wipes]);
     useFocusEffect(read);
     return PLACE_TABS_ENABLED ? places : NONE;
 }

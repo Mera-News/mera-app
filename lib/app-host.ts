@@ -119,6 +119,8 @@ async function resetAppState(): Promise<void> {
   // re-write the outgoing user's tier until every reset above has run. Explicit rather than relying
   // on `unsafeResetDatabase()` dropping the row: this is the line a future reader greps for.
   await require('@/lib/subscription/last-known-tier').clearLastKnownTier();
+  // After every reset: mounted hooks read the empty database again.
+  require('@/lib/stores/wipe-epoch').noteWipe();
 }
 
 /** Development only: keeps the plaintext of an inference job under Documents/prompt-dumps. */
