@@ -4,7 +4,10 @@
 // are a second copy of the rows, each in its own group, which comes and goes in one frame as its centre
 // crosses an edge of the cone: a shape lights as a whole. Under it a solid patch in the cone's colour covers
 // the grey shape, so there is never one over the other.
-// No opacity part-way and none over 100: iOS caps a fill at 100 before it multiplies the group's.
+// Two things iOS's player (Core Animation) does that Android's does not: it caps a fill at 100 before it
+// multiplies the group's opacity (so none is part-way or over 100), and it draws a gradient that a child group
+// inherits in the child's own coordinates (so the one gradient, the sides' fade, is a layer of its own).
+// Check both: .state/wave-dec22/film-light has a player of each.
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
@@ -120,13 +123,17 @@ function alongRound(part: Quarter, bends: number[], value: (run: number) => numb
 
 const moved = (part: Quarter) => ({ p: alongRound(part, [], (run) => [SHIFT + RIGHT - run - part.last, 0]) });
 
-/** The page's colour at the sides, the drawing's grey in the middle. */
-const sides = (row: Row, base: string, grey: string): Json => ({
-    ty: 'gf', t: 1, r: 2, o: fixed(100), s: fixed([0, round(row.y)]), e: fixed([W, round(row.y)]),
-    g: { p: 3, k: fixed([0, ...rgb(base), 0.5, ...rgb(grey), 1, ...rgb(base)]) },
-});
+/** The page's colour over the grey rows, solid at the sides and gone in the middle. */
+const fade = (base: string): Json => group([
+    { ty: 'rc', p: fixed([MID, H / 2]), s: fixed([W, H]), r: fixed(0) },
+    {
+        ty: 'gf', t: 1, r: 1, o: fixed(100), s: fixed([0, H / 2]), e: fixed([W, H / 2]),
+        // Three colour stops, then their three opacities.
+        g: { p: 3, k: fixed([0, ...rgb(base), 0.5, ...rgb(base), 1, ...rgb(base), 0, 1, 0.5, 0, 1, 1]) },
+    },
+]);
 
-const greyRow = (row: Row, base: string, grey: string): Json => group([
+const greyRow = (row: Row, grey: string): Json => group([
     ...quarters(row).map((part) => group(part.shapes.map(({ at, back, kind }) => {
         const x = (run: number) => RIGHT - back - run; // the drawing's x
         return group(paths(kind, 0, 0, UNIT), {
@@ -139,7 +146,7 @@ const greyRow = (row: Row, base: string, grey: string): Json => group([
             }, 3, 1),
         });
     }), moved(part))),
-    sides(row, base, grey),
+    fill(grey),
 ]);
 
 /** The cone's lean, keyed every 0.2 s: the drawn swing, 5 s there and back. */
@@ -173,7 +180,8 @@ const litRow = (row: Row, color: string, cone: string): Json => group(quarters(r
     )];
 }), moved(part))));
 
-/** The cone: from the dot upwards, the same width to each side of its lean. */
+/** The cone: from the dot upwards, the same width to each side of its lean. A tenth of the dot's colour, which
+ *  over the page is the patch's `cone`. */
 const coneShape = (color: string): Json => group([{
     ty: 'sh',
     ks: {
@@ -184,7 +192,7 @@ const coneShape = (color: string): Json => group([{
             return { t: n * EVERY, s: [{ c: true, v, i: flat, o: flat }] };
         }),
     },
-}, fill(color)]);
+}, { ...fill(color), o: fixed(10) }]);
 
 function light(theme: (typeof THEMES)['dark']): Json {
     const layer = (nm: string, shapes: Json[], more?: Json): Json => ({ ty: 4, nm, ks: transform(), shapes, ip: 0, op: OP, st: 0, bm: 0, ...more });
@@ -195,8 +203,9 @@ function light(theme: (typeof THEMES)['dark']): Json {
         layers: [
             layer('dot', [dot]),
             layer('lit', rows.map((row) => litRow(row, theme.lit, theme.cone))),
-            layer('grey', rows.map((row) => greyRow(row, theme.base, theme.grey))),
-            layer('cone', [coneShape(theme.cone)]),
+            layer('cone', [coneShape(theme.dot)]),
+            layer('fade', [fade(theme.base)]),
+            layer('grey', rows.map((row) => greyRow(row, theme.grey))),
         ].map((l, n) => ({ ...l, ind: n + 1 })),
     };
 }

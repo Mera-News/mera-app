@@ -53,13 +53,23 @@ describe.each(['dark', 'light'] as const)('the %s loop', (mode) => {
         expect(rounds).toEqual([11, 11, 12, 14, 14, 13].map((n) => [n, n, n, n]));
     });
 
-    it('fades the grey rows to the page colour at the sides', () => {
-        const fills = walk(doc.layers).filter((n) => n.ty === 'gf');
+    it('fades the grey rows to the page colour at the sides, with one gradient over them', () => {
+        const names = doc.layers.map((l: Node) => l.nm);
+        // Under the cone, or the sides would take the cone with them.
+        expect(names).toEqual(['dot', 'lit', 'cone', 'fade', 'grey']);
+        const [fill, ...more] = walk(doc.layers).filter((n) => n.ty === 'gf');
+        expect(more).toHaveLength(0);
         const base = [1, 3, 5].map((i) => parseInt(COLORS[mode].base.slice(i, i + 2), 16) / 255);
-        expect(fills).toHaveLength(6);
-        for (const { g } of fills) {
-            for (const stop of [1, 9]) g.k.k.slice(stop, stop + 3).forEach((v: number, i: number) => expect(v).toBeCloseTo(base[i], 3));
-        }
+        for (const stop of [1, 5, 9]) fill.g.k.k.slice(stop, stop + 3).forEach((v: number, i: number) => expect(v).toBeCloseTo(base[i], 3));
+        expect(fill.g.k.k.slice(12)).toEqual([0, 1, 0.5, 0, 1, 1]); // gone in the middle, solid at the sides
+    });
+
+    // iOS (Core Animation) draws a gradient that a child group inherits in the child's own coordinates: a
+    // row's gradient painted every grey shape in the page colour.
+    it('gives a gradient only to the shapes beside it', () => {
+        const holders = walk(doc.layers).filter((n) => Array.isArray(n.it) && n.it.some((i: Node) => i.ty === 'gf'));
+        expect(holders.length).toBeGreaterThan(0);
+        for (const { it } of holders) expect(it.some((i: Node) => i.ty === 'gr')).toBe(false);
     });
 
     // iOS caps a fill's opacity at 100 before it multiplies the group's, and a part-lit shape shows the grey one
