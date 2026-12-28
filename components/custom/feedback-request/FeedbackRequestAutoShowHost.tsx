@@ -34,6 +34,7 @@ import {
     subscribeFeedbackRequestsState,
 } from '@/lib/feedback-requests/feedback-request-state';
 import logger from '@/lib/logger';
+import { useOpenUpdateNotes } from '@/lib/ota-notice';
 import { useFeedbackStore } from '@/lib/stores/feedback-store';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import {
@@ -64,6 +65,7 @@ function storesBlock(): boolean {
     if (isSetupOn()) return true;
     if (usePinStore.getState().locked) return true;
     if (useFeedbackStore.getState().visible) return true;
+    if (useOpenUpdateNotes.getState().open) return true;
     if (useFloatingChatStore.getState().isExpanded) return true;
     return false;
 }

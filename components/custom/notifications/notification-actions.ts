@@ -8,7 +8,7 @@ import { FACTS_ENDED, RESTORE_ENDED_FACTS, restoreEndedFacts } from '@/lib/datab
 import { deleteByTypes, markActioned, markRead } from '@/lib/database/services/notification-service';
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
-import { APP_UPDATED, RESTART_FOR_UPDATE, UPDATE_AVAILABLE, restartForUpdate, useOpenUpdateNotes } from '@/lib/ota-notice';
+import { APP_UPDATED, useOpenUpdateNotes } from '@/lib/ota-notice';
 import type { UpdateNote } from '@/lib/algorithms/update-notes';
 import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
@@ -36,19 +36,16 @@ export const NOT_KEPT_NOTICE_TYPES: ReadonlySet<string> = new Set(['feed_info', 
 
 /**
  * The notification sheets (NotificationSheetHost, mounted once in the logged-in
- * layout). `updateReady` is the row an Update ready sheet acts on; it stays set
- * while the sheet slides away. `notesAt` is the App updated row's time for the
+ * layout). `notesAt` is the App updated row's time for the
  * What's new sheet; null when the notes came from the "Mera updated" toast.
  * What's new itself opens through ota-notice's `useOpenUpdateNotes`. `factsEnded` is the
- * A fact ended row its Undo / Not now sheet acts on, kept the same way.
+ * A fact ended row its Undo / Not now sheet acts on; it stays set while the sheet slides away.
  */
 export const useNotificationSheet = create<{
-    updateReady: NotificationModel | null;
-    updateReadyOpen: boolean;
     notesAt: Date | null;
     factsEnded: NotificationModel | null;
     factsEndedOpen: boolean;
-}>(() => ({ updateReady: null, updateReadyOpen: false, notesAt: null, factsEnded: null, factsEndedOpen: false }));
+}>(() => ({ notesAt: null, factsEnded: null, factsEndedOpen: false }));
 
 /** Safe JSON.parse to an object; null on failure or empty. */
 export function parseJson<T>(raw: string | null): T | null {
@@ -62,7 +59,7 @@ export function parseJson<T>(raw: string | null): T | null {
 
 /** Actions that never open the chat. Anything else (recalibrate, add-fact-back, review-plan, an unknown
  *  id) ends in it, so Free (Mera AI off) is not offered those. A new non-chat action goes here. */
-const NON_CHAT_ACTION_IDS: ReadonlySet<string> = new Set(['open-fact-check', 'review-hygiene', 'move-to-phone', RESTORE_ENDED_FACTS, RESTART_FOR_UPDATE]);
+const NON_CHAT_ACTION_IDS: ReadonlySet<string> = new Set(['open-fact-check', 'review-hygiene', 'move-to-phone', RESTORE_ENDED_FACTS]);
 
 /** A row's actions as the reader is offered them: no chat action while Mera AI is off. */
 export function shownActions(n: NotificationModel): NotificationAction[] {
@@ -171,9 +168,6 @@ export async function runNotificationAction(n: NotificationModel, action: Notifi
             // The retired email move (1.3.5 rows): nothing to open, the row just goes.
             await deleteByTypes(['move_to_phone']);
             return;
-        case RESTART_FOR_UPDATE:
-            await restartForUpdate();
-            return;
         default:
             openChatWith(actionLabel(action));
     }
@@ -184,18 +178,10 @@ export async function runNotificationAction(n: NotificationModel, action: Notifi
  * (hygiene opens the inbox's suggestions, calibration the recalibration chat, a
  * finished fact check its article, an optimisation plan the plan); a row with
  * no action (a feedback question, What's new) opens as before. A row that holds
- * a CHOICE opens a sheet instead: Update ready offers Restart or Not now, A fact
- * ended offers Undo or Not now. Their toast pills still act directly
- * (runNotificationAction).
+ * a CHOICE opens a sheet instead: A fact ended offers Undo or Not now. Its
+ * toast pill still acts directly (runNotificationAction).
  */
 export async function tapNotification(n: NotificationModel): Promise<void> {
-    if (n.type === UPDATE_AVAILABLE) {
-        await markRead(n.id).catch((err: unknown) =>
-            logger.captureException(err, { tags: { component: 'notification-actions', method: 'markRead' } }),
-        );
-        useNotificationSheet.setState({ updateReady: n, updateReadyOpen: true });
-        return;
-    }
     // Undo is a choice: a tap to read the row must not bring the facts back.
     if (n.type === FACTS_ENDED) {
         await markRead(n.id).catch((err: unknown) =>

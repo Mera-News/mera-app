@@ -22,13 +22,12 @@ import { activeHolds } from '@/lib/app-restart';
 import { deleteSetting } from '@/lib/database/services/setting-service';
 import { setCurrentPathname } from '@/lib/nav-state';
 import { LIST_END_RESERVE, reportTabBarTop, useListEndClearance } from '@/lib/navigation/tab-bar';
-import { noticePendingUpdate, useOpenUpdateNotes } from '@/lib/ota-notice';
+import { useOpenUpdateNotes } from '@/lib/ota-notice';
 import { beginSetup, endSetup, reportSetupBand, reportSetupCardHeight, setSetupStep } from '@/lib/setup/setup-store';
 import { __resetSplashHoldForTests, isStartScreen, SplashReleaser } from '@/lib/splash-hold';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetReadHold, setReadHold } from '@/lib/subscription/read-hold';
 import { MaterialIcons } from '@expo/vector-icons';
-import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
 
@@ -285,17 +284,6 @@ it('no What’s new, translation notice or model banner until setup ends', async
     expect(mockShow).toHaveBeenCalled();
     expect(screen.getByText(/%/)).toBeTruthy();
     useOpenUpdateNotes.setState({ open: false });
-});
-
-it('an update goes to the inbox without a toast', async () => {
-    const toast = jest.spyOn(toastManager, 'showNotifiedToast').mockResolvedValue(undefined as never);
-    await begin();
-    await act(async () => noticePendingUpdate('update-in-setup'));
-    expect(toast).not.toHaveBeenCalled();
-    await end();
-    await act(async () => noticePendingUpdate('update-after-setup'));
-    expect(toast).toHaveBeenCalled();
-    toast.mockRestore();
 });
 
 it('the launch look stays until the first question, not until the route changes', async () => {

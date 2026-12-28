@@ -19,7 +19,7 @@ const BASELINE: Record<string, { count: number; why: string }> = {
   'lib/intercom.ts': { count: 4, why: 'resolved into a dialog shown at once; a language switch closes open dialogs' },
   'lib/mera-protocol-toolkit/core/downloadService.ts': { count: 6, why: 'text of an OS notification or toast posted once; nothing keeps it' },
   'lib/notification-service.ts': { count: 1, why: 'Android channel name; re-registered on every i18next languageChanged' },
-  'lib/ota-notice.ts': { count: 5, why: 'toast and inbox text written at the moment of the notice; the row stores no key by design' },
+  'lib/ota-notice.ts': { count: 1, why: 'resolved into a toast shown at once; a language switch closes open toasts' },
   'lib/revenuecat.ts': { count: 1, why: 'resolved into a toast shown at once' },
   'lib/toast-manager.ts': { count: 2, why: 'resolved into a toast shown at once; a language switch closes open toasts' },
   'lib/subscription/trial.ts': { count: 2, why: 'text of one scheduled OS notification, resolved when it is scheduled' },

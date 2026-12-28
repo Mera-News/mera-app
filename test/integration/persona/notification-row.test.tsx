@@ -11,7 +11,8 @@ import { t } from 'i18next';
 import NotificationRow from '@/components/custom/notifications/NotificationRow';
 import { useNotificationSheet } from '@/components/custom/notifications/notification-actions';
 import { getAll, markRead, notify, type NotifyInput } from '@/lib/database/services/notification-service';
-import { RESTART_FOR_UPDATE, UPDATE_AVAILABLE } from '@/lib/ota-notice';
+import { FACTS_ENDED, RESTORE_ENDED_FACTS } from '@/lib/database/services/fact-expiry';
+import { UPDATE_AVAILABLE } from '@/lib/ota-notice';
 import { COLORS, tint } from '@/lib/theme/tokens';
 import { initI18nEn } from '@/test/helpers';
 
@@ -28,15 +29,14 @@ async function seed(input: Partial<NotifyInput> & Pick<NotifyInput, 'type'>) {
 const updateRow = () =>
     seed({
         type: UPDATE_AVAILABLE,
-        title: 'notificationCenter.update.availableTitle',
-        body: 'notificationCenter.update.availableBody',
-        actions: [{ id: RESTART_FOR_UPDATE, labelKey: 'notificationCenter.update.restart' }],
+        title: 'notificationCenter.update.updatedTitle',
+        body: 'notificationCenter.update.updatedBody',
     });
 
 const mount = (row: Awaited<ReturnType<typeof seed>>) => render(<NotificationRow n={row} first last />);
 
 beforeAll(initI18nEn);
-beforeEach(() => useNotificationSheet.setState({ updateReady: null, updateReadyOpen: false, notesAt: null }));
+beforeEach(() => useNotificationSheet.setState({ factsEnded: null, factsEndedOpen: false, notesAt: null }));
 
 describe('NotificationRow', () => {
     it('draws the tone badge its toast uses, the title with its age, and a two-line body preview', async () => {
@@ -44,9 +44,9 @@ describe('NotificationRow', () => {
         await mount(row);
         // update_available is info: the badge fill is the info tone at a 12% tint.
         expect(flat('mera-toast-badge').backgroundColor).toBe(tint(c.info, 0.12));
-        expect(screen.getByText(t('notificationCenter.update.availableTitle'))).toBeTruthy();
+        expect(screen.getByText(t('notificationCenter.update.updatedTitle'))).toBeTruthy();
         expect(screen.getByText(t('notificationCenter.ageNow'))).toBeTruthy();
-        const body = screen.getByText(t('notificationCenter.update.availableBody'));
+        const body = screen.getByText(t('notificationCenter.update.updatedBody'));
         expect(body.props.numberOfLines).toBe(2);
         expect(StyleSheet.flatten(body.props.style)).toMatchObject({ fontSize: 14, lineHeight: 20, color: c.ink2 });
     });
@@ -61,17 +61,17 @@ describe('NotificationRow', () => {
         const row = await updateRow();
         await mount(row);
         expect(screen.getByTestId(`notification-unread-${row.id}`, { includeHiddenElements: true })).toBeTruthy();
-        const title = screen.getByText(t('notificationCenter.update.availableTitle'));
+        const title = screen.getByText(t('notificationCenter.update.updatedTitle'));
         expect(StyleSheet.flatten(title.props.style).fontWeight).toBe('600');
         const label = screen.getByTestId(`notification-row-${row.id}`).props.accessibilityLabel as string;
         expect(label.startsWith(
             t('notificationCenter.rowUnreadA11y', {
-                title: t('notificationCenter.update.availableTitle'),
+                title: t('notificationCenter.update.updatedTitle'),
                 age: t('notificationCenter.ageNow'),
             }),
         )).toBe(true);
         // The preview is spoken too: the dot and the body are not visible to VoiceOver otherwise.
-        expect(label).toContain(t('notificationCenter.update.availableBody'));
+        expect(label).toContain(t('notificationCenter.update.updatedBody'));
     });
 
     it('read: no dot, a regular title, no "unread"', async () => {
@@ -80,7 +80,7 @@ describe('NotificationRow', () => {
         const row = (await getAll()).find((n) => n.id === seeded.id)!;
         await mount(row);
         expect(screen.queryByTestId(`notification-unread-${row.id}`, { includeHiddenElements: true })).toBeNull();
-        const title = screen.getByText(t('notificationCenter.update.availableTitle'));
+        const title = screen.getByText(t('notificationCenter.update.updatedTitle'));
         expect(StyleSheet.flatten(title.props.style).fontWeight).toBe('400');
         expect(screen.getByTestId(`notification-row-${row.id}`).props.accessibilityLabel).not.toContain('unread');
     });
@@ -91,17 +91,18 @@ describe('NotificationRow', () => {
         expect(screen.getByText('What: do you think?')).toBeTruthy();
     });
 
-    it('a tap on an update row opens the Update ready sheet; delete removes the row and opens nothing', async () => {
-        const row = await updateRow();
+    it('a tap opens the row\'s sheet; delete removes the row and opens nothing', async () => {
+        const endedRow = () => seed({ type: FACTS_ENDED, actions: [{ id: RESTORE_ENDED_FACTS, labelKey: 'notifications.factsEndedUndo' }] });
+        const row = await endedRow();
         await mount(row);
         await fireEvent.press(screen.getByTestId(`notification-row-${row.id}`));
-        await waitFor(() => expect(useNotificationSheet.getState().updateReadyOpen).toBe(true));
+        await waitFor(() => expect(useNotificationSheet.getState().factsEndedOpen).toBe(true));
 
-        const other = await updateRow();
-        useNotificationSheet.setState({ updateReady: null, updateReadyOpen: false });
+        const other = await endedRow();
+        useNotificationSheet.setState({ factsEnded: null, factsEndedOpen: false });
         await render(<NotificationRow n={other} first last />);
         await fireEvent.press(screen.getByTestId(`notification-delete-${other.id}`));
         await waitFor(async () => expect((await getAll()).map((n) => n.id)).not.toContain(other.id));
-        expect(useNotificationSheet.getState().updateReadyOpen).toBe(false);
+        expect(useNotificationSheet.getState().factsEndedOpen).toBe(false);
     });
 });

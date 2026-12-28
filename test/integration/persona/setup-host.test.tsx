@@ -413,6 +413,8 @@ it.each([
     await waitFor(() => expect(isSetupOn()).toBe(false), { timeout: 8000 });
     expect(await isOnboardingDone()).toBe(true);
     expect(await getSetting('onboarding_step')).toBeNull();
+    // New to the app, so What's new has nothing to tell them.
+    expect(await getSetting('whats_new_seen')).toBe('1.5.2');
     await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalledWith(expect.any(String)));
     expect(tab()).toBe(where);
 });

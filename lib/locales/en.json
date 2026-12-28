@@ -696,18 +696,21 @@
     "ageMinutes": "{{n}}m",
     "ageHours": "{{n}}h",
     "ageDays": "{{n}}d",
+    "whatsNew": {
+      "town": "Add your city, town or village to Explore to see its local news",
+      "sides": "Explore now has two sides: Places and Publications",
+      "preferredFirst": "Your Subscribed and Preferred publications come first in Explore, with a star",
+      "storyFilter": "Filter a story you follow by country or publication",
+      "coverage": "See how many publications cover a story in Explore",
+      "tripStart": "Choose when news about a coming trip or event should start",
+      "moveTab": "Hold a tab in Explore and drag it where you want it",
+      "exportHistory": "Export your reading history in Settings, under Your data"
+    },
     "update": {
-      "availableTitle": "Update ready",
-      "availableBody": "Restart now, or Mera will update the next time you open it.",
-      "restart": "Restart",
       "updatedTitle": "Mera updated",
       "updatedBody": "Tap to see what's new.",
       "notesTitle": "What's new",
       "notesEmpty": "Fixes and improvements.",
-      "seeWhatsNew": "See what's new",
-      "heldDraft": "Send or clear what you typed, then tap Restart.",
-      "heldReply": "Mera will be ready to restart when this reply finishes.",
-      "heldBusy": "Finish what you're doing, then tap Restart.",
       "storyGone": "That story is no longer available.",
       "publicationGone": "That publication is no longer available.",
       "notNow": "Not now"

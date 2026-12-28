@@ -28,6 +28,8 @@ interface NotificationSheetProps {
     body?: string;
     /** More to read, between the body and the actions. */
     children?: React.ReactNode;
+    /** The children hold a BottomSheetScrollView: only the grab strip and the list move the sheet. */
+    scrolls?: boolean;
     actions: readonly NotificationSheetAction[];
     testID: string;
 }
@@ -56,6 +58,7 @@ export default function NotificationSheet({
     age,
     body,
     children,
+    scrolls,
     actions,
     testID,
 }: NotificationSheetProps) {
@@ -87,6 +90,8 @@ export default function NotificationSheet({
                 onClosed?.();
             }}
             testID={testID}
+            // A plain ScrollView loses its swipe to the sheet's own drag.
+            dragHandleOnly={scrolls}
         >
             <View style={{ paddingTop: 16, gap: 20 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>

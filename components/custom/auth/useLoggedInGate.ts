@@ -84,15 +84,14 @@ export const RESTORE_CAP_MS = 6_000;
  * look; otherwise, and when the rebuild fails or runs past the cap, the startup
  * tab. A failed rebuild switches automatic update reloads off for the session
  * so it cannot repeat. The spot is taken ONCE: the gate re-runs (PIN, a
- * reauth) and must not rebuild again. Then the one "Mera updated" toast, which
- * itself checks this was an update boot.
+ * reauth) and must not rebuild again. An update itself is never announced; only
+ * a restored story or publication that is gone is.
  */
 async function placeReader(startupTab: StartupTab, userId: string, isCancelled: () => boolean): Promise<void> {
     const spot = parseResumeSpot(await takeRestoreSpot());
     if (isCancelled()) return;
     if (!spot) {
         router.replace(`/logged-in/app_container/${startupTab}`);
-        void announceAppliedUpdate();
         await openPendingNotificationRoute(userId, isCancelled);
         return;
     }

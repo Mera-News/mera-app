@@ -11,6 +11,7 @@ import FloatingChatHost from '@/components/custom/floating-chat/FloatingChatHost
 import MeraButtonHost from '@/components/custom/mera-button/MeraButtonHost';
 import ConsentGate from '@/components/custom/auth/ConsentGate';
 import NotificationSheetHost from '@/components/custom/notifications/NotificationSheetHost';
+import WhatsNewHost from '@/components/custom/notifications/WhatsNewHost';
 import IdentitySwitchWatcher from '@/components/custom/auth/IdentitySwitchWatcher';
 import AutoPaywallHost from '@/components/custom/for-you/AutoPaywallHost';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
@@ -218,10 +219,11 @@ export default function LoggedInLayout() {
       {/* Renders nothing. Pops a live feedback request up once per request
           when nothing else is on screen; see its header for what it waits on. */}
       <FeedbackRequestAutoShowHost />
-      {/* Renders nothing until asked: What's new (an App updated row, or the
-          "Mera updated" toast after a reload, wherever the reader is) and
-          Update ready (an update row's Restart or Not now). */}
+      {/* Renders nothing until asked: What's new (an App updated row, or
+          WhatsNewHost) and A fact ended. */}
       <NotificationSheetHost />
+      {/* Renders nothing. Opens What's new by itself, once per feature release. */}
+      <WhatsNewHost />
       <AppSheetHost />
       {/* Renders nothing. Opens Manage plan's paywall once per reset day when the
           daily reading runs out. */}

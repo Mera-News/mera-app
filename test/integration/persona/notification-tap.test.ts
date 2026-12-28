@@ -11,7 +11,7 @@ import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { consumePendingNotificationRoute } from '@/lib/stores/pending-notification-route';
 import { initI18nEn } from '@/test/helpers';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
-import { APP_UPDATED, RESTART_FOR_UPDATE, UPDATE_AVAILABLE, useOpenUpdateNotes } from '@/lib/ota-notice';
+import { APP_UPDATED, useOpenUpdateNotes } from '@/lib/ota-notice';
 
 const nav = router as unknown as { push: jest.Mock; navigate: jest.Mock };
 
@@ -149,21 +149,7 @@ describe('tapNotification: rows with no action', () => {
 describe('tapNotification: OTA update rows', () => {
     beforeEach(() => {
         useOpenUpdateNotes.setState({ open: false, notes: [] });
-        useNotificationSheet.setState({ updateReady: null, updateReadyOpen: false, notesAt: null });
-    });
-
-    it('an update_available row opens the Update ready sheet and runs nothing: Restart is the sheet\'s choice', async () => {
-        const row = await seed({
-            type: UPDATE_AVAILABLE,
-            actions: [{ id: RESTART_FOR_UPDATE, labelKey: 'notificationCenter.update.restart' }],
-        });
-        await tapNotification(row);
-        const sheet = useNotificationSheet.getState();
-        expect(sheet.updateReadyOpen).toBe(true);
-        expect(sheet.updateReady?.id).toBe(row.id);
-        // Read, not actioned: the first action did not run.
-        expect(await statusOf(row.id)).toBe('read');
-        expect(useFloatingChatStore.getState().isExpanded).toBe(false);
+        useNotificationSheet.setState({ notesAt: null });
     });
 
     it('an app_updated row hands its own time to the What\'s new sheet', async () => {

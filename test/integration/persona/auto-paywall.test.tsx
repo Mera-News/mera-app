@@ -8,6 +8,7 @@ import AutoPaywallHost, { AUTO_PAYWALL_KEY } from '@/components/custom/for-you/A
 import { deleteSetting, getSetting } from '@/lib/database/services/setting-service';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { setCurrentPathname } from '@/lib/nav-state';
+import { useOpenUpdateNotes } from '@/lib/ota-notice';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetReadHold, setReadHold } from '@/lib/subscription/read-hold';
@@ -39,6 +40,20 @@ it('opens the plans once when the hold starts', async () => {
     await render(<AutoPaywallHost />);
     await waitFor(() => expect(push).toHaveBeenCalledWith(PLANS));
     expect(await getSetting(AUTO_PAYWALL_KEY)).not.toBeNull();
+});
+
+it('waits while What\'s new is open', async () => {
+    useOpenUpdateNotes.setState({ open: true, notes: null });
+    await setReadHold({ resetAt: tomorrow() });
+    await render(<AutoPaywallHost />);
+    await act(() => new Promise((r) => setTimeout(r, 200)));
+    expect(push).not.toHaveBeenCalled();
+    await act(async () => useOpenUpdateNotes.setState({ open: false }));
+    await act(async () => {
+        appStateListeners.forEach((l) => l('active'));
+        await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(push).toHaveBeenCalledWith(PLANS);
 });
 
 it('does not open again for the same reset day', async () => {

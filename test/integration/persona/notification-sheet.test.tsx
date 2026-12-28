@@ -1,20 +1,28 @@
 /**
  * The notification sheets at their host seam (NotificationSheetHost, mounted once in the logged-in
- * layout): What's new opens from the update-notes store wherever the reader is, Update ready opens from
- * an update_available row tap, and a sheet's action runs only after the sheet has gone. Real stores,
- * real notification service, real tapNotification. Mocked: the RN Modal native spec and expo-updates
- * (native edges).
+ * layout): What's new opens from the update-notes store wherever the reader is, WhatsNewHost opens it by
+ * itself once per feature release when the screen is clear, and a sheet's action runs only after the
+ * sheet has gone. Real stores, settings rows, restart holds and notification service. Mocked: the RN
+ * Modal native spec and expo-updates (native edges).
  */
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { t } from 'i18next';
 import NotificationSheetHost from '@/components/custom/notifications/NotificationSheetHost';
 import { tapNotification, useNotificationSheet } from '@/components/custom/notifications/notification-actions';
+import WhatsNewHost from '@/components/custom/notifications/WhatsNewHost';
+import { __resetAppRestartForTests, holdAutoRestart, holdRestart } from '@/lib/app-restart';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { setCurrentPathname } from '@/lib/nav-state';
+import { beginSetup, endSetup } from '@/lib/setup/setup-store';
+import { __resetPendingNotificationRouteForTests, markStartupGatePassed } from '@/lib/stores/pending-notification-route';
+import { usePinStore } from '@/lib/stores/pin-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { getAll, notify } from '@/lib/database/services/notification-service';
-import { RESTART_FOR_UPDATE, UPDATE_AVAILABLE, useOpenUpdateNotes } from '@/lib/ota-notice';
+import { useOpenUpdateNotes } from '@/lib/ota-notice';
 import { COLORS } from '@/lib/theme/tokens';
-import { initI18nEn } from '@/test/helpers';
+import { initI18nEn, setAppState, useFakeClock } from '@/test/helpers';
 import i18n, { ensureLocale } from '@/lib/i18n';
 
 jest.mock('@/components/custom/notifications/ota-notes.json', () => ({
@@ -55,7 +63,7 @@ const statusOf = async (id: string) => (await getAll()).find((n) => n.id === id)
 beforeAll(initI18nEn);
 beforeEach(() => {
     useOpenUpdateNotes.setState({ open: false, notes: [] });
-    useNotificationSheet.setState({ updateReady: null, updateReadyOpen: false, notesAt: null });
+    useNotificationSheet.setState({ notesAt: null });
 });
 
 describe("What's new", () => {
@@ -113,57 +121,107 @@ describe("What's new", () => {
     });
 });
 
-describe('Update ready', () => {
-    const seedUpdate = async () => {
-        const row = await notify({
-            type: UPDATE_AVAILABLE,
-            title: 'notificationCenter.update.availableTitle',
-            body: 'notificationCenter.update.availableBody',
-            source: 'ota',
-            actions: [{ id: RESTART_FOR_UPDATE, labelKey: 'notificationCenter.update.restart' }],
-        });
-        if (!row) throw new Error('no row');
-        return row;
+describe("What's new, by itself once per release", () => {
+    const FEED = '/logged-in/app_container/feed';
+    const FREE_LINES = ['town', 'sides', 'preferredFirst', 'storyFilter', 'coverage', 'moveTab', 'exportHistory'] as const;
+    const wait = (ms = 3000) => act(() => jest.advanceTimersByTimeAsync(ms));
+    const app = async () => {
+        const view = await render(
+            <>
+                <NotificationSheetHost />
+                <WhatsNewHost />
+            </>,
+        );
+        await wait();
+        return view;
     };
+    const card = () => screen.queryByTestId('update-notes-done');
 
-    it('a row tap opens it with Restart (filled) and Not now (outlined)', async () => {
-        await render(<NotificationSheetHost />);
-        const row = await seedUpdate();
-        await act(() => tapNotification(row));
-        expect(screen.getByText(t('notificationCenter.update.availableTitle'))).toBeTruthy();
-        expect(screen.getByText(t('notificationCenter.update.availableBody'))).toBeTruthy();
-        expect(StyleSheet.flatten(screen.getByTestId('update-ready-restart').props.style)).toMatchObject({
-            height: 50,
-            backgroundColor: c.accent,
-        });
-        expect(StyleSheet.flatten(screen.getByTestId('update-ready-not-now').props.style)).toMatchObject({
-            height: 50,
-            borderWidth: 1,
-        });
+    beforeEach(() => {
+        useFakeClock(Date.UTC(2026, 11, 28, 9), { advanceTimers: true });
+        __resetAppRestartForTests();
+        __resetPendingNotificationRouteForTests();
+        markStartupGatePassed();
+        setAppState('active');
+        setCurrentPathname(FEED);
+        usePinStore.setState({ locked: false });
+        useSubscriptionStore.setState({ tier: null, serverTier: 'none', lastKnownTier: 'none', serverPaid: false });
+    });
+    afterEach(async () => {
+        endSetup();
+        setCurrentPathname('');
+        await wait(200);
     });
 
-    it('Restart closes the sheet first and runs the restart only once it has gone', async () => {
-        await render(<NotificationSheetHost />);
-        const row = await seedUpdate();
-        await act(() => tapNotification(row));
-        await fireEvent.press(screen.getByTestId('update-ready-restart'));
-        expect(useNotificationSheet.getState().updateReadyOpen).toBe(false);
-        // Long enough for an action started on the tap to land, well short of the 1200 ms fallback.
-        await act(() => new Promise((r) => setTimeout(r, 300)));
-        expect(await statusOf(row.id)).toBe('read');
-        // The sheet reports it has gone: now, and only now, the restart runs.
-        await act(() => mockDismiss?.());
-        await waitFor(async () => expect(await statusOf(row.id)).toBe('actioned'), { timeout: 600 });
+    it('an updated reader sees the features once, with no date, and never after a relaunch', async () => {
+        const first = await app();
+        expect(screen.getByText('What\'s new')).toBeTruthy();
+        for (const id of FREE_LINES) expect(screen.getByText(t(`notificationCenter.whatsNew.${id}`))).toBeTruthy();
+        expect(screen.queryByTestId('whats-new-tripStart')).toBeNull();
+        expect(screen.queryByText(t('notificationCenter.ageNow'))).toBeNull();
+        expect(screen.queryByText(t('notificationCenter.update.notesEmpty'))).toBeNull();
+        // Written when it opens, so a reader who kills the app with it up has had it.
+        await expect(getSetting('whats_new_seen')).resolves.toBe('1.5.2');
+
+        await fireEvent.press(screen.getByTestId('update-notes-done'));
+        await first.unmount();
+        await app();
+        expect(card()).toBeNull();
+        expect(useOpenUpdateNotes.getState().open).toBe(false);
     });
 
-    it('Not now closes it and runs nothing', async () => {
-        await render(<NotificationSheetHost />);
-        const row = await seedUpdate();
-        await act(() => tapNotification(row));
-        await fireEvent.press(screen.getByTestId('update-ready-not-now'));
-        expect(useNotificationSheet.getState().updateReadyOpen).toBe(false);
-        await act(() => new Promise((r) => setTimeout(r, 1400)));
-        expect(await statusOf(row.id)).toBe('read');
+    it('a reader with Mera AI also reads about trips and events', async () => {
+        useSubscriptionStore.setState({ serverTier: 'individual' });
+        await app();
+        expect(screen.getByTestId('whats-new-tripStart')).toBeTruthy();
+    });
+
+    it('a reader already marked (new setup, or seen) gets nothing', async () => {
+        await setSetting('whats_new_seen', '1.5.2');
+        await app();
+        expect(card()).toBeNull();
+    });
+
+    it('a mark from an earlier release does not count', async () => {
+        await setSetting('whats_new_seen', '1.4.0');
+        await app();
+        expect(card()).toBeTruthy();
+    });
+
+    let release = () => {};
+    it.each([
+        ['setup', () => beginSetup('user-1'), () => endSetup()],
+        ['the PIN lock', () => usePinStore.setState({ locked: true }), () => usePinStore.setState({ locked: false })],
+        ['the paywall', () => setCurrentPathname('/logged-in/preferences/manage-subscription'), () => setCurrentPathname(FEED)],
+        ['an article from a notification', () => setCurrentPathname('/logged-in/app_container/feed/article'), () => setCurrentPathname(FEED)],
+        ['a sheet', () => (release = holdAutoRestart('overlay:sheet')), () => release()],
+        ['typed text', () => (release = holdRestart('draft:chat')), () => release()],
+        ['the background', () => setAppState('background'), () => setAppState('active')],
+    ])('waits while %s is up, and opens once it is gone', async (_name, cover, uncover) => {
+        cover();
+        await app();
+        expect(card()).toBeNull();
+        await expect(getSetting('whats_new_seen')).resolves.toBeNull();
+
+        await act(async () => void uncover());
+        await wait();
+        expect(card()).toBeTruthy();
+    });
+
+    it('waits for the launch gate to place the reader', async () => {
+        __resetPendingNotificationRouteForTests();
+        await app();
+        expect(card()).toBeNull();
+        await act(async () => markStartupGatePassed());
+        await wait();
+        expect(card()).toBeTruthy();
+    });
+
+    it('work nobody sees (a model download) does not hold it back', async () => {
+        const done = holdRestart('model-download');
+        await app();
+        expect(card()).toBeTruthy();
+        done();
     });
 });
 

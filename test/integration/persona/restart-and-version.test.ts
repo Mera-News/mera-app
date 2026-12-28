@@ -42,19 +42,15 @@ import { DevSettings } from 'react-native';
 import { getAppVersion, getAppVersionLabel, getGitCommit } from '@/lib/version';
 import { initI18nEn, mockGql, mockGqlError, server, setAppState, useFakeClock } from '@/test/helpers';
 import { getAll, markActioned, notify } from '@/lib/database/services/notification-service';
-import { runNotificationAction } from '@/components/custom/notifications/notification-actions';
 import { toastManager } from '@/lib/toast-manager';
 import {
     __resetOtaNoticeForTests,
     announceAppliedUpdate,
     APP_UPDATED,
-    noticePendingUpdate,
     OTA_LAST_RUNNING_KEY,
-    OTA_NOTICED_KEY,
-    RESTART_FOR_UPDATE,
-    restartForUpdate,
+    readyUpdateId,
+    rememberFetchedUpdate,
     UPDATE_AVAILABLE,
-    useOpenUpdateNotes,
 } from '@/lib/ota-notice';
 
 /** What `captureSpot()` returns: the reader's place, or null when it cannot be rebuilt. */
@@ -765,7 +761,7 @@ describe('restarts and the version floor', () => {
             expect(JSON.parse(markerAtReload as unknown as string)).toMatchObject({ reason: 'ota', spot: SPOT });
         });
 
-        it('a download that completes DURING a return never reloads: it is noticed, and the next return applies it', async () => {
+        it('a download that completes DURING a return never reloads, says nothing, and the next return applies it', async () => {
             await mount();
             await flush();
             // Not pending before the return; the return's own check downloads it.
@@ -773,7 +769,7 @@ describe('restarts and the version floor', () => {
             mockFetchUpdate.mockResolvedValue({ isNew: true, manifest: { id: 'update-1' } } as never);
             await returnFromBackground();
             expect(mockReloadAsync).not.toHaveBeenCalled();
-            expect((await getAll()).filter((n) => n.type === 'update_available')).toHaveLength(1);
+            expect(await getAll()).toHaveLength(0);
 
             await returnFromBackground();
             expect(mockReloadAsync).toHaveBeenCalledTimes(1);
@@ -887,22 +883,12 @@ describe('restarts and the version floor', () => {
     });
 
     // ---------------------------------------------------------------------------------------------
-    // The notice (lib/ota-notice.ts): a toast plus one inbox row per pending update, one "App updated"
-    // row on the first launch of a new update. Driven through the updater's lifecycle and the row tap.
+    // Silent updates (lib/ota-notice.ts): a download says nothing, the first launch of a new update
+    // writes one quiet "App updated" row. The only toast left is a restored place that is gone.
     describe('the OTA notice', () => {
         const toastShow = jest.fn((_opts: unknown) => 'toast-1');
-        const pendingUpdate = (id = 'update-1') => {
-            mockCheckForUpdate.mockResolvedValue({ isAvailable: true });
-            mockFetchUpdate.mockResolvedValue({ isNew: true, manifest: { id } } as never);
-            mockLatestContext = { isUpdatePending: true, downloadedManifest: { id } };
-        };
         const mount = () => renderHook(() => OTASilentUpdater());
         const flush = () => new Promise((r) => setTimeout(r, 50));
-        const returnFromBackground = async () => {
-            setAppState('background');
-            setAppState('active');
-            await flush();
-        };
         const rowsOf = async (type: string) => (await getAll()).filter((n) => n.type === type);
         const day = (d: number) => new Date(Date.UTC(2026, 9, d, 9));
 
@@ -920,51 +906,40 @@ describe('restarts and the version floor', () => {
         });
         afterEach(() => toastManager.setToastInstance(null as never));
 
-        it('a fetched update on mount gets one toast and one row per id, and a later mount none', async () => {
-            pendingUpdate('update-1');
-            await (await mount()).unmount();
-            await waitFor(() => expect(toastShow).toHaveBeenCalledTimes(1));
+        it('a fetched update downloads in silence: no toast, no inbox row, nothing reloads, and it is remembered', async () => {
+            mockCheckForUpdate.mockResolvedValue({ isAvailable: true });
+            mockFetchUpdate.mockResolvedValue({ isNew: true, manifest: { id: 'update-1' } } as never);
+            await mount();
+            await flush();
+            expect(mockFetchUpdate).toHaveBeenCalledTimes(1);
+            expect(toastShow).not.toHaveBeenCalled();
+            expect(await getAll()).toHaveLength(0);
             expect(mockReloadAsync).not.toHaveBeenCalled();
-            await expect(getSetting(OTA_NOTICED_KEY)).resolves.toBe('update-1');
-
-            await mount();
-            await flush();
-            expect(toastShow).toHaveBeenCalledTimes(1);
-            const rows = await rowsOf(UPDATE_AVAILABLE);
-            expect(rows).toHaveLength(1);
-            expect(JSON.parse(rows[0].actionsJson!)).toEqual([{ id: 'restart-for-update', labelKey: 'notificationCenter.update.restart' }]);
+            // The context has not caught up with the download yet; the id is known all the same.
+            expect(readyUpdateId()).toBe('update-1');
         });
 
-        it('a newer pending update replaces the row and toasts again', async () => {
-            pendingUpdate('update-1');
-            await (await mount()).unmount();
-            await waitFor(() => expect(toastShow).toHaveBeenCalledTimes(1));
-            pendingUpdate('update-2');
-            await mount();
-            await waitFor(() => expect(toastShow).toHaveBeenCalledTimes(2));
-            expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1);
-        });
-
-        it('a return that is about to reload shows no toast', async () => {
+        it('a download that finishes in the background is applied on the return, in silence', async () => {
+            let finish: (v: unknown) => void = () => {};
+            mockCheckForUpdate.mockResolvedValue({ isAvailable: true });
+            mockFetchUpdate.mockImplementationOnce(() => new Promise((r) => (finish = r)) as never);
             await mount();
             await flush();
-            pendingUpdate('update-1');
-            await returnFromBackground();
+            setAppState('background');
+            finish({ isNew: true, manifest: { id: 'update-1' } });
+            await flush();
+
+            setAppState('active');
+            await flush();
             expect(mockReloadAsync).toHaveBeenCalledTimes(1);
             expect(toastShow).not.toHaveBeenCalled();
-            expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(0);
+            expect(await getAll()).toHaveLength(0);
         });
 
-        it('a return blocked by a hold toasts and writes the row instead', async () => {
-            await mount();
-            await flush();
-            pendingUpdate('update-1');
-            const release = holdRestart('chat-stream');
-            await returnFromBackground();
-            expect(mockReloadAsync).not.toHaveBeenCalled();
-            expect(toastShow).toHaveBeenCalledTimes(1);
-            expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1);
-            release();
+        it('the running update is never remembered as one waiting', () => {
+            mockUpdateId = 'update-1';
+            rememberFetchedUpdate('update-1');
+            expect(readyUpdateId()).toBeNull();
         });
 
         it('the first launch of a new update writes ONE app_updated row with every note since the last one, and moves the marker', async () => {
@@ -1020,41 +995,23 @@ describe('restarts and the version floor', () => {
             expect(JSON.parse((await getSetting(OTA_LAST_RUNNING_KEY))!).id).toBe('embedded-1');
         });
 
-        it('a download on the PIN lock writes the row but no toast, and a later return toasts', async () => {
-            setCurrentPathname('/pin-lock');
-            pendingUpdate('update-1');
-            await mount();
-            await waitFor(async () => expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1));
-            expect(toastShow).not.toHaveBeenCalled();
-            await expect(getSetting(OTA_NOTICED_KEY)).resolves.toBeNull();
-
-            setCurrentPathname(FEED);
-            const release = holdRestart('chat-stream');
-            await returnFromBackground();
-            expect(toastShow).toHaveBeenCalledTimes(1);
-            expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1);
-            release();
-        });
-
-        it('the inbox holds one update row: an unopened App updated row is replaced, and its notes come back with the next one', async () => {
+        it('an old Update ready row goes, and an unopened App updated row is replaced, its notes coming back with the next one', async () => {
             await setSetting(OTA_LAST_RUNNING_KEY, JSON.stringify({ id: 'update-1', at: day(20).toISOString() }));
             const notes = [
                 { at: day(22).toISOString(), message: 'Three' },
                 { at: day(21).toISOString(), message: 'Two' },
             ];
             process.env.EXPO_PUBLIC_OTA_NOTES = JSON.stringify(notes);
+            await notify({ type: UPDATE_AVAILABLE, title: 't', body: 'b', source: 'ota' });
             mockUpdateId = 'update-2';
             mockCreatedAt = day(21);
-            pendingUpdate('update-3');
             await (await mount()).unmount();
-            await waitFor(() => expect(toastShow).toHaveBeenCalledTimes(1));
-            expect((await getAll()).map((n) => n.type)).toEqual([UPDATE_AVAILABLE]);
+            await flush();
+            expect((await getAll()).map((n) => n.type)).toEqual([APP_UPDATED]);
 
             // update-3 launches before anyone opened update-2's row: one row, both notes.
             mockUpdateId = 'update-3';
             mockCreatedAt = day(22);
-            mockCheckForUpdate.mockResolvedValue({ isAvailable: false });
-            mockLatestContext = {};
             await mount();
             await flush();
             const rows = await getAll();
@@ -1079,163 +1036,12 @@ describe('restarts and the version floor', () => {
             expect(JSON.parse(rows[0].contextJson!).notes.map((n: { message: string }) => n.message)).toEqual(['Three']);
         });
 
-        it("Restart (the row's sheet, the toast's pill) honours a hold: no reload, and the row stays", async () => {
-            pendingUpdate('update-1');
-            await mount();
-            await waitFor(async () => expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1));
-            const release = holdRestart('chat-stream');
-
-            await runNotificationAction((await rowsOf(UPDATE_AVAILABLE))[0], { id: RESTART_FOR_UPDATE });
-
-            expect(mockReloadAsync).not.toHaveBeenCalled();
-            await expect(getSetting(OTA_RESTART_GUARD_KEY)).resolves.toBeNull();
-            expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1);
-            release();
-        });
-
-        it('Restart reloads with no departure stamp (a tap must not PIN-lock) and spends the attempt first', async () => {
-            useFakeClock(NOW, { advanceTimers: true });
-            await initRestartContext();
-            setAppState('background');
-            jest.setSystemTime(NOW + 3_000);
-            setAppState('active');
-            mockLatestContext = { isUpdatePending: true, downloadedManifest: { id: 'update-1' } };
-            let markerAtReload: string | null = null;
-            let guardAtReload: string | null = null;
-            mockReloadAsync.mockImplementationOnce(async () => {
-                markerAtReload = await getSetting(RESTART_MARKER_KEY);
-                guardAtReload = await getSetting(OTA_RESTART_GUARD_KEY);
-            });
-
-            await restartForUpdate();
-
-            expect(mockReloadAsync).toHaveBeenCalledTimes(1);
-            expect(JSON.parse(markerAtReload as unknown as string)).toMatchObject({ reason: 'update', backgroundedAt: null });
-            expect(guardAtReload).toBe('update-1');
-        });
-
-        it('Restart works before the context catches up with the download it was told about', async () => {
-            mockLatestContext = {};
-            await noticePendingUpdate('update-1');
-
-            await restartForUpdate();
-
-            expect(mockReloadAsync).toHaveBeenCalledTimes(1);
-            await expect(getSetting(OTA_RESTART_GUARD_KEY)).resolves.toBe('update-1');
-        });
-
-        it('Restart with nothing pending (an old row) does nothing', async () => {
-            await restartForUpdate();
-            expect(mockReloadAsync).not.toHaveBeenCalled();
-        });
-
-        it('a download that finishes in the background writes the row with no toast; the next return that does not reload toasts once', async () => {
-            let finish: (v: unknown) => void = () => {};
-            mockCheckForUpdate.mockResolvedValue({ isAvailable: true });
-            mockFetchUpdate.mockImplementationOnce(() => new Promise((r) => (finish = r)) as never);
-            await mount();
-            await flush();
-            mockSpot = null; // the place left cannot be rebuilt, so this return cannot reload
-            setAppState('background');
-            finish({ isNew: true, manifest: { id: 'update-1' } });
-            await waitFor(async () => expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1));
-            expect(toastShow).not.toHaveBeenCalled();
-            await expect(getSetting(OTA_NOTICED_KEY)).resolves.toBeNull();
-
-            mockCheckForUpdate.mockResolvedValue({ isAvailable: false });
-            setAppState('active');
-            await flush();
-            expect(mockReloadAsync).not.toHaveBeenCalled();
-            expect(toastShow).toHaveBeenCalledTimes(1);
-            expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1);
-        });
-
-        it('a download that finishes in the background and is applied on the return shows no Update ready toast', async () => {
-            let finish: (v: unknown) => void = () => {};
-            mockCheckForUpdate.mockResolvedValue({ isAvailable: true });
-            mockFetchUpdate.mockImplementationOnce(() => new Promise((r) => (finish = r)) as never);
-            await mount();
-            await flush();
-            setAppState('background');
-            finish({ isNew: true, manifest: { id: 'update-1' } });
-            await waitFor(async () => expect(await rowsOf(UPDATE_AVAILABLE)).toHaveLength(1));
-
-            setAppState('active');
-            await flush();
-            expect(mockReloadAsync).toHaveBeenCalledTimes(1);
-            expect(toastShow).not.toHaveBeenCalled();
-        });
-
-        it('a Restart tap carries the spot at the tap in the marker', async () => {
-            mockLatestContext = { isUpdatePending: true, downloadedManifest: { id: 'update-1' } };
-            mockSpot = { v: 1, tab: 'feed', page: 'notifications' };
-            let markerAtReload: string | null = null;
-            mockReloadAsync.mockImplementationOnce(async () => {
-                markerAtReload = await getSetting(RESTART_MARKER_KEY);
-            });
-            await restartForUpdate();
-            expect(JSON.parse(markerAtReload as unknown as string)).toMatchObject({
-                reason: 'update',
-                spot: { page: 'notifications' },
-            });
-        });
-
-        it('a Restart tap with nothing rebuildable still reloads, with no spot', async () => {
-            mockLatestContext = { isUpdatePending: true, downloadedManifest: { id: 'update-1' } };
-            mockSpot = null;
-            let markerAtReload: string | null = null;
-            mockReloadAsync.mockImplementationOnce(async () => {
-                markerAtReload = await getSetting(RESTART_MARKER_KEY);
-            });
-            await restartForUpdate();
-            expect(mockReloadAsync).toHaveBeenCalledTimes(1);
-            expect(JSON.parse(markerAtReload as unknown as string).spot).toBeUndefined();
-        });
-
-        it('a Restart tap goes through an auto-only hold (an open sheet, the chat panel)', async () => {
-            mockLatestContext = { isUpdatePending: true, downloadedManifest: { id: 'update-1' } };
-            const release = holdAutoRestart('chat-open');
-            await restartForUpdate();
-            expect(mockReloadAsync).toHaveBeenCalledTimes(1);
-            release();
-        });
-
-        it.each([
-            [['draft:chat'], 'Send or clear what you typed, then tap Restart.'],
-            [['draft:search'], 'Send or clear what you typed, then tap Restart.'],
-            [['chat-stream'], 'Mera will be ready to restart when this reply finishes.'],
-            [['purchase'], "Finish what you're doing, then tap Restart."],
-            [['chat-stream', 'draft:show-less'], 'Send or clear what you typed, then tap Restart.'],
-        ])('a Restart tap held by %j does nothing and says why', async (labels, text) => {
-            mockLatestContext = { isUpdatePending: true, downloadedManifest: { id: 'update-1' } };
-            const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => {});
-            const releases = labels.map((l) => holdRestart(l));
-            await restartForUpdate();
-            expect(mockReloadAsync).not.toHaveBeenCalled();
-            expect(info).toHaveBeenCalledWith(text);
-            releases.forEach((r) => r());
-
-            // Control: the same tap with the holds gone reloads.
-            await restartForUpdate();
-            expect(mockReloadAsync).toHaveBeenCalledTimes(1);
-        });
-
-        it('a Restart tap on a blocked route does nothing and says nothing', async () => {
-            mockLatestContext = { isUpdatePending: true, downloadedManifest: { id: 'update-1' } };
-            const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => {});
-            setCurrentPathname('/pin-lock');
-            await restartForUpdate();
-            expect(mockReloadAsync).not.toHaveBeenCalled();
-            expect(info).not.toHaveBeenCalled();
-        });
-
-        describe('the Mera updated toast', () => {
-            const notes = [{ at: day(22).toISOString(), message: 'Three' }];
+        describe('after a reload for an update', () => {
             /** A boot that a reload for `reason` started, running update-3 after update-1. */
-            const bootAfter = async (reason: string | null) => {
-                if (reason) await setSetting(RESTART_MARKER_KEY, JSON.stringify({ reason, at: 1, backgroundedAt: null, lastForegroundAt: null }));
+            const bootAfter = async (reason: string) => {
+                await setSetting(RESTART_MARKER_KEY, JSON.stringify({ reason, at: 1, backgroundedAt: null, lastForegroundAt: null }));
                 await setSetting(OTA_LAST_RUNNING_KEY, JSON.stringify({ id: 'update-1', at: day(20).toISOString() }));
-                process.env.EXPO_PUBLIC_OTA_NOTES = JSON.stringify(notes);
+                process.env.EXPO_PUBLIC_OTA_NOTES = JSON.stringify([{ at: day(22).toISOString(), message: 'Three' }]);
                 mockUpdateId = 'update-3';
                 mockCreatedAt = day(22);
                 await mount();
@@ -1247,58 +1053,19 @@ describe('restarts and the version floor', () => {
                 await new Promise((r) => setTimeout(r, 600));
                 await p;
             };
-            const cardProps = (call = 0) =>
-                (toastShow.mock.calls[call][0] as unknown as { render: () => { props: Record<string, unknown> } }).render().props;
+            const cardProps = () =>
+                (toastShow.mock.calls[0][0] as unknown as { render: () => { props: Record<string, unknown> } }).render().props;
 
-            it.each(['ota', 'update'])('after a %s reload: one toast, no second row, and See what\'s new opens the notes and marks the row seen', async (reason) => {
+            it.each(['ota', 'update'])('after a %s reload: the quiet row and no toast', async (reason) => {
                 await bootAfter(reason);
                 await announce();
-                expect(toastShow).toHaveBeenCalledTimes(1);
-                const props = cardProps();
-                expect(props.title).toBe('Mera updated');
-                expect((props.button as { label: string }).label).toBe("See what's new");
-                expect(await rowsOf(APP_UPDATED)).toHaveLength(1);
-
-                (props.button as { onPress: () => void }).onPress();
-                await flush();
-                expect(useOpenUpdateNotes.getState()).toMatchObject({ open: true, notes });
-                expect((await rowsOf(APP_UPDATED))[0].status).toBe('actioned');
-
-                // Once per process: the gate can run again.
-                await announceAppliedUpdate();
-                expect(toastShow).toHaveBeenCalledTimes(1);
-            });
-
-            it('a cold launch gets the row and no toast', async () => {
-                await bootAfter(null);
-                await announce();
                 expect(toastShow).not.toHaveBeenCalled();
-                expect(await rowsOf(APP_UPDATED)).toHaveLength(1);
+                const rows = await rowsOf(APP_UPDATED);
+                expect(rows).toHaveLength(1);
+                expect(rows[0].status).toBe('unread');
             });
 
-            it('a reload that did not change the running update (no row written) gets no toast', async () => {
-                await setSetting(OTA_LAST_RUNNING_KEY, JSON.stringify({ id: 'update-3', at: day(22).toISOString() }));
-                await setSetting(RESTART_MARKER_KEY, JSON.stringify({ reason: 'ota', at: 1, backgroundedAt: null, lastForegroundAt: null }));
-                mockUpdateId = 'update-3';
-                await mount();
-                await flush();
-                await announce();
-                expect(toastShow).not.toHaveBeenCalled();
-            });
-
-            it('with no notes the toast says so and has no button', async () => {
-                await bootAfter('update');
-                process.env.EXPO_PUBLIC_OTA_NOTES = '';
-                __resetOtaNoticeForTests();
-                await setSetting(OTA_LAST_RUNNING_KEY, JSON.stringify({ id: 'update-1', at: day(20).toISOString() }));
-                await mount();
-                await flush();
-                await announce();
-                expect(cardProps().body).toBe('Fixes and improvements.');
-                expect(cardProps().button).toBeUndefined();
-            });
-
-            it('a restored story that is gone replaces the toast', async () => {
+            it('a restored story that is gone is still said', async () => {
                 await bootAfter('ota');
                 await announce('story');
                 expect(toastShow).toHaveBeenCalledTimes(1);

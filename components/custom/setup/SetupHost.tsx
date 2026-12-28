@@ -33,6 +33,7 @@ import TrialStep from '@/components/custom/onboarding/steps/TrialStep';
 import { openAddFactSheet, openFollowSheet, clearAppSheet, closeAppSheetThen, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { AccountService } from '@/lib/account-service';
 import { requestRestart, restartContext, useRestartHold } from '@/lib/app-restart';
+import { markWhatsNewSeen } from '@/lib/ota-notice';
 import { ArticleService } from '@/lib/article-service';
 import { authClient } from '@/lib/auth-client';
 import { deleteSetting } from '@/lib/database/services/setting-service';
@@ -293,6 +294,8 @@ function Setup({ userId }: { userId: string }) {
         } catch (error) {
             logger.captureException(error, { tags: { component: 'SetupHost', method: 'finish' } });
         }
+        // New to the app: nothing in it is news to them.
+        await markWhatsNewSeen().catch(() => undefined);
         await clearOnboardingStep().catch(() => undefined);
         await clearTrialStartedHere();
         void finishInBackground(userId);

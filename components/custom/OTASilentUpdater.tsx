@@ -13,16 +13,15 @@ import {
 } from '@/lib/app-restart';
 import logger from '@/lib/logger';
 import { isTransientNetworkError } from '@/lib/algorithms/transient-error';
-import { noticeAppliedUpdate, noticePendingUpdate, readyUpdateId } from '@/lib/ota-notice';
+import { noticeAppliedUpdate, readyUpdateId, rememberFetchedUpdate } from '@/lib/ota-notice';
 import { BACKGROUND_LOCK_THRESHOLD_MS, shouldLockAfterBackground, usePinStore } from '@/lib/stores/pin-store';
 
 /**
- * Fetches OTA updates, tells the reader, and applies one by itself only when
- * the reader can be put back exactly where they were. Renders null.
+ * Fetches OTA updates and applies one by itself, silently, only when the reader
+ * can be put back exactly where they were. Renders null.
  *
  * A DOWNLOAD NEVER RELOADS. A check runs on mount and on every true return;
- * when it downloads something the reader is told (`lib/ota-notice.ts`: toast
- * once per update id plus the `update_available` row) and nothing moves. The
+ * what it downloads is only remembered and nothing is shown (owner). The
  * reload that used to follow a download finishing during a return dropped the
  * reader on the startup tab seconds after they came back.
  *
@@ -33,8 +32,8 @@ import { BACKGROUND_LOCK_THRESHOLD_MS, shouldLockAfterBackground, usePinStore } 
  * includes the auto-only holds: sheets, dialogs, the chat panel), no PIN lock
  * possible on the reload, no restore failed earlier this session, and this
  * update's one attempt unspent. Then the spot rides in the restart marker and
- * the launch gate rebuilds it. Otherwise the reader is told (if not yet) and the
- * update waits for the next return, a Restart tap or the next cold start.
+ * the launch gate rebuilds it. Otherwise the update waits for the next return or
+ * the next cold start.
  *
  * AT MOST ONE AUTOMATIC RELOAD PER UPDATE ID (`markOtaRestartAttempted`,
  * awaited before the request because a write after `reloadAsync()` never
@@ -43,8 +42,8 @@ import { BACKGROUND_LOCK_THRESHOLD_MS, shouldLockAfterBackground, usePinStore } 
  * A RETURN ON ITS OWN IS NOT A REASON TO RESTART (owner, production): nothing
  * here may restart a reader who already runs the current bundle.
  *
- * THE NOTICE NEVER BLOCKS. `NativeUpdateGate` -> `ForceUpdateScreen` is the
- * app's only non-dismissible update surface.
+ * `NativeUpdateGate` -> `ForceUpdateScreen` is the app's only non-dismissible
+ * update surface.
  *
  * ARMS ON `background` ONLY, NEVER `!== 'active'`. iOS reports `inactive` for
  * the app switcher, a notification banner pulled down and Control Centre, and
@@ -99,7 +98,7 @@ function fetchedSomethingNew(result: Updates.UpdateFetchResult): result is Updat
 const UPDATE_SERVER_TROUBLE =
   /^Failed to (check for update: Unknown error: |(check for|download new) update: HTTP response error 5\d\d\b)/;
 
-/** Check, download, tell. Never reloads. */
+/** Check and download. Never reloads. */
 async function checkAndFetch(): Promise<void> {
   try {
     const result = await Updates.checkForUpdateAsync();
@@ -118,7 +117,7 @@ async function checkAndFetch(): Promise<void> {
       logger.debug('[ota] pending update with no id, leaving it for the next cold start');
       return;
     }
-    await noticePendingUpdate(updateId);
+    rememberFetchedUpdate(updateId);
   } catch (error) {
     // Best-effort: a lost connection is expected on mobile and recovers on the
     // next return. Only genuinely unexpected failures are reported.
@@ -169,9 +168,6 @@ export default function OTASilentUpdater() {
           await requestRestart('ota', { spot });
           return;
         }
-        // Told once per id; a reader who left before the download finished
-        // gets the toast now.
-        await noticePendingUpdate(id);
       }
       await checkAndFetch();
     };

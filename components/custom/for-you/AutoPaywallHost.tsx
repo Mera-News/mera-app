@@ -9,6 +9,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { routeBlocksRestart } from '@/lib/app-restart';
 import { getCurrentPathname } from '@/lib/nav-state';
+import { useOpenUpdateNotes } from '@/lib/ota-notice';
 import { getPlanPaidElsewhere } from '@/lib/revenuecat';
 import { isSetupOn } from '@/lib/setup/setup-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
@@ -21,7 +22,7 @@ function busyRoute(): boolean {
     // Setup, sign-in, PIN, onboarding and Welcome back (a reader mid-decision) never leave their route; the browser and Manage plan are
     // places a sudden paywall would cut into. A later return to the app tries again.
     const path = getCurrentPathname();
-    return isSetupOn() || routeBlocksRestart() || path.includes('/welcome-back') || path.includes('/browser') || path.includes('manage-subscription');
+    return useOpenUpdateNotes.getState().open || isSetupOn() || routeBlocksRestart() || path.includes('/welcome-back') || path.includes('/browser') || path.includes('manage-subscription');
 }
 
 export default function AutoPaywallHost(): null {
