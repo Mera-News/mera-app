@@ -149,13 +149,15 @@ eas build --profile production --platform ios --auto-submit
 
 OTA works for **JS/TS, styling, and GraphQL** changes only. A **new native build is required** for: native deps, SDK bumps, `app.json` native config, new native modules, or a `version` change (runtime version is `appVersion`).
 
-**What a reader sees.** The app downloads the new bundle in the background (`OTASilentUpdater`). Once it
-is pending, a toast says "Update ready" once per update id (not over the PIN lock, sign-in or onboarding, where Restart cannot work) and one inbox row (Feed > Notifications) keeps
-a Restart button; both restart through `lib/app-restart.ts`, so holds and blocked routes still apply. With
-no tap, the bundle loads on the next return from background or the next cold start. On the first launch
-of the new bundle that row becomes one "Mera was updated" row whose tap lists the `--message` of every
-update applied since the one that phone last ran. Nothing blocks the reader, and nothing about updates is
-sent anywhere.
+**What a reader sees.** Nothing while it arrives: `OTASilentUpdater` downloads the new bundle in the
+background and applies it by itself on a later return from background (only when the reader's place can
+be rebuilt, once per update id, through `lib/app-restart.ts` holds and blocked routes), else on the next
+cold start. No toast, no button. The first launch of the new bundle writes one quiet "Mera updated" inbox
+row (Feed > Notifications) whose tap lists the `--message` of every update applied since the one that
+phone last ran, so write the message for readers. A feature release also shows the What's new card once
+(`WhatsNewHost`; the list is `FEATURES` in `NotificationSheetHost`, bump `WHATS_NEW_RELEASE` in
+`lib/ota-notice.ts` to show a new one). The only toast left says a restored story or publication is gone.
+Nothing about updates is sent anywhere.
 
 **There is exactly one way to block a user on an update, and it is not OTA.** Raise
 `APP_VERSION_IOS_MIN_SUPPORTED` / `APP_VERSION_ANDROID_MIN_SUPPORTED` in `mera-infra/cloud-run.tf` and
