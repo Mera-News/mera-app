@@ -80,12 +80,12 @@ const ForYouEmptyState: React.FC<ForYouEmptyStateProps> = ({
     {action ? (
       <Button
         variant="outline"
-        className="rounded-full mt-2"
+        className="rounded-full mt-2 h-auto min-h-10 py-2"
         style={{ borderColor: c.ink }}
         onPress={action.onPress}
         testID={action.testID}
       >
-        <ButtonText style={{ color: c.ink }}>{action.label}</ButtonText>
+        <ButtonText className="shrink text-center" style={{ color: c.ink }}>{action.label}</ButtonText>
       </Button>
     ) : null}
   </VStack>

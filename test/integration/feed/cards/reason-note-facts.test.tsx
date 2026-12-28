@@ -53,7 +53,7 @@ it('a row without a reason names its facts in the reader\'s language', async () 
         appLanguage: 'hi',
         cache: new Map([[translationCacheKey('Lives In Jabalpur', null), 'जाबलपुर में रहते हैं']]),
     });
-    const view = await render(<ReasonNote relevance={0.1} reason="" pendingMode="failed" topicIds={['t-1']} testID="note" />);
+    const view = await render(<ReasonNote relevance={0.1} reason="" topicIds={['t-1']} testID="note" />);
     await act(async () => {});
     expect(view.getByTestId('note-facts')).toHaveTextContent('जाबलपुर में रहते हैं');
     await act(async () => useAppLanguageStore.setState({ appLanguage: 'en', cache: new Map() }));

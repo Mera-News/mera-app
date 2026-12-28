@@ -381,15 +381,16 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
 
               {/* Footer line: publisher left, ••• right. Inside the left column,
                   so it ends where the image starts, level with the image's
-                  bottom edge. Its HEIGHT is pinned to FOOTER_LINE_BOX because
-                  COMPACT_IMAGE_SIZE is measured against it; the ••• keeps a
+                  bottom edge. Its height is FOOTER_LINE_BOX, which
+                  COMPACT_IMAGE_SIZE is measured against, and more only for a
+                  name at the largest text sizes; the ••• keeps a
                   44pt frame through negative vertical margins, so the target
                   grows without the line growing. `marginTop` is inline rather
                   than `mt-3`; see the note on FOOTER_GAP. */}
               <HStack
                 className="items-center justify-between"
                 space="xs"
-                style={{ marginTop: FOOTER_GAP, minWidth: 0, height: FOOTER_LINE_BOX }}
+                style={{ marginTop: FOOTER_GAP, minWidth: 0, minHeight: FOOTER_LINE_BOX }}
                 testID="compact-card-footer"
               >
                 {meta.publication ? <PublicationStar name={publicationName} /> : null}

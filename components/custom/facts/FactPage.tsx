@@ -282,6 +282,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                         {factRows && total > 0 && !discardedOnly ? (
                             <InlineChoiceChip<StorySort>
                                 testID="fact-sort"
+                                icon="sort"
                                 rowRole="radio"
                                 options={SORTS}
                                 value={sort}

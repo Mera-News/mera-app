@@ -51,6 +51,12 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
     ref.current?.scrollTo({ y: hour * ROW, animated: true });
   }, [hour]);
 
+  // Until a finger moves it. The first offset can land before the rows do, or while the sheet is still
+  // sliding in, and iOS then leaves the column between two hours.
+  const place = () => {
+    if (!dragged.current) ref.current?.scrollTo({ y: scrolledTo.current * ROW, animated: false });
+  };
+
   const settle = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (!dragged.current) return;
     const next = Math.min(23, Math.max(0, Math.round(e.nativeEvent.contentOffset.y / ROW)));
@@ -97,6 +103,8 @@ export default function HourWheel({ hour, onChange, format, label, testID }: Hou
         decelerationRate="fast"
         contentOffset={{ x: 0, y: rest * ROW }}
         contentContainerStyle={{ paddingVertical: ROW * 2 }}
+        onLayout={place}
+        onContentSizeChange={place}
         onScrollBeginDrag={() => (dragged.current = true)}
         onMomentumScrollEnd={settle}
         onScrollEndDrag={settle}

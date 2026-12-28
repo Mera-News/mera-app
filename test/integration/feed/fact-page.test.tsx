@@ -154,8 +154,6 @@ async function show(el: React.ReactElement) {
   await settle();
 }
 const open = (factId = 'f1') => show(<FactPage factId={factId} statement="I cycle to work" />);
-// The chip's pill is hidden from screen readers.
-const chip = (text: string) => screen.getByText(text, { includeHiddenElements: true });
 async function pickSort(sort: 'priority' | 'newest') {
   await openChoiceMenu('fact-sort', ['priority', 'newest']);
   await act(async () => void fireEvent.press(screen.getByTestId(`fact-sort-${sort}`)));
@@ -219,7 +217,7 @@ it('opens on the stories that matter; discarded ones wait behind the toggle, whi
   await open();
   expect(cards()).toEqual(['card-a', 'card-b']);
   expect(screen.getByText('Articles 2')).toBeTruthy();
-  expect(chip('By priority')).toBeTruthy();
+  expect(screen.getByTestId('fact-sort-toggle').props.accessibilityLabel).toBe('By priority');
   expect(discardedOn()).toBe(false);
   expect(screen.getByTestId('fact-reach')).toHaveTextContent(/^2 articles · updated /);
   await toggleDiscarded();
