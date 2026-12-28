@@ -225,7 +225,7 @@ const Pill: React.FC<PillProps> = ({
   const label = dot.visible
     ? t('nav.pillNewA11y', { label: pill.a11yLabel ?? pill.label, index: position, count })
     : t('nav.pillA11y', { label: pill.a11yLabel ?? pill.label, index: position, count });
-  const flag = pill.flagAlpha2 ? flagEmoji(pill.flagAlpha2) : '';
+  const flag = pill.flagAlpha2 ? flagEmoji(pill.flagAlpha2) : (pill.emoji ?? '');
   const colors = useColors();
   const ink = chip ? (active ? colors.base : colors.ink) : active ? colors.ink : colors.ink3;
   const chipLook = chip

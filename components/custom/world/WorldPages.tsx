@@ -208,7 +208,7 @@ export function WorldPages() {
                     ? { id: p.id, label: pageLabel(p), flagAlpha2: alpha2OfPage(p.id) ?? undefined }
                     : p.kind === 'place'
                       ? { id: p.id, label: pageLabel(p), a11yLabel: twinName(p), icon: 'place' }
-                      : { id: p.id, label: pageLabel(p) },
+                      : { id: p.id, label: pageLabel(p), emoji: p.kind === 'world' ? '🌍' : undefined },
             ),
         [pages, pageLabel, twinName],
     );

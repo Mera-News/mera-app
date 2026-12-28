@@ -41,6 +41,8 @@ export interface PagePill {
   readonly a11yLabel?: string;
   /** Flag on a country pill; hidden from accessibility (the label names it). */
   readonly flagAlpha2?: string;
+  /** Drawn where a flag would be, for a page of no country (World). */
+  readonly emoji?: string;
   /** A glyph before the label (Feed, Stories; a publication chip's newspaper). */
   readonly icon?: keyof typeof MaterialIcons.glyphMap;
   /** Always the row's first chip: it is not dragged, and nothing goes before it. */

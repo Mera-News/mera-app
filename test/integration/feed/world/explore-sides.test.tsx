@@ -1,7 +1,7 @@
 // Explore's two sides through the real WorldPages, TabPages, strip and lists, with the tabs and the order on
 // the in-memory DB and the stories over MSW. Faked at the edges: the country pages, World's list, the sheet
 // (its side is read), the cards, and Reanimated (shared values kept across renders).
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -142,6 +142,10 @@ it('opens on Places; each side has its own tabs and keeps the one it was left on
     await open();
     await waitFor(() => expect(chips()).toEqual(['world', 'country:NL']));
     expect(isOpen('places')).toBe(true);
+    // World has a globe where a country has its flag.
+    const chip = (id: string) => within(screen.getByTestId(`page-pill-${id}-chip`, { includeHiddenElements: true }));
+    expect(chip('world').getByText('🌍', { includeHiddenElements: true })).toBeTruthy();
+    expect(chip('country:NL').getByText('🇳🇱', { includeHiddenElements: true })).toBeTruthy();
     await press('country:NL');
 
     await press('publications');
