@@ -336,7 +336,8 @@ describe('the readings', () => {
         expect(action).toBeNull();
         await toTopics();
         expect(screen.getByText('Mera will track these for you')).toBeTruthy();
-        expect(screen.getByText('Amsterdam housing')).toBeTruthy();
+        // The rows come from the database a moment after the card.
+        expect(await screen.findByText('Amsterdam housing', undefined, { timeout: 4000 })).toBeTruthy();
         expect(action).toMatchObject({ enabled: true });
 
         await pressContinue();
