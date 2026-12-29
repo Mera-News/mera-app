@@ -2,7 +2,7 @@
 
 ![Four screens of the Mera News app: your facts, one article with the reason it was picked and a link to the publisher, followed stories, and the list of app languages](assets/app-screens.png)
 
-**A news app for iPhone and Android that picks the headlines that matter to your life.**
+**An open source news app for iPhone and Android that picks the headlines that matter to your life.**
 
 You tell it a few facts, such as where you live, what you do or where your family is. Mera News turns them into topics, looks through the news that publishers put in their RSS feeds, and picks the stories that touch your life, each with a short reason written by AI. You see the headline, in your own language where translation is available, and open the article on the publisher's site. Mera News never summarises an article. You can also follow a story, see top headlines by country, look for published fact checks, and ask Mera, the assistant in the app.
 
