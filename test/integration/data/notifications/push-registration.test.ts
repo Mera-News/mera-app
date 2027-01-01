@@ -14,7 +14,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { Platform } from 'react-native';
 import { AccountService } from '@/lib/account-service';
-import { getSetting } from '@/lib/database/services/setting-service';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import {
   checkPushTokenRevocation,
   cleanupNotificationListeners,
@@ -23,6 +23,7 @@ import {
   setupNotifications,
   setVisibleNotificationsEnabled,
 } from '@/lib/notification-service';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { advanceUntilDone, initI18nEn, mockGqlError, server, useStrictClock } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
@@ -223,6 +224,64 @@ describe('registerForPushNotificationsAsync', () => {
       // The logger keeps a request that got no answer out of Sentry.
       expect(isTransportFailure(lastCapture()[0])).toBe(true);
       expect(await getSetting(STREAK_KEY)).toBe('1');
+    });
+
+    // The logger drops a request with no answer, so a phone that never gets a token would stay unseen.
+    it('a phone that keeps getting no answer is reported once, at the threshold, with no error text', async () => {
+      n.getExpoPushTokenAsync.mockImplementation(async () => {
+        throw Object.assign(new Error('fetch failed'), { code: 'ERR_NOTIFICATIONS_NETWORK_ERROR' });
+      });
+      for (let i = 0; i < 2; i++) await run(registerForPushNotificationsAsync());
+      expect(logger.captureMessage).not.toHaveBeenCalled();
+
+      for (let i = 0; i < 3; i++) await run(registerForPushNotificationsAsync());
+      expect(logger.captureMessage.mock.calls).toEqual([
+        [
+          'Push token retrieval keeps failing',
+          {
+            level: 'error',
+            tags: { service: 'notification-service', method: 'registerForPushNotificationsAsync' },
+            extra: { failStreak: 3 },
+          },
+        ],
+      ]);
+    });
+
+    it('a streak already past the threshold is still reported, once, and a new streak again', async () => {
+      const noAnswer = async () => {
+        throw Object.assign(new Error('fetch failed'), { code: 'ERR_NOTIFICATIONS_NETWORK_ERROR' });
+      };
+      const streaks = () => logger.captureMessage.mock.calls.map((c) => c[1].extra.failStreak);
+      await setSetting(STREAK_KEY, '9');
+      n.getExpoPushTokenAsync.mockImplementation(noAnswer);
+      for (let i = 0; i < 2; i++) await run(registerForPushNotificationsAsync());
+      expect(streaks()).toEqual([10]);
+
+      n.getExpoPushTokenAsync.mockImplementation(async () => ({ data: TOKEN }));
+      await run(registerForPushNotificationsAsync());
+      n.getExpoPushTokenAsync.mockImplementation(noAnswer);
+      for (let i = 0; i < 4; i++) await run(registerForPushNotificationsAsync());
+      expect(streaks()).toEqual([10, 3]);
+    });
+
+    it('a phone with no link is not reported, until it has one and still gets no answer', async () => {
+      await setSetting(STREAK_KEY, '9');
+      n.getExpoPushTokenAsync.mockImplementation(async () => {
+        throw Object.assign(new Error('fetch failed'), { code: 'ERR_NOTIFICATIONS_NETWORK_ERROR' });
+      });
+      useNetworkStore.setState({ isConnected: false });
+      await run(registerForPushNotificationsAsync());
+      expect(logger.captureMessage).not.toHaveBeenCalled();
+
+      useNetworkStore.setState({ isConnected: true });
+      await run(registerForPushNotificationsAsync());
+      expect(logger.captureMessage).toHaveBeenCalledTimes(1);
+    });
+
+    it('a failure the logger does report adds no second report', async () => {
+      failToken();
+      for (let i = 0; i < 3; i++) await run(registerForPushNotificationsAsync());
+      expect(logger.captureMessage).not.toHaveBeenCalled();
     });
   });
 });

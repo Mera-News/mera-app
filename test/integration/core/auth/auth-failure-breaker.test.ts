@@ -651,16 +651,17 @@ describe('one event per dead-state transition', () => {
 });
 
 describe('the event says WHICH cause it was', () => {
-  it('a 200 with no session reports deadReason no-session', async () => {
+  // The key is `verdict` because the scrubber redacts any extra key holding "reason".
+  it('a 200 with no session reports verdict no-session', async () => {
     await tripWith('dead');
 
-    expect(trippedExtra()).toMatchObject({ recheck: 'dead', deadReason: 'no-session', repeat: false });
+    expect(trippedExtra()).toMatchObject({ recheck: 'dead', verdict: 'no-session', repeat: false });
   });
 
-  it('an explicit 401 reports deadReason rejected, whatever we thought we sent', async () => {
+  it('an explicit 401 reports verdict rejected, whatever we thought we sent', async () => {
     await tripWith('401');
 
-    expect(trippedExtra().deadReason).toBe('rejected');
+    expect(trippedExtra().verdict).toBe('rejected');
   });
 
   it('distinguishes an EXPIRED cookie from an absent one', async () => {

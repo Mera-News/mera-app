@@ -370,7 +370,8 @@ export function recordAuthFailure(): void {
           recheck: outcome,
           // Which branch produced the verdict, and what we actually held at
           // the time. Without these, unrelated causes are one opaque string.
-          deadReason: lastRecheckDetail.deadReason,
+          // Not named after "reason": the scrubber redacts such keys.
+          verdict: lastRecheckDetail.deadReason,
           recheckBasis: lastRecheckDetail.recheckBasis,
           repeat: alreadyDead,
         },

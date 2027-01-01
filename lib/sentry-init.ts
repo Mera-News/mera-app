@@ -360,6 +360,8 @@ if (SENTRY_ENABLED) {
     // Support ID into this id to find a reader's crash. With sessions off,
     // nothing reports an app open.
     sendDefaultPii: false,
+    // With a stack, Sentry titles a plain message after a function name instead of its text.
+    attachStacktrace: false,
     // Behavioural telemetry, all off (see "No behavioural instrumentation"
     // above). tracesSampleRate, profilesSampleRate and the replays*SampleRate
     // keys are deliberately ABSENT: any number at all turns those features on.

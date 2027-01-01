@@ -73,6 +73,12 @@ describe('sentry-init (prod path: __DEV__ = false)', () => {
     );
   });
 
+  // A stack on a plain message makes Sentry title the issue after a function name.
+  it('attaches no stack to plain messages', () => {
+    require('@/lib/sentry-init');
+    expect(mockSentryInit).toHaveBeenCalledWith(expect.objectContaining({ attachStacktrace: false }));
+  });
+
   it('calls Sentry.init with the DSN from env', () => {
     process.env.EXPO_PUBLIC_SENTRY_DSN = 'https://key@sentry.io/456';
     require('@/lib/sentry-init');

@@ -5,6 +5,7 @@ import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { Platform } from 'react-native';
 import logger from '@/lib/logger';
+import { isTransportFailure } from '@/lib/algorithms/transient-error';
 import { E2E_MODE } from './e2e-mode';
 import { AccountService } from '@/lib/account-service';
 import { useUserStore } from '@/lib/stores/user-store';
@@ -24,6 +25,7 @@ import {
  *  has consistently failed, at which point it escalates to `error`. */
 const PUSH_TOKEN_FAIL_STREAK_KEY = 'push_token_fail_streak';
 const PUSH_TOKEN_FAIL_ERROR_THRESHOLD = 3;
+const PUSH_TOKEN_FAIL_REPORTED_KEY = 'push_token_fail_reported';
 
 /**
  * Interface for notification data payload used for deep linking
@@ -144,6 +146,7 @@ export async function registerForPushNotificationsAsync(
             token = pushTokenData.data;
             // Success — clear any prior failure streak.
             await setSetting(PUSH_TOKEN_FAIL_STREAK_KEY, '0').catch(() => { /* best-effort */ });
+            await setSetting(PUSH_TOKEN_FAIL_REPORTED_KEY, '0').catch(() => { /* best-effort */ });
         }
     } catch (error) {
         // iOS APNs token retrieval can hang/timeout transiently. Recovery is
@@ -162,6 +165,21 @@ export async function registerForPushNotificationsAsync(
             tags: { service: 'notification-service', method: 'registerForPushNotificationsAsync' },
             extra: { failStreak: streak },
         });
+        // The logger drops a request with no answer, so a phone that has a link and never gets a token
+        // is reported here, once per streak, one already past the threshold included.
+        if (
+            exhausted &&
+            useNetworkStore.getState().isConnected !== false &&
+            isTransportFailure(error) &&
+            (await getSetting(PUSH_TOKEN_FAIL_REPORTED_KEY).catch(() => '1')) !== '1'
+        ) {
+            await setSetting(PUSH_TOKEN_FAIL_REPORTED_KEY, '1').catch(() => { /* best-effort */ });
+            logger.captureMessage('Push token retrieval keeps failing', {
+                level: 'error',
+                tags: { service: 'notification-service', method: 'registerForPushNotificationsAsync' },
+                extra: { failStreak: streak },
+            });
+        }
         return null;
     }
 
@@ -399,7 +417,13 @@ async function handleNotificationTap(
         // The Feed renders from the in-memory For You cache; refresh it from
         // the DB first so it never paints against a half-cleared cache.
         if (route === FEED_ROUTE) await refreshForYouCacheFromDb();
-        router.push(route);
+        try {
+            router.push(route);
+        } catch (error) {
+            // The root holding the router is gone: the next one's startup gate opens the tap.
+            await stashPendingNotificationRoute(route, userId);
+            throw error;
+        }
     } catch (error) {
         logger.captureException(error, {
             tags: { service: 'notification-service', method: 'handleNotificationTap' },

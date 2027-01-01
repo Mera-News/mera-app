@@ -248,6 +248,24 @@ describe('a tap goes through the startup gate and the PIN lock', () => {
         extra: { type: 'news-ready' },
       });
     });
+
+    it.each([
+      ['an article', FACT_CHECK, ARTICLE],
+      ['the paywall', { type: 'trial-ending' }, { pathname: '/logged-in/preferences/manage-subscription', params: { plans: '1' } }],
+      ['a feedback request', { type: 'feedback_request', feedbackRequestId: FEEDBACK_ID }, { pathname: '/logged-in/feedback-request', params: { id: FEEDBACK_ID } }],
+    ])('a navigation to %s that throws keeps the tap for the next root, which opens it once', async (_label, data, route) => {
+      (router.push as jest.Mock).mockImplementationOnce(() => {
+        throw new Error('Attempted to navigate before mounting the Root Layout component');
+      });
+
+      await coldTap(data);
+
+      expect(await readStash()).toMatchObject({ href: route, userId: USER, navigatedAt: null });
+      await handleInitialNotification();
+      expect(pushes()).toEqual([route]); // only the push that threw
+      await expect(consumePendingNotificationRoute(USER)).resolves.toEqual(route);
+      await expect(consumePendingNotificationRoute(USER)).resolves.toBeNull();
+    });
   });
 
   // MERA-APP-9P: Android destroys the Activity and keeps the JS context, then a tap recreates it.
