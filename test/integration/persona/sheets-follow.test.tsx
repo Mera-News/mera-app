@@ -436,13 +436,13 @@ async function expectKeepChoiceAboveDone(sheet: string) {
     const footerRow = done.parent!;
     const column = footerTop.parent!.children as unknown[];
     expect(column.indexOf(footerTop)).toBeLessThan(column.indexOf(footerRow));
-    // A new follow keeps 2 days (the story is not in the database here, so the default shows).
-    expect(within(choice).getByLabelText('Keep articles on your device for, 2 days')).toBeTruthy();
+    // A new follow keeps 1 week (the story is not in the database here, so the default shows).
+    expect(within(choice).getByLabelText('Keep articles on your device for, 1 week')).toBeTruthy();
     await openChoiceMenu(`${sheet}-keep-for`, STORY_KEEP_FOR_VALUES);
-    expect(screen.getByTestId(`${sheet}-keep-for-2d`).props.accessibilityState).toMatchObject({ checked: true });
-    await act(async () => fireEvent.press(screen.getByTestId(`${sheet}-keep-for-1w`)));
-    expect(mockSetKeep).toHaveBeenCalledWith('story-1', '1w');
-    await waitFor(() => expect(within(choice).getByLabelText('Keep articles on your device for, 1 week')).toBeTruthy());
+    expect(screen.getByTestId(`${sheet}-keep-for-1w`).props.accessibilityState).toMatchObject({ checked: true });
+    await act(async () => fireEvent.press(screen.getByTestId(`${sheet}-keep-for-1m`)));
+    expect(mockSetKeep).toHaveBeenCalledWith('story-1', '1m');
+    await waitFor(() => expect(within(choice).getByLabelText('Keep articles on your device for, 1 month')).toBeTruthy());
 }
 
 describe('Keep articles on your device for', () => {
@@ -475,7 +475,7 @@ describe('Keep articles on your device for', () => {
         await openChoiceMenu('sheet-follow-trending-keep-for', STORY_KEEP_FOR_VALUES);
         await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-keep-for-always')));
         await waitFor(() => expect(error).toHaveBeenCalledTimes(1));
-        expect(screen.getByLabelText('Keep articles on your device for, 2 days')).toBeTruthy();
+        expect(screen.getByLabelText('Keep articles on your device for, 1 week')).toBeTruthy();
         error.mockRestore();
     });
 });

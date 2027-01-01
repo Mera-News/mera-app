@@ -86,8 +86,8 @@ it('a story with no articles yet still shows the choice, on its stored setting',
   expect(screen.getByText('Keep articles on your device for', { includeHiddenElements: true })).toBeTruthy();
   expect(screen.queryByTestId(/^story-timeline-card-/)).toBeNull();
   await openChoiceMenu('story-timeline-keep-for', STORY_KEEP_FOR_VALUES);
-  const twoDays = screen.getByTestId('story-timeline-keep-for-2d');
-  expect(twoDays.props.accessibilityState).toMatchObject({ checked: true });
+  const oneWeek = screen.getByTestId('story-timeline-keep-for-1w');
+  expect(oneWeek.props.accessibilityState).toMatchObject({ checked: true });
 });
 
 it('a confirmed shorter window drops the older article from the page', async () => {

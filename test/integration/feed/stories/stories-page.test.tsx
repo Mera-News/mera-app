@@ -241,16 +241,16 @@ describe('the keep tag on a row', () => {
     const rowLabel = (topic: string) =>
         screen.getAllByRole('button').map((n) => n.props.accessibilityLabel as string | undefined).find((l) => l?.startsWith(topic)) ?? '';
 
-    it('shows only for a setting other than 2 days, in the meta line and the spoken label, and follows a change', async () => {
+    it('shows only for a setting longer than the default week, in the meta line and the spoken label, and follows a change', async () => {
         await trackStory({ articleId: 'a1', title: 'One', originSurface: 'chat', topicText: 'Harbour bridge repairs' });
-        await trackStory({ articleId: 'a2', title: 'Two', originSurface: 'chat', topicText: 'Tram line extension', keepFor: '1w' });
+        await trackStory({ articleId: 'a2', title: 'Two', originSurface: 'chat', topicText: 'Tram line extension', keepFor: '2d' });
         const kept = await trackStory({ articleId: 'a3', title: 'Three', originSurface: 'chat', topicText: 'Canal clean up', keepFor: 'always' });
         await render(<TrackedStoriesScreen />);
         await waitFor(() => expect(rowLabel('Canal clean up')).toContain('Keeps articles always'));
 
-        expect(rowLabel('Tram line extension')).toContain('Keeps articles for 1 week');
+        expect(rowLabel('Tram line extension')).not.toMatch(/Keeps articles/);
         expect(rowLabel('Harbour bridge repairs')).not.toMatch(/Keeps articles/);
-        expect(screen.getAllByText(/· 1 week$/)).toHaveLength(1);
+        expect(screen.queryByText(/· 1 week$/)).toBeNull();
         expect(screen.getAllByText(/· Always$/)).toHaveLength(1);
         expect(screen.queryByText(/· 2 days$/)).toBeNull();
 

@@ -655,7 +655,6 @@
       "oneMonth": "1 kuukausi",
       "always": "Aina",
       "tagA11y": {
-        "oneWeek": "Säilyttää artikkelit 1 viikon ajan",
         "oneMonth": "Säilyttää artikkelit 1 kuukauden ajan",
         "always": "Säilyttää artikkelit aina"
       },

@@ -655,7 +655,6 @@
       "oneMonth": "1 month",
       "always": "Always",
       "tagA11y": {
-        "oneWeek": "Keeps articles for 1 week",
         "oneMonth": "Keeps articles for 1 month",
         "always": "Keeps articles always"
       },

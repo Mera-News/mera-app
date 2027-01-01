@@ -22,9 +22,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { latestMember, timelineCount } from './merge-timeline';
 
-/** The row tag for each keep setting other than the default. */
+/** The row tag for a story kept longer than the default week. */
 const KEEP_TAG = {
-    '1w': { label: 'trackedStories.keepFor.oneWeek', a11y: 'trackedStories.keepFor.tagA11y.oneWeek' },
     '1m': { label: 'trackedStories.keepFor.oneMonth', a11y: 'trackedStories.keepFor.tagA11y.oneMonth' },
     always: { label: 'trackedStories.keepFor.always', a11y: 'trackedStories.keepFor.tagA11y.always' },
 } as const;
@@ -98,9 +97,9 @@ const FollowedStoryCard: React.FC<FollowedStoryCardProps> = ({
           ? line
           : t('trackedStories.updatedAgo', { time: ago.charAt(0).toLowerCase() + ago.slice(1) });
     const articles = showCount && count > 0 ? t('trackedStories.articlesCount', { count }) : null;
-    // The keep setting shows only when it is not the 2-day default.
+    // The keep setting shows only when it is longer than the default week.
     const keep = readKeepFor(story.keepFor);
-    const keepTag = keep === '2d' ? null : KEEP_TAG[keep];
+    const keepTag = keep === '2d' || keep === '1w' ? null : KEEP_TAG[keep];
     const meta = [articles, updated, keepTag ? t(keepTag.label) : null].filter(Boolean).join(' · ');
 
     // Visual order: title (with its AI flag for a reader who lands mid-list and never hears the
