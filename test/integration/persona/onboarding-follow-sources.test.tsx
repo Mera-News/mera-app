@@ -185,6 +185,9 @@ describe('follow ask page', () => {
         expect(lookupFollowCache('NL|en', 'wexf', none)).toEqual({ rows: [], enough: false });
         expect(lookupFollowCache('IE|ga', 'wexf', none)).toEqual({ rows: [], enough: false });
         expect(lookupFollowCache('IE|en', 'wexford', new Set(['wexford bridge']))).toEqual({ rows: rows.slice(1), enough: true });
+        // A short answer is shown again, and Mera is asked again.
+        storeFollowCache('IE|en', 'sligo', same('Sligo port plan'));
+        expect(lookupFollowCache('IE|en', 'sligo', none)).toEqual({ rows: same('Sligo port plan'), enough: false });
     });
 
     it('a row fits by any of its words, in its label or its search, and in a script without spaces', () => {

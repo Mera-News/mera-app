@@ -1,6 +1,6 @@
 // The follow-complete cache (process memory): a typed query's Mera rows are kept, per country and language,
 // so continuing a word ("bad" -> "bad bunny") reuses the rows that still match instead of
-// asking the model again. A new direction ("badgers"), or too few rows left, asks. Never
+// asking the model again. A new direction ("badgers"), or too few rows, asks. Never
 // persisted and never instrumented; a fresh launch starts empty.
 import type { FollowSuggestion } from '@/lib/onboarding-ai';
 
@@ -19,7 +19,7 @@ function fits(row: FollowSuggestion, typed: string): boolean {
     return plain(typed).split(' ').every((w) => words.includes(UNSPACED.test(w) ? w : ` ${w}`));
 }
 
-/** With fewer rows left than this, Mera has more to say about the longer words. */
+/** With fewer rows than this, Mera may have more to say: her next answer to the same words is often another one. */
 const ENOUGH_ROWS = 3;
 
 /**
@@ -30,7 +30,7 @@ export function lookupFollowCache(scope: string, typed: string, followed: Readon
     const cache = caches.get(scope) ?? new Map<string, FollowSuggestion[]>();
     const open = (rows: readonly FollowSuggestion[]) => rows.filter((r) => !followed.has(followTextKey(r.label)) && !followed.has(followTextKey(r.search)));
     const exact = open(cache.get(key) ?? []);
-    if (exact.length > 0) return { rows: exact, enough: true };
+    if (exact.length > 0) return { rows: exact, enough: exact.length >= ENOUGH_ROWS };
     const out: FollowSuggestion[] = [];
     for (const [cachedKey, rows] of cache) {
         if (!key.startsWith(cachedKey)) continue;
