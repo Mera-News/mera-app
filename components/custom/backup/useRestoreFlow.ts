@@ -39,6 +39,7 @@ import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useUserStore } from '@/lib/stores/user-store';
+import { reloadMeraAiOff } from '@/lib/subscription/use-mera-ai';
 import { toastManager } from '@/lib/toast-manager';
 
 export type RestoreStep = 'idle' | 'where' | 'code' | 'restoring';
@@ -240,7 +241,8 @@ export function useRestoreFlow(opts: {
     setRestored(0);
     setRstep('restoring');
     try {
-      const result = await runRestore(cloud, target.path, (p) => setRestored(p.rowsRestored));
+      // The backup carries the reader's Mera AI switch: in force before any sync, also when the restore fails late.
+      const result = await runRestore(cloud, target.path, (p) => setRestored(p.rowsRestored)).finally(reloadMeraAiOff);
       toastManager.showSuccess(
         tRef.current('backup.restoredTitle'),
         tRef.current('backup.restoredDescription', { count: result.rowsRestored }),

@@ -231,8 +231,12 @@ const host: PlatformHost = {
   recordForeground: (at) => require('@/lib/background/bg-refresh-settings').recordForeground(at),
   runKeychainAccessibilityMigration: () =>
     require('@/lib/utils/keychain-accessibility-migration').runKeychainAccessibilityMigration(),
-  // Absent is allowed; here Free is off. `unknown` allows: the gateway refuses a Free account itself.
-  meraAiAllowed: () => require('@/lib/subscription/use-mera-ai').getMeraAi() !== 'off',
+  // Absent is allowed; here Free is off. `unknown` allows: the gateway refuses a Free account itself. Not
+  // while the reader's own switch is unread: every entry loads it first (`hydrateMeraAi`), and this is for
+  // one that does not.
+  meraAiAllowed: () =>
+    require('@/lib/subscription/mera-ai-choice').meraAiChoice.read &&
+    require('@/lib/subscription/use-mera-ai').getMeraAi() !== 'off',
   explainerPlanCopy: () => require('@/lib/config/explainer-plan-copy').currentExplainerPlanCopy(),
   onMeraAiBlocked: (from) => require('@/lib/subscription/mera-ai-navigation').routeBlockedEntry(from),
   hydrateHostState: hydrateAppState,

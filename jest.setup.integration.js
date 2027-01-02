@@ -306,6 +306,8 @@ server.listen({ onUnhandledRequest: (req) => unhandled.push(`${req.method} ${req
 // PlatformNotRegisteredError until a host is registered. A fresh registry (jest.isolateModules,
 // jest.resetModules) has no host: a test that loads client code there requires it again first.
 require('./lib/app-host');
+// Each test starts as an app already launched, its stored Mera AI switch read.
+require('./lib/subscription/mera-ai-choice').meraAiChoice.read = true;
 // Harness modules the hooks below call, loaded here at setup level: nothing is first required
 // inside a hook (a module that registers hooks on load, such as @testing-library/react-native,
 // fails the test when loaded there). The DB stays lazy so a test's own jest.mock still applies.

@@ -11,6 +11,7 @@ import {
   restoreOnDeviceIfRunnable,
 } from '@/lib/mera-protocol-toolkit';
 import { inferenceQueue } from '@/lib/inference/InferenceQueue';
+import { hydrateMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useIsAppInitialized } from '@/lib/stores/app-state-store';
 import {
   useIsOnDeviceProcessing,
@@ -114,9 +115,16 @@ export function useModelLifecycle(): void {
       : true; // cloud: always ready
 
     if (shouldRun) {
-      inferenceQueue.start();
-    } else if (inferenceQueue.getState() !== 'stopped') {
-      inferenceQueue.stop();
+      // A topic job left from the last launch must find the reader's Mera AI switch already read.
+      let wanted = true;
+      void hydrateMeraAi().then(() => {
+        if (wanted) inferenceQueue.start();
+      });
+      return () => {
+        wanted = false;
+      };
     }
+    if (inferenceQueue.getState() !== 'stopped') inferenceQueue.stop();
+    return undefined;
   }, [isAppInitialized, isOnDevice, modelState]);
 }

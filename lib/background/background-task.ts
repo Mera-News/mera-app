@@ -128,6 +128,10 @@ export async function runBackgroundRefresh(now: number = Date.now()): Promise<Re
       }
       if (typeof cookie !== 'string' || cookie.length === 0) return { stoppedBy: 'signed-out' };
 
+      // The reader may have switched Mera AI off: read before anything can ask a model.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      await (require('@/lib/subscription/use-mera-ai') as typeof import('@/lib/subscription/use-mera-ai')).hydrateMeraAi();
+
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const pipeline = require('@/lib/services/scoring-pipeline') as typeof import('@/lib/services/scoring-pipeline');
       // eslint-disable-next-line @typescript-eslint/no-require-imports

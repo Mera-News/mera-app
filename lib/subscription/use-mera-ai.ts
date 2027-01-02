@@ -24,6 +24,7 @@ import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import logger from '@/lib/logger';
 import { readLastKnownTier } from '@/lib/subscription/last-known-tier';
+import { meraAiChoice } from '@/lib/subscription/mera-ai-choice';
 import { DEV_FORCE_AI_ACCESS } from '@/lib/config/feature-gates';
 
 export type MeraAi = 'unknown' | 'on' | 'off';
@@ -251,10 +252,12 @@ export function startMeraAiWatch(): void {
  * Load the rows a cold start reads: the processing mode, the last resolved tier, the trial's end, the
  * mirrored offer and the reader's switch.
  * Memoised per process. A wake never runs `hydrateAllStores`, so each background entry calls this.
- * Never rejects: an unreadable row is no row.
+ * Never rejects: after a failed read the next call reads again, and no model is asked until one works.
  */
 export function hydrateMeraAi(): Promise<void> {
-  hydrating ??= (async () => {
+  if (hydrating) return hydrating;
+  let run: Promise<void> | null = null;
+  run = (async () => {
     // Before the reads, so a stored cloud chat is masked the moment any store hydration loads it.
     startMeraAiWatch();
     try {
@@ -293,14 +296,35 @@ export function hydrateMeraAi(): Promise<void> {
       const next = { ...now, ...fromRows(now) };
       const plan = deriveMeraAi({ ...next, paid: next.serverPaid, storeTier: next.tier, now: Date.now() });
       if (plan === 'off') await checkLocalModelCapped();
+      // A sign-out came between: these rows are the last reader's.
+      if (hydrating !== run) return;
       useSubscriptionStore.setState(fromRows);
+      meraAiChoice.read = true;
     } catch {
-      // Best effort: the answer stays 'unknown', which allows work and shows no lock.
+      // Best effort: the answer stays 'unknown', which shows no lock.
+      if (hydrating === run) hydrating = null;
+      return;
     }
     await syncCloudChat();
     notify();
   })();
-  return hydrating;
+  hydrating = run;
+  return run;
+}
+
+/** After rows were written past `setMeraAiOff` (a restored backup): the store takes the stored switch. */
+export async function reloadMeraAiOff(): Promise<void> {
+  await hydrateMeraAi();
+  try {
+    const aiOff = (await settings().getSetting(MERA_AI_OFF_KEY)) === '1';
+    if (useSubscriptionStore.getState().aiOff === aiOff) return;
+    useSubscriptionStore.setState({ aiOff });
+  } catch (error) {
+    logger.captureException(error, { tags: { service: 'mera-ai', method: 'reloadMeraAiOff' } });
+    return;
+  }
+  const { scheduleTrialNotice } = require('@/lib/subscription/trial') as typeof import('@/lib/subscription/trial');
+  await scheduleTrialNotice(useSubscriptionStore.getState().trialEndsAt);
 }
 
 /**
@@ -329,9 +353,11 @@ export async function setMeraAiOff(off: boolean): Promise<void> {
   );
 }
 
-/** Logout and account switch: the memory goes with the stores; the rows went with the database. */
+/** Logout and account switch: the memory goes with the stores; the rows went with the database, so the
+ *  next reader has no switch to read. */
 export function resetMeraAi(): void {
   hydrating = null;
+  meraAiChoice.read = true;
   unwatch?.();
   unwatch = null;
   chatMasked = false;
