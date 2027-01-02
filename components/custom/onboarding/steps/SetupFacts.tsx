@@ -19,7 +19,7 @@ import logger from '@/lib/logger';
 import { isHomeEntry } from '@/lib/mera-harness/core/fact-normalise';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { isCountryStepFact } from '@/lib/onboarding-data/progress';
-import { isSetupOn } from '@/lib/setup/setup-store';
+import { isSetupOn, useSetupAgain } from '@/lib/setup/setup-store';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { inHomeQueue, readHomeTown, type HomeTown } from '@/lib/subscription/ensure-country-fact';
 import { useColors } from '@/lib/theme/tokens';
@@ -167,6 +167,9 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
     const facts = read ?? [];
     const starts = useStarterStarts();
     const language = useAppLanguage();
+    // A returning reader's home is never replaced unasked, not even the country's own.
+    const again = useSetupAgain();
+    const ownHome = (home: Parameters<typeof isCountryStepFact>[0], code: string | null) => !again && isCountryStepFact(home, code);
     const field = useRef<React.ComponentRef<typeof TextInput>>(null);
     const [words, setWords] = useState('');
     const text = words.trim();
@@ -206,9 +209,10 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
         try {
             const { wasFirst, commit, savedFacts } = await inHomeQueue(async () => {
                 const { before, commit, home } = await atTurn(r, statement, text);
-                // Only the home the reading named, or the country's own: nothing goes unasked.
+                // Only the home the reading named, or the country's own: nothing goes unasked. A returning
+                // reader's replace is the fact card's alone.
                 if (commit.questionnaire) {
-                    commit.replaces = home && (home.id === r.landing.replacesFactId || isCountryStepFact(home, country)) ? home.id : undefined;
+                    commit.replaces = home && !again && (home.id === r.landing.replacesFactId || isCountryStepFact(home, country)) ? home.id : undefined;
                 }
                 return { wasFirst: before.length === 0, commit, ...(await commitFactChoices([commit])) };
             });
@@ -240,7 +244,7 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
         const late = lateFor === handed;
         if (!read || (readings.loading && !late)) return;
         const replaced = facts.find((f) => f.id === readings.landing.replacesFactId);
-        if (replaced && !readings.split && !isCountryStepFact({ statement: replaced.statement, questionnaireAttribute: replaced.attribute }, country)) {
+        if (replaced && !readings.split && !ownHome({ statement: replaced.statement, questionnaireAttribute: replaced.attribute }, country)) {
             setConflict({ readings, before: facts.map((f) => f.id) });
             return;
         }
@@ -250,9 +254,10 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
     });
 
     // Pulled down while Mera reads: the words are saved as written, so the card still lands on Profile.
-    const unread = useRef<{ readings: FactReadings; text: string; country: string | null } | null>(null);
+    const unread = useRef<{ readings: FactReadings; text: string; country: string | null; ownHome: typeof ownHome } | null>(null);
     useEffect(() => {
-        unread.current = waiting ? { readings, text, country } : null;
+        // `ownHome` as it is now: setup may be over by the time the save has its turn.
+        unread.current = waiting ? { readings, text, country, ownHome } : null;
     });
     useEffect(
         () => () => {
@@ -262,7 +267,7 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
             void inHomeQueue(async () => {
                 const { commit, home } = await atTurn(left.readings, left.readings.saveAs, left.text);
                 // Nobody can be asked any more: a home on file stays, and the words are an ordinary fact.
-                if (home && !isCountryStepFact(home, left.country)) {
+                if (home && !left.ownHome(home, left.country)) {
                     delete commit.questionnaire;
                     delete commit.replaces;
                 }
@@ -343,6 +348,7 @@ function Ask({ country, onSaved }: { country: string | null; onSaved: (saved: Sa
                     questionnaireAttribute={conflict.readings.landing.attribute}
                     replacesFactId={conflict.readings.landing.replacesFactId}
                     topicSkillId={conflict.readings.top?.skillId ?? null}
+                    keepBothFirst={again}
                     onResolved={resolved}
                 />
             ) : null}

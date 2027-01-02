@@ -115,6 +115,8 @@ export interface FactChoiceCardProps {
   firstDay?: string | null;
   /** Told each start day the reader picks (null: now), for a save made from outside this card. */
   onStartChange?: (startsAt: string | null) => void;
+  /** On a replace card, Keep both stands above Update. */
+  keepBothFirst?: boolean;
 }
 
 export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
@@ -133,6 +135,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   firstDay = null,
   onStartChange,
   onResolved,
+  keepBothFirst = false,
 }) => {
   const styles = useStyles();
   const colors = useColors();
@@ -367,6 +370,21 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
     announce();
   };
 
+  const keepBoth = keepBothOffered && (
+    <Pressable
+      testID={`fact-choice-keep-both-${groupIndex}`}
+      onPress={handleAdd('keep-both')}
+      disabled={busy}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: busy }}
+      style={[styles.button, busy ? styles.buttonDisabled : styles.buttonPrimary]}
+    >
+      <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.primaryLabel]}>
+        {t('factChoice.keepBoth')}
+      </Text>
+    </Pressable>
+  );
+
   if (dismissed) {
     return (
       <Animated.View
@@ -578,8 +596,9 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
       ) : isReplace ? (
         // STACKED, so German-length labels never squeeze. Owner order (ux2):
         // Update (outlined, blue), Keep both (the one filled,
-        // safe choice), Skip as plain text.
+        // safe choice), Skip as plain text. `keepBothFirst` swaps the first two.
         <View style={styles.buttonStack}>
+          {keepBothFirst && keepBoth}
           <Pressable
             testID={`fact-choice-add-${groupIndex}`}
             onPress={handleAdd('replace-or-add')}
@@ -592,20 +611,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
               {t('factChoice.replace')}
             </Text>
           </Pressable>
-          {keepBothOffered && (
-            <Pressable
-              testID={`fact-choice-keep-both-${groupIndex}`}
-              onPress={handleAdd('keep-both')}
-              disabled={busy}
-              accessibilityRole="button"
-              accessibilityState={{ disabled: busy }}
-              style={[styles.button, busy ? styles.buttonDisabled : styles.buttonPrimary]}
-            >
-              <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.primaryLabel]}>
-                {t('factChoice.keepBoth')}
-              </Text>
-            </Pressable>
-          )}
+          {!keepBothFirst && keepBoth}
           <Pressable
             testID={`fact-choice-dismiss-${groupIndex}`}
             onPress={handleDismiss}

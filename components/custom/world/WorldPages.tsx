@@ -23,7 +23,7 @@ import { hapticSelection } from '@/lib/haptics';
 import { setWorldPageOrder, sideOfPage, usePageOrderStore, withSideOrder, withStoredTowns, type ExploreSide } from '@/lib/navigation/page-order';
 import { bumpTranslationEpoch } from '@/lib/translation-queue';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
-import { setSetupBubble, useSetupBubble, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
+import { setSetupBubble, useSetupAgain, useSetupBubble, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, StyleSheet, View } from 'react-native';
@@ -46,7 +46,7 @@ const REST_MS = 500;
 /** The questions Explore answers, and the side each is about. */
 const SETUP_SIDE: Partial<Record<SetupStep, ExploreSide>> = { live: 'places', trust: 'publications' };
 
-/** × in setup takes back what the pick wrote, and there is no Undo. */
+/** × in a first setup takes back what the pick wrote, and there is no Undo. */
 function removeInSetup(page: ExplorePage, pages: readonly ExplorePage[], failed: () => void): void {
     const { stored } = usePageOrderStore.getState();
     if (stored?.includes(page.id)) setWorldPageOrder(stored.filter((id) => id !== page.id));
@@ -91,8 +91,9 @@ const saveOrder = (side: ExploreSide, ids: readonly string[]) => {
  * (× removes with Undo) and lifts the chip, which can be dragged to a new place.
  *
  * Setup asks two questions here (lib/setup/setup-store). The question names the side, the field is open with the
- * keyboard down while the side has nothing added, × takes the pick's writes back with no Undo, and the topic
- * pill and the sort menu are away. TabPages keeps the page from opening anything.
+ * keyboard down while the side has nothing added, × takes the pick's writes back with no Undo (for a returning
+ * reader it is the usual × with Undo, as the tab may be theirs from before), and the topic pill and the sort
+ * menu are away. TabPages keeps the page from opening anything.
  */
 export function WorldPages() {
     const { t } = useTranslation();
@@ -101,6 +102,7 @@ export function WorldPages() {
     const listEndClearance = useListEndClearance();
     const [ownSide, setSide] = useState<ExploreSide>(() => sideOfPage(peekPendingPage('world') ?? 'world'));
     const setupStep = useSetupStep();
+    const setupAgain = useSetupAgain();
     const setupSide = (setupStep && SETUP_SIDE[setupStep]) || null;
     // In the same draw as the question, and it stays there afterwards.
     if (setupSide && setupSide !== ownSide) setSide(setupSide);
@@ -252,7 +254,7 @@ export function WorldPages() {
         (id: PageId) => {
             const page = pages.find((p) => p.id === id);
             if (!page || page.kind === 'world') return;
-            if (setupStep) return removeInSetup(page, pages, () => toastManager.showInfo(t('you.sources.saveError')));
+            if (setupStep && !setupAgain) return removeInSetup(page, pages, () => toastManager.showInfo(t('you.sources.saveError')));
             const label = twinName(page) ?? pageLabel(page);
             const removable =
                 page.kind === 'publication'
@@ -268,7 +270,7 @@ export function WorldPages() {
                 pages.map((p) => p.id),
             );
         },
-        [pages, pageLabel, twinName, t, setupStep],
+        [pages, pageLabel, twinName, t, setupStep, setupAgain],
     );
 
     const reportFacets = useCallback(

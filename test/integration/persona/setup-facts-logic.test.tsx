@@ -3,16 +3,19 @@
 // faked at flow/deps; the database, the home writer and its commit are real.
 import React from 'react';
 import { AccessibilityInfo } from 'react-native';
-import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
 
 import { useFactReadings, factCommit, suggestionOf } from '@/components/custom/onboarding/flow/use-fact-readings';
 import DidYouMean from '@/components/custom/onboarding/parts/DidYouMean';
+import SetupFacts from '@/components/custom/onboarding/steps/SetupFacts';
+import { FactChoiceCard } from '@/components/custom/floating-chat/FactChoiceCard';
 import { upsertLocation } from '@/lib/database/services/location-service';
 import { addFact, getFacts } from '@/lib/database/services/fact-service';
 import logger from '@/lib/logger';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { countryFactStatement } from '@/lib/onboarding-data/progress';
+import { beginSetup, endSetup } from '@/lib/setup/setup-store';
 import { ensureCountryFact, inHomeQueue } from '@/lib/subscription/ensure-country-fact';
 import { initI18nEn } from '@/test/helpers';
 
@@ -212,4 +215,113 @@ it('the box shows the suggestion as English text, takes focus, and answers both 
     await fireEvent.press(screen.getByTestId('setup-fact-suggestion-use'));
     expect(keep).toHaveBeenCalledTimes(1);
     expect(use).toHaveBeenCalledTimes(1);
+});
+
+const onFile = async () => (await getFacts()).map((f) => [f.statement, f.questionnaireAttribute || null]).sort();
+const olderHomeFact = (statement = countryFactStatement('NL')!) => addFact(statement, {}, { attribute: CANONICAL_LOCATION_KEY });
+const buttons = () => screen.getAllByTestId(/^fact-choice-(add|keep-both|dismiss)-0$/).map((n) => n.props.testID);
+
+describe("the profile question's home", () => {
+    const onDone = jest.fn();
+    const counts = { country: 'NL', follows: 0, facts: 0, sources: 0 };
+    afterEach(() => {
+        endSetup();
+        onDone.mockReset();
+    });
+
+    /** A home typed at the question. Without a reading, Mera never answers. */
+    async function type(again: boolean, reading = true) {
+        endSetup();
+        beginSetup('u1', again);
+        if (reading) mockClean.mockResolvedValue([{ statement: 'Lives in Betatown', same: true, skillId: 'topics/residence' }]);
+        else mockClean.mockImplementation(() => new Promise(() => undefined));
+        const view = await render(<SetupFacts counts={counts} onDone={onDone} />);
+        await fireEvent.changeText(await screen.findByTestId('setup-facts-field-input'), 'I live in Betatown');
+        await fireEvent.press(screen.getByTestId('setup-facts-field-check'));
+        return view;
+    }
+
+    it("a returning reader is asked even about the country's own home, and Keep both comes first", async () => {
+        await olderHomeFact();
+        await type(true);
+        await screen.findByTestId('fact-choice-keep-both-0', undefined, { timeout: 8000 });
+        expect(buttons()).toEqual(['fact-choice-keep-both-0', 'fact-choice-add-0', 'fact-choice-dismiss-0']);
+        expect(await onFile()).toEqual([[countryFactStatement('NL'), CANONICAL_LOCATION_KEY]]);
+        await fireEvent.press(screen.getByTestId('fact-choice-keep-both-0'));
+        await waitFor(() => expect(onDone).toHaveBeenCalled());
+        expect(await onFile()).toEqual([
+            [countryFactStatement('NL'), CANONICAL_LOCATION_KEY],
+            ['Lives in Betatown', CANONICAL_LOCATION_KEY],
+        ].sort());
+    });
+
+    it('a returning reader keeps the home on file when Mera reads two facts and the words are the first', async () => {
+        await olderHomeFact('Lives in Alphaville');
+        beginSetup('u1', true);
+        mockClean.mockResolvedValue([
+            { statement: 'Lives in Betatown', skillId: 'topics/residence' },
+            { statement: 'Keeps bees', skillId: 'topics/hobby', part: 1 },
+        ]);
+        await render(<SetupFacts counts={counts} onDone={onDone} />);
+        await fireEvent.changeText(await screen.findByTestId('setup-facts-field-input'), 'Lives in Betatown');
+        await fireEvent.press(screen.getByTestId('setup-facts-field-check'));
+        await waitFor(() => expect(onDone).toHaveBeenCalled(), { timeout: 8000 });
+        expect((await onFile()).map(([statement]) => statement)).toContain('Lives in Alphaville');
+    });
+
+    it("in a first run the country's own home is replaced unasked", async () => {
+        await olderHomeFact();
+        await type(false);
+        await waitFor(() => expect(onDone).toHaveBeenCalled(), { timeout: 8000 });
+        expect(await onFile()).toEqual([['Lives in Betatown', CANONICAL_LOCATION_KEY]]);
+    });
+
+    it('in a first run an older home asks as the chat does, Keep both second', async () => {
+        await olderHomeFact('Lives in Alphaville');
+        await type(false);
+        await screen.findByTestId('fact-choice-keep-both-0', undefined, { timeout: 8000 });
+        expect(buttons()).toEqual(['fact-choice-add-0', 'fact-choice-keep-both-0', 'fact-choice-dismiss-0']);
+    });
+
+    it.each([
+        [true, 2],
+        [false, 1],
+    ])("a country home written while the save waits its turn: returning %s leaves %i facts", async (again, count) => {
+        let release!: () => void;
+        const held = new Promise<void>((resolve) => (release = resolve));
+        void inHomeQueue(async () => {
+            await held;
+            await olderHomeFact();
+        });
+        await type(again);
+        await act(() => new Promise<void>((r) => setTimeout(r, 300)));
+        await act(async () => release());
+        await waitFor(() => expect(onDone).toHaveBeenCalled(), { timeout: 8000 });
+        expect(await onFile()).toHaveLength(count);
+    });
+
+    it.each([
+        [true, [[countryFactStatement('NL'), CANONICAL_LOCATION_KEY], ['I live in Betatown', null]]],
+        [false, [['I live in Betatown', CANONICAL_LOCATION_KEY]]],
+    ])('closed while Mera reads: returning %s', async (again, left) => {
+        await olderHomeFact();
+        const view = await type(again, false);
+        await screen.findByTestId('setup-facts-waiting');
+        await view.unmount();
+        // As setup's x does, before the queued write has its turn.
+        endSetup();
+        await waitFor(async () => expect(await onFile()).toEqual([...left].sort()), { timeout: 3000 });
+    });
+});
+
+it('outside a returning setup the fact card keeps its order', async () => {
+    const { id } = await olderHomeFact('Lives in Alphaville');
+    const card = (keepBothFirst?: boolean) => (
+        <FactChoiceCard groupIndex={0} options={['Lives in Betatown']} questionnaireAttribute={CANONICAL_LOCATION_KEY} replacesFactId={id} onResolved={jest.fn()} keepBothFirst={keepBothFirst} />
+    );
+    const view = await render(card());
+    await screen.findByTestId('fact-choice-keep-both-0');
+    expect(buttons()).toEqual(['fact-choice-add-0', 'fact-choice-keep-both-0', 'fact-choice-dismiss-0']);
+    await view.rerender(card(true));
+    expect(buttons()).toEqual(['fact-choice-keep-both-0', 'fact-choice-add-0', 'fact-choice-dismiss-0']);
 });

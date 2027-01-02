@@ -12,7 +12,7 @@ import { consumePendingPage } from '@/components/custom/nav/navigate-to-page';
 import type { ExplorePage } from '@/components/custom/explore/use-explore-pages';
 import type { PageId } from '@/components/custom/nav/page-registry';
 import { removeSetupPlace, saveSetupPlace } from '@/components/custom/onboarding/flow/setup-answers';
-import { getAll as getAllLocations } from '@/lib/database/services/location-service';
+import { getAll as getAllLocations, upsertLocation } from '@/lib/database/services/location-service';
 import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { addBrowseCountry } from '@/lib/explore/browse-countries';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
@@ -402,6 +402,55 @@ it('× on the answered place hands the answer to the next one', async () => {
     await remove('country:BE');
     await waitFor(async () => expect(await newsRows()).toEqual(['DE']));
     expect(await homeTown()).toBe('Wwburg');
+});
+
+describe('a returning reader', () => {
+    const goThroughAgain = () => {
+        endSetup();
+        beginSetup('u1', true);
+        setSetupStep('live');
+    };
+
+    it('any place on file is the answer already: nothing is written over it', async () => {
+        // A home an older build wrote, and no news row.
+        await upsertLocation({ countryCode: 'DE', role: 'home', provenance: 'user' });
+        goThroughAgain();
+        await saveSetupPlace('BE', place('Gent', 'Flanders', 'BE'));
+        expect(await newsRows()).toEqual(['DE']);
+        expect(await readHomeTown()).toBeNull();
+        // A first run still takes it.
+        endSetup();
+        beginSetup('u1');
+        await saveSetupPlace('BE');
+        expect(await newsRows()).toEqual(['BE', 'DE']);
+    });
+
+    it('× is the usual one: the tab goes with an Undo, and the answer and the star stay', async () => {
+        const undo = jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => undefined as never);
+        goThroughAgain();
+        await open();
+        await waitFor(() => expect(field()).toBeTruthy());
+        await pickCountry('belg', 'BE');
+        await waitFor(async () => expect(await newsRows()).toEqual(['BE']));
+        await remove('country:BE');
+        await waitFor(() => expect(chips()).toEqual(['world']));
+        await waitFor(() => expect(undo).toHaveBeenCalledTimes(1));
+        expect(await newsRows()).toEqual(['BE']);
+        await act(async () => void (await undo.mock.calls[0][0].onUndo()));
+        await waitFor(() => expect(chips()).toEqual(['world', 'country:BE']));
+
+        await step('trust');
+        await screen.findByText('Alpha');
+        await press('explore-add-1');
+        await settleWrites();
+        await waitFor(async () => expect(await getPreferenceKind('Bravo')).toBe('boost'));
+        await remove('pub:b');
+        await waitFor(() => expect(undo).toHaveBeenCalledTimes(2));
+        await waitFor(() => expect(chips()).toEqual([]));
+        expect(await getPreferenceKind('Bravo')).toBe('boost');
+        await act(async () => void (await undo.mock.calls[1][0].onUndo()));
+        await waitFor(() => expect(chips()).toEqual(['pub:b']));
+    });
 });
 
 const place = (city: string, region: string, countryCode: string) =>

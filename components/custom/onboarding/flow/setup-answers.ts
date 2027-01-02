@@ -9,13 +9,18 @@ import { getAll as getAllLocations, setPlaceRemoved } from '@/lib/database/servi
 import type { ExplorePlace } from '@/lib/explore/browse-places';
 import { removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
+import { isSetupAgain } from '@/lib/setup/setup-store';
 import { readHomeTown, writeHomeTown } from '@/lib/subscription/ensure-country-fact';
 
 import { saveOnboardingCountry } from './deps';
 
-/** After the tabs' own write. Only the first place is the answer; later ones are tabs. */
+/** After the tabs' own write. Only the first place is the answer; later ones are tabs. A returning reader
+ *  with any place on file has theirs already. */
 export async function saveSetupPlace(code: string, town?: ExplorePlace): Promise<void> {
-    if ((await getAllLocations()).some(isNewsRow)) return;
+    // Read at the call: setup may be left while the rows are read.
+    const again = isSetupAgain();
+    const rows = await getAllLocations();
+    if (again ? rows.length > 0 : rows.some(isNewsRow)) return;
     await saveOnboardingCountry(code);
     await writeHomeTown(town ?? null);
 }
