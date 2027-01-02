@@ -1,22 +1,33 @@
-// Setup's Mera AI page on its own: what it says to each reader, what its buttons do, and its two layouts.
-// Real: the page, the offer's start hook and the stores. Faked: the trial start itself. Who is offered the
-// page, and the live count, are the host's.
+// Setup's Mera AI page with its switch: what it says to each reader, what the switch and Continue do, and
+// its two layouts. Real: the page, the switch, the stores and the reader's saved choice. Faked: the trial
+// start and the offer read. The live count is the host's.
 import React from 'react';
 import * as ReactNative from 'react-native';
-import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import TrialStep, { type TrialStepProps } from '@/components/custom/onboarding/steps/TrialStep';
+import { getSetting } from '@/lib/database/services/setting-service';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
-import { startTrial } from '@/lib/subscription/trial';
+import { PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
+import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
+import { MERA_AI_OFF_KEY, resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { initI18nEn } from '@/test/helpers';
 
-jest.mock('@/lib/subscription/trial', () => ({ ...jest.requireActual('@/lib/subscription/trial'), startTrial: jest.fn() }));
+jest.mock('@/lib/subscription/trial', () => ({
+    ...jest.requireActual('@/lib/subscription/trial'),
+    startTrial: jest.fn(),
+    useServerTrialOffer: jest.fn(),
+}));
 
 const start = jest.mocked(startTrial);
+const offerRead = jest.mocked(useServerTrialOffer);
+const onBack = jest.fn();
 const onDone = jest.fn();
 const onStarted = jest.fn();
-const props: TrialStepProps = { offered: true, gone: false, articleCount: 152843, onBack: jest.fn(), onDone, tapped: () => true, onStarted };
+const props: TrialStepProps = { articleCount: 152843, onBack, onDone, tapped: () => true, onStarted };
 const show = (more: Partial<TrialStepProps> = {}) => render(<TrialStep {...props} {...more} />);
 const press = async (id: string) => act(async () => void fireEvent.press(screen.getByTestId(id)));
 const tree = (id: string) => screen.getByTestId(id, { includeHiddenElements: true });
@@ -24,22 +35,52 @@ const words = (text: string) => screen.queryByText(text, { includeHiddenElements
 const window = ReactNative.Dimensions.get('window');
 const tall = (height: number) => ReactNative.Dimensions.set({ window: { width: 402, height, scale: 3, fontScale: 1 } });
 
+const SWITCH = 'setup-trial-switch';
+const UNUSED = 'You have 30 free days. They start when you turn it on.';
+const NEEDS_PLAN = 'Turning it on needs a plan.';
+const ends = new Date(Date.now() + 30 * 86_400_000);
+const FREE_UNTIL = `Free until ${new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long' }).format(ends)}`;
+const freeDays = { serverTier: 'individual', serverPaid: false, trialEndsAt: ends.toISOString() };
+const onOffer = { serverTier: 'free', trialOffer: { eligible: true, days: 30, endsAt: null } };
+const spent = { serverTier: 'free', trialOffer: { eligible: false, days: 30, endsAt: null } };
+const plan = { serverTier: 'individual', serverPaid: true };
+
+const sw = () => screen.getByTestId(SWITCH);
+const state = () => sw().props.accessibilityState;
+const line = () => screen.queryByTestId(`${SWITCH}-line`);
+const off = () => useSubscriptionStore.getState().aiOff;
+const set = (s: Partial<ReturnType<typeof useSubscriptionStore.getState>>) => useSubscriptionStore.setState(s);
+
+let announce: jest.SpyInstance;
+let trigger: jest.SpyInstance;
+
 beforeAll(() => initI18nEn());
 beforeEach(() => {
     start.mockReset();
+    offerRead.mockImplementation(() => useSubscriptionStore((s) => s.trialOffer));
     tall(874);
-    useSubscriptionStore.setState({ serverTier: 'free', tier: null, serverPaid: null, trialOffer: null, trialEndsAt: null, trialUsedAt: null });
+    useSubscriptionStore.getState().reset();
+    resetMeraAi();
+    set(onOffer);
+    announce = jest.spyOn(ReactNative.AccessibilityInfo, 'announceForAccessibility');
+    trigger = jest.spyOn(AppScheduler, 'trigger').mockResolvedValue('busy' as never);
+});
+afterEach(() => {
+    announce.mockRestore();
+    trigger.mockRestore();
+    resetMeraAi();
 });
 afterAll(() => ReactNative.Dimensions.set({ window }));
 
-it('offers the trial with the live count, the second line under the title and no Optional mark', async () => {
+it('shows the title, the live count, the two rows, the switch and Continue, and nothing of the old offer', async () => {
     await show();
     expect(screen.getByRole('header').props.children).toBe('Save even more time');
     expect(words("with Mera's most powerful feature")).toBeTruthy();
     expect(screen.getByTestId('setup-trial-count').props.children).toBe('152,843');
-    for (const id of ['setup-trial-published', 'setup-trial-row-news', 'setup-trial-row-ai', 'setup-trial-try', 'setup-trial-continue']) expect(screen.getByTestId(id)).toBeTruthy();
-    expect(screen.queryByTestId('setup-trial-plan')).toBeNull();
-    expect(words('Optional')).toBeNull();
+    for (const id of ['setup-trial-published', 'setup-trial-row-news', 'setup-trial-row-ai', SWITCH, 'setup-trial-continue']) expect(screen.getByTestId(id)).toBeTruthy();
+    for (const id of ['setup-trial-try', 'setup-trial-plan', 'setup-trial-profile', 'setup-leave']) expect(screen.queryByTestId(id)).toBeNull();
+    for (const text of ['Continue without Mera AI', 'No card needed for the trial.', 'Mera AI is on']) expect(words(text)).toBeNull();
+    expect(words('Continue')).toBeTruthy();
     expect(tree('setup-light')).toHaveStyle({ height: 120 });
 });
 
@@ -49,115 +90,138 @@ it.each([null, 0])('says no number when the count is %s', async (articleCount) =
     expect(screen.getByText('Articles published worldwide today')).toBeTruthy();
 });
 
-it('a reader with no trial is moved on at once', async () => {
-    await show({ offered: false, gone: true });
+it.each([
+    ['free days not used', onOffer, false, UNUSED],
+    ['no free days left', spent, false, NEEDS_PLAN],
+    ['no offer at all', { serverTier: 'free', trialOffer: null }, false, NEEDS_PLAN],
+    ['free days running', freeDays, true, FREE_UNTIL],
+    ['a plan', plan, true, null],
+    ['switched off with free days running', { ...freeDays, aiOff: true }, false, FREE_UNTIL],
+    ['switched off on a plan', { ...plan, aiOff: true }, false, null],
+] as const)('%s: the switch is one control that says its state and line', async (_name, seed, checked, text) => {
+    set(seed);
+    await show();
+    expect(sw().props.accessible).toBe(true);
+    expect(sw().props.accessibilityRole).toBe('switch');
+    expect(state()).toMatchObject({ checked, disabled: false, busy: false });
+    expect(sw().props.accessibilityLabel).toBe(text ? `Mera AI, ${text}` : 'Mera AI');
+    if (text) expect(line()).toHaveTextContent(text);
+    else expect(line()).toBeNull();
+});
+
+it.each([
+    ['the plan', { serverTier: null }, false],
+    ['the offer', { serverTier: 'free' }, true],
+] as const)('while %s is unread the switch is off limits, has no line and Continue works', async (_name, seed, offerOut) => {
+    set({ trialOffer: null, ...seed });
+    if (offerOut) offerRead.mockReturnValue(undefined);
+    await show();
+    expect(state()).toMatchObject({ checked: false, disabled: true });
+    expect(line()).toBeNull();
+    await press('setup-trial-continue');
     expect(onDone).toHaveBeenCalledTimes(1);
 });
 
-it('going on without it starts nothing', async () => {
+it('turning it on starts the free days once, stays on the page and tells the host', async () => {
+    let done!: (r: 'started') => void;
+    start.mockReturnValue(new Promise((resolve) => (done = resolve)));
+    await show();
+    await press(SWITCH);
+    await press(SWITCH);
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(state()).toMatchObject({ checked: true, busy: true });
+    expect(tree(`${SWITCH}-spinner`)).toBeTruthy();
+    expect(line()).toHaveTextContent(UNUSED);
+    expect(screen.getByTestId('setup-trial-continue').props.accessibilityState).toMatchObject({ busy: true, disabled: true });
+    await act(async () => {
+        set(freeDays);
+        done('started');
+    });
+    expect(state()).toMatchObject({ checked: true, busy: false });
+    expect(screen.queryByTestId(`${SWITCH}-spinner`, { includeHiddenElements: true })).toBeNull();
+    expect(line()).toHaveTextContent(FREE_UNTIL);
+    expect(onStarted).toHaveBeenCalledTimes(1);
+    expect(onDone).not.toHaveBeenCalled();
+});
+
+it.each([
+    ['failed', 'Something went wrong. Try again.'],
+    ['offline', "No connection. Try again when you're back online."],
+    ['used', NEEDS_PLAN],
+] as const)('a start that answers %s leaves it off, says so and reads it out', async (result, text) => {
+    start.mockResolvedValue(result);
+    await show();
+    await press(SWITCH);
+    expect(state()).toMatchObject({ checked: false, busy: false });
+    expect(line()).toHaveTextContent(text);
+    expect(line()!.props.accessibilityLiveRegion).toBe('polite');
+    expect(announce).toHaveBeenCalledWith(text);
+    expect(onStarted).not.toHaveBeenCalled();
+    expect(onDone).not.toHaveBeenCalled();
+});
+
+it('tells the host when a start that ran out of time succeeds, and stays', async () => {
+    start.mockResolvedValue('offline');
+    await show();
+    await press(SWITCH);
+    await act(async () => set(freeDays));
+    expect(state()).toMatchObject({ checked: true });
+    expect(line()).toHaveTextContent(FREE_UNTIL);
+    expect(onStarted).toHaveBeenCalledTimes(1);
+    expect(onDone).not.toHaveBeenCalled();
+});
+
+it('with no free days left turning it on opens the plans and it stays off', async () => {
+    set(spent);
+    await show();
+    await press(SWITCH);
+    expect(router.push).toHaveBeenCalledWith(PAYWALL_ROUTE);
+    expect(state()).toMatchObject({ checked: false, busy: false });
+    expect(start).not.toHaveBeenCalled();
+});
+
+it('turning it off and on again keeps the choice on the phone', async () => {
+    set(plan);
+    await show();
+    await press(SWITCH);
+    await waitFor(async () => expect(await getSetting(MERA_AI_OFF_KEY)).toBe('1'));
+    expect(state()).toMatchObject({ checked: false });
+    await press(SWITCH);
+    await waitFor(async () => expect(await getSetting(MERA_AI_OFF_KEY)).toBeNull());
+    expect(state()).toMatchObject({ checked: true });
+    expect(start).not.toHaveBeenCalled();
+});
+
+it('Continue with the switch off saves it as the choice', async () => {
     await show();
     await press('setup-trial-continue');
     expect(onDone).toHaveBeenCalledTimes(1);
+    await waitFor(async () => expect(await getSetting(MERA_AI_OFF_KEY)).toBe('1'));
     expect(start).not.toHaveBeenCalled();
+});
+
+it('Continue with the switch on saves nothing', async () => {
+    set(plan);
+    await show();
+    await press('setup-trial-continue');
+    expect(onDone).toHaveBeenCalledTimes(1);
+    expect(off()).toBe(false);
 });
 
 it('a second tap while the page changes does nothing', async () => {
     await show({ tapped: () => false });
     await press('setup-trial-continue');
     expect(onDone).not.toHaveBeenCalled();
+    expect(off()).toBe(false);
 });
 
-it('Try starts the trial once, notes it and goes on', async () => {
-    let done!: (r: 'started') => void;
-    start.mockReturnValue(new Promise((resolve) => (done = resolve)));
-    await show();
-    await press('setup-trial-try');
-    await press('setup-trial-try');
-    expect(start).toHaveBeenCalledTimes(1);
-    await act(async () => done('started'));
-    expect(onStarted).toHaveBeenCalledTimes(1);
-    expect(onDone).toHaveBeenCalledTimes(1);
-});
-
-it('two taps on Try before the page redraws start and go on once', async () => {
-    start.mockResolvedValue('started');
-    await show();
-    const press = screen.getByTestId('setup-trial-try').props.onClick;
-    await act(async () => {
-        press({ stopPropagation: () => undefined });
-        press({ stopPropagation: () => undefined });
-    });
-    expect(start).toHaveBeenCalledTimes(1);
-    expect(onDone).toHaveBeenCalledTimes(1);
-});
-
-it.each([
-    ['offline', true],
-    ['failed', true],
-    ['used', false],
-] as const)('a start that answers %s says so and stays', async (result, tryStays) => {
-    start.mockResolvedValue(result);
-    const view = await show();
-    await press('setup-trial-try');
-    // A used trial turns the offer off; the page must not leave under the reader's eyes.
-    if (!tryStays) await view.rerender(<TrialStep {...props} offered={false} gone />);
-    expect(screen.getByTestId('setup-trial-notice')).toBeTruthy();
-    expect(screen.queryByTestId('setup-trial-try') !== null).toBe(tryStays);
+it('a run that can be left has a close button beside Back', async () => {
+    const onLeave = jest.fn();
+    await show({ onLeave });
+    expect(screen.getByLabelText('Close setup')).toBeTruthy();
+    await press('setup-leave');
+    expect(onLeave).toHaveBeenCalledTimes(1);
     expect(onDone).not.toHaveBeenCalled();
-});
-
-it('goes on by itself when a start that ran out of time succeeds', async () => {
-    start.mockResolvedValue('offline');
-    await show();
-    await press('setup-trial-try');
-    await act(async () => useSubscriptionStore.setState({ serverTier: 'individual' }));
-    expect(onStarted).toHaveBeenCalledTimes(1);
-    expect(onDone).toHaveBeenCalledTimes(1);
-});
-
-it('after a started Try the button stays, greyed, for the moment the page is still up', async () => {
-    start.mockImplementation(async () => {
-        useSubscriptionStore.setState({ serverTier: 'individual' });
-        return 'started';
-    });
-    const view = await show();
-    await press('setup-trial-try');
-    await view.rerender(<TrialStep {...props} offered={false} gone={false} />);
-    expect(screen.getByTestId('setup-trial-try').props.accessibilityState).toMatchObject({ busy: true });
-});
-
-const expectPlanPage = () => {
-    expect(screen.getByRole('header').props.children).toBe('Mera AI is on');
-    for (const id of ['setup-trial-try', 'setup-trial-continue']) expect(screen.queryByTestId(id)).toBeNull();
-    for (const text of ["with Mera's most powerful feature", 'No card needed for the trial.']) expect(words(text)).toBeNull();
-};
-
-it.each([
-    ['individual', 'Mera News Individual'],
-    ['professional', 'Mera News Professional'],
-])('a reader on the %s plan sees its name and one button', async (tier, name) => {
-    useSubscriptionStore.setState({ serverTier: tier, serverPaid: true });
-    await show({ offered: false });
-    expectPlanPage();
-    expect(screen.getByTestId('setup-trial-plan')).toHaveTextContent(name);
-    expect(words('Set up your profile')).toBeTruthy();
-    await press('setup-trial-profile');
-    expect(onDone).toHaveBeenCalledTimes(1);
-});
-
-it('a running trial shows its end date with the short month', async () => {
-    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: false, trialEndsAt: '2027-01-26T12:00:00.000Z' });
-    await show({ offered: false });
-    expectPlanPage();
-    expect(screen.getByTestId('setup-trial-plan')).toHaveTextContent('Free trial ends on Jan 26');
-    expect(screen.getByTestId('setup-trial-plan')).toHaveStyle({ flexShrink: 1 });
-});
-
-it('Mera AI with neither a plan nor a trial known names nothing', async () => {
-    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: false });
-    await show({ offered: false });
-    expectPlanPage();
-    expect(screen.queryByTestId('setup-trial-plan')).toBeNull();
 });
 
 it('pills sit on the reading side in a layout that is already right to left', async () => {
@@ -166,7 +230,16 @@ it('pills sit on the reading side in a layout that is already right to left', as
     useAppLanguageStore.setState({ appLanguage: 'ar' });
     await show();
     expect(tree('setup-trial-pill-news')).toHaveStyle({ alignSelf: 'flex-start' });
+    expect(tree(`${SWITCH}-row`)).toHaveStyle({ flexDirection: 'row' });
     ReactNative.I18nManager.isRTL = was;
+    useAppLanguageStore.setState({ appLanguage: 'en' });
+});
+
+it('the switch mirrors itself before the layout has turned right to left', async () => {
+    useAppLanguageStore.setState({ appLanguage: 'ar' });
+    await show();
+    expect(tree(`${SWITCH}-row`)).toHaveStyle({ flexDirection: 'row-reverse' });
+    expect(line()).toHaveStyle({ textAlign: 'right', writingDirection: 'rtl' });
     useAppLanguageStore.setState({ appLanguage: 'en' });
 });
 
@@ -182,10 +255,10 @@ const overflow = async () => {
     await fireEvent(scroll, 'contentSizeChange', 390, 900);
 };
 
-it('with more than a screen of text the light shrinks and both buttons stay outside the scroll', async () => {
+it('with more than a screen of text the light shrinks and the switch and Continue stay outside the scroll', async () => {
     await show();
     const scroll = screen.getByTestId('onboarding-trial');
-    for (const id of ['setup-trial-try', 'setup-trial-continue', 'onboarding-back']) {
+    for (const id of [SWITCH, 'setup-trial-continue', 'onboarding-back']) {
         expect(within(scroll).queryByTestId(id)).toBeNull();
         expect(screen.getByTestId(id)).toBeTruthy();
     }
@@ -193,10 +266,10 @@ it('with more than a screen of text the light shrinks and both buttons stay outs
     expect(tree('setup-light')).toHaveStyle({ height: 82 });
 });
 
-it('the line after a failed Try does not switch the page to its small layout', async () => {
+it('the line after a failed start does not switch the page to its small layout', async () => {
     start.mockResolvedValue('failed');
     await show();
-    await press('setup-trial-try');
+    await press(SWITCH);
     await overflow();
     expect(tree('setup-light')).toHaveStyle({ height: 120 });
 });

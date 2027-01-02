@@ -48,13 +48,13 @@ appId: ${APP_ID}
     id: "setup-continue"
 - tapOn:
     id: "setup-continue"
-# The Mera AI page: the mock's default tier has Mera AI, so it names the plan and goes on to Profile.
+# The Mera AI page: the mock's default tier has Mera AI, so its switch is on and Continue goes on to Profile.
 - extendedWaitUntil:
     visible:
-      id: "setup-trial-profile"
+      id: "setup-trial-continue"
     timeout: 30000
 - tapOn:
-    id: "setup-trial-profile"
+    id: "setup-trial-continue"
 # Profile: the Add a fact sheet opens.
 - extendedWaitUntil:
     visible:
