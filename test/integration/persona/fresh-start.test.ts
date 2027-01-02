@@ -1,9 +1,10 @@
 // When the setup tour is offered again: the dates, the phone's own row, the gift (a trial end on an
 // exact hour) and the reminder reader's wait. Real settings table, stores, trial read and Apollo
 // client over MSW. Every clock is built from FRESH_START_AT.
+import * as Notifications from 'expo-notifications';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
-import { getSetting } from '@/lib/database/services/setting-service';
+import * as settings from '@/lib/database/services/setting-service';
 import { WHATS_NEW_RELEASED_AT } from '@/lib/ota-notice';
 import {
     FRESH_START_AT,
@@ -14,6 +15,9 @@ import {
     markFreshStartSeen,
 } from '@/lib/subscription/fresh-start';
 import { http, HttpResponse, mockGql, mockGqlError, server, useFakeClock as fakeClock } from '@/test/helpers';
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { problem } = require('@/scripts/check-fresh-start');
 
 const DAY = 24 * 60 * 60 * 1000;
 const START = Date.parse(FRESH_START_AT);
@@ -38,7 +42,7 @@ const reminders = (notificationsEnabled: boolean, preferredNotificationWindow: n
         userPersona: { notificationsEnabled, preferredNotificationWindow } as never,
         lastFetchedAt: Date.now(),
     });
-const row = () => getSetting('fresh_start');
+const row = () => settings.getSetting('fresh_start');
 
 beforeEach(() => {
     useSubscriptionStore.getState().reset();
@@ -48,20 +52,39 @@ beforeEach(() => {
     reminders(false, []);
     billing(GIFT_END);
 });
+// Drops the tap flag, which outlives a test.
+afterEach(() => markFreshStartSeen());
 
 describe('freshStartDue', () => {
-    it('opens nothing before the date, even after a tap', async () => {
+    it('opens nothing by itself before the date, or 30 days after it', async () => {
         at(START - 1);
         expect(await freshStartDue(USER, true)).toBeNull();
-        await askFreshStart();
+        at(START + 30 * DAY);
         expect(await freshStartDue(USER, true)).toBeNull();
     });
 
-    it('opens nothing 30 days after the date', async () => {
-        at(START + 30 * DAY);
-        billing(START + 60 * DAY);
+    it.each([
+        ['seen before', () => markFreshStartSeen()],
+        ['setup finished again', () => markFreshStartDone()],
+        ['after its 30 days', async () => at(START + 30 * DAY)],
+    ])('a tap opens it whatever came before: %s', async (_name, before) => {
+        billing(null, START + 365 * DAY);
+        await before();
         await askFreshStart();
-        expect(await freshStartDue(USER, true)).toBeNull();
+        expect(await freshStartDue(USER, false)).toEqual({ until: null, off: false });
+    });
+
+    it('a tap after the free days ended says nothing of them', async () => {
+        at(GIFT_END + DAY);
+        await askFreshStart();
+        expect(await freshStartDue(USER, false)).toEqual({ until: null, off: false });
+    });
+
+    it('a tap counts even when its row could not be written', async () => {
+        const write = jest.spyOn(settings, 'setSetting').mockRejectedValueOnce(new Error('disk'));
+        await expect(askFreshStart()).rejects.toThrow('disk');
+        write.mockRestore();
+        expect(await freshStartDue(USER, false)).toEqual({ until: iso(GIFT_END), off: false });
     });
 
     it('an ordinary trial: offered with no date', async () => {
@@ -103,6 +126,21 @@ describe('freshStartDue', () => {
         expect(await freshStartDue(USER, true)).not.toBeNull();
     });
 
+    it('a phone that may not show notifications does not wait for a reminder', async () => {
+        reminders(true, [8]);
+        jest.mocked(Notifications.requestPermissionsAsync).mockClear();
+        jest.mocked(Notifications.getPermissionsAsync).mockResolvedValueOnce({ status: 'denied' } as never);
+        expect(await freshStartDue(USER, true)).not.toBeNull();
+        expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+    });
+
+    it('an iPhone that delivers quietly may show them, so it waits', async () => {
+        reminders(true, [8]);
+        const quiet = { status: 'undetermined', ios: { status: 3 } }; // IosAuthorizationStatus.PROVISIONAL
+        jest.mocked(Notifications.getPermissionsAsync).mockResolvedValueOnce(quiet as never);
+        expect(await freshStartDue(USER, true)).toBeNull();
+    });
+
     it('reminders on with no hour picked: nothing to wait for', async () => {
         reminders(true, []);
         expect(await freshStartDue(USER, true)).not.toBeNull();
@@ -137,12 +175,10 @@ describe('freshStartDue', () => {
 });
 
 describe('the row and the tap flag', () => {
-    it("'done' beats a tap and is never written over", async () => {
+    it('after setup was finished it never opens by itself', async () => {
         await markFreshStartDone();
-        await askFreshStart();
-        expect(await freshStartDue(USER, true)).toBeNull();
-        await markFreshStartSeen();
         expect(await row()).toBe('done');
+        expect(await freshStartDue(USER, true)).toBeNull();
     });
 
     it('a tap sets the flag until the offer is seen or done; a caller may leave it unset', async () => {
@@ -155,5 +191,20 @@ describe('the row and the tap flag', () => {
         await askFreshStart();
         await markFreshStartDone();
         expect([await row(), freshStartAsked()]).toEqual(['done', false]);
+    });
+});
+
+describe('the check before publishing', () => {
+    it.each([
+        ['2027-01-05T10:00:00.000Z', null],
+        ['2027-01-05T10:00:01.000Z', /whole hour/],
+        ['2027-01-05T11:00:00.000Z', /ahead/],
+        ['2099-01-01T10:00:00.000Z', /ahead/],
+        ['soon', /whole hour/],
+        [undefined, /whole hour/],
+    ])('%s', (date, wrong) => {
+        const answer = problem(date, Date.parse('2027-01-05T10:30:00Z'));
+        if (wrong) expect(answer).toMatch(wrong);
+        else expect(answer).toBeNull();
     });
 });

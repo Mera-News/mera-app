@@ -650,7 +650,8 @@ describe('a trial the server started stays visible', () => {
 
 describe('scheduleTrialNotice', () => {
     it('schedules 3 days before the end, and nothing for a near, past or missing end', async () => {
-        const now = Date.UTC(2026, 11, 20);
+        // An end on no exact hour: a trial the reader started.
+        const now = Date.UTC(2026, 11, 20, 9, 12, 7);
         await scheduleTrialNotice(new Date(now + 10 * 86_400_000).toISOString(), now);
         expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
         const when = notifications.scheduleNotificationAsync.mock.calls[0][0].trigger.date as Date;
@@ -659,6 +660,62 @@ describe('scheduleTrialNotice', () => {
             await scheduleTrialNotice(end, now);
         }
         expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
+    });
+
+    describe('free days given by the server (an end on an exact hour)', () => {
+        const cancel = () => (notifications as unknown as { cancelScheduledNotificationAsync: jest.Mock }).cancelScheduledNotificationAsync;
+        const gift = () => new Date(Math.ceil(Date.now() / 3_600_000) * 3_600_000 + 10 * 86_400_000).toISOString();
+        const ordinary = () => new Date(Date.parse(gift()) + 90_000).toISOString();
+        const reminders = (on: boolean) =>
+            useUserStore.setState({ userPersona: { notificationsEnabled: on } as never, lastFetchedAt: Date.now() });
+        afterEach(() => useUserStore.setState({ userPersona: null, lastFetchedAt: null }));
+
+        it('only with the reader\'s reminders on', async () => {
+            reminders(false);
+            await scheduleTrialNotice(gift());
+            expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+            reminders(true);
+            await scheduleTrialNotice(gift());
+            expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
+        });
+
+        it('a trial the reader started does not depend on them', async () => {
+            reminders(false);
+            await scheduleTrialNotice(ordinary());
+            expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
+        });
+
+        it('with the setting not read yet, it is read first', async () => {
+            const read = jest.spyOn(useUserStore.getState(), 'fetchUserPersona').mockImplementation(async () => {
+                reminders(true);
+                return useUserStore.getState().userPersona;
+            });
+            useUserStore.setState({ userPersona: null, userId: 'user-1' });
+            await scheduleTrialNotice(gift());
+            expect(read).toHaveBeenCalledTimes(1);
+            expect(notifications.scheduleNotificationAsync).toHaveBeenCalled();
+            read.mockRestore();
+        });
+
+        it('is taken back when reminders go off, and returns when they go on', async () => {
+            reminders(true);
+            useSubscriptionStore.setState({ trialEndsAt: gift() });
+            cancel().mockClear();
+            reminders(false);
+            await waitFor(() => expect(cancel()).toHaveBeenCalledWith(TRIAL_NOTICE_ID));
+            expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+            reminders(true);
+            await waitFor(() => expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1));
+        });
+
+        it('a trial the reader started keeps its notice when reminders go off', async () => {
+            reminders(true);
+            useSubscriptionStore.setState({ trialEndsAt: ordinary() });
+            cancel().mockClear();
+            reminders(false);
+            await new Promise((r) => setTimeout(r, 50));
+            expect(cancel()).not.toHaveBeenCalled();
+        });
     });
 });
 

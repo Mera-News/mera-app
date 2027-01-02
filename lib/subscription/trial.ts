@@ -208,9 +208,13 @@ export function useServerTrialOffer(): TrialOfferSnapshot | null | undefined {
   return offer ?? (asked ? null : undefined);
 }
 
+/** Free days the server gave end on an exact hour; a trial the reader started ends at any instant. */
+export const endsOnTheHour = (end: number): boolean => end % 3_600_000 === 0;
+
 /**
  * One local notification at `endsAt` minus 3 days, or none: a missing, past or too-near end (and a
  * paid plan, which passes null, or Mera AI switched off) cancels it. Needs notification permission; a refusal schedules nothing.
+ * For free days the reader did not ask for, also the reader's reminder switch: off means nothing is sent.
  */
 export async function scheduleTrialNotice(endsAt: string | null, now: number = Date.now()): Promise<void> {
   try {
@@ -224,6 +228,12 @@ export async function scheduleTrialNotice(endsAt: string | null, now: number = D
     // A cold start can read billing before the stored switch is loaded.
     await hydrateMeraAi();
     if (useSubscriptionStore.getState().aiOff) return;
+    if (endsOnTheHour(end)) {
+      const { userId, userPersona, fetchUserPersona } = useUserStore.getState();
+      if (!userPersona && userId) await fetchUserPersona(userId);
+      // Read last, so a switch turned off meanwhile counts.
+      if (!useUserStore.getState().userPersona?.notificationsEnabled) return;
+    }
     const date = new Intl.DateTimeFormat(i18next.language, { day: 'numeric', month: 'long' }).format(new Date(end));
     await Notifications.scheduleNotificationAsync({
       identifier: TRIAL_NOTICE_ID,
@@ -238,6 +248,13 @@ export async function scheduleTrialNotice(endsAt: string | null, now: number = D
     logger.warn('[trial] notice not scheduled', { error: String(error) });
   }
 }
+
+// The switch turned either way, here or read from the account.
+useUserStore.subscribe((now, before) => {
+  if (now.userPersona?.notificationsEnabled === before.userPersona?.notificationsEnabled) return;
+  const { trialEndsAt } = useSubscriptionStore.getState();
+  if (trialEndsAt && endsOnTheHour(Date.parse(trialEndsAt))) void scheduleTrialNotice(trialEndsAt);
+});
 
 class TimedOut extends Error {}
 

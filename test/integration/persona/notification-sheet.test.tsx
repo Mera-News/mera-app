@@ -22,6 +22,7 @@ import { authClient } from '@/lib/auth-client';
 import { setCurrentPathname } from '@/lib/nav-state';
 import { beginSetup, endSetup } from '@/lib/setup/setup-store';
 import { __resetPendingNotificationRouteForTests, markStartupGatePassed } from '@/lib/stores/pending-notification-route';
+import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { usePinStore } from '@/lib/stores/pin-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { getAll, notify } from '@/lib/database/services/notification-service';
@@ -341,6 +342,7 @@ describe("What's new, by itself once per release", () => {
         ['an article from a notification', () => setCurrentPathname('/logged-in/app_container/feed/article'), () => setCurrentPathname(FEED)],
         ['a sheet', () => (release = holdAutoRestart('overlay:sheet')), () => release()],
         ['typed text', () => (release = holdRestart('draft:chat')), () => release()],
+        ['an open chat', () => useFloatingChatStore.setState({ isExpanded: true }), () => useFloatingChatStore.setState({ isExpanded: false })],
         ['the background', () => setAppState('background'), () => setAppState('active')],
     ])('waits while %s is up, and opens once it is gone', async (_name, cover, uncover) => {
         cover();
@@ -451,18 +453,6 @@ describe("What's new, by itself once per release", () => {
                 await wait();
                 expect(tour()).toBeNull();
             }
-        });
-
-        it('a tap with no offer is asked again only after 30 seconds', async () => {
-            await setSetting('whats_new_seen', '1.5.3');
-            const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue(null);
-            await freshStart.askFreshStart();
-            await app();
-            expect(due).toHaveBeenCalledTimes(1);
-            await wait(20_000);
-            expect(due).toHaveBeenCalledTimes(1);
-            await wait(15_000);
-            expect(due).toHaveBeenCalledTimes(2);
         });
 
         it.each([
@@ -581,6 +571,19 @@ describe("What's new, by itself once per release", () => {
             await back.unmount();
             await app();
             expect(tour()).toBeNull();
+        });
+
+        it('a tap while the chat is open waits for the chat to close', async () => {
+            await setSetting('whats_new_seen', '1.5.3');
+            offer();
+            useFloatingChatStore.setState({ isExpanded: true });
+            await freshStart.askFreshStart();
+            await app();
+            await wait(60_000);
+            expect(tour()).toBeNull();
+            await act(async () => useFloatingChatStore.setState({ isExpanded: false }));
+            await wait();
+            expect(tour()).toBeTruthy();
         });
 
         it('left unanswered when the app is closed, it is offered again at the next launch', async () => {

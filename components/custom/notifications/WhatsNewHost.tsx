@@ -20,6 +20,7 @@ import {
     WHATS_NEW_RELEASED_AT,
 } from '@/lib/ota-notice';
 import { isSetupOn } from '@/lib/setup/setup-store';
+import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { usePinStore } from '@/lib/stores/pin-store';
 import { isStartupGatePassed } from '@/lib/stores/pending-notification-route';
 import { freshStartAsked, freshStartDue } from '@/lib/subscription/fresh-start';
@@ -30,7 +31,7 @@ const CONSENT_RETRY_MS = 30_000;
 /** An answer that could not be read yet is asked for again this soon, What's new waiting for it. */
 const UNREAD_RETRY_MS = 2000;
 const UNREAD_TRIES = 10;
-/** A tapped reminder with no offer, or still unread after those tries, is asked again only this often. */
+/** A tapped reminder still unread after those tries is asked again only this often. */
 const TAP_RETRY_MS = 30_000;
 /** The tour card opens by itself only this soon after the reader was placed, never in the middle of use. */
 const BY_ITSELF_MS = 10_000;
@@ -55,6 +56,7 @@ const clearScreen = (): boolean =>
     isStartupGatePassed() &&
     !isSetupOn() &&
     !usePinStore.getState().locked &&
+    !useFloatingChatStore.getState().isExpanded &&
     TAB_ROOT.test(getCurrentPathname()) &&
     !activeHolds().some((label) => !UNSEEN_HOLDS.includes(label));
 
@@ -115,7 +117,6 @@ export default function WhatsNewHost(): null {
                     if (!due) {
                         interrupted = false;
                         checked = true;
-                        if (freshStartAsked()) freshAt = Date.now() + TAP_RETRY_MS;
                     } else {
                         // A slow answer to a card nobody asked for.
                         if (auto && !interrupted && !freshStartAsked() && late()) {

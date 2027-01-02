@@ -114,6 +114,10 @@ function relaunch() {
     __resetMeraAiAccessForTests();
 }
 
+/** Else the free days' "ends soon" notice would be missing for that reason alone. A new sign-in clears it. */
+const remindersOn = () =>
+    useUserStore.setState({ userPersona: { notificationsEnabled: true } as never, lastFetchedAt: Date.now() });
+
 /** The server now answers every billing read with a trial running. */
 const gift = () => setScenario({ trial: 'running', tier: 'individual', trialEndsAt: END });
 
@@ -197,6 +201,7 @@ beforeEach(async () => {
     meraAiChoice.read = true; // each test starts in an app already open
     resetFileSystem();
     useUserStore.setState({ userId: `reader-${++readers}` });
+    remindersOn();
     decidesBefore = decideCalls().length;
     notifications.scheduleNotificationAsync.mockClear();
     // A sync the app code starts by itself is a real one.
@@ -317,6 +322,7 @@ describe('a background wake', () => {
         await openApp();
         relaunch();
         await wakeWorld();
+        remindersOn();
         gift();
 
         await advanceUntilDone(runBackgroundWake());
