@@ -1,5 +1,5 @@
-// Setup's question card: how far, one question, Back and Continue. Its light says how the question went: blue while it
-// is open, green once something is added, crimson at "are you sure". The host draws it over the screen, and a
+// Setup's question card: how far, one question, Back and Continue, and on a second run an x. Its light says how
+// the question went: blue while it is open, green once something is added, crimson at "are you sure". The host draws it over the screen, and a
 // sheet in its own window.
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
@@ -11,7 +11,7 @@ import Animated, { Easing, FadeIn, useAnimatedStyle, useSharedValue, withTiming 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
-import { dotCount, dotNumber } from '@/components/custom/onboarding/flow/onboarding-step';
+import { dotCount, dotNumber, isReminded } from '@/components/custom/onboarding/flow/onboarding-step';
 import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { useAppSheet } from '@/components/custom/sheets/sheet-store';
@@ -21,15 +21,18 @@ import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
 import {
     backSetup,
     continueSetup,
+    leaveSetup,
     reportSetupCardHeight,
+    useSetupAgain,
     useSetupAsked,
     useSetupBubble,
     useSetupNextLit,
     useSetupStep,
     type SetupStep,
 } from '@/lib/setup/setup-store';
+import { useUserStore } from '@/lib/stores/user-store';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
-import { useMeraAi } from '@/lib/subscription/use-mera-ai';
+import { useMeraAi, usePlanAi } from '@/lib/subscription/use-mera-ai';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
 import SetupRay from './SetupRay';
@@ -57,6 +60,10 @@ const GAP = 12;
 const SIDE = 14;
 const PAD = 20;
 const ARROW = 14;
+/** The x: its target, how far it stands into the card's margins, and its room from the bar. */
+const LEAVE = 44;
+const LEAVE_OUT = 12;
+const LEAVE_GAP = 10;
 /** Anything past Latin, Greek and Cyrillic: a script that needs the taller lines. */
 const TALL = /[^\u0000-\u052F\u2000-\u206F]/;
 /** iOS's bar floats this far in from the sides; Android's spans the window. */
@@ -109,10 +116,10 @@ function useRayOn(step: SetupStep | null, may: boolean): boolean {
 }
 
 /** The questions done and this one, filled from the reading side. */
-function Bar({ done, tone, rtl }: { done: number; tone: SetupTone; rtl: boolean }) {
+function Bar({ done, tone, rtl, less }: { done: number; tone: SetupTone; rtl: boolean; less: number }) {
     const colors = useColors();
     const { ink } = useSetupLook();
-    const width = useWindowDimensions().width - 2 * (SIDE + PAD + 1);
+    const width = useWindowDimensions().width - 2 * (SIDE + PAD + 1) - less;
     const away = (1 - done) * width * (rtl ? 1 : -1);
     const x = useSharedValue(away);
     useEffect(() => {
@@ -140,6 +147,7 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
     // The design's border on dark, where the hairline token is too faint.
     const edge = useThemeMode() === 'light' ? colors.line : '#555555';
     const step = useSetupStep();
+    const again = useSetupAgain();
     const live = useSetupAdded(step);
     // A sheet keeps the count it opened with, or the words change as it closes.
     const [atOpen, setAtOpen] = useState<number | null>(null);
@@ -148,6 +156,8 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
     const asked = useSetupAsked();
     const ai = useMeraAi();
     const offer = useServerTrialOffer();
+    const canTurnOn = usePlanAi() === 'on' || trialOnOffer(offer);
+    const reminded = useUserStore((s) => isReminded(s.userPersona)) && again;
     const measuredTop = useTabBarTop();
     const keyboard = useKeyboardHeight();
     // Gone while the keyboard is up, and until the count is read: never a false zero.
@@ -186,13 +196,19 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
 
     if (step === null || added === null) return null;
 
-    const pages = dotCount(step, ai, trialOnOffer(offer));
+    const pages = dotCount(step, ai, canTurnOn, reminded);
     const page = dotNumber(step, pages);
     // A tab first reports the bare home-indicator inset: that is not the bar yet.
     const barTop = measuredTop !== null && measuredTop > insets.bottom ? measuredTop : insets.bottom + TAB_BAR_HEIGHT;
     const tab = TAB_OF[step];
     // `left` mirrors with the layout, as the native bar does.
     const arrowLeft = tab ? BAR_INSET + ((width - 2 * BAR_INSET) * (TAB_ORDER.indexOf(tab) + 0.5)) / TAB_ORDER.length - SIDE - ARROW / 2 : 0;
+
+    const progress = page ? (
+        <View style={styles.progress} accessible accessibilityLabel={t('onboarding.v2.top.step', { current: page, total: pages })}>
+            <Bar done={page / pages} tone={tone} rtl={dir.rtl} less={again ? LEAVE - 2 * LEAVE_OUT + LEAVE_GAP : 0} />
+        </View>
+    ) : null;
 
     return (
         <Appear
@@ -204,11 +220,16 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
             <Tones tone={tone}>
                 {(c) => <View style={[styles.glow, { boxShadow: glow(c === 'blue' ? 'asking' : 'said', c) }]} testID={`setup-card-glow-${c}`} />}
             </Tones>
-            {page ? (
-                <View style={styles.progress} accessible accessibilityLabel={t('onboarding.v2.top.step', { current: page, total: pages })}>
-                    <Bar done={page / pages} tone={tone} rtl={dir.rtl} />
+            {again ? (
+                <View style={[styles.head, { flexDirection: dir.row }]}>
+                    <View style={styles.wrap}>{progress}</View>
+                    <Pressable onPress={leaveSetup} accessibilityRole="button" accessibilityLabel={t('onboarding.v2.top.leave')} style={styles.leave} testID="setup-leave">
+                        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="close" size={22} color={colors.ink2} allowFontScaling={false} />
+                    </Pressable>
                 </View>
-            ) : null}
+            ) : (
+                progress
+            )}
             {/* At large text the card grows upwards, then its words scroll. */}
             <ScrollView
                 ref={scroller}
@@ -273,6 +294,9 @@ const styles = StyleSheet.create({
     // Over the card's own border: the light starts at its outer edge.
     glow: { position: 'absolute', top: -1, bottom: -1, left: -1, right: -1, borderRadius: 22 },
     progress: { height: 6, justifyContent: 'center' },
+    // The negative margins keep the card's height, and the x inside its edges so all of it can be tapped.
+    head: { alignItems: 'center', gap: LEAVE_GAP, marginTop: -16, marginBottom: -19, zIndex: 1 },
+    leave: { width: LEAVE, height: LEAVE, marginHorizontal: -LEAVE_OUT, alignItems: 'center', justifyContent: 'center' },
     track: { height: 4, borderRadius: 2, overflow: 'hidden' },
     fill: { height: 4, borderRadius: 2 },
     said: { gap: 8 },

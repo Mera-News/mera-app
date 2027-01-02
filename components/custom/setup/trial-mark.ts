@@ -1,4 +1,4 @@
-// The trial was started on setup's own page: that page is not shown to this reader again.
+// The trial was started on setup's own page: it leads on to Profile even while the plan still reads as Free.
 import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import logger from '@/lib/logger';
 

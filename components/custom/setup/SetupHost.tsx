@@ -2,9 +2,10 @@
 // Mounted once in the logged-in layout; it draws while setup is on (OnboardingScreen turns it on).
 //
 // The question lives in the `onboarding_step` row, written on every move; everything else is what the
-// answers already saved. The plan is read at each move, not from the render: Try turns Mera AI on between
+// answers already saved. The plan is read at each move, not from the render: the Mera AI page turns it on between
 // the two. A plan still unread passes over nothing: the questions that need it give it 5 s each.
 // Finish is local first: the done row, the step row cleared, then every server call in the background.
+// A second run can be left at any question, by the card's x or by Back on the first one.
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Keyboard, Platform, StyleSheet, View } from 'react-native';
 import { router, useSegments } from 'expo-router';
@@ -24,7 +25,7 @@ import {
 } from '@/components/custom/onboarding/flow/deps';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import { useAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
-import { nextStep, previousStep, type StepContext } from '@/components/custom/onboarding/flow/onboarding-step';
+import { isReminded, nextStep, previousStep, type StepContext } from '@/components/custom/onboarding/flow/onboarding-step';
 import LoadingMark from '@/components/custom/onboarding/mark/LoadingMark';
 import { markOnboardingDone, markOnboardingStarted } from '@/components/custom/onboarding/onboarding-done';
 import { finishLanding } from '@/components/custom/onboarding/onboarding-landing';
@@ -51,6 +52,7 @@ import {
     setSetupHandlers,
     setSetupStep,
     setupUserId,
+    useSetupAgain,
     useSetupAsked,
     useSetupOn,
     useSetupStep,
@@ -58,8 +60,11 @@ import {
 } from '@/lib/setup/setup-store';
 import { releaseSplash } from '@/lib/splash-hold';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
-import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
-import { getMeraAi, useMeraAi } from '@/lib/subscription/use-mera-ai';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { useUserStore } from '@/lib/stores/user-store';
+import { markFreshStartDone } from '@/lib/subscription/fresh-start';
+import { useServerTrialOffer } from '@/lib/subscription/trial';
+import { getMeraAi, useMeraAi, useMeraAiOff } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 
 import SetupCard from './SetupCard';
@@ -103,6 +108,15 @@ function openScreen(step: SetupStep): void {
     else if (step === 'notifications') navigateToTabScreen('you', 'notifications');
 }
 
+/** Closes any sheet, then runs `after`. */
+function closeSheetThen(after: () => void): void {
+    Keyboard.dismiss();
+    const leaving = useAppSheet.getState().sheet;
+    closeAppSheetThen(after);
+    // The "gone" event is not certain, and without it Continue would stay dead.
+    if (leaving) setTimeout(() => useAppSheet.getState().sheet === leaving && clearAppSheet(), SHEET_GONE_MS);
+}
+
 /** True once per lock. The lock holds until what the tap changed is drawn, and counts from there. */
 function useTapLock(): () => boolean {
     const lockedUntil = useRef(0);
@@ -132,12 +146,13 @@ function Setup({ userId }: { userId: string }) {
     const counts = useOnboardingCounts();
     const facts = useReadFacts();
     const step = useSetupStep();
+    const again = useSetupAgain();
     const added = useSetupAdded(step);
     const asked = useSetupAsked();
     const sheet = useAppSheet((s) => s.sheet);
     const barTop = useTabBarTop();
-    // Asked for as setup opens, so the trial page never waits.
-    const offer = useServerTrialOffer();
+    // Asked for as setup opens, so the Mera AI page never waits.
+    useServerTrialOffer();
     const meraAi = useMeraAi();
     // Fetched ahead, so the story rows are there when the sheet opens. The places question may still bring a country.
     useAppHotTopics(counts?.country ?? null, !step || step === 'live');
@@ -150,7 +165,9 @@ function Setup({ userId }: { userId: string }) {
     useEffect(() => {
         let cancelled = false;
         warmOnboardingModels();
-        startOnboardingBackgroundWork(userId);
+        if (!again) startOnboardingBackgroundWork(userId);
+        // For the reminder question; unread, it is asked.
+        else void useUserStore.getState().fetchUserPersona(userId).catch(() => undefined);
         // An older build's open fact holds the reader's words: deleted, never read.
         void deleteSetting('onboarding_facts').catch(() => undefined);
         void (async () => {
@@ -165,11 +182,12 @@ function Setup({ userId }: { userId: string }) {
         return () => {
             cancelled = true;
         };
-    }, [userId]);
+    }, [userId, again]);
 
     // The real screens cannot mirror themselves, so a right-to-left layout is restarted into before the
     // first question; never on a start that is itself a restart, so it cannot loop. Refused, setup goes on.
-    const [directed, setDirected] = useState(false);
+    // A second run starts from an app already laid out.
+    const [directed, setDirected] = useState(again);
     useEffect(() => {
         if (!inApp || directed) return undefined;
         let cancelled = false;
@@ -221,11 +239,12 @@ function Setup({ userId }: { userId: string }) {
         sheetDecided.current = null;
         openScreen(step);
     }, [step, inApp]);
+    const finishing = useRef(false);
     useEffect(() => {
         const openSheet =
             step === 'follow' && tab === 'stories' ? openFollowSheet : step === 'facts' && tab === 'feed' && meraAi === 'on' ? openAddFactSheet : null;
         // Once per arrival, and only with nothing added. While another sheet is leaving, an open is ignored.
-        if (!openSheet || added === null || sheet || sheetDecided.current === step) return;
+        if (!openSheet || added === null || sheet || finishing.current || sheetDecided.current === step) return;
         sheetDecided.current = step;
         if (added === 0) openSheet();
     }, [step, tab, added, sheet, meraAi]);
@@ -241,7 +260,7 @@ function Setup({ userId }: { userId: string }) {
     const [waited, setWaited] = useState<SetupStep | null>(null);
     const gaveUp = useRef(new Set<SetupStep>());
     useEffect(() => {
-        if (step !== 'trial' && !needsAi) return undefined;
+        if (!needsAi) return undefined;
         const timer = setTimeout(() => {
             if (getMeraAi() === 'unknown') gaveUp.current.add(step);
             setWaited(step);
@@ -259,54 +278,65 @@ function Setup({ userId }: { userId: string }) {
         if (!needsAi) setAiShown(false);
         else if (meraAi === 'on') setAiShown(true);
     }, [needsAi, meraAi]);
-    const noAi = needsAi && !aiShown && !startedHere.current && (meraAi === 'off' || (meraAi === 'unknown' && late));
+    // The reader's own switch beats a trial started here.
+    const aiOff = useMeraAiOff();
+    const noAi = needsAi && (aiOff || (!aiShown && !startedHere.current && (meraAi === 'off' || (meraAi === 'unknown' && late))));
     const unfit = noAi || (step === 'feed' && facts?.length === 0);
 
     const context = (): StepContext => {
         const plan = getMeraAi();
         const unread = (s: SetupStep) => plan === 'unknown' && !gaveUp.current.has(s);
         return {
-            trial: !startedHere.current && (unread('trial') || plan === 'on' || (plan === 'off' && (offer === undefined || trialOnOffer(offer)))),
             // A trial started here leads to Profile, whatever the plan reads as for now.
-            ai: startedHere.current || plan === 'on' || (unread('facts') && unread('feed')),
+            ai: !useSubscriptionStore.getState().aiOff && (startedHere.current || plan === 'on' || (unread('facts') && unread('feed'))),
             fact: !!facts?.length,
+            reminded: again && isReminded(useUserStore.getState().userPersona),
         };
     };
 
-    // The Mera AI page. The offer goes to whom the locked For You screen would offer it; a reader with Mera
-    // AI on sees the page too, unless they started the trial on it.
-    const onOffer = meraAi === 'off' && trialOnOffer(offer);
-    /** Known that there is nothing to show: no plan and an answered offer that is none. */
-    const noOffer = meraAi === 'off' && offer !== undefined && !trialOnOffer(offer);
-    const noTrial = startedHere.current || (!onOffer && meraAi !== 'on' && (noOffer || late));
     const [articleCount, setArticleCount] = useState<number | null>(null);
     useEffect(() => {
-        if (onOffer || meraAi === 'on') void ArticleService.getRecentArticleCount().then(setArticleCount);
-    }, [onOffer, meraAi]);
+        void ArticleService.getRecentArticleCount().then(setArticleCount);
+    }, []);
     const trialStarted = useCallback(() => {
         startedHere.current = true;
         void writeTrialStartedHere();
     }, []);
 
-    const finishing = useRef(false);
     const [landed, setLanded] = useState<TabId | null>(null);
-    const finish = async () => {
+    /** `left`: by the x, before the end, so the tour stays on offer. */
+    const finish = async (left = false) => {
         if (finishing.current) return;
         finishing.current = true;
         setOver(true);
+        // Bounded: the sheet's own close (a follow that lands now) can take the one "gone" call.
+        let bound: ReturnType<typeof setTimeout> | undefined;
+        await new Promise<void>((resolve) => {
+            bound = setTimeout(resolve, SHEET_GONE_MS + 500);
+            closeSheetThen(resolve);
+        });
+        clearTimeout(bound);
+        // The Notifications screen setup pushed, so Settings does not open on it later.
+        if (opened.current === 'notifications') popTab('you');
         try {
             await markOnboardingDone();
         } catch (error) {
             logger.captureException(error, { tags: { component: 'SetupHost', method: 'finish' } });
         }
         // New to the app: nothing in it is news to them.
-        await markWhatsNewSeen().catch(() => undefined);
+        if (!again) await markWhatsNewSeen().catch(() => undefined);
+        if (!left) await markFreshStartDone().catch(() => undefined);
         await clearOnboardingStep().catch(() => undefined);
         await clearTrialStartedHere();
         void finishInBackground(userId);
         // For you opens on Feed: Profile was the last page shown there.
         setPendingPage('feed');
-        await finishLanding();
+        try {
+            await finishLanding();
+        } catch (error) {
+            logger.captureException(error, { tags: { component: 'SetupHost', method: 'finishLanding' } });
+        }
+        // Whatever failed above, this ends setup: its cover never stays.
         setLanded(getMeraAi() === 'off' ? 'world' : 'feed');
     };
     // Off once the landing's tab is on screen, so the app behind setup wakes there.
@@ -321,14 +351,11 @@ function Setup({ userId }: { userId: string }) {
     }, [landed, tab]);
 
     const move = (to: SetupStep) => {
-        Keyboard.dismiss();
-        const leaving = useAppSheet.getState().sheet;
-        closeAppSheetThen(() => {
+        if (finishing.current) return;
+        closeSheetThen(() => {
             setSetupStep(to);
             void writeOnboardingStep(to).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
         });
-        // The "gone" event is not certain, and without it Continue would stay dead.
-        if (leaving) setTimeout(() => useAppSheet.getState().sheet === leaving && clearAppSheet(), SHEET_GONE_MS);
     };
     const advance = () => {
         if (!step) return;
@@ -338,15 +365,20 @@ function Setup({ userId }: { userId: string }) {
     };
 
     const tapped = useTapLock();
-    /** One question back; from the first one to the language screen, pushed so its own Back returns here. */
+    /** One question back; from the first one to the language screen, pushed so its own Back returns here, or on a
+     *  second run out of setup. */
     const back = (): boolean => {
         // Nothing to go back to before the first question, or once the answers are in.
         if (!step || step === 'ending' || !tapped()) return true;
         Keyboard.dismiss();
         const prev = previousStep(step, context());
         if (prev) move(prev);
+        else if (again) void finish(true);
         else router.push('/logged-in/preferences/language');
         return true;
+    };
+    const leave = () => {
+        if (tapped()) void finish(true);
     };
     const hardwareBack = (): boolean => {
         // The language screen, or a screen pushed over the tabs or in one, pops itself.
@@ -361,16 +393,18 @@ function Setup({ userId }: { userId: string }) {
 
     // The latest closures for handlers that outlive a render. A layout effect, so a child's effect (the
     // trial page leaving by itself) already finds this render's.
-    const latest = useRef({ advance, back, hardwareBack, trialDone });
+    const latest = useRef({ advance, back, hardwareBack, trialDone, leave });
     useLayoutEffect(() => {
-        latest.current = { advance, back, hardwareBack, trialDone };
+        latest.current = { advance, back, hardwareBack, trialDone, leave };
         setSetupHandlers({
             onContinue: () => {
                 if (!tapped()) return;
-                if (step && ASKS.includes(step) && added === 0 && !asked) setSetupAsked(true);
+                // A returning reader is not asked twice.
+                if (!again && step && ASKS.includes(step) && added === 0 && !asked) setSetupAsked(true);
                 else advance();
             },
             onBack: back,
+            onLeave: leave,
         });
     });
     useEffect(() => () => setSetupHandlers(null), []);
@@ -402,6 +436,7 @@ function Setup({ userId }: { userId: string }) {
 
     const onDone = useCallback(() => latest.current.trialDone(), []);
     const onBack = useCallback(() => void latest.current.back(), []);
+    const onLeave = useCallback(() => latest.current.leave(), []);
     const edgeSwipe = useMemo(
         () =>
             Gesture.Pan()
@@ -445,11 +480,10 @@ function Setup({ userId }: { userId: string }) {
                     <EndingStep onStart={() => void finish()} />
                 ) : (
                     <TrialStep
-                        offered={onOffer}
-                        gone={!covered && noTrial}
                         articleCount={articleCount}
                         onStarted={trialStarted}
                         onBack={onBack}
+                        onLeave={again ? onLeave : undefined}
                         onDone={covered ? stay : onDone}
                         tapped={tapped}
                     />

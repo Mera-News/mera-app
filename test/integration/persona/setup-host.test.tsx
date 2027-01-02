@@ -14,7 +14,7 @@ import * as navigation from '@/components/custom/nav/navigate-to-page';
 import { isOnboardingDone } from '@/components/custom/onboarding/onboarding-done';
 import { flushPendingNotificationHours, savePendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
 import SetupHost, { TAP_LOCK_MS } from '@/components/custom/setup/SetupHost';
-import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { clearAppSheet, closeAppSheetThen, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { activeHolds } from '@/lib/app-restart';
 import { addFact } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
@@ -26,39 +26,34 @@ import { writeHomeTown } from '@/lib/subscription/ensure-country-fact';
 import { platform } from '@/lib/platform';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { beginSetup, endSetup, isSetupOn } from '@/lib/setup/setup-store';
+import { writeTrialStartedHere } from '@/components/custom/setup/trial-mark';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { useUserStore } from '@/lib/stores/user-store';
+import { startOnboardingBackgroundWork } from '@/lib/onboarding-data/background';
 import { initI18nEn, mockGql, server } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
+import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 
 jest.mock('@/components/custom/onboarding/mark/LoadingMark', () => {
     const { View } = jest.requireActual('react-native');
     return { __esModule: true, default: () => <View testID="setup-loading" /> };
 });
 const mockTrialDone: { current: (() => void) | null } = { current: null };
-type MockTrialProps = { offered: boolean; gone: boolean; onDone: () => void; onBack: () => void; onStarted: () => void; tapped: () => boolean };
+type MockTrialProps = { onDone: () => void; onBack: () => void; onLeave?: () => void; onStarted: () => void; tapped: () => boolean };
 jest.mock('@/components/custom/onboarding/steps/TrialStep', () => {
     const R = jest.requireActual('react');
-    const { Pressable, Text, View } = jest.requireActual('react-native');
+    const { Pressable, View } = jest.requireActual('react-native');
     return {
         __esModule: true,
-        default: function TrialStep({ offered, gone, onDone, onBack, onStarted, tapped }: MockTrialProps) {
+        default: function TrialStep({ onDone, onBack, onLeave, onStarted, tapped }: MockTrialProps) {
             // The one it opened with: a second call can come from before the page redrew.
             R.useState(() => (mockTrialDone.current = onDone));
-            R.useEffect(() => {
-                if (gone) onDone();
-            }, [gone, onDone]);
             return (
                 <View testID="fake-trial">
-                    <Text testID="fake-trial-offered">{String(offered)}</Text>
-                    <Pressable testID="fake-trial-without" onPress={() => tapped() && onDone()} />
+                    <Pressable testID="fake-trial-continue" onPress={() => tapped() && onDone()} />
                     <Pressable testID="fake-trial-back" onPress={onBack} />
-                    <Pressable
-                        testID="fake-trial-try"
-                        onPress={() => {
-                            onStarted();
-                            onDone();
-                        }}
-                    />
+                    <Pressable testID="fake-trial-try" onPress={onStarted} />
+                    {onLeave ? <Pressable testID="fake-trial-leave" onPress={onLeave} /> : null}
                 </View>
             );
         },
@@ -148,11 +143,11 @@ const offer = (eligible: boolean) =>
         },
     });
 const plan = (tier: 'individual' | 'free' | null) =>
-    useSubscriptionStore.setState({ serverTier: tier, lastKnownTier: null, tier: null, serverPaid: null, trialOffer: null, trialEndsAt: null, trialUsedAt: null });
+    useSubscriptionStore.setState({ serverTier: tier, lastKnownTier: null, tier: null, serverPaid: null, trialOffer: null, trialEndsAt: null, trialUsedAt: null, aiOff: false });
 
-async function open(row?: string) {
+async function open(row?: string, again = false) {
     if (row) await setSetting('onboarding_step', row);
-    beginSetup('user-1');
+    beginSetup('user-1', again);
     await render(
         <GestureHandlerRootView>
             <SetupHost />
@@ -174,6 +169,8 @@ beforeEach(() => {
     jest.mocked(router.push).mockImplementation(go);
     jest.mocked(flushPendingNotificationHours).mockClear();
     useAppSheet.setState({ sheet: null, closing: false });
+    useUserStore.setState({ userId: null, userPersona: null, isLoading: false, lastFetchedAt: null });
+    jest.mocked(startOnboardingBackgroundWork).mockClear();
     plan('individual');
     server.use(offer(true));
 });
@@ -198,7 +195,7 @@ it('with Mera AI: each question in order, each opening its screen and sheet', as
     expect(tab()).toBe('stories');
     await pass();
     await screen.findByTestId('fake-trial');
-    await press('fake-trial-without');
+    await press('fake-trial-continue');
     await on('facts');
     await waitFor(() => expect(sheet()).toBe('fact'));
     expect(tab()).toBe('feed');
@@ -216,26 +213,19 @@ it('with Mera AI: each question in order, each opening its screen and sheet', as
     expect(backs).toHaveLength(1);
 });
 
-it('without Mera AI and no trial: no trial page, no facts, four dots', async () => {
+it.each([true, false])('without Mera AI (free days on offer: %s): the Mera AI page still shows, then no facts, four dots', async (eligible) => {
     plan('free');
-    server.use(offer(false));
+    server.use(offer(eligible));
     await open('follow');
     await on('follow');
-    dots(3, 4);
+    dots(3, eligible ? 6 : 4);
     await pass();
+    await screen.findByTestId('fake-trial');
+    await press('fake-trial-continue');
     await on('notifications');
     dots(4, 4);
     await pass();
     await screen.findByTestId('fake-ending');
-});
-
-it('on offer and passed by: the reminder comes next, without the facts', async () => {
-    plan('free');
-    await open('trial');
-    await screen.findByTestId('fake-trial');
-    await waitFor(() => expect(screen.getByTestId('fake-trial-offered').props.children).toBe('true'));
-    await press('fake-trial-without');
-    await on('notifications');
 });
 
 it('Continue asks once, an add changes the words, one and more, then Continue goes on at once', async () => {
@@ -298,9 +288,29 @@ it('an accepted Try leads to Profile even while the plan still reads Free', asyn
     await open('trial');
     await screen.findByTestId('fake-trial');
     await press('fake-trial-try');
+    // Starting does not move the page on.
+    expect(screen.getByTestId('fake-trial')).toBeTruthy();
+    await press('fake-trial-continue');
     await on('facts');
     await settle();
     expect(line()).toBe(words(ASK.facts));
+});
+
+it('Mera AI switched off passes the facts, even after a start on that page', async () => {
+    await open('trial');
+    await screen.findByTestId('fake-trial');
+    await press('fake-trial-try');
+    await act(async () => useSubscriptionStore.setState({ aiOff: true }));
+    await press('fake-trial-continue');
+    await on('notifications');
+});
+
+it('a reader who started the free days there still sees the Mera AI page', async () => {
+    await writeTrialStartedHere();
+    await open('follow');
+    await on('follow');
+    await pass();
+    await screen.findByTestId('fake-trial');
 });
 
 it('the Mera AI page saying twice that it is done goes on by one question', async () => {
@@ -318,8 +328,8 @@ it('the Mera AI page saying twice that it is done goes on by one question', asyn
 });
 
 it.each([
-    ['Continue without Mera AI, with Mera AI', 'individual', 'fake-trial-without', 'fact', 'feed'],
-    ['Continue without Mera AI', 'free', 'fake-trial-without', null, 'you/notifications'],
+    ['Continue, with Mera AI', 'individual', 'fake-trial-continue', 'fact', 'feed'],
+    ['Continue without Mera AI', 'free', 'fake-trial-continue', null, 'you/notifications'],
     ['Back', 'individual', 'fake-trial-back', 'follow', 'stories'],
 ] as const)('%s: the Mera AI page stays up until the next screen and its sheet are there', async (_what, tier, button, opens, under) => {
     plan(tier);
@@ -473,6 +483,8 @@ it.each([
     expect(await getSetting('onboarding_step')).toBeNull();
     // New to the app, so What's new has nothing to tell them.
     expect(await getSetting('whats_new_seen')).toBe('1.5.3');
+    // Seen through, so the tour is not offered again.
+    expect(await getSetting('fresh_start')).toBe('done');
     await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalledWith(expect.any(String)));
     expect(tab()).toBe(where);
 });
@@ -504,7 +516,7 @@ it('over a whole walk, no logger call holds a typed place, story or fact', async
     await act(async () => void (await trackStory({ articleId: 'a1', title: 'Markerstory', originSurface: 'chat', topicText: 'Markerstory' })));
     await press();
     await screen.findByTestId('fake-trial');
-    await press('fake-trial-without');
+    await press('fake-trial-continue');
     await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.factsAdded', { count: 1 })));
     await press();
     await on('feed');
@@ -524,4 +536,121 @@ it('with a time saved, Continue goes on without asking', async () => {
     await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.timesAdded', { count: 1 })));
     await press();
     await waitFor(async () => expect(await getSetting('onboarding_step')).not.toBe('notifications'));
+});
+
+describe('a second run', () => {
+    const reminder = (on: boolean) =>
+        server.use(
+            mockGql('GetUserPersona', () => ({
+                userPersonaByUserId: personaFor(Date.now(), { userId: 'user-1', notificationsEnabled: on, preferredNotificationWindow: [8] }),
+            })),
+        );
+    const left = async () => {
+        await waitFor(() => expect(isSetupOn()).toBe(false), { timeout: 8000 });
+        expect(await getSetting('onboarding_step')).toBeNull();
+        // Not seen through: the tour can still be offered.
+        expect(await getSetting('fresh_start')).toBeNull();
+    };
+
+    it('asks no "are you sure", starts no background work, and marks the tour done at the end', async () => {
+        await open(undefined, true);
+        await on('live');
+        await press();
+        await on('trust');
+        expect(startOnboardingBackgroundWork).not.toHaveBeenCalled();
+        await act(async () => endSetup());
+        await open('ending', true);
+        await screen.findByTestId('fake-ending');
+        await press('fake-ending');
+        await waitFor(() => expect(isSetupOn()).toBe(false), { timeout: 8000 });
+        expect(await getSetting('whats_new_seen')).toBeNull();
+        expect(await getSetting('fresh_start')).toBe('done');
+    });
+
+    it.each([
+        [true, 'fake-ending'],
+        [false, 'setup-card'],
+    ])('with the reminder already on (%s), what follows the Feed is %s', async (on_, next) => {
+        reminder(on_);
+        await addFact('Lives in Utrecht');
+        await open('feed', true);
+        await on('feed');
+        await waitFor(() => expect(useUserStore.getState().userPersona).toBeTruthy());
+        // A question this run passes over has no dot.
+        dots(5, on_ ? 5 : 6);
+        await press();
+        if (on_) await screen.findByTestId(next);
+        else await on('notifications');
+    });
+
+    it('the x closes the sheet and leaves, sending the picked hours', async () => {
+        await savePendingNotificationHours([8]);
+        await open('follow', true);
+        await on('follow');
+        await waitFor(() => expect(sheet()).toBe('follow'));
+        await press('setup-leave');
+        await left();
+        expect(sheet()).toBeNull();
+        expect(tab()).toBe('feed');
+        await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalled());
+    });
+
+    it('the x still leaves when the sheet never says it is gone, or the landing throws', async () => {
+        jest.mocked(router.replace).mockImplementationOnce(() => {
+            throw new Error('no route');
+        });
+        await open('follow', true);
+        await on('follow');
+        await waitFor(() => expect(sheet()).toBe('follow'));
+        await settle();
+        await fireEvent.press(screen.getByTestId('setup-leave'));
+        // A follow that lands now closes the sheet with a call of its own.
+        await act(async () => closeAppSheetThen(() => undefined));
+        await left();
+    });
+
+    it('with Mera AI switched off on a plan, the dots count what turning it on would add', async () => {
+        useSubscriptionStore.setState({ aiOff: true });
+        await open('follow', true);
+        await on('follow');
+        dots(3, 6);
+    });
+
+    it('the x on the reminder leaves no Notifications screen behind', async () => {
+        const pop = jest.spyOn(navigation, 'popTab');
+        await open('notifications', true);
+        await on('notifications');
+        await waitFor(() => expect(tab()).toBe('you/notifications'));
+        await press('setup-leave');
+        await left();
+        expect(pop).toHaveBeenCalledWith('you');
+        pop.mockRestore();
+    });
+
+    it('the Mera AI page can leave too, to Explore with Mera AI off', async () => {
+        plan('free');
+        await open('trial', true);
+        await screen.findByTestId('fake-trial');
+        await press('fake-trial-leave');
+        await left();
+        expect(tab()).toBe('world');
+    });
+
+    it('Back on the first question leaves instead of opening the languages', async () => {
+        jest.mocked(router.push).mockClear();
+        await open(undefined, true);
+        await on('live');
+        expect(await back()).toBe(true);
+        await left();
+        expect(router.push).not.toHaveBeenCalled();
+    });
+
+    it('a first run has no x', async () => {
+        await open('trial');
+        await screen.findByTestId('fake-trial');
+        expect(screen.queryByTestId('fake-trial-leave')).toBeNull();
+        await press('fake-trial-back');
+        await on('follow');
+        expect(screen.queryByTestId('setup-leave')).toBeNull();
+    });
 });

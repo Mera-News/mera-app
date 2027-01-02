@@ -1,6 +1,6 @@
 // The question card sits at one place over a screen and in a sheet, and a sheet's card keeps the words it
 // opened with.
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import i18next from 'i18next';
 import React from 'react';
 import { AccessibilityInfo, Dimensions, ScrollView, StyleSheet } from 'react-native';
@@ -10,7 +10,7 @@ jest.mock('@/components/custom/setup/use-setup-added', () => ({ useSetupAdded: (
 
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import SetupCard from '@/components/custom/setup/SetupCard';
-import { beginSetup, endSetup, setSetupAsked, setSetupStep } from '@/lib/setup/setup-store';
+import { beginSetup, endSetup, setSetupAsked, setSetupHandlers, setSetupStep } from '@/lib/setup/setup-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { COLORS } from '@/lib/theme/tokens';
 import { initI18nEn, useFakeClock } from '@/test/helpers';
@@ -205,5 +205,49 @@ describe('its Back', () => {
         await render(<SetupCard />);
         expect(screen.getByTestId('setup-continue')).toBeTruthy();
         expect(screen.queryByTestId('setup-back')).toBeNull();
+    });
+});
+
+describe('its x', () => {
+    const x = () => screen.queryByRole('button', { name: 'Close setup' });
+    const onLeave = jest.fn();
+
+    beforeEach(() => {
+        endSetup();
+        beginSetup('user-1', true);
+        setSetupStep('follow');
+        setSetupHandlers({ onContinue: jest.fn(), onBack: jest.fn(), onLeave });
+    });
+    afterEach(() => act(async () => useAppLanguageStore.setState({ appLanguage: 'en' })));
+
+    it.each([false, true])('is 44 points to tap and leaves setup (in a sheet: %s)', async (inSheet) => {
+        await render(<SetupCard inSheet={inSheet} />);
+        expect(StyleSheet.flatten(x()!.props.style)).toMatchObject({ width: 44, height: 44 });
+        await fireEvent.press(x()!);
+        expect(onLeave).toHaveBeenCalled();
+    });
+
+    it('stands after the progress bar, on the other side in a right-to-left language', async () => {
+        const row = () => StyleSheet.flatten(x()!.parent!.props.style).flexDirection;
+        const view = await render(<SetupCard />);
+        expect(x()!.parent!.children.at(-1)).toBe(x());
+        expect(row()).toBe('row');
+        // The bar gives up the room the x takes, so it still fills from its own edge.
+        const track = Dimensions.get('window').width - 100;
+        const filled = () =>
+            (StyleSheet.flatten(screen.getByTestId('setup-card-fill', { includeHiddenElements: true }).props.style).transform as { translateX: number }[])[0].translateX;
+        const [, page, pages] = /Step (\d) of (\d)/.exec(screen.getByLabelText(/^Step/).props.accessibilityLabel)!.map(Number);
+        expect(filled()).toBeCloseTo((page / pages - 1) * track);
+        await act(async () => useAppLanguageStore.setState({ appLanguage: 'ar' }));
+        await view.rerender(<SetupCard />);
+        expect(row()).toBe('row-reverse');
+    });
+
+    it('is not there on a first run', async () => {
+        endSetup();
+        beginSetup('user-1');
+        setSetupStep('follow');
+        await render(<SetupCard />);
+        expect(x()).toBeNull();
     });
 });

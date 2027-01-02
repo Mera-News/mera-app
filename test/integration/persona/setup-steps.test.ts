@@ -10,18 +10,29 @@ const way = (c: StepContext) => {
     return out;
 };
 
-it('passes over Mera AI’s page, Profile and the Feed for a reader who cannot have them', () => {
-    expect(way({ trial: true, ai: true, fact: true })).toEqual(['live', 'trust', 'follow', 'trial', 'facts', 'feed', 'notifications', 'ending']);
-    expect(way({ trial: false, ai: false, fact: true })).toEqual(['live', 'trust', 'follow', 'notifications', 'ending']);
-    expect(previousStep('notifications', { trial: false, ai: false, fact: true })).toBe('follow');
-    expect(previousStep('live', { trial: true, ai: true, fact: true })).toBeNull();
+it('passes over Profile and the Feed for a reader who cannot have them, never Mera AI’s page', () => {
+    expect(way({ ai: true, fact: true })).toEqual(['live', 'trust', 'follow', 'trial', 'facts', 'feed', 'notifications', 'ending']);
+    expect(way({ ai: false, fact: true })).toEqual(['live', 'trust', 'follow', 'trial', 'notifications', 'ending']);
+    expect(previousStep('notifications', { ai: false, fact: true })).toBe('trial');
+    expect(previousStep('live', { ai: true, fact: true })).toBeNull();
 });
 
 it('shows the Feed only with a fact, on the way there and back', () => {
-    const none = { trial: false, ai: true, fact: false };
+    const none = { ai: true, fact: false };
     const some = { ...none, fact: true };
     expect([nextStep('facts', none), previousStep('notifications', none)]).toEqual(['notifications', 'facts']);
     expect([nextStep('facts', some), previousStep('notifications', some), previousStep('feed', some)]).toEqual(['feed', 'feed', 'facts']);
+});
+
+it('passes over the reminder when it is already on', () => {
+    const c = { ai: true, fact: true, reminded: true };
+    expect([nextStep('feed', c), nextStep('facts', c)]).toEqual(['ending', 'feed']);
+});
+
+it('leaves the dot of a reminder already on out, but not while it shows', () => {
+    expect([dotCount('live', 'on', false, true), dotCount('feed', 'on', false, true), dotCount('live', 'off', false, true)]).toEqual([5, 5, 3]);
+    expect(ONBOARDING_STEPS.map((s) => dotNumber(s, 5)).slice(0, 6)).toEqual([1, 2, 3, null, 4, 5]);
+    expect(dotCount('notifications', 'on', false, true)).toBe(6);
 });
 
 it('shows six dots with Mera AI on, unread or on offer, else four, and none on the full pages', () => {

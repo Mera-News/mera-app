@@ -33,9 +33,9 @@ const restart = jest.mocked(requestRestart);
 const booted = (wasJsRestart: boolean) => jest.mocked(restartContext).mockResolvedValue({ wasJsRestart } as never);
 const card = () => screen.queryByTestId('setup-card');
 
-async function open(language: string) {
+async function open(language: string, again = false) {
     useAppLanguageStore.setState({ appLanguage: language });
-    beginSetup('user-1');
+    beginSetup('user-1', again);
     await render(React.createElement(GestureHandlerRootView, null, React.createElement(SetupHost)));
 }
 
@@ -82,6 +82,12 @@ it.each([
 ] as const)('asks for none on %s', async (_what, language, wasRestart) => {
     booted(wasRestart);
     await open(language);
+    await waitFor(() => expect(card()).toBeTruthy());
+    expect(restart).not.toHaveBeenCalled();
+});
+
+it('asks for none on a second run', async () => {
+    await open('ar', true);
     await waitFor(() => expect(card()).toBeTruthy());
     expect(restart).not.toHaveBeenCalled();
 });

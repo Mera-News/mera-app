@@ -162,6 +162,8 @@ it.each([
     await open('feed');
     await waitFor(() => expect(line()).toBe(words('onboarding.v2.notify.sentence')));
     await back();
+    // With no Mera AI, back to its page, a full one; else to Profile's question.
+    if (tier === 'free') return void expect(await screen.findByTestId('setup-page')).toBeTruthy();
     await waitFor(() => expect(line()).toBeDefined());
     expect(line()).not.toBe(FEED());
     expect(line()).not.toBe(words('onboarding.v2.notify.sentence'));
