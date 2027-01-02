@@ -155,6 +155,9 @@ async function open(row?: string, again = false) {
     );
 }
 
+/** The onboarding stages the server was told. */
+const stages: unknown[] = [];
+
 jest.spyOn(AppScheduler, 'trigger').mockResolvedValue(undefined as never);
 
 jest.setTimeout(30_000);
@@ -172,7 +175,14 @@ beforeEach(() => {
     useUserStore.setState({ userId: null, userPersona: null, isLoading: false, lastFetchedAt: null });
     jest.mocked(startOnboardingBackgroundWork).mockClear();
     plan('individual');
-    server.use(offer(true));
+    stages.length = 0;
+    server.use(
+        offer(true),
+        mockGql('AdvanceOnboardingStage', (v) => {
+            stages.push(v.stage);
+            return { advanceOnboardingStage: { ...personaFor(Date.now(), { userId: 'user-1' }), onboardingStage: v.stage } };
+        }),
+    );
 });
 afterEach(async () => {
     await act(async () => endSetup());
@@ -487,6 +497,7 @@ it.each([
     expect(await getSetting('fresh_start')).toBe('done');
     await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalledWith(expect.any(String)));
     expect(tab()).toBe(where);
+    await waitFor(() => expect(stages).toEqual(['FINISHED']));
 });
 
 it('a wipe ends setup', async () => {
@@ -565,6 +576,10 @@ describe('a second run', () => {
         await waitFor(() => expect(isSetupOn()).toBe(false), { timeout: 8000 });
         expect(await getSetting('whats_new_seen')).toBeNull();
         expect(await getSetting('fresh_start')).toBe('done');
+        // The server knows this reader finished setup once; a second run is not its business.
+        await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalled());
+        await wait(200);
+        expect(stages).toEqual([]);
     });
 
     it.each([
@@ -593,6 +608,8 @@ describe('a second run', () => {
         expect(sheet()).toBeNull();
         expect(tab()).toBe('feed');
         await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalled());
+        await wait(200);
+        expect(stages).toEqual([]);
     });
 
     it('the x still leaves when the sheet never says it is gone, or the landing throws', async () => {

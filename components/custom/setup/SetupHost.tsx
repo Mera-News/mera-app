@@ -328,7 +328,7 @@ function Setup({ userId }: { userId: string }) {
         if (!left) await markFreshStartDone().catch(() => undefined);
         await clearOnboardingStep().catch(() => undefined);
         await clearTrialStartedHere();
-        void finishInBackground(userId);
+        void finishInBackground(userId, again);
         // For you opens on Feed: Profile was the last page shown there.
         setPendingPage('feed');
         try {
@@ -504,7 +504,7 @@ function Setup({ userId }: { userId: string }) {
 
 /** The server half of the finish. Never holds the reader: each call is best effort, and the launch
  *  gate resends the hours on the next online start. */
-async function finishInBackground(fallbackUserId: string): Promise<void> {
+async function finishInBackground(fallbackUserId: string, again: boolean): Promise<void> {
     const session = await Promise.race([
         authClient.getSession().catch(() => null),
         new Promise<null>((resolve) => setTimeout(() => resolve(null), SESSION_LOOKUP_TIMEOUT_MS)),
@@ -515,6 +515,8 @@ async function finishInBackground(fallbackUserId: string): Promise<void> {
     void Promise.resolve(ensurePushTokenRegistered(userId)).catch(quiet('push token'));
     void reconcileAppLanguageWithPersona({ userId });
     void flushPendingNotificationHours(userId);
+    // The server already knows this reader finished setup, and is not told they went through it again.
+    if (again) return;
     void Promise.resolve(AccountService.advanceOnboardingStage(userId, OnboardingStage.Finished)).catch(quiet('stage'));
 }
 
