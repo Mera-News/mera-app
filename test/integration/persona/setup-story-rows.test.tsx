@@ -24,7 +24,7 @@ const news = (titles: string[] | null) =>
         if (!titles) throw new Error('down');
         return { worldHeadlines: { headlines: titles.map((t) => ({ article: { title: t, title_en_internal_only: t, original_language_code: 'en' } })) } };
     });
-const model = (value: unknown, delay = 0) => mockGateway(() => ({ chunks: [JSON.stringify(value)], headerDelayMs: delay }));
+const model = (value: unknown) => mockGateway(() => ({ chunks: [JSON.stringify(value)] }));
 
 const group = (status: string, titles: string[]) => ({
     key: 'country', kind: 'country', status, createdAt: 0,
@@ -154,7 +154,10 @@ describe('while the reader types', () => {
     });
 
     it('a Mera that never answers leaves their own words, with no spinner, after about 6 seconds', async () => {
-        server.use(...model({ options: [] }, 60_000));
+        // Only what was typed hangs, past the wait below: the ask for the world's stories would outlive the test and log after it.
+        server.use(
+            ...mockGateway((call) => ({ chunks: ['{"options":[]}'], headerDelayMs: String(call.messages[1].content).includes('Typed so far') ? 9_000 : 0 })),
+        );
         await type('housing c');
         await waitFor(() => expect(loading('onboarding-follow-pick')).toBeNull(), { timeout: 8_000 });
         expect(typedRows()).toEqual(['housing c']);
