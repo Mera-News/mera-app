@@ -329,7 +329,8 @@
         "back": "뒤로",
         "step": "{{total}}단계 중 {{current}}단계",
         "hideKeyboard": "키보드 숨기기",
-        "continue": "계속"
+        "continue": "계속",
+        "leave": "설정 닫기"
       },
       "country": {
         "sentence": "{blank}에 살아요",
@@ -1276,6 +1277,14 @@
       "storyLanguage": "따라가는 스토리를 언어별로 걸러서 보세요",
       "siteData": "앱에서 연 사이트는 선택한 설정을 7일 동안 기억해요",
       "openSource": "앱과 그 뒤의 엔진은 이제 오픈 소스예요"
+    },
+    "setupAgain": {
+      "title": "설정 투어를 다시 해 보시겠어요?",
+      "gift": "메라 뉴스를 더 여유 있게 둘러보실 수 있도록, 투어 여부와 상관없이 메라 AI를 {{date}}까지 무료로 드려요.",
+      "off": "메라 AI는 직접 켜기 전까지 꺼진 상태로 있어요.",
+      "body": "메라 뉴스에는 새로운 기능이 많이 생겼고, 추가하신 내용은 그대로 남아 있어요.",
+      "yes": "투어 하기",
+      "no": "아니요, 괜찮아요"
     }
   },
   "settings": {
@@ -3589,5 +3598,11 @@
     "ends": "{{date}}에 끝나요",
     "highOnly": "높음만 보기",
     "mediumUp": "중간 이상 보기"
+  },
+  "meraAiSwitch": {
+    "label": "메라 AI",
+    "freeUntil": "{{date}}까지 무료",
+    "unused": "무료 30일이 주어져요. 스위치를 켜는 순간부터 기간이 시작돼요.",
+    "needsPlan": "켜려면 요금제가 필요해요."
   }
 }

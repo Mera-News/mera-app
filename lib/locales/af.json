@@ -714,6 +714,14 @@
       "storyLanguage": "Filtreer 'n verhaal wat jy volg volgens taal",
       "siteData": "Webwerwe wat jy in die app oopmaak, onthou jou keuses vir 7 dae",
       "openSource": "Die Mera News-app en die enjin daaragter is nou oopbron"
+    },
+    "setupAgain": {
+      "title": "Wil jy die opstelling weer doen?",
+      "gift": "Om jou meer tyd te gee om Mera News te verken, gee ons jou Mera KI gratis tot {{date}}, met of sonder die rondleiding.",
+      "off": "Mera KI bly af totdat jy dit aanskakel.",
+      "body": "Daar is baie nuwe kenmerke in Mera News, en alles wat jy bygevoeg het, bly.",
+      "yes": "Doen die rondleiding",
+      "no": "Nee dankie"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Terug",
         "step": "Stap {{current}} van {{total}}",
         "hideKeyboard": "Versteek sleutelbord",
-        "continue": "Gaan voort"
+        "continue": "Gaan voort",
+        "leave": "Maak opstelling toe"
       },
       "country": {
         "sentence": "Ek woon in {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "eindig {{date}}",
     "highOnly": "Slegs hoog",
     "mediumUp": "Gemiddeld en hoog"
+  },
+  "meraAiSwitch": {
+    "label": "Mera KI",
+    "freeUntil": "Gratis tot {{date}}",
+    "unused": "Jy het 30 gratis dae. Hulle begin wanneer jy dit aanskakel.",
+    "needsPlan": "Om dit aan te skakel, het jy 'n plan nodig."
   }
 }

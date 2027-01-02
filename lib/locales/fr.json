@@ -358,7 +358,8 @@
         "back": "Retour",
         "step": "Étape {{current}} sur {{total}}",
         "hideKeyboard": "Masquer le clavier",
-        "continue": "Continuer"
+        "continue": "Continuer",
+        "leave": "Fermer la configuration"
       },
       "country": {
         "sentence": "Lieu de résidence : {blank}",
@@ -1339,6 +1340,14 @@
       "storyLanguage": "Filtrez une actualité que vous suivez par langue",
       "siteData": "Les sites que vous ouvrez dans l'app mémorisent vos choix pendant 7 jours",
       "openSource": "L'application et son moteur sont désormais open source"
+    },
+    "setupAgain": {
+      "title": "Refaire la visite de configuration ?",
+      "gift": "Pour vous laisser plus de temps pour découvrir Mera News, nous vous offrons Mera AI gratuitement jusqu'au {{date}}, avec ou sans la visite.",
+      "off": "Mera AI reste désactivée tant que vous ne l'activez pas.",
+      "body": "Mera News propose de nombreuses nouveautés, et tout ce que vous avez ajouté reste en place.",
+      "yes": "Faire la visite",
+      "no": "Non merci"
     }
   },
   "settings": {
@@ -3695,5 +3704,11 @@
     "ends": "se termine le {{date}}",
     "highOnly": "Priorité haute seulement",
     "mediumUp": "Priorités moyenne et élevée"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratuit jusqu'au {{date}}",
+    "unused": "Vous avez 30 jours gratuits. Ils commencent au moment où vous l'activez.",
+    "needsPlan": "Pour l'activer, il faut un forfait."
   }
 }

@@ -741,6 +741,14 @@
       "storyLanguage": "Filtrēt sekotu stāstu pēc valodas",
       "siteData": "Lietotnē atvērtās vietnes 7 dienas atceras tavas izvēles",
       "openSource": "Lietotne un tai pamatā esošais dzinējs tagad ir atvērtā koda"
+    },
+    "setupAgain": {
+      "title": "Vai iziet iestatīšanas apskati vēlreiz?",
+      "gift": "Lai tev būtu vairāk laika iepazīt Mera News, mēs dāvinām tev Mera AI bez maksas līdz šim datumam: {{date}}, ar apskati vai bez tās.",
+      "off": "Mera AI paliek izslēgts, līdz tu to ieslēdz.",
+      "body": "Mera News ir daudz jaunu funkciju, un viss, ko pievienoji, saglabājas.",
+      "yes": "Iziet apskati",
+      "no": "Nē, paldies"
     }
   },
   "clusterDetail": {
@@ -756,7 +764,8 @@
         "back": "Atpakaļ",
         "step": "{{current}}. solis no {{total}}",
         "hideKeyboard": "Paslēpt tastatūru",
-        "continue": "Turpināt"
+        "continue": "Turpināt",
+        "leave": "Aizvērt iestatīšanu"
       },
       "country": {
         "sentence": "Kur es dzīvoju: {blank}",
@@ -3694,5 +3703,11 @@
     "ends": "beidzas {{date}}",
     "highOnly": "Tikai augsts",
     "mediumUp": "Vidējs un augsts"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Bez maksas līdz: {{date}}",
+    "unused": "Tev ir 30 bezmaksas dienas. Tās sākas, kad to ieslēdz.",
+    "needsPlan": "Lai ieslēgtu, vajadzīgs plāns."
   }
 }

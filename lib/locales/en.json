@@ -714,7 +714,15 @@
       "publicationGone": "That publication is no longer available.",
       "notNow": "Not now"
     },
-    "rowUnreadA11y": "{{title}}, unread, {{age}}"
+    "rowUnreadA11y": "{{title}}, unread, {{age}}",
+    "setupAgain": {
+      "title": "Take the setup tour again?",
+      "gift": "To give you more time to explore Mera News, we're giving you Mera AI free until {{date}}, with or without the tour.",
+      "off": "Mera AI stays off until you turn it on.",
+      "body": "There are many new features in Mera News, and everything you added stays.",
+      "yes": "Take the tour",
+      "no": "No thanks"
+    }
   },
   "clusterDetail": {
     "unknownLanguage": "another language",
@@ -729,7 +737,8 @@
         "back": "Back",
         "step": "Step {{current}} of {{total}}",
         "hideKeyboard": "Hide keyboard",
-        "continue": "Continue"
+        "continue": "Continue",
+        "leave": "Close setup"
       },
       "country": {
         "sentence": "I live in {blank}",
@@ -3617,5 +3626,11 @@
     "ends": "ends {{date}}",
     "highOnly": "High only",
     "mediumUp": "Medium and high"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Free until {{date}}",
+    "unused": "You have 30 free days. They start when you turn it on.",
+    "needsPlan": "Turning it on needs a plan."
   }
 }

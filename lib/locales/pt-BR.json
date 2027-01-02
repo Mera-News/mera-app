@@ -358,7 +358,8 @@
         "back": "Voltar",
         "step": "Passo {{current}} de {{total}}",
         "hideKeyboard": "Ocultar teclado",
-        "continue": "Continuar"
+        "continue": "Continuar",
+        "leave": "Fechar configuração"
       },
       "country": {
         "sentence": "Onde eu moro: {blank}",
@@ -1339,6 +1340,14 @@
       "storyLanguage": "Filtre uma história que você acompanha por idioma",
       "siteData": "Os sites que você abre no app guardam suas escolhas por 7 dias",
       "openSource": "O app e o motor por trás dele agora são de código aberto"
+    },
+    "setupAgain": {
+      "title": "Fazer o tour de configuração de novo?",
+      "gift": "Para você ter mais tempo para explorar a Mera News, estamos dando a Mera AI de graça até {{date}}, com ou sem o tour.",
+      "off": "A Mera AI fica desligada até você ligá-la.",
+      "body": "A Mera News tem muitos recursos novos, e tudo o que você adicionou continua aqui.",
+      "yes": "Fazer o tour",
+      "no": "Não, obrigado"
     }
   },
   "settings": {
@@ -3695,5 +3704,11 @@
     "ends": "termina em {{date}}",
     "highOnly": "Só alto",
     "mediumUp": "Médio e alto"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Grátis até {{date}}",
+    "unused": "Você tem 30 dias grátis. Eles começam no momento em que você ligar.",
+    "needsPlan": "Para ligar, é preciso ter um plano."
   }
 }

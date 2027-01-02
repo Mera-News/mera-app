@@ -714,6 +714,14 @@
       "storyLanguage": "Filtro sipas gjuhës një histori që e ndjek",
       "siteData": "Faqet që hap në aplikacion mbajnë mend zgjedhjet e tua për 7 ditë",
       "openSource": "Aplikacioni dhe motori pas tij janë tani me burim të hapur"
+    },
+    "setupAgain": {
+      "title": "Dëshiron ta bësh përsëri turin e konfigurimit?",
+      "gift": "Për të të dhënë më shumë kohë për të eksploruar Mera News, po të japim Mera AI falas deri më {{date}}, me ose pa turin.",
+      "off": "Mera AI mbetet i fikur derisa ta ndezësh vetë.",
+      "body": "Në Mera News ka shumë veçori të reja, dhe çdo gjë që ke shtuar mbetet.",
+      "yes": "Bëje turin",
+      "no": "Jo, faleminderit"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Mbrapa",
         "step": "Hapi {{current}} nga {{total}}",
         "hideKeyboard": "Fshih tastierën",
-        "continue": "Vazhdo"
+        "continue": "Vazhdo",
+        "leave": "Mbyll konfigurimin"
       },
       "country": {
         "sentence": "Jetoj në {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "përfundon më {{date}}",
     "highOnly": "Vetëm të larta",
     "mediumUp": "Mesatare dhe e lartë"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Falas deri më {{date}}",
+    "unused": "Ke 30 ditë falas. Ato fillojnë kur ta ndezësh.",
+    "needsPlan": "Për ta ndezur duhet një plan."
   }
 }

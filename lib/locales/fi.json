@@ -714,6 +714,14 @@
       "storyLanguage": "Suodata seuraamasi juttu kielen mukaan",
       "siteData": "Sovelluksessa avaamasi sivustot muistavat valintasi 7 päivää",
       "openSource": "Sovellus ja sen moottori ovat nyt avointa lähdekoodia"
+    },
+    "setupAgain": {
+      "title": "Käydäänkö aloitusopastus uudelleen läpi?",
+      "gift": "Jotta sinulla olisi enemmän aikaa tutustua Mera Newsiin, annamme sinulle Mera AI:n ilmaiseksi {{date}} asti, opastuksella tai ilman.",
+      "off": "Mera AI pysyy pois päältä, kunnes kytket sen päälle.",
+      "body": "Mera Newsiin on tullut paljon uusia ominaisuuksia, ja kaikki lisäämäsi säilyy.",
+      "yes": "Aloita opastus",
+      "no": "Ei kiitos"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Takaisin",
         "step": "Vaihe {{current}} / {{total}}",
         "hideKeyboard": "Piilota näppäimistö",
-        "continue": "Jatka"
+        "continue": "Jatka",
+        "leave": "Sulje aloitusopastus"
       },
       "country": {
         "sentence": "Asuinpaikkani: {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "päättyy {{date}}",
     "highOnly": "Vain korkea",
     "mediumUp": "Keskitaso ja korkea"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Ilmainen {{date}} asti",
+    "unused": "Sinulla on 30 ilmaista päivää. Ne alkavat, kun kytket sen päälle.",
+    "needsPlan": "Päälle kytkeminen vaatii tilauksen."
   }
 }

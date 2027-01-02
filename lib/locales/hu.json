@@ -714,6 +714,14 @@
       "storyLanguage": "Szűrd a követett történetet nyelv szerint",
       "siteData": "Az alkalmazásban megnyitott oldalak 7 napig megjegyzik a beállításaidat",
       "openSource": "A Mera News alkalmazás és a mögötte álló motor mostantól nyílt forráskódú"
+    },
+    "setupAgain": {
+      "title": "Újra végigmész a beállítási bemutatón?",
+      "gift": "Hogy több időd legyen a Mera News felfedezésére, a Mera AI-t ingyen kapod eddig: {{date}}, akár végigmész a bemutatón, akár nem.",
+      "off": "A Mera AI kikapcsolva marad, amíg te be nem kapcsolod.",
+      "body": "A Mera Newsban sok új funkció van, és minden, amit hozzáadtál, megmarad.",
+      "yes": "Megnézem a bemutatót",
+      "no": "Nem, köszönöm"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Vissza",
         "step": "{{current}}. lépés a(z) {{total}}-ból",
         "hideKeyboard": "Billentyűzet elrejtése",
-        "continue": "Folytatás"
+        "continue": "Folytatás",
+        "leave": "Beállítás bezárása"
       },
       "country": {
         "sentence": "Lakóhelyem: {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "véget ér: {{date}}",
     "highOnly": "Csak magas",
     "mediumUp": "Közepes és magas"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Ingyenes eddig: {{date}}",
+    "unused": "30 ingyenes napod van. Ezek akkor kezdődnek, amikor bekapcsolod.",
+    "needsPlan": "A bekapcsoláshoz csomag kell."
   }
 }

@@ -714,6 +714,14 @@
       "storyLanguage": "Filtru rakonton, kiun vi sekvas, laŭ lingvo",
       "siteData": "Retejoj, kiujn vi malfermas en la aplikaĵo, memoras viajn elektojn dum 7 tagoj",
       "openSource": "La aplikaĵo kaj la motoro malantaŭ ĝi nun estas malfermitkodaj"
+    },
+    "setupAgain": {
+      "title": "Ĉu refari la agordan gvidadon?",
+      "gift": "Por doni al vi pli da tempo por esplori Mera News, ni donas al vi Mera AI senpage ĝis la {{date}}, kun aŭ sen la gvidado.",
+      "off": "Mera AI restas malŝaltita ĝis vi ŝaltos ĝin.",
+      "body": "Mera News havas multajn novajn funkciojn, kaj ĉio, kion vi aldonis, restas.",
+      "yes": "Sekvi la gvidadon",
+      "no": "Ne dankon"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Reen",
         "step": "Paŝo {{current}} el {{total}}",
         "hideKeyboard": "Kaŝi klavaron",
-        "continue": "Daŭrigi"
+        "continue": "Daŭrigi",
+        "leave": "Fermi la agordon"
       },
       "country": {
         "sentence": "Mi loĝas en {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "finiĝas {{date}}",
     "highOnly": "Nur altaj",
     "mediumUp": "Mezaj kaj altaj"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Senpaga ĝis la {{date}}",
+    "unused": "Vi havas 30 senpagajn tagojn. Ili komenciĝos, kiam vi ŝaltos ĝin.",
+    "needsPlan": "Por ŝalti ĝin, necesas abono."
   }
 }

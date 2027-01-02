@@ -776,6 +776,14 @@
       "storyLanguage": "Filtrujte sledovaný příběh podle jazyka",
       "siteData": "Weby, které v aplikaci otevřete, si vaše volby pamatují 7 dní",
       "openSource": "Aplikace Mera News a jádro za ní nyní mají otevřený zdrojový kód"
+    },
+    "setupAgain": {
+      "title": "Chcete projít úvodní nastavení znovu?",
+      "gift": "Abychom vám dali víc času na poznání Mera News, dáváme vám Mera AI zdarma do {{date}}, ať už projdete nastavení, nebo ne.",
+      "off": "Funkce Mera AI zůstane vypnutá, dokud ji nezapnete.",
+      "body": "Mera News má mnoho nových funkcí a všechno, co jste přidali, zůstane.",
+      "yes": "Projít nastavení",
+      "no": "Ne, díky"
     }
   },
   "clusterDetail": {
@@ -791,7 +799,8 @@
         "back": "Zpět",
         "step": "Krok {{current}} z {{total}}",
         "hideKeyboard": "Skrýt klávesnici",
-        "continue": "Pokračovat"
+        "continue": "Pokračovat",
+        "leave": "Zavřít nastavení"
       },
       "country": {
         "sentence": "Kde bydlím: {blank}",
@@ -3775,5 +3784,11 @@
     "ends": "končí {{date}}",
     "highOnly": "Jen vysoká",
     "mediumUp": "Střední a vysoká"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Zdarma do {{date}}",
+    "unused": "Máte 30 dní zdarma. Začínají ve chvíli, kdy ji zapnete.",
+    "needsPlan": "Pro zapnutí je potřeba tarif."
   }
 }

@@ -687,6 +687,14 @@
       "storyLanguage": "Tapis cerita yang anda ikuti mengikut bahasa",
       "siteData": "Laman yang anda buka dalam aplikasi mengingati pilihan anda selama 7 hari",
       "openSource": "Aplikasi dan enjin di sebaliknya kini sumber terbuka"
+    },
+    "setupAgain": {
+      "title": "Ikuti semula panduan persediaan?",
+      "gift": "Untuk memberi anda lebih masa meneroka Mera News, kami beri anda Mera AI percuma sehingga {{date}}, sama ada anda ikut panduan atau tidak.",
+      "off": "Mera AI kekal dimatikan sehingga anda menghidupkannya.",
+      "body": "Mera News mempunyai banyak ciri baharu, dan semua yang anda tambah kekal.",
+      "yes": "Ikuti panduan",
+      "no": "Tidak, terima kasih"
     }
   },
   "clusterDetail": {
@@ -702,7 +710,8 @@
         "back": "Kembali",
         "step": "Langkah {{current}} daripada {{total}}",
         "hideKeyboard": "Sembunyikan papan kekunci",
-        "continue": "Teruskan"
+        "continue": "Teruskan",
+        "leave": "Tutup persediaan"
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",
@@ -3548,5 +3557,11 @@
     "ends": "tamat {{date}}",
     "highOnly": "Tinggi sahaja",
     "mediumUp": "Sederhana dan tinggi"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Percuma sehingga {{date}}",
+    "unused": "Anda mendapat 30 hari percuma. Ia bermula apabila anda menghidupkannya.",
+    "needsPlan": "Pelan berbayar diperlukan untuk menghidupkannya."
   }
 }

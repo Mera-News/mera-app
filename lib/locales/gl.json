@@ -740,6 +740,14 @@
       "storyLanguage": "Filtra unha historia que segues por idioma",
       "siteData": "Os sitios que abres na app recordan as túas opcións durante 7 días",
       "openSource": "A aplicación e o motor que hai detrás son agora de código aberto"
+    },
+    "setupAgain": {
+      "title": "Queres repetir o percorrido de configuración?",
+      "gift": "Para darche máis tempo para explorar Mera News, regalámoche Mera AI gratis ata o {{date}}, con ou sen o percorrido.",
+      "off": "Mera AI queda desactivada ata que a actives.",
+      "body": "Mera News ten moitas funcións novas, e todo o que engadiches mantense.",
+      "yes": "Facer o percorrido",
+      "no": "Non, grazas"
     }
   },
   "clusterDetail": {
@@ -755,7 +763,8 @@
         "back": "Atrás",
         "step": "Paso {{current}} de {{total}}",
         "hideKeyboard": "Ocultar teclado",
-        "continue": "Seguir"
+        "continue": "Seguir",
+        "leave": "Pechar a configuración"
       },
       "country": {
         "sentence": "Vivo en {blank}",
@@ -3687,5 +3696,11 @@
     "ends": "remata o {{date}}",
     "highOnly": "Só alto",
     "mediumUp": "Medio e alto"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratis ata o {{date}}",
+    "unused": "Tes 30 días gratis. Empezan cando a actives.",
+    "needsPlan": "Para activala fai falta un plan."
   }
 }

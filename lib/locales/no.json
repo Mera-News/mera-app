@@ -714,6 +714,14 @@
       "storyLanguage": "Filtrer en sak du følger etter språk",
       "siteData": "Nettsteder du åpner i appen husker valgene dine i 7 dager",
       "openSource": "Appen og motoren bak den er nå åpen kildekode"
+    },
+    "setupAgain": {
+      "title": "Vil du ta omvisningen i oppsettet en gang til?",
+      "gift": "For at du skal få mer tid til å utforske Mera News, får du Mera AI gratis til {{date}}, med eller uten omvisningen.",
+      "off": "Mera AI er av til du slår den på selv.",
+      "body": "Mera News har mange nye funksjoner, og alt du har lagt til, er fortsatt der.",
+      "yes": "Ta omvisningen",
+      "no": "Nei takk"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Tilbake",
         "step": "Steg {{current}} av {{total}}",
         "hideKeyboard": "Skjul tastatur",
-        "continue": "Fortsett"
+        "continue": "Fortsett",
+        "leave": "Lukk oppsettet"
       },
       "country": {
         "sentence": "Jeg bor i {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "slutter {{date}}",
     "highOnly": "Bare høy",
     "mediumUp": "Middels og høy"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratis til {{date}}",
+    "unused": "Du har 30 gratisdager. De begynner når du slår den på.",
+    "needsPlan": "Du trenger et abonnement for å slå den på."
   }
 }

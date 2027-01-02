@@ -714,6 +714,14 @@
       "storyLanguage": "Síaðu sögu sem þú fylgist með eftir tungumáli",
       "siteData": "Síður sem þú opnar í appinu muna valið þitt í 7 daga",
       "openSource": "Forritið Mera News og vélin á bak við það eru nú opinn hugbúnaður"
+    },
+    "setupAgain": {
+      "title": "Viltu fara aftur í gegnum uppsetningarleiðsögnina?",
+      "gift": "Til að gefa þér meiri tíma til að skoða Mera News færum við þér Mera AI ókeypis til {{date}}, hvort sem þú ferð í gegnum leiðsögnina eða ekki.",
+      "off": "Slökkt er á Mera AI þar til þú kveikir á því.",
+      "body": "Það eru margir nýir eiginleikar í Mera News og allt sem þú bættir við heldur sér.",
+      "yes": "Fara í leiðsögn",
+      "no": "Nei, takk"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Til baka",
         "step": "Skref {{current}} af {{total}}",
         "hideKeyboard": "Fela lyklaborð",
-        "continue": "Halda áfram"
+        "continue": "Halda áfram",
+        "leave": "Loka uppsetningu"
       },
       "country": {
         "sentence": "Ég bý í: {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "lýkur {{date}}",
     "highOnly": "Aðeins hátt",
     "mediumUp": "Miðlungs og hátt"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Ókeypis til {{date}}",
+    "unused": "Þú færð 30 ókeypis daga. Þeir byrja þegar þú kveikir á því.",
+    "needsPlan": "Til að kveikja á því þarf áskrift."
   }
 }

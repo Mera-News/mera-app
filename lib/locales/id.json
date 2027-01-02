@@ -329,7 +329,8 @@
         "back": "Kembali",
         "step": "Langkah {{current}} dari {{total}}",
         "hideKeyboard": "Sembunyikan keyboard",
-        "continue": "Lanjutkan"
+        "continue": "Lanjutkan",
+        "leave": "Tutup pengaturan"
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",
@@ -1276,6 +1277,14 @@
       "storyLanguage": "Saring cerita yang Anda ikuti berdasarkan bahasa",
       "siteData": "Situs yang Anda buka di aplikasi mengingat pilihan Anda selama 7 hari",
       "openSource": "Aplikasi Mera News dan mesin di baliknya kini bersifat sumber terbuka"
+    },
+    "setupAgain": {
+      "title": "Ulangi tur pengaturan?",
+      "gift": "Agar Anda punya lebih banyak waktu menjelajahi Mera News, kami memberi Anda Mera AI gratis sampai {{date}}, baik Anda mengikuti tur maupun tidak.",
+      "off": "Mera AI tetap nonaktif sampai Anda mengaktifkannya.",
+      "body": "Ada banyak fitur baru di Mera News, dan semua yang Anda tambahkan tetap ada.",
+      "yes": "Ikuti tur",
+      "no": "Tidak, terima kasih"
     }
   },
   "settings": {
@@ -3589,5 +3598,11 @@
     "ends": "berakhir {{date}}",
     "highOnly": "Hanya yang tinggi",
     "mediumUp": "Sedang dan tinggi"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratis sampai {{date}}",
+    "unused": "Anda mendapat 30 hari gratis. Masa gratis dimulai saat Anda mengaktifkannya.",
+    "needsPlan": "Untuk mengaktifkannya, perlu paket berbayar."
   }
 }

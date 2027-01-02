@@ -714,6 +714,14 @@
       "storyLanguage": "Filtrér en historie, du følger, efter sprog",
       "siteData": "Sider, du åbner i appen, husker dine valg i 7 dage",
       "openSource": "Mera News-appen og motoren bag den har nu åben kildekode"
+    },
+    "setupAgain": {
+      "title": "Vil du tage opsætningsrundvisningen igen?",
+      "gift": "For at give dig mere tid til at udforske Mera News giver vi dig Mera AI gratis indtil {{date}}, med eller uden rundvisningen.",
+      "off": "Mera AI forbliver slukket, indtil du tænder det.",
+      "body": "Mera News har mange nye funktioner, og alt det, du har tilføjet, bliver bevaret.",
+      "yes": "Tag rundvisningen",
+      "no": "Nej tak"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Tilbage",
         "step": "Trin {{current}} af {{total}}",
         "hideKeyboard": "Skjul tastatur",
-        "continue": "Fortsæt"
+        "continue": "Fortsæt",
+        "leave": "Luk opsætningen"
       },
       "country": {
         "sentence": "Jeg bor i {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "slutter {{date}}",
     "highOnly": "Kun høj",
     "mediumUp": "Middel og høj"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratis indtil {{date}}",
+    "unused": "Du har 30 gratis dage. De starter, når du tænder det.",
+    "needsPlan": "For at tænde det skal du have et abonnement."
   }
 }

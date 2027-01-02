@@ -807,6 +807,14 @@
       "storyLanguage": "Iffiltra storja li qed issegwi skont il-lingwa",
       "siteData": "Is-siti li tiftaħ fl-app jiftakru l-għażliet tiegħek għal 7 ijiem",
       "openSource": "L-app u l-magna warajha issa huma sors miftuħ"
+    },
+    "setupAgain": {
+      "title": "Terġa' tagħmel it-tour tas-setup?",
+      "gift": "Biex nagħtuk aktar ħin tesplora Mera News, qed nagħtuk Mera AI b'xejn sa {{date}}, bit-tour jew mingħajru.",
+      "off": "Mera AI jibqa' mitfi sakemm tixgħelu.",
+      "body": "Hemm ħafna karatteristiċi ġodda f'Mera News, u dak kollu li żidt jibqa'.",
+      "yes": "Agħmel it-tour",
+      "no": "Le, grazzi"
     }
   },
   "clusterDetail": {
@@ -822,7 +830,8 @@
         "back": "Lura",
         "step": "Pass {{current}} minn {{total}}",
         "hideKeyboard": "Aħbi t-tastiera",
-        "continue": "Kompli"
+        "continue": "Kompli",
+        "leave": "Agħlaq is-setup"
       },
       "country": {
         "sentence": "Fejn ngħix: {blank}",
@@ -3852,5 +3861,11 @@
     "ends": "jispiċċa {{date}}",
     "highOnly": "Għoli biss",
     "mediumUp": "Medju u għoli"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "B'xejn sa {{date}}",
+    "unused": "Għandek 30 jum b'xejn. Jibdew meta tixgħelu.",
+    "needsPlan": "Biex tixgħelu għandek bżonn pjan."
   }
 }

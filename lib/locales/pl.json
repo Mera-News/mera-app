@@ -392,7 +392,8 @@
         "back": "Wstecz",
         "step": "Krok {{current}} z {{total}}",
         "hideKeyboard": "Ukryj klawiaturę",
-        "continue": "Kontynuuj"
+        "continue": "Kontynuuj",
+        "leave": "Zamknij konfigurację"
       },
       "country": {
         "sentence": "Miejsce zamieszkania: {blank}",
@@ -1393,6 +1394,14 @@
       "storyLanguage": "Filtruj śledzoną historię według języka",
       "siteData": "Strony otwierane w aplikacji pamiętają Twoje wybory przez 7 dni",
       "openSource": "Aplikacja i silnik, który ją napędza, mają teraz otwarty kod źródłowy"
+    },
+    "setupAgain": {
+      "title": "Czy chcesz jeszcze raz przejść konfigurację?",
+      "gift": "Żeby dać Ci więcej czasu na poznanie Mera News, dajemy Ci Mera AI za darmo do {{date}}, niezależnie od tego, czy przejdziesz konfigurację ponownie.",
+      "off": "Mera AI pozostaje wyłączona, dopóki jej nie włączysz.",
+      "body": "W Mera News pojawiło się wiele nowych funkcji, a wszystko, co masz już dodane, zostaje.",
+      "yes": "Tak, przejdź",
+      "no": "Nie, dziękuję"
     }
   },
   "settings": {
@@ -3785,5 +3794,11 @@
     "ends": "kończy się {{date}}",
     "highOnly": "Tylko wysokie",
     "mediumUp": "Średnie i wysokie"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Za darmo do {{date}}",
+    "unused": "Masz 30 dni za darmo. Zaczną się w chwili, gdy ją włączysz.",
+    "needsPlan": "Włączenie wymaga planu."
   }
 }

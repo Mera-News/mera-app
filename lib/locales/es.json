@@ -358,7 +358,8 @@
         "back": "Atrás",
         "step": "Paso {{current}} de {{total}}",
         "hideKeyboard": "Ocultar teclado",
-        "continue": "Continuar"
+        "continue": "Continuar",
+        "leave": "Cerrar la configuración"
       },
       "country": {
         "sentence": "Vivo en {blank}",
@@ -1339,6 +1340,14 @@
       "storyLanguage": "Filtra una historia que sigues por idioma",
       "siteData": "Los sitios que abres en la app recuerdan tus preferencias durante 7 días",
       "openSource": "La app Mera News y su motor son ahora de código abierto"
+    },
+    "setupAgain": {
+      "title": "¿Repetir el recorrido de configuración?",
+      "gift": "Para darte más tiempo para explorar Mera News, te regalamos Mera AI gratis hasta el {{date}}, con o sin el recorrido.",
+      "off": "Mera AI sigue desactivada hasta que la actives.",
+      "body": "Mera News tiene muchas funciones nuevas, y todo lo que añadiste se mantiene.",
+      "yes": "Hacer el recorrido",
+      "no": "No, gracias"
     }
   },
   "settings": {
@@ -3695,5 +3704,11 @@
     "ends": "termina el {{date}}",
     "highOnly": "Solo prioridad alta",
     "mediumUp": "Prioridad media y alta"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratis hasta el {{date}}",
+    "unused": "Tienes 30 días gratis. Empiezan en cuanto la actives.",
+    "needsPlan": "Para activarla necesitas un plan."
   }
 }

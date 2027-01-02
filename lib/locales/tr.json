@@ -340,7 +340,8 @@
         "back": "Geri",
         "step": "Adım {{current}} / {{total}}",
         "hideKeyboard": "Klavyeyi gizle",
-        "continue": "Devam et"
+        "continue": "Devam et",
+        "leave": "Kurulumu kapat"
       },
       "country": {
         "sentence": "Yaşadığım yer: {blank}",
@@ -1301,6 +1302,14 @@
       "storyLanguage": "Takip ettiğin bir haberi dile göre filtrele",
       "siteData": "Uygulamada açtığın siteler seçimlerini 7 gün hatırlar",
       "openSource": "Uygulama ve arkasındaki motor artık açık kaynaktır"
+    },
+    "setupAgain": {
+      "title": "Kurulum turunu yeniden yapmak ister misin?",
+      "gift": "Mera News'u keşfetmen için sana daha fazla zaman tanımak istiyoruz, bu yüzden turu yapsan da yapmasan da {{date}} tarihine kadar Mera AI özelliğini ücretsiz veriyoruz.",
+      "off": "Sen açana kadar Mera AI kapalı kalır.",
+      "body": "Mera News'da birçok yeni özellik var ve eklediğin her şey olduğu gibi duruyor.",
+      "yes": "Tura başla",
+      "no": "Hayır, teşekkürler"
     }
   },
   "settings": {
@@ -3621,5 +3630,11 @@
     "ends": "{{date}} tarihinde bitiyor",
     "highOnly": "Yalnızca yüksek",
     "mediumUp": "Orta ve yüksek"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "{{date}} tarihine kadar ücretsiz",
+    "unused": "30 gün ücretsiz hakkın var. Bu süre sen açınca başlar.",
+    "needsPlan": "Açmak için bir plan gerekiyor."
   }
 }

@@ -745,6 +745,14 @@
       "storyLanguage": "Filtrează o poveste pe care o urmărești după limbă",
       "siteData": "Site-urile deschise în aplicație își țin minte alegerile timp de 7 zile",
       "openSource": "Aplicația și motorul din spatele ei sunt acum open source"
+    },
+    "setupAgain": {
+      "title": "Faci din nou turul de configurare?",
+      "gift": "Ca să ai mai mult timp să explorezi Mera News, îți oferim Mera AI gratuit până la {{date}}, cu sau fără tur.",
+      "off": "Mera AI rămâne oprit până îl pornești tu.",
+      "body": "Mera News are multe funcții noi, iar tot ce ai adăugat rămâne.",
+      "yes": "Fă turul",
+      "no": "Nu, mulțumesc"
     }
   },
   "clusterDetail": {
@@ -760,7 +768,8 @@
         "back": "Înapoi",
         "step": "Pasul {{current}} din {{total}}",
         "hideKeyboard": "Ascunde tastatura",
-        "continue": "Continuă"
+        "continue": "Continuă",
+        "leave": "Închide configurarea"
       },
       "country": {
         "sentence": "Locuiesc în {blank}",
@@ -3698,5 +3707,11 @@
     "ends": "se termină {{date}}",
     "highOnly": "Doar prioritate ridicată",
     "mediumUp": "Mediu și ridicat"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratuit până la {{date}}",
+    "unused": "Ai 30 de zile gratuite. Încep în momentul în care îl pornești.",
+    "needsPlan": "Ca să-l pornești, ai nevoie de un plan."
   }
 }

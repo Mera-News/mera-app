@@ -714,6 +714,14 @@
       "storyLanguage": "Filtreeri jälgitud lugu keele järgi",
       "siteData": "Rakenduses avatud saidid mäletavad sinu valikuid 7 päeva",
       "openSource": "Mera News rakendus ja selle taga olev mootor on nüüd avatud lähtekoodiga"
+    },
+    "setupAgain": {
+      "title": "Kas teha seadistuse tuur uuesti?",
+      "gift": "Et sul oleks rohkem aega Mera News avastada, anname sulle Mera AI tasuta kuni kuupäevani {{date}}, tuuriga või ilma.",
+      "off": "Mera AI jääb välja, kuni sa selle sisse lülitad.",
+      "body": "Mera News on saanud palju uusi funktsioone ja kõik, mille lisasid, jääb alles.",
+      "yes": "Alusta tuuri",
+      "no": "Aitäh, ei"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Tagasi",
         "step": "Samm {{current}} / {{total}}",
         "hideKeyboard": "Peida klaviatuur",
-        "continue": "Jätka"
+        "continue": "Jätka",
+        "leave": "Sulge seadistus"
       },
       "country": {
         "sentence": "Minu elukoht: {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "lõpeb {{date}}",
     "highOnly": "Ainult kõrge",
     "mediumUp": "Keskmine ja kõrge"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Tasuta kuni kuupäevani {{date}}",
+    "unused": "Sul on 30 tasuta päeva. Need algavad, kui sa selle sisse lülitad.",
+    "needsPlan": "Sisselülitamiseks on vaja paketti."
   }
 }

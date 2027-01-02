@@ -714,6 +714,14 @@
       "storyLanguage": "I-filter ayon sa wika ang kuwentong sinusundan mo",
       "siteData": "Naaalala ng mga site na binubuksan mo sa app ang iyong mga pinili sa loob ng 7 araw",
       "openSource": "Open source na ngayon ang app at ang engine sa likod nito"
+    },
+    "setupAgain": {
+      "title": "Gawin ulit ang setup tour?",
+      "gift": "Para mas mahaba ang oras mo sa pag-explore ng Mera News, binibigyan ka namin ng libreng Mera AI hanggang {{date}}, mag-tour ka man o hindi.",
+      "off": "Mananatiling naka-off ang Mera AI hanggang i-on mo ito.",
+      "body": "Maraming bagong feature sa Mera News, at mananatili ang lahat ng idinagdag mo.",
+      "yes": "Mag-tour",
+      "no": "Hindi na, salamat"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Bumalik",
         "step": "Hakbang {{current}} ng {{total}}",
         "hideKeyboard": "Itago ang keyboard",
-        "continue": "Magpatuloy"
+        "continue": "Magpatuloy",
+        "leave": "Isara ang setup"
       },
       "country": {
         "sentence": "Nakatira ako sa {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "nagtatapos {{date}}",
     "highOnly": "Mataas na prayoridad lang",
     "mediumUp": "Katamtaman at mataas"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Libre hanggang {{date}}",
+    "unused": "May 30 libreng araw ka. Magsisimula ang mga ito kapag in-on mo ang Mera AI.",
+    "needsPlan": "Kailangan ng plan para ma-on ito."
   }
 }

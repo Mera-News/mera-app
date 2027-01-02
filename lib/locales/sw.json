@@ -714,6 +714,14 @@
       "storyLanguage": "Chuja hadithi unayoifuatilia kwa lugha",
       "siteData": "Tovuti unazofungua kwenye programu hukumbuka chaguo lako kwa siku 7",
       "openSource": "Programu na injini iliyo nyuma yake sasa ni chanzo huria"
+    },
+    "setupAgain": {
+      "title": "Je, ungependa kufanya tena ziara ya kuanza?",
+      "gift": "Ili upate muda zaidi wa kuchunguza Mera News, tunakupa Mera AI bure hadi tarehe {{date}}, iwe utafuata ziara au la.",
+      "off": "Mera AI itabaki imezimwa hadi uiwashe mwenyewe.",
+      "body": "Mera News ina vipengele vingi vipya, na kila kitu ulichoongeza kinabaki.",
+      "yes": "Anza ziara",
+      "no": "Hapana, asante"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Rudi",
         "step": "Hatua {{current}} kati ya {{total}}",
         "hideKeyboard": "Ficha kibodi",
-        "continue": "Endelea"
+        "continue": "Endelea",
+        "leave": "Funga usanidi"
       },
       "country": {
         "sentence": "Ninaishi {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "inaisha {{date}}",
     "highOnly": "Juu pekee",
     "mediumUp": "Wastani na juu"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Bure hadi tarehe {{date}}",
+    "unused": "Una siku 30 bure. Zinaanza unapoiwasha.",
+    "needsPlan": "Kuiwasha kunahitaji mpango."
   }
 }

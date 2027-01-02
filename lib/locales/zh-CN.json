@@ -329,7 +329,8 @@
         "back": "返回",
         "step": "第 {{current}} 步，共 {{total}} 步",
         "hideKeyboard": "隐藏键盘",
-        "continue": "继续"
+        "continue": "继续",
+        "leave": "关闭设置"
       },
       "country": {
         "sentence": "我住在{blank}",
@@ -1276,6 +1277,14 @@
       "storyLanguage": "按语言筛选你关注的报道",
       "siteData": "你在应用中打开的网站会记住你的选择 7 天",
       "openSource": "应用及其背后的引擎现已开源"
+    },
+    "setupAgain": {
+      "title": "要重新看一遍设置引导吗？",
+      "gift": "为了让你有更多时间探索梅拉新闻，我们将免费提供梅拉 AI 直到 {{date}}，无论你是否查看引导。",
+      "off": "梅拉 AI 会保持关闭，直到你自己打开。",
+      "body": "梅拉新闻有许多新功能，你添加的所有内容都会保留。",
+      "yes": "查看引导",
+      "no": "不用了，谢谢"
     }
   },
   "settings": {
@@ -3589,5 +3598,11 @@
     "ends": "截止 {{date}}",
     "highOnly": "仅看高优先级",
     "mediumUp": "中和高优先级"
+  },
+  "meraAiSwitch": {
+    "label": "梅拉 AI",
+    "freeUntil": "免费至 {{date}}",
+    "unused": "你有 30 天免费时间。从你打开的那一刻起开始计算。",
+    "needsPlan": "开启需要订阅套餐。"
   }
 }

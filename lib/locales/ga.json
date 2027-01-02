@@ -807,6 +807,14 @@
       "storyLanguage": "Scag scéal a leanann tú de réir teanga",
       "siteData": "Cuimhníonn na suímh a osclaíonn tú san aip ar do roghanna ar feadh 7 lá",
       "openSource": "Is foinse oscailte anois iad an aip agus an t-inneall taobh thiar di"
+    },
+    "setupAgain": {
+      "title": "An dtabharfaidh tú faoin turas socraithe arís?",
+      "gift": "Le breis ama a thabhairt duit chun Mera News a iniúchadh, táimid ag tabhairt Mera AI duit saor in aisce go dtí {{date}}, leis an turas nó gan é.",
+      "off": "Fanann Mera AI as go dtí go gcasfaidh tú air é.",
+      "body": "Tá go leor gnéithe nua in Mera News, agus fanann gach rud a chuir tú leis.",
+      "yes": "Tabhair faoin turas",
+      "no": "Níor mhaith, go raibh maith agat"
     }
   },
   "clusterDetail": {
@@ -822,7 +830,8 @@
         "back": "Ar ais",
         "step": "Céim {{current}} de {{total}}",
         "hideKeyboard": "Folaigh an méarchlár",
-        "continue": "Lean ar aghaidh"
+        "continue": "Lean ar aghaidh",
+        "leave": "Dún an socrú"
       },
       "country": {
         "sentence": "Áit a bhfuil mo chónaí: {blank}",
@@ -3852,5 +3861,11 @@
     "ends": "críochnaíonn {{date}}",
     "highOnly": "Ard amháin",
     "mediumUp": "Meán agus ard"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Saor in aisce go dtí {{date}}",
+    "unused": "Tá 30 lá saor in aisce agat. Tosaíonn siad nuair a chasann tú air é.",
+    "needsPlan": "Tá plean de dhíth chun é a chasadh air."
   }
 }

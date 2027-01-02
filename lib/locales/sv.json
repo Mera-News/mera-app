@@ -714,6 +714,14 @@
       "storyLanguage": "Filtrera en berättelse du följer efter språk",
       "siteData": "Webbplatser du öppnar i appen minns dina val i 7 dagar",
       "openSource": "Appen och motorn bakom den är nu öppen källkod"
+    },
+    "setupAgain": {
+      "title": "Vill du gå igenom introduktionen igen?",
+      "gift": "För att ge dig mer tid att utforska Mera News får du Mera AI gratis till {{date}}, oavsett om du går igenom introduktionen eller inte.",
+      "off": "Mera AI är av tills du själv slår på den.",
+      "body": "Det finns många nya funktioner i Mera News, och allt du har lagt till finns kvar.",
+      "yes": "Starta introduktionen",
+      "no": "Nej tack"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Tillbaka",
         "step": "Steg {{current}} av {{total}}",
         "hideKeyboard": "Dölj tangentbordet",
-        "continue": "Fortsätt"
+        "continue": "Fortsätt",
+        "leave": "Stäng konfigurationen"
       },
       "country": {
         "sentence": "Jag bor i {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "slutar {{date}}",
     "highOnly": "Endast hög",
     "mediumUp": "Medel och hög"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratis till {{date}}",
+    "unused": "Du har 30 gratisdagar. De börjar när du slår på den.",
+    "needsPlan": "Du behöver ett abonnemang för att slå på den."
   }
 }

@@ -714,6 +714,14 @@
       "storyLanguage": "Filtre yon istwa w ap swiv selon lang",
       "siteData": "Sit ou louvri nan aplikasyon an sonje chwa ou pandan 7 jou",
       "openSource": "Aplikasyon an ak motè ki dèyè li a se kounye a sous ouvè"
+    },
+    "setupAgain": {
+      "title": "Fè vizit konfigirasyon an ankò?",
+      "gift": "Pou ba ou plis tan pou eksplore Mera News, n ap ba ou Mera AI gratis jiska {{date}}, kit ou fè vizit la kit ou pa fè l.",
+      "off": "Mera AI ap rete fèmen jiskaske ou ouvri l.",
+      "body": "Gen anpil nouvo fonksyon nan Mera News, epi tout sa ou te ajoute yo ap rete.",
+      "yes": "Fè vizit la",
+      "no": "Non mèsi"
     }
   },
   "clusterDetail": {
@@ -729,7 +737,8 @@
         "back": "Retounen",
         "step": "Etap {{current}} sou {{total}}",
         "hideKeyboard": "Kache klavye a",
-        "continue": "Kontinye"
+        "continue": "Kontinye",
+        "leave": "Fèmen konfigirasyon an"
       },
       "country": {
         "sentence": "Mwen rete nan {blank}",
@@ -3621,5 +3630,11 @@
     "ends": "fini {{date}}",
     "highOnly": "Wo sèlman",
     "mediumUp": "Mwayen ak wo"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratis jiska {{date}}",
+    "unused": "Ou gen 30 jou gratis. Yo kòmanse lè ou ouvri l.",
+    "needsPlan": "Ou bezwen yon plan pou ouvri l."
   }
 }

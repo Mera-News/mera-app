@@ -776,6 +776,14 @@
       "storyLanguage": "Filtrirajte zgodbo, ki jo spremljate, po jeziku",
       "siteData": "Spletna mesta, ki jih odprete v aplikaciji, si vaše izbire zapomnijo 7 dni",
       "openSource": "Aplikacija in mehanizem za njo sta zdaj odprtokodna"
+    },
+    "setupAgain": {
+      "title": "Želite ponovno opraviti uvodni ogled?",
+      "gift": "Da boste imeli več časa za spoznavanje Mera News, vam Mera AI dajemo brezplačno do tega datuma: {{date}}, z ogledom ali brez njega.",
+      "off": "Mera AI ostane izklopljen, dokler ga ne vklopite.",
+      "body": "V Mera News je veliko novih funkcij, vse, kar ste dodali, pa ostaja.",
+      "yes": "Začnite ogled",
+      "no": "Ne, hvala"
     }
   },
   "clusterDetail": {
@@ -791,7 +799,8 @@
         "back": "Nazaj",
         "step": "Korak {{current}} od {{total}}",
         "hideKeyboard": "Skrij tipkovnico",
-        "continue": "Naprej"
+        "continue": "Naprej",
+        "leave": "Zapri nastavitev"
       },
       "country": {
         "sentence": "Kje živim: {blank}",
@@ -3775,5 +3784,11 @@
     "ends": "konča se {{date}}",
     "highOnly": "Samo visoko",
     "mediumUp": "Srednje in visoko"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Brezplačno do: {{date}}",
+    "unused": "Na voljo imate 30 brezplačnih dni. Začnejo teči, ko ga vklopite.",
+    "needsPlan": "Za vklop potrebujete paket."
   }
 }

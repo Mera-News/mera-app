@@ -834,6 +834,14 @@
       "storyLanguage": "Hidlwch stori rydych yn ei dilyn yn ôl iaith",
       "siteData": "Mae safleoedd rydych yn eu hagor yn yr ap yn cofio eich dewisiadau am 7 diwrnod",
       "openSource": "Mae'r ap a'r peiriant y tu ôl iddo bellach yn god agored"
+    },
+    "setupAgain": {
+      "title": "Mynd ar y daith sefydlu eto?",
+      "gift": "Er mwyn rhoi mwy o amser i chi archwilio Mera News, rydym yn rhoi Mera AI am ddim i chi tan {{date}}, gyda'r daith neu hebddi.",
+      "off": "Mae Mera AI yn aros wedi'i ddiffodd nes i chi ei droi ymlaen.",
+      "body": "Mae llawer o nodweddion newydd yn Mera News, ac mae popeth rydych wedi'i ychwanegu yn aros.",
+      "yes": "Mynd ar y daith",
+      "no": "Dim diolch"
     }
   },
   "clusterDetail": {
@@ -849,7 +857,8 @@
         "back": "Yn ôl",
         "step": "Cam {{current}} o {{total}}",
         "hideKeyboard": "Cuddio'r bysellfwrdd",
-        "continue": "Parhau"
+        "continue": "Parhau",
+        "leave": "Cau'r gosodiad"
       },
       "country": {
         "sentence": "Rwy'n byw yn y wlad hon: {blank}",
@@ -3925,5 +3934,11 @@
     "ends": "yn dod i ben {{date}}",
     "highOnly": "Uchel yn unig",
     "mediumUp": "Canolig ac uchel"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Am ddim tan {{date}}",
+    "unused": "Mae gennych 30 diwrnod am ddim. Maen nhw'n dechrau pan fyddwch yn ei droi ymlaen.",
+    "needsPlan": "Mae angen cynllun i'w droi ymlaen."
   }
 }

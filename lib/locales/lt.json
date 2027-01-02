@@ -776,6 +776,14 @@
       "storyLanguage": "Filtruokite sekamą istoriją pagal kalbą",
       "siteData": "Programoje atidarytos svetainės prisimena jūsų pasirinkimus 7 dienas",
       "openSource": "Programa ir ją veikiantis variklis dabar yra atvirojo kodo"
+    },
+    "setupAgain": {
+      "title": "Ar nori dar kartą pereiti sąrankos turą?",
+      "gift": "Kad turėtum daugiau laiko tyrinėti Mera News, Mera AI suteikiame nemokamai iki {{date}}, nepriklausomai nuo to, ar pereisi turą.",
+      "off": "Mera AI išjungta, kol jos neįjungsi.",
+      "body": "Mera News turi daug naujų funkcijų, o visa, ką pridėjai, lieka.",
+      "yes": "Pereiti turą",
+      "no": "Ne, ačiū"
     }
   },
   "clusterDetail": {
@@ -791,7 +799,8 @@
         "back": "Atgal",
         "step": "{{current}} žingsnis iš {{total}}",
         "hideKeyboard": "Paslėpti klaviatūrą",
-        "continue": "Tęsti"
+        "continue": "Tęsti",
+        "leave": "Uždaryti sąranką"
       },
       "country": {
         "sentence": "Kur gyvenu: {blank}",
@@ -3775,5 +3784,11 @@
     "ends": "baigiasi {{date}}",
     "highOnly": "Tik aukšto prioriteto",
     "mediumUp": "Vidutinio ir aukšto prioriteto"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Nemokama iki {{date}}",
+    "unused": "Tau suteikiama 30 nemokamų dienų. Jos prasideda tą akimirką, kai ją įjungi.",
+    "needsPlan": "Norint įjungti, reikia plano."
   }
 }

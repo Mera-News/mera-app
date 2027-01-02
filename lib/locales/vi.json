@@ -330,7 +330,8 @@
         "back": "Quay lại",
         "step": "Bước {{current}} trên {{total}}",
         "hideKeyboard": "Ẩn bàn phím",
-        "continue": "Tiếp tục"
+        "continue": "Tiếp tục",
+        "leave": "Đóng thiết lập"
       },
       "country": {
         "sentence": "Tôi sống ở {blank}",
@@ -1279,6 +1280,14 @@
       "storyLanguage": "Lọc câu chuyện bạn theo dõi theo ngôn ngữ",
       "siteData": "Các trang bạn mở trong ứng dụng ghi nhớ lựa chọn của bạn trong 7 ngày",
       "openSource": "Ứng dụng và bộ máy phía sau giờ là mã nguồn mở"
+    },
+    "setupAgain": {
+      "title": "Xem lại hướng dẫn thiết lập?",
+      "gift": "Để bạn có thêm thời gian khám phá Mera News, chúng tôi tặng bạn Mera AI miễn phí đến ngày {{date}}, dù bạn có xem hướng dẫn hay không.",
+      "off": "Mera AI vẫn tắt cho đến khi bạn tự bật.",
+      "body": "Mera News có nhiều tính năng mới, và mọi thứ bạn đã thêm vẫn còn nguyên.",
+      "yes": "Xem hướng dẫn",
+      "no": "Không, cảm ơn"
     }
   },
   "settings": {
@@ -3592,5 +3601,11 @@
     "ends": "kết thúc {{date}}",
     "highOnly": "Chỉ tin ưu tiên cao",
     "mediumUp": "Tin ưu tiên trung bình và cao"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Miễn phí đến ngày {{date}}",
+    "unused": "Bạn có 30 ngày miễn phí. Thời gian này bắt đầu khi bạn bật Mera AI.",
+    "needsPlan": "Cần có gói để bật tính năng này."
   }
 }

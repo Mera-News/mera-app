@@ -340,7 +340,8 @@
         "back": "Terug",
         "step": "Stap {{current}} van {{total}}",
         "hideKeyboard": "Toetsenbord verbergen",
-        "continue": "Doorgaan"
+        "continue": "Doorgaan",
+        "leave": "Introductie sluiten"
       },
       "country": {
         "sentence": "Ik woon in {blank}",
@@ -1301,6 +1302,14 @@
       "storyLanguage": "Filter een verhaal dat je volgt op taal",
       "siteData": "Sites die je in de app opent, onthouden je keuzes 7 dagen",
       "openSource": "De app en de engine erachter zijn nu open source"
+    },
+    "setupAgain": {
+      "title": "Wil je de introductierondleiding nog een keer doen?",
+      "gift": "Om je meer tijd te geven om Mera News te ontdekken, geven we je Mera AI gratis tot {{date}}, met of zonder de rondleiding.",
+      "off": "Mera AI blijft uit tot je het zelf aanzet.",
+      "body": "Mera News heeft veel nieuwe functies, en alles wat je hebt toegevoegd blijft staan.",
+      "yes": "Doe de rondleiding",
+      "no": "Nee, bedankt"
     }
   },
   "settings": {
@@ -3621,5 +3630,11 @@
     "ends": "eindigt {{date}}",
     "highOnly": "Alleen hoog",
     "mediumUp": "Gemiddeld en hoog"
+  },
+  "meraAiSwitch": {
+    "label": "Mera AI",
+    "freeUntil": "Gratis tot {{date}}",
+    "unused": "Je krijgt 30 gratis dagen. Ze beginnen op het moment dat je het aanzet.",
+    "needsPlan": "Om het aan te zetten heb je een abonnement nodig."
   }
 }

@@ -1,0 +1,1502 @@
+{
+  "en": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Take the setup tour again?",
+        "gift": "To give you more time to explore Mera News, we're giving you Mera AI free until {{date}}, with or without the tour.",
+        "off": "Mera AI stays off until you turn it on.",
+        "body": "There are many new features in Mera News, and everything you added stays.",
+        "yes": "Take the tour",
+        "no": "No thanks"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Free until {{date}}",
+      "unused": "You have 30 free days. They start when you turn it on.",
+      "needsPlan": "Turning it on needs a plan."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Close setup"
+        }
+      }
+    }
+  },
+  "af": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Wil jy die opstelling weer doen?",
+        "gift": "Om jou meer tyd te gee om Mera News te verken, gee ons jou Mera KI gratis tot {{date}}, met of sonder die rondleiding.",
+        "off": "Mera KI bly af totdat jy dit aanskakel.",
+        "body": "Daar is baie nuwe kenmerke in Mera News, en alles wat jy bygevoeg het, bly.",
+        "yes": "Doen die rondleiding",
+        "no": "Nee dankie"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera KI",
+      "freeUntil": "Gratis tot {{date}}",
+      "unused": "Jy het 30 gratis dae. Hulle begin wanneer jy dit aanskakel.",
+      "needsPlan": "Om dit aan te skakel, het jy 'n plan nodig."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Maak opstelling toe"
+        }
+      }
+    }
+  },
+  "ar": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "هل تريد إعادة جولة الإعداد؟",
+        "gift": "لتحظى بوقت أطول لاستكشاف ميرا نيوز، نقدّم لك ميرا AI مجانًا حتى {{date}}، مع الجولة أو بدونها.",
+        "off": "يبقى ميرا AI متوقفًا حتى تشغّله.",
+        "body": "هناك ميزات جديدة كثيرة في ميرا نيوز، وكل ما أضفته يبقى كما هو.",
+        "yes": "ابدأ الجولة",
+        "no": "لا، شكرًا"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "ميرا AI",
+      "freeUntil": "مجانًا حتى {{date}}",
+      "unused": "لديك 30 يومًا مجانيًا. تبدأ المدة عند تشغيله.",
+      "needsPlan": "يتطلب التشغيل خطة مدفوعة."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "إغلاق الإعداد"
+        }
+      }
+    }
+  },
+  "be": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Паўтарыць экскурсію па наладзе?",
+        "gift": "Каб даць вам больш часу на знаёмства з Мера Ньюз, мы дорым вам Мера AI бясплатна да {{date}}, з экскурсіяй ці без яе.",
+        "off": "Мера AI застанецца выключаным, пакуль вы яго не ўключыце.",
+        "body": "У Мера Ньюз з'явілася шмат новых функцый, і ўсё, што вы дадалі, застаецца.",
+        "yes": "Пачаць экскурсію",
+        "no": "Не, дзякуй"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Мера AI",
+      "freeUntil": "Бясплатна да {{date}}",
+      "unused": "У вас ёсць 30 бясплатных дзён. Яны пачнуцца, калі вы яго ўключыце.",
+      "needsPlan": "Для ўключэння патрэбны тарыф."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Закрыць наладу"
+        }
+      }
+    }
+  },
+  "bg": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Искаш ли обиколката за настройка отново?",
+        "gift": "За да имаш повече време да опознаеш Мера Нюз, ти даваме Мера AI безплатно до {{date}}, с обиколка или без нея.",
+        "off": "Мера AI остава изключен, докато не го включиш.",
+        "body": "Мера Нюз има много нови функции и всичко добавено от теб остава.",
+        "yes": "Започни обиколката",
+        "no": "Не, благодаря"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Мера AI",
+      "freeUntil": "Безплатно до {{date}}",
+      "unused": "Имаш 30 безплатни дни. Те започват в момента, в който го включиш.",
+      "needsPlan": "За включването е нужен план."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Затвори настройката"
+        }
+      }
+    }
+  },
+  "bn": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "সেটআপ ট্যুরটি আবার করবেন?",
+        "gift": "মেরা নিউজ ঘুরে দেখার জন্য আরও সময় দিতে, আমরা আপনাকে {{date}} পর্যন্ত মেরা AI বিনামূল্যে দিচ্ছি, ট্যুর নিন বা না নিন।",
+        "off": "আপনি চালু না করা পর্যন্ত মেরা AI বন্ধ থাকবে।",
+        "body": "মেরা নিউজে অনেক নতুন ফিচার এসেছে, এবং আপনি যা যোগ করেছেন তা সব থাকবে।",
+        "yes": "ট্যুর শুরু করুন",
+        "no": "না, ধন্যবাদ"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "মেরা AI",
+      "freeUntil": "{{date}} পর্যন্ত বিনামূল্যে",
+      "unused": "আপনার 30টি বিনামূল্যের দিন আছে। চালু করার মুহূর্ত থেকে সেগুলো শুরু হবে।",
+      "needsPlan": "চালু করতে একটি প্ল্যান লাগবে।"
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "সেটআপ বন্ধ করুন"
+        }
+      }
+    }
+  },
+  "ca": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Vols tornar a fer el recorregut de configuració?",
+        "gift": "Per donar-te més temps per explorar Mera News, et regalem Mera AI gratis fins al {{date}}, amb o sense el recorregut.",
+        "off": "Mera AI continua desactivada fins que l'activis.",
+        "body": "Mera News té moltes funcions noves, i tot el que has afegit es manté.",
+        "yes": "Fes el recorregut",
+        "no": "No, gràcies"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis fins al {{date}}",
+      "unused": "Tens 30 dies gratuïts. Comencen en el moment que l'activis.",
+      "needsPlan": "Per activar-la cal un pla."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Tanca la configuració"
+        }
+      }
+    }
+  },
+  "cs": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Chcete projít úvodní nastavení znovu?",
+        "gift": "Abychom vám dali víc času na poznání Mera News, dáváme vám Mera AI zdarma do {{date}}, ať už projdete nastavení, nebo ne.",
+        "off": "Funkce Mera AI zůstane vypnutá, dokud ji nezapnete.",
+        "body": "Mera News má mnoho nových funkcí a všechno, co jste přidali, zůstane.",
+        "yes": "Projít nastavení",
+        "no": "Ne, díky"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Zdarma do {{date}}",
+      "unused": "Máte 30 dní zdarma. Začínají ve chvíli, kdy ji zapnete.",
+      "needsPlan": "Pro zapnutí je potřeba tarif."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Zavřít nastavení"
+        }
+      }
+    }
+  },
+  "cy": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Mynd ar y daith sefydlu eto?",
+        "gift": "Er mwyn rhoi mwy o amser i chi archwilio Mera News, rydym yn rhoi Mera AI am ddim i chi tan {{date}}, gyda'r daith neu hebddi.",
+        "off": "Mae Mera AI yn aros wedi'i ddiffodd nes i chi ei droi ymlaen.",
+        "body": "Mae llawer o nodweddion newydd yn Mera News, ac mae popeth rydych wedi'i ychwanegu yn aros.",
+        "yes": "Mynd ar y daith",
+        "no": "Dim diolch"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Am ddim tan {{date}}",
+      "unused": "Mae gennych 30 diwrnod am ddim. Maen nhw'n dechrau pan fyddwch yn ei droi ymlaen.",
+      "needsPlan": "Mae angen cynllun i'w droi ymlaen."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Cau'r gosodiad"
+        }
+      }
+    }
+  },
+  "da": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Vil du tage opsætningsrundvisningen igen?",
+        "gift": "For at give dig mere tid til at udforske Mera News giver vi dig Mera AI gratis indtil {{date}}, med eller uden rundvisningen.",
+        "off": "Mera AI forbliver slukket, indtil du tænder det.",
+        "body": "Mera News har mange nye funktioner, og alt det, du har tilføjet, bliver bevaret.",
+        "yes": "Tag rundvisningen",
+        "no": "Nej tak"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis indtil {{date}}",
+      "unused": "Du har 30 gratis dage. De starter, når du tænder det.",
+      "needsPlan": "For at tænde det skal du have et abonnement."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Luk opsætningen"
+        }
+      }
+    }
+  },
+  "de": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Die Einrichtung noch einmal durchgehen?",
+        "gift": "Damit du Mera News in Ruhe entdecken kannst, geben wir dir Mera AI bis zum {{date}} kostenlos, mit oder ohne Rundgang.",
+        "off": "Mera AI bleibt aus, bis du es einschaltest.",
+        "body": "Mera News hat viele neue Funktionen, und alles, was du hinzugefügt hast, bleibt erhalten.",
+        "yes": "Rundgang starten",
+        "no": "Nein danke"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Kostenlos bis zum {{date}}",
+      "unused": "Du hast 30 kostenlose Tage. Sie beginnen, sobald du es einschaltest.",
+      "needsPlan": "Zum Einschalten brauchst du einen Tarif."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Einrichtung schließen"
+        }
+      }
+    }
+  },
+  "el": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Να ξανακάνεις την περιήγηση ρύθμισης?",
+        "gift": "Για να έχεις περισσότερο χρόνο να εξερευνήσεις τη Μέρα Νιουζ, σου δίνουμε τη Μέρα AI δωρεάν μέχρι τις {{date}}, με ή χωρίς την περιήγηση.",
+        "off": "Η Μέρα AI θα μείνει απενεργοποιημένη μέχρι να την ενεργοποιήσεις.",
+        "body": "Η Μέρα Νιουζ έχει πολλές νέες λειτουργίες και όλα όσα πρόσθεσες μένουν.",
+        "yes": "Ξεκίνα την περιήγηση",
+        "no": "Όχι, ευχαριστώ"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Μέρα AI",
+      "freeUntil": "Δωρεάν μέχρι τις {{date}}",
+      "unused": "Έχεις 30 δωρεάν μέρες. Ξεκινούν όταν την ενεργοποιήσεις.",
+      "needsPlan": "Για να την ενεργοποιήσεις χρειάζεται πακέτο."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Κλείσε τη ρύθμιση"
+        }
+      }
+    }
+  },
+  "eo": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Ĉu refari la agordan gvidadon?",
+        "gift": "Por doni al vi pli da tempo por esplori Mera News, ni donas al vi Mera AI senpage ĝis la {{date}}, kun aŭ sen la gvidado.",
+        "off": "Mera AI restas malŝaltita ĝis vi ŝaltos ĝin.",
+        "body": "Mera News havas multajn novajn funkciojn, kaj ĉio, kion vi aldonis, restas.",
+        "yes": "Sekvi la gvidadon",
+        "no": "Ne dankon"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Senpaga ĝis la {{date}}",
+      "unused": "Vi havas 30 senpagajn tagojn. Ili komenciĝos, kiam vi ŝaltos ĝin.",
+      "needsPlan": "Por ŝalti ĝin, necesas abono."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Fermi la agordon"
+        }
+      }
+    }
+  },
+  "es": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "¿Repetir el recorrido de configuración?",
+        "gift": "Para darte más tiempo para explorar Mera News, te regalamos Mera AI gratis hasta el {{date}}, con o sin el recorrido.",
+        "off": "Mera AI sigue desactivada hasta que la actives.",
+        "body": "Mera News tiene muchas funciones nuevas, y todo lo que añadiste se mantiene.",
+        "yes": "Hacer el recorrido",
+        "no": "No, gracias"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis hasta el {{date}}",
+      "unused": "Tienes 30 días gratis. Empiezan en cuanto la actives.",
+      "needsPlan": "Para activarla necesitas un plan."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Cerrar la configuración"
+        }
+      }
+    }
+  },
+  "et": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Kas teha seadistuse tuur uuesti?",
+        "gift": "Et sul oleks rohkem aega Mera News avastada, anname sulle Mera AI tasuta kuni kuupäevani {{date}}, tuuriga või ilma.",
+        "off": "Mera AI jääb välja, kuni sa selle sisse lülitad.",
+        "body": "Mera News on saanud palju uusi funktsioone ja kõik, mille lisasid, jääb alles.",
+        "yes": "Alusta tuuri",
+        "no": "Aitäh, ei"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Tasuta kuni kuupäevani {{date}}",
+      "unused": "Sul on 30 tasuta päeva. Need algavad, kui sa selle sisse lülitad.",
+      "needsPlan": "Sisselülitamiseks on vaja paketti."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Sulge seadistus"
+        }
+      }
+    }
+  },
+  "fa": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "آیا می‌خواهید تور راه‌اندازی را دوباره انجام دهید؟",
+        "gift": "برای اینکه وقت بیشتری برای کاوش در میرا نیوز داشته باشید، میرا AI را تا {{date}} رایگان به شما می‌دهیم، با تور یا بدون تور.",
+        "off": "میرا AI خاموش می‌ماند تا زمانی که آن را روشن کنید.",
+        "body": "میرا نیوز ویژگی‌های جدید زیادی دارد و هر چیزی که اضافه کرده‌اید باقی می‌ماند.",
+        "yes": "شروع تور",
+        "no": "نه، متشکرم"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "میرا AI",
+      "freeUntil": "رایگان تا {{date}}",
+      "unused": "شما 30 روز رایگان دارید. این روزها از لحظه روشن کردن آن شروع می‌شوند.",
+      "needsPlan": "برای روشن کردن آن به یک طرح نیاز است."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "بستن راه‌اندازی"
+        }
+      }
+    }
+  },
+  "fi": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Käydäänkö aloitusopastus uudelleen läpi?",
+        "gift": "Jotta sinulla olisi enemmän aikaa tutustua Mera Newsiin, annamme sinulle Mera AI:n ilmaiseksi {{date}} asti, opastuksella tai ilman.",
+        "off": "Mera AI pysyy pois päältä, kunnes kytket sen päälle.",
+        "body": "Mera Newsiin on tullut paljon uusia ominaisuuksia, ja kaikki lisäämäsi säilyy.",
+        "yes": "Aloita opastus",
+        "no": "Ei kiitos"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Ilmainen {{date}} asti",
+      "unused": "Sinulla on 30 ilmaista päivää. Ne alkavat, kun kytket sen päälle.",
+      "needsPlan": "Päälle kytkeminen vaatii tilauksen."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Sulje aloitusopastus"
+        }
+      }
+    }
+  },
+  "fr": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Refaire la visite de configuration ?",
+        "gift": "Pour vous laisser plus de temps pour découvrir Mera News, nous vous offrons Mera AI gratuitement jusqu'au {{date}}, avec ou sans la visite.",
+        "off": "Mera AI reste désactivée tant que vous ne l'activez pas.",
+        "body": "Mera News propose de nombreuses nouveautés, et tout ce que vous avez ajouté reste en place.",
+        "yes": "Faire la visite",
+        "no": "Non merci"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratuit jusqu'au {{date}}",
+      "unused": "Vous avez 30 jours gratuits. Ils commencent au moment où vous l'activez.",
+      "needsPlan": "Pour l'activer, il faut un forfait."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Fermer la configuration"
+        }
+      }
+    }
+  },
+  "ga": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "An dtabharfaidh tú faoin turas socraithe arís?",
+        "gift": "Le breis ama a thabhairt duit chun Mera News a iniúchadh, táimid ag tabhairt Mera AI duit saor in aisce go dtí {{date}}, leis an turas nó gan é.",
+        "off": "Fanann Mera AI as go dtí go gcasfaidh tú air é.",
+        "body": "Tá go leor gnéithe nua in Mera News, agus fanann gach rud a chuir tú leis.",
+        "yes": "Tabhair faoin turas",
+        "no": "Níor mhaith, go raibh maith agat"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Saor in aisce go dtí {{date}}",
+      "unused": "Tá 30 lá saor in aisce agat. Tosaíonn siad nuair a chasann tú air é.",
+      "needsPlan": "Tá plean de dhíth chun é a chasadh air."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Dún an socrú"
+        }
+      }
+    }
+  },
+  "gl": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Queres repetir o percorrido de configuración?",
+        "gift": "Para darche máis tempo para explorar Mera News, regalámoche Mera AI gratis ata o {{date}}, con ou sen o percorrido.",
+        "off": "Mera AI queda desactivada ata que a actives.",
+        "body": "Mera News ten moitas funcións novas, e todo o que engadiches mantense.",
+        "yes": "Facer o percorrido",
+        "no": "Non, grazas"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis ata o {{date}}",
+      "unused": "Tes 30 días gratis. Empezan cando a actives.",
+      "needsPlan": "Para activala fai falta un plan."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Pechar a configuración"
+        }
+      }
+    }
+  },
+  "gu": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "સેટઅપ ટૂર ફરી એકવાર લેશો?",
+        "gift": "મેરા ન્યૂઝને જાણવા-સમજવા તમને વધુ સમય મળે તે માટે, ટૂર લો કે ન લો, અમે તમને {{date}} સુધી મેરા AI મફત આપી રહ્યા છીએ.",
+        "off": "મેરા AI તમે ચાલુ કરો ત્યાં સુધી બંધ રહેશે.",
+        "body": "મેરા ન્યૂઝમાં ઘણી નવી સુવિધાઓ છે, અને તમે ઉમેરેલી દરેક વસ્તુ જેમની તેમ રહે છે.",
+        "yes": "ટૂર લો",
+        "no": "ના, આભાર"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "મેરા AI",
+      "freeUntil": "{{date}} સુધી મફત",
+      "unused": "તમને 30 મફત દિવસ મળે છે. તમે ચાલુ કરો ત્યારથી આ દિવસો શરૂ થાય છે.",
+      "needsPlan": "ચાલુ કરવા માટે પ્લાન જરૂરી છે."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "સેટઅપ બંધ કરો"
+        }
+      }
+    }
+  },
+  "he": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "לעבור שוב על סיור ההגדרה?",
+        "gift": "כדי לתת לך יותר זמן לגלות את מירה ניוז, אנחנו נותנים לך את מירה AI בחינם עד {{date}}, בין אם תעבור על הסיור ובין אם לא.",
+        "off": "מירה AI נשארת כבויה עד שתפעיל אותה.",
+        "body": "יש הרבה תכונות חדשות במירה ניוז, וכל מה שהוספת נשאר.",
+        "yes": "לעבור על הסיור",
+        "no": "לא, תודה"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "מירה AI",
+      "freeUntil": "בחינם עד {{date}}",
+      "unused": "יש לך 30 ימים בחינם. הם מתחילים ברגע שתפעיל את המתג.",
+      "needsPlan": "כדי להפעיל אותה נדרשת תוכנית בתשלום."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "סגור את ההגדרה"
+        }
+      }
+    }
+  },
+  "hi": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "सेटअप टूर फिर से देखें?",
+        "gift": "मेरा न्यूज़ को जानने-समझने के लिए आपको और समय मिले, इसलिए टूर देखें या न देखें, हम आपको {{date}} तक मेरा AI का मुफ़्त इस्तेमाल दे रहे हैं।",
+        "off": "जब तक आप मेरा AI को चालू नहीं करते, वह बंद रहेगा।",
+        "body": "मेरा न्यूज़ में कई नई सुविधाएँ हैं, और आपकी जोड़ी हुई हर चीज़ बनी रहती है।",
+        "yes": "टूर देखें",
+        "no": "नहीं, धन्यवाद"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "मेरा AI",
+      "freeUntil": "{{date}} तक मुफ़्त",
+      "unused": "आपके पास 30 मुफ़्त दिन हैं। ये तब शुरू होते हैं जब आप इसे चालू करते हैं।",
+      "needsPlan": "इसे चालू करने के लिए एक प्लान चाहिए।"
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "सेटअप बंद करें"
+        }
+      }
+    }
+  },
+  "hr": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Želiš li ponovno proći uvodni obilazak?",
+        "gift": "Da bismo ti dali više vremena za upoznavanje aplikacije Mera News, dajemo ti Mera AI besplatno do {{date}}, bez obzira na to prolaziš li obilazak ili ne.",
+        "off": "Mera AI ostaje isključen dok ga sam ne uključiš.",
+        "body": "Mera News ima mnogo novih značajki, a sve što si dodao ostaje.",
+        "yes": "Idi na obilazak",
+        "no": "Ne, hvala"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Besplatno do {{date}}",
+      "unused": "Imaš 30 besplatnih dana. Počinju kad ga uključiš.",
+      "needsPlan": "Za uključivanje potreban je plan."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Zatvori postavljanje"
+        }
+      }
+    }
+  },
+  "ht": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Fè vizit konfigirasyon an ankò?",
+        "gift": "Pou ba ou plis tan pou eksplore Mera News, n ap ba ou Mera AI gratis jiska {{date}}, kit ou fè vizit la kit ou pa fè l.",
+        "off": "Mera AI ap rete fèmen jiskaske ou ouvri l.",
+        "body": "Gen anpil nouvo fonksyon nan Mera News, epi tout sa ou te ajoute yo ap rete.",
+        "yes": "Fè vizit la",
+        "no": "Non mèsi"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis jiska {{date}}",
+      "unused": "Ou gen 30 jou gratis. Yo kòmanse lè ou ouvri l.",
+      "needsPlan": "Ou bezwen yon plan pou ouvri l."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Fèmen konfigirasyon an"
+        }
+      }
+    }
+  },
+  "hu": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Újra végigmész a beállítási bemutatón?",
+        "gift": "Hogy több időd legyen a Mera News felfedezésére, a Mera AI-t ingyen kapod eddig: {{date}}, akár végigmész a bemutatón, akár nem.",
+        "off": "A Mera AI kikapcsolva marad, amíg te be nem kapcsolod.",
+        "body": "A Mera Newsban sok új funkció van, és minden, amit hozzáadtál, megmarad.",
+        "yes": "Megnézem a bemutatót",
+        "no": "Nem, köszönöm"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Ingyenes eddig: {{date}}",
+      "unused": "30 ingyenes napod van. Ezek akkor kezdődnek, amikor bekapcsolod.",
+      "needsPlan": "A bekapcsoláshoz csomag kell."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Beállítás bezárása"
+        }
+      }
+    }
+  },
+  "id": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Ulangi tur pengaturan?",
+        "gift": "Agar Anda punya lebih banyak waktu menjelajahi Mera News, kami memberi Anda Mera AI gratis sampai {{date}}, baik Anda mengikuti tur maupun tidak.",
+        "off": "Mera AI tetap nonaktif sampai Anda mengaktifkannya.",
+        "body": "Ada banyak fitur baru di Mera News, dan semua yang Anda tambahkan tetap ada.",
+        "yes": "Ikuti tur",
+        "no": "Tidak, terima kasih"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis sampai {{date}}",
+      "unused": "Anda mendapat 30 hari gratis. Masa gratis dimulai saat Anda mengaktifkannya.",
+      "needsPlan": "Untuk mengaktifkannya, perlu paket berbayar."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Tutup pengaturan"
+        }
+      }
+    }
+  },
+  "is": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Viltu fara aftur í gegnum uppsetningarleiðsögnina?",
+        "gift": "Til að gefa þér meiri tíma til að skoða Mera News færum við þér Mera AI ókeypis til {{date}}, hvort sem þú ferð í gegnum leiðsögnina eða ekki.",
+        "off": "Slökkt er á Mera AI þar til þú kveikir á því.",
+        "body": "Það eru margir nýir eiginleikar í Mera News og allt sem þú bættir við heldur sér.",
+        "yes": "Fara í leiðsögn",
+        "no": "Nei, takk"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Ókeypis til {{date}}",
+      "unused": "Þú færð 30 ókeypis daga. Þeir byrja þegar þú kveikir á því.",
+      "needsPlan": "Til að kveikja á því þarf áskrift."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Loka uppsetningu"
+        }
+      }
+    }
+  },
+  "it": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Rifare il tour di configurazione?",
+        "gift": "Per darti più tempo per esplorare Mera News, ti regaliamo Mera AI gratis fino al {{date}}, con o senza il tour.",
+        "off": "Mera AI resta disattivata finché non la attivi tu.",
+        "body": "Mera News ha molte nuove funzioni e tutto ciò che hai aggiunto resta.",
+        "yes": "Fai il tour",
+        "no": "No, grazie"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis fino al {{date}}",
+      "unused": "Hai 30 giorni gratuiti. Iniziano nel momento in cui la attivi.",
+      "needsPlan": "Per attivarla serve un piano."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Chiudi la configurazione"
+        }
+      }
+    }
+  },
+  "ja": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "セットアップツアーをもう一度見ますか？",
+        "gift": "メラニュースをもっとじっくり使っていただけるように、ツアーを見るかどうかに関係なく、{{date}}までメラ AI を無料でご用意しました。",
+        "off": "メラ AI は、ご自身でオンにするまでオフのままです。",
+        "body": "メラニュースには新しい機能がたくさんあり、追加したものはすべて残ります。",
+        "yes": "ツアーを見る",
+        "no": "いいえ、結構です"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "メラ AI",
+      "freeUntil": "{{date}}まで無料",
+      "unused": "無料で30日間お使いいただけます。オンにした時点から30日が始まります。",
+      "needsPlan": "オンにするにはプランが必要です。"
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "セットアップを閉じる"
+        }
+      }
+    }
+  },
+  "ka": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "გსურთ დაყენების ტურის ხელახლა გავლა?",
+        "gift": "მერა ნიუზის უკეთ გასაცნობად მეტი დრო რომ გქონდეთ, ტურს გაივლით თუ არა, მერა AI-ს უფასოდ გაძლევთ ამ თარიღის ჩათვლით: {{date}}.",
+        "off": "მერა AI გამორთული რჩება, სანამ თქვენ არ ჩართავთ.",
+        "body": "მერა ნიუზში ბევრი ახალი ფუნქციაა, და ყველაფერი, რაც დაამატეთ, რჩება.",
+        "yes": "ტურის გავლა",
+        "no": "არა, გმადლობთ"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "მერა AI",
+      "freeUntil": "უფასოა ამ თარიღის ჩათვლით: {{date}}",
+      "unused": "თქვენ გაქვთ 30 უფასო დღე. ისინი იწყება იმ მომენტიდან, როცა ჩართავთ.",
+      "needsPlan": "ჩასართავად გეგმა გჭირდებათ."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "დაყენების დახურვა"
+        }
+      }
+    }
+  },
+  "kn": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "ಸೆಟಪ್ ಟೂರ್ ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ನೋಡುವಿರಾ?",
+        "gift": "ಮೇರಾ ನ್ಯೂಸ್ ಅನ್ನು ಅನ್ವೇಷಿಸಲು ನಿಮಗೆ ಹೆಚ್ಚು ಸಮಯ ಸಿಗುವಂತೆ, ನೀವು ಟೂರ್ ನೋಡಿದರೂ ನೋಡದಿದ್ದರೂ, {{date}} ವರೆಗೆ ನಿಮಗೆ ಮೇರಾ AI ಅನ್ನು ಉಚಿತವಾಗಿ ನೀಡುತ್ತಿದ್ದೇವೆ.",
+        "off": "ನೀವು ಆನ್ ಮಾಡುವವರೆಗೂ ಮೇರಾ AI ಆಫ್ ಆಗಿಯೇ ಇರುತ್ತದೆ.",
+        "body": "ಮೇರಾ ನ್ಯೂಸ್‌ನಲ್ಲಿ ಹಲವು ಹೊಸ ಫೀಚರ್‌ಗಳಿವೆ, ಮತ್ತು ನೀವು ಸೇರಿಸಿದ್ದೆಲ್ಲವೂ ಉಳಿಯುತ್ತದೆ.",
+        "yes": "ಟೂರ್ ನೋಡಿ",
+        "no": "ಬೇಡ, ಧನ್ಯವಾದ"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "ಮೇರಾ AI",
+      "freeUntil": "{{date}} ವರೆಗೆ ಉಚಿತ",
+      "unused": "ನಿಮಗೆ 30 ಉಚಿತ ದಿನಗಳಿವೆ. ನೀವು ಆನ್ ಮಾಡಿದ ಕ್ಷಣದಿಂದ ಅವು ಪ್ರಾರಂಭವಾಗುತ್ತವೆ.",
+      "needsPlan": "ಆನ್ ಮಾಡಲು ಒಂದು ಪ್ಲಾನ್ ಬೇಕು."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "ಸೆಟಪ್ ಮುಚ್ಚಿ"
+        }
+      }
+    }
+  },
+  "ko": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "설정 투어를 다시 해 보시겠어요?",
+        "gift": "메라 뉴스를 더 여유 있게 둘러보실 수 있도록, 투어 여부와 상관없이 메라 AI를 {{date}}까지 무료로 드려요.",
+        "off": "메라 AI는 직접 켜기 전까지 꺼진 상태로 있어요.",
+        "body": "메라 뉴스에는 새로운 기능이 많이 생겼고, 추가하신 내용은 그대로 남아 있어요.",
+        "yes": "투어 하기",
+        "no": "아니요, 괜찮아요"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "메라 AI",
+      "freeUntil": "{{date}}까지 무료",
+      "unused": "무료 30일이 주어져요. 스위치를 켜는 순간부터 기간이 시작돼요.",
+      "needsPlan": "켜려면 요금제가 필요해요."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "설정 닫기"
+        }
+      }
+    }
+  },
+  "lt": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Ar nori dar kartą pereiti sąrankos turą?",
+        "gift": "Kad turėtum daugiau laiko tyrinėti Mera News, Mera AI suteikiame nemokamai iki {{date}}, nepriklausomai nuo to, ar pereisi turą.",
+        "off": "Mera AI išjungta, kol jos neįjungsi.",
+        "body": "Mera News turi daug naujų funkcijų, o visa, ką pridėjai, lieka.",
+        "yes": "Pereiti turą",
+        "no": "Ne, ačiū"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Nemokama iki {{date}}",
+      "unused": "Tau suteikiama 30 nemokamų dienų. Jos prasideda tą akimirką, kai ją įjungi.",
+      "needsPlan": "Norint įjungti, reikia plano."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Uždaryti sąranką"
+        }
+      }
+    }
+  },
+  "lv": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Vai iziet iestatīšanas apskati vēlreiz?",
+        "gift": "Lai tev būtu vairāk laika iepazīt Mera News, mēs dāvinām tev Mera AI bez maksas līdz šim datumam: {{date}}, ar apskati vai bez tās.",
+        "off": "Mera AI paliek izslēgts, līdz tu to ieslēdz.",
+        "body": "Mera News ir daudz jaunu funkciju, un viss, ko pievienoji, saglabājas.",
+        "yes": "Iziet apskati",
+        "no": "Nē, paldies"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Bez maksas līdz: {{date}}",
+      "unused": "Tev ir 30 bezmaksas dienas. Tās sākas, kad to ieslēdz.",
+      "needsPlan": "Lai ieslēgtu, vajadzīgs plāns."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Aizvērt iestatīšanu"
+        }
+      }
+    }
+  },
+  "mk": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Да го поминеш повторно туторијалот?",
+        "gift": "За да имаш повеќе време да го истражиш Мера Њуз, ти ја даваме Мера AI бесплатно до {{date}}, без разлика дали ќе го поминеш туторијалот или не.",
+        "off": "Мера AI останува исклучена додека не ја вклучиш ти.",
+        "body": "Мера Њуз има многу нови функции, а сè што си додал останува.",
+        "yes": "Помини го туторијалот",
+        "no": "Не, фала"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Мера AI",
+      "freeUntil": "Бесплатно до {{date}}",
+      "unused": "Имаш 30 бесплатни дена. Почнуваат во моментот кога ќе ја вклучиш.",
+      "needsPlan": "За вклучување е потребен план."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Затвори го поставувањето"
+        }
+      }
+    }
+  },
+  "mr": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "सेटअप टूर पुन्हा घ्यायचा का?",
+        "gift": "मेरा न्यूज एक्सप्लोर करायला तुम्हाला अधिक वेळ मिळावा म्हणून, टूर घ्या किंवा न घ्या, आम्ही तुम्हाला {{date}} पर्यंत मेरा AI मोफत देत आहोत.",
+        "off": "तुम्ही स्वतः चालू करेपर्यंत मेरा AI बंद राहील.",
+        "body": "मेरा न्यूजमध्ये अनेक नवीन फीचर्स आहेत, आणि तुम्ही जोडलेली प्रत्येक गोष्ट तशीच राहते.",
+        "yes": "टूर घ्या",
+        "no": "नको, धन्यवाद"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "मेरा AI",
+      "freeUntil": "{{date}} पर्यंत मोफत",
+      "unused": "तुम्हाला 30 मोफत दिवस मिळतात. ते तुम्ही चालू करता त्या क्षणापासून सुरू होतात.",
+      "needsPlan": "चालू करण्यासाठी प्लॅन लागतो."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "सेटअप बंद करा"
+        }
+      }
+    }
+  },
+  "ms": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Ikuti semula panduan persediaan?",
+        "gift": "Untuk memberi anda lebih masa meneroka Mera News, kami beri anda Mera AI percuma sehingga {{date}}, sama ada anda ikut panduan atau tidak.",
+        "off": "Mera AI kekal dimatikan sehingga anda menghidupkannya.",
+        "body": "Mera News mempunyai banyak ciri baharu, dan semua yang anda tambah kekal.",
+        "yes": "Ikuti panduan",
+        "no": "Tidak, terima kasih"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Percuma sehingga {{date}}",
+      "unused": "Anda mendapat 30 hari percuma. Ia bermula apabila anda menghidupkannya.",
+      "needsPlan": "Pelan berbayar diperlukan untuk menghidupkannya."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Tutup persediaan"
+        }
+      }
+    }
+  },
+  "mt": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Terġa' tagħmel it-tour tas-setup?",
+        "gift": "Biex nagħtuk aktar ħin tesplora Mera News, qed nagħtuk Mera AI b'xejn sa {{date}}, bit-tour jew mingħajru.",
+        "off": "Mera AI jibqa' mitfi sakemm tixgħelu.",
+        "body": "Hemm ħafna karatteristiċi ġodda f'Mera News, u dak kollu li żidt jibqa'.",
+        "yes": "Agħmel it-tour",
+        "no": "Le, grazzi"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "B'xejn sa {{date}}",
+      "unused": "Għandek 30 jum b'xejn. Jibdew meta tixgħelu.",
+      "needsPlan": "Biex tixgħelu għandek bżonn pjan."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Agħlaq is-setup"
+        }
+      }
+    }
+  },
+  "nl": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Wil je de introductierondleiding nog een keer doen?",
+        "gift": "Om je meer tijd te geven om Mera News te ontdekken, geven we je Mera AI gratis tot {{date}}, met of zonder de rondleiding.",
+        "off": "Mera AI blijft uit tot je het zelf aanzet.",
+        "body": "Mera News heeft veel nieuwe functies, en alles wat je hebt toegevoegd blijft staan.",
+        "yes": "Doe de rondleiding",
+        "no": "Nee, bedankt"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis tot {{date}}",
+      "unused": "Je krijgt 30 gratis dagen. Ze beginnen op het moment dat je het aanzet.",
+      "needsPlan": "Om het aan te zetten heb je een abonnement nodig."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Introductie sluiten"
+        }
+      }
+    }
+  },
+  "no": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Vil du ta omvisningen i oppsettet en gang til?",
+        "gift": "For at du skal få mer tid til å utforske Mera News, får du Mera AI gratis til {{date}}, med eller uten omvisningen.",
+        "off": "Mera AI er av til du slår den på selv.",
+        "body": "Mera News har mange nye funksjoner, og alt du har lagt til, er fortsatt der.",
+        "yes": "Ta omvisningen",
+        "no": "Nei takk"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis til {{date}}",
+      "unused": "Du har 30 gratisdager. De begynner når du slår den på.",
+      "needsPlan": "Du trenger et abonnement for å slå den på."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Lukk oppsettet"
+        }
+      }
+    }
+  },
+  "pl": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Czy chcesz jeszcze raz przejść konfigurację?",
+        "gift": "Żeby dać Ci więcej czasu na poznanie Mera News, dajemy Ci Mera AI za darmo do {{date}}, niezależnie od tego, czy przejdziesz konfigurację ponownie.",
+        "off": "Mera AI pozostaje wyłączona, dopóki jej nie włączysz.",
+        "body": "W Mera News pojawiło się wiele nowych funkcji, a wszystko, co masz już dodane, zostaje.",
+        "yes": "Tak, przejdź",
+        "no": "Nie, dziękuję"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Za darmo do {{date}}",
+      "unused": "Masz 30 dni za darmo. Zaczną się w chwili, gdy ją włączysz.",
+      "needsPlan": "Włączenie wymaga planu."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Zamknij konfigurację"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Fazer o tour de configuração de novo?",
+        "gift": "Para você ter mais tempo para explorar a Mera News, estamos dando a Mera AI de graça até {{date}}, com ou sem o tour.",
+        "off": "A Mera AI fica desligada até você ligá-la.",
+        "body": "A Mera News tem muitos recursos novos, e tudo o que você adicionou continua aqui.",
+        "yes": "Fazer o tour",
+        "no": "Não, obrigado"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Grátis até {{date}}",
+      "unused": "Você tem 30 dias grátis. Eles começam no momento em que você ligar.",
+      "needsPlan": "Para ligar, é preciso ter um plano."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Fechar configuração"
+        }
+      }
+    }
+  },
+  "ro": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Faci din nou turul de configurare?",
+        "gift": "Ca să ai mai mult timp să explorezi Mera News, îți oferim Mera AI gratuit până la {{date}}, cu sau fără tur.",
+        "off": "Mera AI rămâne oprit până îl pornești tu.",
+        "body": "Mera News are multe funcții noi, iar tot ce ai adăugat rămâne.",
+        "yes": "Fă turul",
+        "no": "Nu, mulțumesc"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratuit până la {{date}}",
+      "unused": "Ai 30 de zile gratuite. Încep în momentul în care îl pornești.",
+      "needsPlan": "Ca să-l pornești, ai nevoie de un plan."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Închide configurarea"
+        }
+      }
+    }
+  },
+  "ru": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Пройти вводный тур ещё раз?",
+        "gift": "Чтобы у вас было больше времени на знакомство с Мера Ньюс, мы даём вам Мера AI бесплатно до {{date}}, независимо от того, пройдёте ли вы тур.",
+        "off": "Мера AI останется выключенной, пока вы её не включите.",
+        "body": "В Мера Ньюс появилось много новых функций, и всё, что вы добавили, останется на месте.",
+        "yes": "Пройти тур",
+        "no": "Нет, спасибо"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Мера AI",
+      "freeUntil": "Бесплатно до {{date}}",
+      "unused": "У вас есть 30 бесплатных дней. Они начинаются, когда вы включите функцию.",
+      "needsPlan": "Чтобы включить её, нужен тариф."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Закрыть настройку"
+        }
+      }
+    }
+  },
+  "sk": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Chcete si prehliadku aplikácie prejsť znova?",
+        "gift": "Aby ste mali viac času na objavovanie Mera News, dávame vám Mera AI zadarmo do {{date}}, bez ohľadu na to, či si prehliadku prejdete.",
+        "off": "Mera AI zostane vypnutá, kým ju sami nezapnete.",
+        "body": "V Mera News je veľa nových funkcií a všetko, čo ste pridali, zostáva.",
+        "yes": "Prejsť prehliadku",
+        "no": "Nie, ďakujem"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Zadarmo do {{date}}",
+      "unused": "Máte 30 dní zadarmo. Začínajú sa, keď ju zapnete.",
+      "needsPlan": "Na zapnutie je potrebný plán."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Zavrieť nastavenie"
+        }
+      }
+    }
+  },
+  "sl": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Želite ponovno opraviti uvodni ogled?",
+        "gift": "Da boste imeli več časa za spoznavanje Mera News, vam Mera AI dajemo brezplačno do tega datuma: {{date}}, z ogledom ali brez njega.",
+        "off": "Mera AI ostane izklopljen, dokler ga ne vklopite.",
+        "body": "V Mera News je veliko novih funkcij, vse, kar ste dodali, pa ostaja.",
+        "yes": "Začnite ogled",
+        "no": "Ne, hvala"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Brezplačno do: {{date}}",
+      "unused": "Na voljo imate 30 brezplačnih dni. Začnejo teči, ko ga vklopite.",
+      "needsPlan": "Za vklop potrebujete paket."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Zapri nastavitev"
+        }
+      }
+    }
+  },
+  "sq": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Dëshiron ta bësh përsëri turin e konfigurimit?",
+        "gift": "Për të të dhënë më shumë kohë për të eksploruar Mera News, po të japim Mera AI falas deri më {{date}}, me ose pa turin.",
+        "off": "Mera AI mbetet i fikur derisa ta ndezësh vetë.",
+        "body": "Në Mera News ka shumë veçori të reja, dhe çdo gjë që ke shtuar mbetet.",
+        "yes": "Bëje turin",
+        "no": "Jo, faleminderit"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Falas deri më {{date}}",
+      "unused": "Ke 30 ditë falas. Ato fillojnë kur ta ndezësh.",
+      "needsPlan": "Për ta ndezur duhet një plan."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Mbyll konfigurimin"
+        }
+      }
+    }
+  },
+  "sv": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Vill du gå igenom introduktionen igen?",
+        "gift": "För att ge dig mer tid att utforska Mera News får du Mera AI gratis till {{date}}, oavsett om du går igenom introduktionen eller inte.",
+        "off": "Mera AI är av tills du själv slår på den.",
+        "body": "Det finns många nya funktioner i Mera News, och allt du har lagt till finns kvar.",
+        "yes": "Starta introduktionen",
+        "no": "Nej tack"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Gratis till {{date}}",
+      "unused": "Du har 30 gratisdagar. De börjar när du slår på den.",
+      "needsPlan": "Du behöver ett abonnemang för att slå på den."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Stäng konfigurationen"
+        }
+      }
+    }
+  },
+  "sw": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Je, ungependa kufanya tena ziara ya kuanza?",
+        "gift": "Ili upate muda zaidi wa kuchunguza Mera News, tunakupa Mera AI bure hadi tarehe {{date}}, iwe utafuata ziara au la.",
+        "off": "Mera AI itabaki imezimwa hadi uiwashe mwenyewe.",
+        "body": "Mera News ina vipengele vingi vipya, na kila kitu ulichoongeza kinabaki.",
+        "yes": "Anza ziara",
+        "no": "Hapana, asante"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Bure hadi tarehe {{date}}",
+      "unused": "Una siku 30 bure. Zinaanza unapoiwasha.",
+      "needsPlan": "Kuiwasha kunahitaji mpango."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Funga usanidi"
+        }
+      }
+    }
+  },
+  "ta": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "ஆரம்ப அமைப்பு வழிகாட்டியை மீண்டும் பார்க்கலாமா?",
+        "gift": "மேரா நியூஸை ஆராய உங்களுக்கு அதிக நேரம் தர, வழிகாட்டியைப் பார்த்தாலும் பார்க்காவிட்டாலும் {{date}} வரை மேரா AI-ஐ இலவசமாகத் தருகிறோம்.",
+        "off": "நீங்கள் இயக்கும் வரை மேரா AI அணைந்தே இருக்கும்.",
+        "body": "மேரா நியூஸில் பல புதிய அம்சங்கள் உள்ளன, நீங்கள் சேர்த்த அனைத்தும் அப்படியே இருக்கும்.",
+        "yes": "வழிகாட்டியைப் பார்",
+        "no": "வேண்டாம், நன்றி"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "மேரா AI",
+      "freeUntil": "{{date}} வரை இலவசம்",
+      "unused": "உங்களுக்கு 30 இலவச நாட்கள் உள்ளன. நீங்கள் இதை இயக்கும்போது அவை தொடங்கும்.",
+      "needsPlan": "இதை இயக்கத் திட்டம் தேவை."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "ஆரம்ப அமைப்பை மூடு"
+        }
+      }
+    }
+  },
+  "te": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "సెటప్ టూర్ మళ్లీ తీసుకోవాలా?",
+        "gift": "మేరా న్యూస్‌ను అన్వేషించడానికి మీకు మరింత సమయం ఇవ్వడానికి, టూర్ తీసుకున్నా తీసుకోకపోయినా, {{date}} వరకు మేరా AIని ఉచితంగా ఇస్తున్నాము.",
+        "off": "మీరు స్వయంగా ఆన్ చేసే వరకు మేరా AI ఆఫ్‌లోనే ఉంటుంది.",
+        "body": "మేరా న్యూస్‌లో అనేక కొత్త ఫీచర్లు ఉన్నాయి, మీరు జోడించినవన్నీ అలాగే ఉంటాయి.",
+        "yes": "టూర్ తీసుకోండి",
+        "no": "వద్దు, ధన్యవాదాలు"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "మేరా AI",
+      "freeUntil": "{{date}} వరకు ఉచితం",
+      "unused": "మీకు 30 ఉచిత రోజులు ఉన్నాయి. మీరు ఆన్ చేసిన క్షణం నుంచే అవి మొదలవుతాయి.",
+      "needsPlan": "ఆన్ చేయాలంటే ఒక ప్లాన్ అవసరం."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "సెటప్ మూసివేయండి"
+        }
+      }
+    }
+  },
+  "th": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "ดูทัวร์แนะนำการตั้งค่าอีกครั้งไหม",
+        "gift": "เพื่อให้คุณมีเวลาสำรวจเมร่า นิวส์มากขึ้น เราให้ เมร่า AI ฟรีจนถึงวันที่ {{date}} ไม่ว่าคุณจะดูทัวร์หรือไม่ก็ตาม",
+        "off": "เมร่า AI จะปิดอยู่จนกว่าคุณจะเปิดเอง",
+        "body": "เมร่า นิวส์มีฟีเจอร์ใหม่มากมาย และสิ่งที่คุณเพิ่มไว้ทั้งหมดยังคงอยู่",
+        "yes": "ดูทัวร์",
+        "no": "ไม่ ขอบคุณ"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "เมร่า AI",
+      "freeUntil": "ฟรีจนถึงวันที่ {{date}}",
+      "unused": "คุณมีสิทธิ์ใช้ฟรี 30 วัน วันเหล่านี้เริ่มนับเมื่อคุณเปิดใช้งาน",
+      "needsPlan": "การเปิดใช้งานต้องใช้แพ็กเกจ"
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "ปิดการตั้งค่า"
+        }
+      }
+    }
+  },
+  "tl": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Gawin ulit ang setup tour?",
+        "gift": "Para mas mahaba ang oras mo sa pag-explore ng Mera News, binibigyan ka namin ng libreng Mera AI hanggang {{date}}, mag-tour ka man o hindi.",
+        "off": "Mananatiling naka-off ang Mera AI hanggang i-on mo ito.",
+        "body": "Maraming bagong feature sa Mera News, at mananatili ang lahat ng idinagdag mo.",
+        "yes": "Mag-tour",
+        "no": "Hindi na, salamat"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Libre hanggang {{date}}",
+      "unused": "May 30 libreng araw ka. Magsisimula ang mga ito kapag in-on mo ang Mera AI.",
+      "needsPlan": "Kailangan ng plan para ma-on ito."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Isara ang setup"
+        }
+      }
+    }
+  },
+  "tr": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Kurulum turunu yeniden yapmak ister misin?",
+        "gift": "Mera News'u keşfetmen için sana daha fazla zaman tanımak istiyoruz, bu yüzden turu yapsan da yapmasan da {{date}} tarihine kadar Mera AI özelliğini ücretsiz veriyoruz.",
+        "off": "Sen açana kadar Mera AI kapalı kalır.",
+        "body": "Mera News'da birçok yeni özellik var ve eklediğin her şey olduğu gibi duruyor.",
+        "yes": "Tura başla",
+        "no": "Hayır, teşekkürler"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "{{date}} tarihine kadar ücretsiz",
+      "unused": "30 gün ücretsiz hakkın var. Bu süre sen açınca başlar.",
+      "needsPlan": "Açmak için bir plan gerekiyor."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Kurulumu kapat"
+        }
+      }
+    }
+  },
+  "uk": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Пройти вступний огляд ще раз?",
+        "gift": "Щоб у вас було більше часу на знайомство з Мера Ньюз, ми даруємо вам Мера AI безкоштовно до {{date}}, незалежно від того, чи пройдете ви огляд.",
+        "off": "Мера AI залишається вимкненою, доки ви її не увімкнете.",
+        "body": "У Мера Ньюз з'явилося багато нових функцій, і все, що ви додали, залишається.",
+        "yes": "Пройти огляд",
+        "no": "Ні, дякую"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Мера AI",
+      "freeUntil": "Безкоштовно до {{date}}",
+      "unused": "У вас є 30 безкоштовних днів. Вони починаються, щойно ви її увімкнете.",
+      "needsPlan": "Щоб увімкнути, потрібен тариф."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Закрити налаштування"
+        }
+      }
+    }
+  },
+  "ur": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "کیا سیٹ اپ ٹور دوبارہ لینا ہے؟",
+        "gift": "آپ کو میرا نیوز دریافت کرنے کا مزید وقت دینے کے لیے، ہم آپ کو {{date}} تک میرا AI مفت دے رہے ہیں، چاہے آپ ٹور لیں یا نہ لیں۔",
+        "off": "میرا AI اس وقت تک بند رہے گا جب تک آپ خود اسے آن نہیں کرتے۔",
+        "body": "میرا نیوز میں بہت سی نئی خصوصیات ہیں، اور آپ نے جو کچھ شامل کیا ہے وہ سب موجود رہے گا۔",
+        "yes": "ٹور لیں",
+        "no": "نہیں شکریہ"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "میرا AI",
+      "freeUntil": "{{date}} تک مفت",
+      "unused": "آپ کے پاس 30 مفت دن ہیں۔ یہ اس وقت شروع ہوں گے جب آپ اسے آن کریں گے۔",
+      "needsPlan": "اسے آن کرنے کے لیے ایک پلان درکار ہے۔"
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "سیٹ اپ بند کریں"
+        }
+      }
+    }
+  },
+  "vi": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "Xem lại hướng dẫn thiết lập?",
+        "gift": "Để bạn có thêm thời gian khám phá Mera News, chúng tôi tặng bạn Mera AI miễn phí đến ngày {{date}}, dù bạn có xem hướng dẫn hay không.",
+        "off": "Mera AI vẫn tắt cho đến khi bạn tự bật.",
+        "body": "Mera News có nhiều tính năng mới, và mọi thứ bạn đã thêm vẫn còn nguyên.",
+        "yes": "Xem hướng dẫn",
+        "no": "Không, cảm ơn"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "Mera AI",
+      "freeUntil": "Miễn phí đến ngày {{date}}",
+      "unused": "Bạn có 30 ngày miễn phí. Thời gian này bắt đầu khi bạn bật Mera AI.",
+      "needsPlan": "Cần có gói để bật tính năng này."
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "Đóng thiết lập"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "要重新看一遍设置引导吗？",
+        "gift": "为了让你有更多时间探索梅拉新闻，我们将免费提供梅拉 AI 直到 {{date}}，无论你是否查看引导。",
+        "off": "梅拉 AI 会保持关闭，直到你自己打开。",
+        "body": "梅拉新闻有许多新功能，你添加的所有内容都会保留。",
+        "yes": "查看引导",
+        "no": "不用了，谢谢"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "梅拉 AI",
+      "freeUntil": "免费至 {{date}}",
+      "unused": "你有 30 天免费时间。从你打开的那一刻起开始计算。",
+      "needsPlan": "开启需要订阅套餐。"
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "关闭设置"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "notificationCenter": {
+      "setupAgain": {
+        "title": "要再次查看設定導覽嗎？",
+        "gift": "為了讓你有更多時間探索梅拉新聞，我們會免費提供梅拉 AI 到 {{date}}，不論你是否查看導覽。",
+        "off": "梅拉 AI 會保持關閉，直到你自己開啟。",
+        "body": "梅拉新聞新增了許多功能，你加入的內容都會保留。",
+        "yes": "查看導覽",
+        "no": "不用了，謝謝"
+      }
+    },
+    "meraAiSwitch": {
+      "label": "梅拉 AI",
+      "freeUntil": "免費至 {{date}}",
+      "unused": "你有 30 天免費期。從你開啟的那一刻開始計算。",
+      "needsPlan": "開啟需要方案。"
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "leave": "關閉設定"
+        }
+      }
+    }
+  }
+}
