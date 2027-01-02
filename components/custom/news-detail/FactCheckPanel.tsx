@@ -34,6 +34,7 @@ import { hapticLight } from '@/lib/haptics';
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useMeraAiOff } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 import { resolveUiLocale } from '@/lib/translation-service';
 import { openPublisherSite } from '@/lib/browser/open-site';
@@ -193,6 +194,7 @@ const FactCheckResult: React.FC<{
     const c = useColors();
     const note = useNoteInk();
     const appLanguage = useAppLanguage();
+    const meraAiOff = useMeraAiOff();
     const [showAllSources, setShowAllSources] = React.useState(false);
     const [asking, setAsking] = React.useState(false);
 
@@ -518,15 +520,19 @@ const FactCheckResult: React.FC<{
                                 onPress={() => { void share(); }}
                                 testID={`${id}-share`}
                             />
-                            <OutlinedPill
-                                icon="refresh"
-                                label={recheck === 'recent' ? t('factCheck.checkedRecently') : t('factCheck.again')}
-                                onPress={() => { void askAgain(); }}
-                                disabled={recheck !== 'available' || asking}
-                                testID={`${id}-again`}
-                            />
+                            {meraAiOff ? null : (
+                                <OutlinedPill
+                                    icon="refresh"
+                                    label={recheck === 'recent' ? t('factCheck.checkedRecently') : t('factCheck.again')}
+                                    onPress={() => { void askAgain(); }}
+                                    disabled={recheck !== 'available' || asking}
+                                    testID={`${id}-again`}
+                                />
+                            )}
                         </View>
-                        <Text style={[styles.caption, { color: c.ink3, textAlign: 'center' }]}>{t('factCheck.againHint')}</Text>
+                        {meraAiOff ? null : (
+                            <Text style={[styles.caption, { color: c.ink3, textAlign: 'center' }]}>{t('factCheck.againHint')}</Text>
+                        )}
                     </View>
                 </>
             )}

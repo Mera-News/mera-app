@@ -3,12 +3,13 @@
 // (the recheck mutation, its once-a-day state, and the stale verdict a pending recheck still holds).
 // The stored row carries the URL it was served with, so the client asks `recheckFactCheck` first.
 // Fakes: the native share sheet, and the network through MSW.
-import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
 import { Share } from 'react-native';
 import FactCheckPanel from '@/components/custom/news-detail/FactCheckPanel';
 import { upsertFactCheck } from '@/lib/database/services/fact-check-record-service';
 import type { FactCheckRow } from '@/lib/fact-check/fact-check-types';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, mockGql, mockGqlError, server, signInFixtureAccount } from '@/test/helpers';
 import { resetChatModules } from '@/test/integration/chat/_helpers';
@@ -130,6 +131,20 @@ describe('the article fact-check card', () => {
     expect(panel.queryByText('Misleading')).toBeNull();
     expect(await askedIds()).toContain('a1');
     await panel.unmount();
+  });
+
+  it('with Mera AI switched off keeps the result and Share, and offers no new check', async () => {
+    await seed(published());
+    const panel = await renderPanel();
+    await waitFor(() => expect(panel.getByTestId('fact-check-0-again')).toBeTruthy());
+
+    await act(async () => useSubscriptionStore.setState({ aiOff: true }));
+    expect(panel.queryByTestId('fact-check-0-again')).toBeNull();
+    expect(panel.getByText('What Mera found')).toBeTruthy();
+    expect(panel.getByTestId('fact-check-0-share')).toBeTruthy();
+
+    await act(async () => useSubscriptionStore.setState({ aiOff: false }));
+    expect(panel.getByTestId('fact-check-0-again')).toBeTruthy();
   });
 
   it('reads "Checked recently" and asks nothing while recheckAvailableAt is in the future', async () => {

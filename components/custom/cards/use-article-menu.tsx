@@ -19,6 +19,7 @@ import { useColors } from '@/lib/theme/tokens';
 import { router } from 'expo-router';
 import { SENTRY_ENABLED } from '@/lib/sentry-init';
 import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { useMeraAiOff } from '@/lib/subscription/use-mera-ai';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, type AccessibilityActionEvent } from 'react-native';
@@ -195,7 +196,6 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
         subject,
         visit,
         publisherId,
-        onCheckFacts,
         extraItems,
         inlineActions,
         rowActions,
@@ -203,6 +203,8 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
         onFeedbackChat,
         followLive,
     } = input;
+    // A fact check is Mera AI at work; having no plan does not take it away.
+    const onCheckFacts = useMeraAiOff() ? undefined : input.onCheckFacts;
     const onVerdictRecordedRef = useRef(input.onVerdictRecorded);
     onVerdictRecordedRef.current = input.onVerdictRecorded;
     const onActedRef = useRef(input.onActed);
