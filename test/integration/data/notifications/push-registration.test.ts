@@ -490,6 +490,24 @@ describe('a server answer with only some of the fields', () => {
     expect(await loadUserPersona('user-1')).toMatchObject(held);
   });
 
+  // The server's own read can still hold the value from before the change.
+  it.each<[string, Persona | null, string | null, string | null]>([
+    ['no profile is read yet, a token registered', null, null, TOKEN],
+    ['another profile is held, a token registered', persona({ _id: 'persona-1', expoPushToken: null }), null, TOKEN],
+    ['another profile is held, a token deleted', persona({ _id: 'persona-1', expoPushToken: TOKEN }), TOKEN, null],
+  ])('%s: the answer is kept over the profile read for it, and the next check sends nothing', async (_what, userPersona, before, after) => {
+    useUserStore.setState({ userId: 'user-1', userPersona });
+    server.use(graphql.query('GetUserPersona', () => HttpResponse.json({ data: { userPersonaByUserId: persona({ ...held, expoPushToken: before }) } })));
+    reply({ expoPushToken: after });
+    setPermission(after ? 'granted' : 'denied');
+    await run(checkPushTokenRevocation());
+    expect(useUserStore.getState().userPersona).toMatchObject({ ...held, _id: persona()._id, expoPushToken: after });
+
+    const sent = [recordOperation('UpdateExpoPushToken'), recordOperation('DeleteExpoPushToken')];
+    await run(checkPushTokenRevocation());
+    expect(sent).toEqual([[], []]);
+  });
+
   it('with no profile read yet, the whole one is read instead', async () => {
     useUserStore.setState({ userId: 'user-1', userPersona: null });
     server.use(graphql.query('GetUserPersona', () => HttpResponse.json({ data: { userPersonaByUserId: persona(held) } })));

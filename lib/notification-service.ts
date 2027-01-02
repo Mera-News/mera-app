@@ -511,11 +511,14 @@ export function cleanupNotificationListeners(): void {
 let pushTokenListener: Notifications.Subscription | null = null;
 
 /** These mutations answer with only some of the fields: stored alone, they would drop the rest, and the next
- *  language sync would then write the reader's other languages away on the server. */
-function keepPersona(updated: UserPersona): void {
-    const { userId, userPersona, setUserPersona, fetchUserPersona } = useUserStore.getState();
-    if (userPersona?._id === updated._id) setUserPersona({ ...userPersona, ...updated });
-    else if (userId) void fetchUserPersona(userId, true);
+ *  language sync would then write the reader's other languages away on the server. With no profile of theirs held, it
+ *  is read first; the answer still goes over it, or the next token check would act on the old token. */
+async function keepPersona(updated: UserPersona): Promise<void> {
+    const { userId, userPersona, fetchUserPersona } = useUserStore.getState();
+    if (userPersona?._id !== updated._id && userId) await fetchUserPersona(userId, true);
+    // Read again: a sign-out or another answer may have landed meanwhile.
+    const held = useUserStore.getState().userPersona;
+    if (held?._id === updated._id) useUserStore.getState().setUserPersona({ ...held, ...updated });
 }
 
 /**
@@ -563,7 +566,7 @@ export async function ensurePushTokenRegistered(userId: string): Promise<void> {
         const cachedToken = useUserStore.getState().userPersona?.expoPushToken ?? null;
         if (cachedToken !== token) {
             const updated = await AccountService.updateExpoPushTokenMutation(userId, token);
-            keepPersona(updated);
+            await keepPersona(updated);
         }
 
         // Wire a rotation listener — silently re-register on the rare native
@@ -599,7 +602,7 @@ export async function ensurePushTokenRegistered(userId: string): Promise<void> {
                             current,
                             expoToken,
                         );
-                        keepPersona(updated);
+                        await keepPersona(updated);
                     } catch (err) {
                         logger.captureException(err, {
                             tags: { service: 'notification-service', method: 'pushTokenRotation' },
@@ -720,7 +723,7 @@ export async function setVisibleNotificationsEnabled(
 
     try {
         const updated = await AccountService.updateNotificationsEnabled(userId, enabled);
-        keepPersona(updated);
+        await keepPersona(updated);
         return true;
     } catch (err) {
         logger.captureException(err, {
@@ -746,7 +749,7 @@ export async function checkPushTokenRevocation(): Promise<void> {
             const cached = useUserStore.getState().userPersona?.expoPushToken;
             if (!cached) return;
             const updated = await AccountService.deleteExpoPushToken(uid);
-            keepPersona(updated);
+            await keepPersona(updated);
             return;
         }
 
@@ -758,7 +761,7 @@ export async function checkPushTokenRevocation(): Promise<void> {
             const token = await registerForPushNotificationsAsync(true);
             if (token) {
                 const updated = await AccountService.updateExpoPushTokenMutation(uid, token);
-                keepPersona(updated);
+                await keepPersona(updated);
             }
         }
     } catch (err) {
