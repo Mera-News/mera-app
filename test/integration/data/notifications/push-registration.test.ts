@@ -12,12 +12,16 @@ jest.mock('@/lib/logger', () => require('./edge').edge.loggerModule);
 
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
+import { graphql, HttpResponse } from 'msw';
 import { Platform } from 'react-native';
 import { AccountService } from '@/lib/account-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { loadUserPersona } from '@/lib/database/services/user-persona-service';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
 import {
   checkPushTokenRevocation,
   cleanupNotificationListeners,
+  ensurePushTokenRegistered,
   hasUserDeniedPermissions,
   registerForPushNotificationsAsync,
   setupNotifications,
@@ -25,7 +29,7 @@ import {
 } from '@/lib/notification-service';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useUserStore } from '@/lib/stores/user-store';
-import { advanceUntilDone, initI18nEn, mockGqlError, server, useStrictClock } from '@/test/helpers';
+import { advanceUntil, advanceUntilDone, initI18nEn, mockGqlError, server, useStrictClock } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 import { isTransportFailure } from '@/lib/algorithms/transient-error';
 import { edge, resetEdge, setPermission, setRequestResult } from './edge';
@@ -455,6 +459,44 @@ describe('setVisibleNotificationsEnabled', () => {
     await expect(run(setVisibleNotificationsEnabled('user-1', true))).resolves.toBe(false);
     expect(capturedMethods()).toContain('setVisibleNotificationsEnabled');
     expect(useUserStore.getState().userPersona?.notificationsEnabled).toBe(false);
+  });
+});
+
+describe('a server answer with only some of the fields', () => {
+  /** What each mutation asks for, and no more (lib/account-service.ts of the client). */
+  const reply = (fields: Partial<Persona>) =>
+    server.use(
+      graphql.operation(({ operationName }) => {
+        const field = { UpdateNotificationsEnabled: 'updateNotificationsEnabled', UpdateExpoPushToken: 'updateExpoPushToken', DeleteExpoPushToken: 'deleteExpoPushToken' }[operationName ?? ''];
+        return field ? HttpResponse.json({ data: { [field]: { __typename: 'UserPersona', _id: persona()._id, ...fields } } }) : undefined;
+      }),
+    );
+  const held = { language_codes: ['en', 'nl'], preferredNotificationWindow: [6, 17], llmWarningCount: 2, processingMode: ProcessingMode.OnDevice };
+
+  it.each<[string, Partial<Persona>, Partial<Persona>, () => Promise<unknown>]>([
+    ['the reminder turned on', { notificationsEnabled: false }, { notificationsEnabled: true }, () => setVisibleNotificationsEnabled('user-1', true)],
+    ['the reminder turned off', { notificationsEnabled: true }, { notificationsEnabled: false }, () => setVisibleNotificationsEnabled('user-1', false)],
+    ['a push token registered', { expoPushToken: null }, { expoPushToken: TOKEN }, () => ensurePushTokenRegistered('user-1')],
+    ['a missing push token sent again', { expoPushToken: null }, { expoPushToken: TOKEN }, () => checkPushTokenRevocation()],
+    ['a push token deleted', { expoPushToken: TOKEN }, { expoPushToken: null }, () => (setPermission('denied'), checkPushTokenRevocation())],
+  ])('%s: every other field stays, in the store and on the phone', async (_what, before, after, call) => {
+    signedIn({ ...held, ...before });
+    const was = useUserStore.getState().userPersona;
+    reply(after);
+    await run(call());
+    expect(useUserStore.getState().userPersona).toEqual({ ...was, ...after });
+    jest.useRealTimers();
+    await settle();
+    expect(await loadUserPersona('user-1')).toMatchObject(held);
+  });
+
+  it('with no profile read yet, the whole one is read instead', async () => {
+    useUserStore.setState({ userId: 'user-1', userPersona: null });
+    server.use(graphql.query('GetUserPersona', () => HttpResponse.json({ data: { userPersonaByUserId: persona(held) } })));
+    reply({ notificationsEnabled: true });
+    await run(setVisibleNotificationsEnabled('user-1', true));
+    await advanceUntil(() => useUserStore.getState().userPersona !== null);
+    expect(useUserStore.getState().userPersona).toMatchObject(held);
   });
 });
 
