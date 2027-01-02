@@ -11,6 +11,8 @@ import { getSetting, setSetting } from '@/lib/database/services/setting-service'
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { __resetMeraAiAccessForTests, meraAiAllowed } from '@/lib/subscription/ai-access-gate';
+import { platform } from '@/lib/platform';
+import { meraAiChoice } from '@/lib/subscription/mera-ai-choice';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { LAST_KNOWN_TIER_SETTING_KEY } from '@/lib/subscription/last-known-tier';
 import { PAYWALL_ROUTE, turnMeraAiOn } from '@/lib/subscription/mera-ai-navigation';
@@ -62,6 +64,21 @@ afterEach(async () => {
 const syncs = () => trigger.mock.calls.filter((c) => c[0] === 'feed-sync').length;
 
 describe('the switch', () => {
+    it('the package is told of the reader\'s own switch, never of the plan, and an unread switch counts as off', async () => {
+        const switchedOff = () => platform('test').meraAiSwitchedOff!();
+        for (const serverTier of ['none', 'individual']) {
+            useSubscriptionStore.setState({ serverTier });
+            expect(switchedOff()).toBe(false);
+        }
+        await setMeraAiOff(true);
+        expect(switchedOff()).toBe(true);
+        await setMeraAiOff(false);
+        expect(switchedOff()).toBe(false);
+        meraAiChoice.read = false;
+        expect(switchedOff()).toBe(true);
+        meraAiChoice.read = true;
+    });
+
     it('off refuses Mera AI on any plan, keeps the plan, stores the row and drops the reminder', async () => {
         useSubscriptionStore.setState({ serverTier: 'professional', tier: 'professional', trialEndsAt: in10Days() });
         expect(meraAiAllowed()).toBe(true);

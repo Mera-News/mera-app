@@ -237,6 +237,10 @@ const host: PlatformHost = {
   meraAiAllowed: () =>
     require('@/lib/subscription/mera-ai-choice').meraAiChoice.read &&
     require('@/lib/subscription/use-mera-ai').getMeraAi() !== 'off',
+  // The reader's own switch only, never the plan. Unread counts as off, as above.
+  meraAiSwitchedOff: () =>
+    !require('@/lib/subscription/mera-ai-choice').meraAiChoice.read ||
+    require('@/lib/stores/subscription-store').useSubscriptionStore.getState().aiOff,
   explainerPlanCopy: () => require('@/lib/config/explainer-plan-copy').currentExplainerPlanCopy(),
   onMeraAiBlocked: (from) => require('@/lib/subscription/mera-ai-navigation').routeBlockedEntry(from),
   hydrateHostState: hydrateAppState,
