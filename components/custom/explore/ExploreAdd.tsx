@@ -35,7 +35,7 @@ import { addPublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry } from '@/lib/explore/world-pages';
 import { placeTab, type ExploreSide } from '@/lib/navigation/page-order';
 import { useListEndClearance, useTabBarClearance, useTabBarTop } from '@/lib/navigation/tab-bar';
-import { isSetupOn, useSetupCardRoom, useSetupOn } from '@/lib/setup/setup-store';
+import { isSetupAgain, isSetupOn, useSetupCardRoom, useSetupOn } from '@/lib/setup/setup-store';
 import { tint, useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -282,7 +282,8 @@ function AddPublications(props: SideProps) {
     const pick = (o: Outlet) =>
         add([publicationPageId(o.id)], () => {
             const pub = { publisherId: o.id, rawName: o.name, countryCode: o.countryCode };
-            return isSetupOn() ? followWithTab(pub) : addPublicationTab(pub);
+            // A returning reader's Not preferred stays: here the tab is all that is asked for.
+            return isSetupOn() && !(isSetupAgain() && isMuted(o)) ? followWithTab(pub) : addPublicationTab(pub);
         });
     // Only one named in full, once every match is in: never a row the reader has not seen.
     useReturn(waiting, rows.length, props.onNothing, () => {

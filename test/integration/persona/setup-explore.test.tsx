@@ -14,6 +14,7 @@ import type { PageId } from '@/components/custom/nav/page-registry';
 import { removeSetupPlace, saveSetupPlace } from '@/components/custom/onboarding/flow/setup-answers';
 import { getAll as getAllLocations, upsertLocation } from '@/lib/database/services/location-service';
 import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
+import { setSourcePrefFromUi } from '@/lib/database/services/publication-pref-ui-actions';
 import { addBrowseCountry } from '@/lib/explore/browse-countries';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
 import { addPlacePage } from '@/lib/explore/place-pages';
@@ -450,6 +451,30 @@ describe('a returning reader', () => {
         expect(await getPreferenceKind('Bravo')).toBe('boost');
         await act(async () => void (await undo.mock.calls[1][0].onUndo()));
         await waitFor(() => expect(chips()).toEqual(['pub:b']));
+    });
+
+    it.each([
+        ['a second run', 'mute', true],
+        ['a first run', 'boost', false],
+    ] as const)('on %s a Not preferred publication picked by name ends as %s', async (_run, kind, again) => {
+        jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => undefined as never);
+        await setSourcePrefFromUi({ kind: 'publisher', names: ['Bravo'] }, 'muted');
+        endSetup();
+        beginSetup('u1', again);
+        await step('trust');
+        await open();
+        await screen.findByText('Alpha');
+        await type('bravo');
+        await screen.findByText('Bravo');
+        await press('explore-add-0');
+        await settleWrites();
+        await waitFor(() => expect(chips()).toEqual(['pub:b']));
+        expect(await getPreferenceKind('Bravo')).toBe(kind);
+        if (!again) return;
+        // × takes the tab alone.
+        await remove('pub:b');
+        await waitFor(() => expect(chips()).toEqual([]));
+        expect(await getPreferenceKind('Bravo')).toBe('mute');
     });
 });
 
