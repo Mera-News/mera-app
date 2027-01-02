@@ -320,18 +320,12 @@ describe('the foreground notification handler (set when the module loads)', () =
 });
 
 describe('setupNotifications and cleanupNotificationListeners', () => {
-  it('with permission granted: adds the received and response listeners, returns null, asks for nothing', async () => {
+  it.each(['granted', 'denied', 'undetermined'] as const)('with permission %s: adds both listeners, asks for nothing', async (status) => {
+    setPermission(status);
     await expect(setupNotifications()).resolves.toBeNull();
     expect(edge.receivedListeners.size).toBe(1);
     expect(edge.responseListeners.size).toBe(1);
     expect(n.requestPermissionsAsync).not.toHaveBeenCalled();
-  });
-
-  it.each(['denied', 'undetermined'] as const)('with permission %s: no listeners', async (status) => {
-    setPermission(status);
-    await expect(setupNotifications()).resolves.toBeNull();
-    expect(edge.receivedListeners.size).toBe(0);
-    expect(edge.responseListeners.size).toBe(0);
   });
 
   it('calling it again replaces the listeners rather than stacking them', async () => {
@@ -361,8 +355,8 @@ describe('setupNotifications and cleanupNotificationListeners', () => {
     expect(logger.captureException).not.toHaveBeenCalled();
   });
 
-  it('a failing permission read is reported and still resolves null', async () => {
-    n.getPermissionsAsync.mockImplementation(async () => {
+  it('a listener that cannot be added is reported and still resolves null', async () => {
+    n.addNotificationReceivedListener.mockImplementationOnce(() => {
       throw new Error('native module gone');
     });
     await expect(setupNotifications()).resolves.toBeNull();

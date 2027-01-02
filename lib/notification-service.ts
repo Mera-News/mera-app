@@ -221,27 +221,15 @@ export interface NotificationData {
 }
 
 /**
- * Comprehensive notification setup function
- * - Registers for push notifications (if not already done)
- * - Sets up notification listeners
- * - Does NOT update token in backend (only done during onboarding or in settings)
- * @returns Promise<string | null> - The Expo push token or null if registration fails
+ * Listens for notifications and taps, once per start, whatever the permission is now: the reader may
+ * allow them later (setup's reminder, Settings, the phone's own settings), and listening never asks.
  */
-export async function setupNotifications(): Promise<string | null> {
-    const isEmulator = !Device.isDevice;
-
+export async function setupNotifications(): Promise<null> {
     // Cleanup existing listeners if any
     cleanupNotificationListeners();
 
     try {
-        // Check existing permissions first - don't request if not already granted
-        const { status: existingStatus } = await Notifications.getPermissionsAsync();
-
-        // Only set up listeners if permissions are already granted
-        if (existingStatus === 'granted') {
-            setupNotificationListeners();
-        }
-
+        setupNotificationListeners();
         return null;
     } catch (error) {
         logger.captureException(error, {

@@ -27,6 +27,7 @@ import {
   cleanupNotificationListeners,
   handleInitialNotification,
   resolveNotificationRoute,
+  setVisibleNotificationsEnabled,
   setupNotifications,
 } from '@/lib/notification-service';
 import { setAppLockEnabled } from '@/lib/security/app-lock-service';
@@ -44,7 +45,7 @@ import {
 import { usePinStore } from '@/lib/stores/pin-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { freshStartAsked, markFreshStartSeen } from '@/lib/subscription/fresh-start';
-import { edge, deliverTap, resetEdge, setLastTap, tapResponse } from './edge';
+import { edge, deliverTap, resetEdge, setLastTap, setPermission, tapResponse } from './edge';
 import { freshGraph, seedSuggestion, settle, signIn, until } from './support';
 
 const USER = 'user-1';
@@ -465,6 +466,36 @@ describe('the warm listener (a tap while the app runs)', () => {
     expect(pushes()).toEqual([ARTICLE]);
     expect(await getSetting(HANDLED_NOTIFICATION_ID_KEY)).toBe('warm-1');
     expect(await readStash()).toMatchObject({ href: ARTICLE });
+  });
+
+  it('works for a reader who allows notifications after the app has started', async () => {
+    openGate();
+    setPermission('undetermined');
+    await setupNotifications();
+    expect(edge.notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+
+    // What the setup reminder and Settings > Notifications both end in.
+    await expect(setVisibleNotificationsEnabled(USER, true)).resolves.toBe(true);
+    deliverTap(tapResponse('warm-4', FACT_CHECK));
+    await until(() => pushes().length === 1, 'the tap to navigate');
+    expect(pushes()).toEqual([ARTICLE]);
+  });
+
+  it('a tap that starts the app and reaches the listener too opens once', async () => {
+    useUserStore.setState({ userId: null });
+    await setSetting('cached_user_id', USER);
+    const response = tapResponse('both-1', { type: 'feedback_request', feedbackRequestId: FEEDBACK_ID });
+    setLastTap(response);
+    await setupNotifications();
+    deliverTap(response);
+    await handleInitialNotification();
+    await settle();
+    await expect(consumePendingNotificationRoute(USER)).resolves.toMatchObject({ pathname: '/logged-in/feedback-request' });
+
+    openGate();
+    await handleInitialNotification();
+    await expect(consumePendingNotificationRoute(USER)).resolves.toBeNull();
+    expect(pushes()).toEqual([]);
   });
 
   it('before the gate: persists the stash, which a reload then hands to the new startup gate', async () => {
