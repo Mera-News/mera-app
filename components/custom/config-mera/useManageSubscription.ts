@@ -11,6 +11,7 @@ import { getActiveEntitlementInfo, getActiveTier, getCustomerInfoSafe, getOfferi
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { showSubscriptionActivatedToast } from '@/lib/subscription/activation-toast';
 import { rememberLastKnownTier } from '@/lib/subscription/last-known-tier';
+import { setMeraAiOff } from '@/lib/subscription/use-mera-ai';
 import { stoppedByPlanPaidElsewhere } from '@/lib/subscription/plan-paid-elsewhere';
 import { RTL_LANGUAGES } from '@/lib/supported-languages';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -130,6 +131,8 @@ export function useManageSubscription() {
         async (before: string | null, restored: boolean) => {
             const info = await getCustomerInfoSafe();
             applyStoreInfo(info);
+            // Paying or restoring asks for Mera AI. After the store's tier, so the sync it starts may run.
+            await setMeraAiOff(false);
             purchase.current = { before, purchasedTier: getActiveTier(info), restored };
             await pollPurchase(before, purchase.current.purchasedTier, restored);
         },

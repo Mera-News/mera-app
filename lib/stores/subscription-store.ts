@@ -68,6 +68,8 @@ interface SubscriptionState {
   trialEndsAt: string | null;
   /** The tier row from the last resolved read (`last_known_subscription_tier`), for a cold start. */
   lastKnownTier: string | null;
+  /** The reader switched Mera AI off on this phone. Wins over every plan and free days. */
+  aiOff: boolean;
   /** Bumped by the trial-end timer and each foreground so selectors re-read the clock. */
   meraAiTick: number;
 
@@ -104,6 +106,7 @@ const initialState = {
   trialUsedAt: null as string | null,
   trialEndsAt: null as string | null,
   lastKnownTier: null as string | null,
+  aiOff: false,
   meraAiTick: 0,
 };
 

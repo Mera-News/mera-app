@@ -82,6 +82,17 @@ describe.each(entries)('Free: %s', (_name, run) => {
   });
 });
 
+describe('Mera AI switched off by the reader', () => {
+  it('goes to For You, where the switch is, even with no free days left', () => {
+    goFree(false);
+    useSubscriptionStore.setState({ aiOff: true, serverTier: 'individual' });
+    useFloatingChatStore.getState().expand(ARTICLE);
+    expect(navigateToPage).toHaveBeenCalledWith('feed');
+    expect(router.push).not.toHaveBeenCalled();
+    chatClosed();
+  });
+});
+
 describe('Free with On this phone', () => {
   afterEach(() => useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud, chatInCloud: false }));
 

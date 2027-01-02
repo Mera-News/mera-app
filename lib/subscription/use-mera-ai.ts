@@ -4,6 +4,9 @@
 // phone AND the model is on it (free there). Cloud chat stays paid, so on this phone the watch holds it
 // off until the plan is known to be on.
 //
+// Over both: the reader's own switch (`setMeraAiOff`). While off, ACCESS is 'off' whatever the plan,
+// and PLAN answers as before.
+//
 // PLAN: `'on'` is an effective tier of individual or professional (a paid plan, the 30-day trial, a live
 // launch grant), and starter while the server still answers it (enforcement off). `'off'` is Free.
 // `'unknown'` is "nothing has answered yet": the lock never renders for it, and AI work is allowed
@@ -19,6 +22,7 @@
 import { create } from 'zustand';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import logger from '@/lib/logger';
 import { readLastKnownTier } from '@/lib/subscription/last-known-tier';
 import { DEV_FORCE_AI_ACCESS } from '@/lib/config/feature-gates';
 
@@ -74,18 +78,30 @@ export function getPlanAi(): MeraAi {
   return read(Date.now());
 }
 
-/** May Mera AI run: for the host, the scheduler and background wakes. */
-export function getMeraAi(): MeraAi {
+/** Access as the plan and the phone would have it, before the reader's own switch. */
+export function meraAiWithoutChoice(): MeraAi {
   const plan = getPlanAi();
   return plan === 'off' && onThisPhone() && useLocalModel.getState().runs ? 'on' : plan;
 }
 
-/** Reactive `getMeraAi`: re-renders when the plan or the mode flips it. */
+/** May Mera AI run: for the host, the scheduler and background wakes. */
+export function getMeraAi(): MeraAi {
+  return useSubscriptionStore.getState().aiOff ? 'off' : meraAiWithoutChoice();
+}
+
+/** Reactive: the reader switched Mera AI off. */
+export function useMeraAiOff(): boolean {
+  return useSubscriptionStore((s) => s.aiOff);
+}
+
+/** Reactive `getMeraAi`: re-renders when the plan, the mode or the reader's switch flips it. */
 export function useMeraAi(): MeraAi {
+  const off = useMeraAiOff();
   const plan = usePlanAi();
   const { useIsOnDeviceProcessing } = protocol();
   const onDevice = useIsOnDeviceProcessing();
   const runs = useLocalModel((s) => s.runs);
+  if (off) return 'off';
   return plan === 'off' && onDevice && runs ? 'on' : plan;
 }
 
@@ -103,6 +119,7 @@ export function usePlanAi(): MeraAi {
   );
 }
 
+export const MERA_AI_OFF_KEY = 'mera_ai_off';
 export const TRIAL_ENDS_AT_KEY = 'trial_ends_at';
 export const TRIAL_OFFER_KEY = 'trial_offer';
 /** When the server refused a trial here (ISO), no device id. */
@@ -231,8 +248,8 @@ export function startMeraAiWatch(): void {
 }
 
 /**
- * Load the rows a cold start reads: the processing mode, the last resolved tier, the trial's end and
- * the mirrored offer.
+ * Load the rows a cold start reads: the processing mode, the last resolved tier, the trial's end, the
+ * mirrored offer and the reader's switch.
  * Memoised per process. A wake never runs `hydrateAllStores`, so each background entry calls this.
  * Never rejects: an unreadable row is no row.
  */
@@ -243,11 +260,12 @@ export function hydrateMeraAi(): Promise<void> {
     try {
       // A wake hydrates nothing else, and the access answer needs the mode. Never rejects.
       await protocol().useMeraProtocolStore.getState().hydrateFromDb();
-      const [tier, ends, offerRaw, usedRaw] = await Promise.all([
+      const [tier, ends, offerRaw, usedRaw, offRaw] = await Promise.all([
         readLastKnownTier(),
         settings().getSetting(TRIAL_ENDS_AT_KEY),
         settings().getSetting(TRIAL_OFFER_KEY),
         settings().getSetting(TRIAL_USED_KEY),
+        settings().getSetting(MERA_AI_OFF_KEY),
       ]);
       let trialOffer = null;
       try {
@@ -266,6 +284,7 @@ export function hydrateMeraAi(): Promise<void> {
           trialEndsAt: s.trialEndsAt ?? ends,
           trialOffer: offer && usedAt ? { ...offer, eligible: false } : offer,
           trialUsedAt: s.trialUsedAt ?? usedAt,
+          aiOff: s.aiOff || offRaw === '1',
         };
       };
       // Only a Free plan's answer depends on the model. Ask before the plan is published, or access
@@ -282,6 +301,32 @@ export function hydrateMeraAi(): Promise<void> {
     notify();
   })();
   return hydrating;
+}
+
+/**
+ * The reader's own switch, kept on this phone. Only their actions call this with `false`, never a
+ * plan or free days that arrive by themselves.
+ */
+export async function setMeraAiOff(off: boolean): Promise<void> {
+  // The stored row is loaded first, or it would land afterwards and undo this.
+  await hydrateMeraAi();
+  if (useSubscriptionStore.getState().aiOff === off) return;
+  useSubscriptionStore.setState({ aiOff: off });
+  try {
+    if (off) await settings().setSetting(MERA_AI_OFF_KEY, '1');
+    else await settings().deleteSetting(MERA_AI_OFF_KEY);
+  } catch (error) {
+    logger.captureException(error, { tags: { service: 'mera-ai', method: 'setMeraAiOff' } });
+  }
+  // Only cancels the reminder while off.
+  const { scheduleTrialNotice } = require('@/lib/subscription/trial') as typeof import('@/lib/subscription/trial');
+  await scheduleTrialNotice(useSubscriptionStore.getState().trialEndsAt);
+  if (off) return;
+  // Not awaited: a whole sync must not hold the switch.
+  const { AppScheduler } = require('@/lib/scheduler/AppScheduler') as typeof import('@/lib/scheduler/AppScheduler');
+  void AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true }).catch((error: unknown) =>
+    logger.captureException(error, { tags: { service: 'mera-ai', method: 'setMeraAiOff' } }),
+  );
 }
 
 /** Logout and account switch: the memory goes with the stores; the rows went with the database. */

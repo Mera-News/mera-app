@@ -11,7 +11,9 @@
 //   A request still out at the limit is not dropped: a late "started" still lands. No retry daemon. A Try
 //   after the limit sends a new one (the server answers a running trial with `started` again).
 // - A lost answer is healed by the offer read: a running trial while the plan says off turns it on.
-// - `scheduleTrialNotice`: one local notification 3 days before the end, route `trial-ending`.
+// - `scheduleTrialNotice`: one local notification 3 days before the end, route `trial-ending`. None
+//   while the reader has Mera AI switched off.
+// - Only a start the reader asked for clears that switch; a healed one (`turnOn` alone) never does.
 
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
@@ -25,7 +27,7 @@ import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSubscriptionStore, type TrialOfferSnapshot } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { ensureCountryFact } from '@/lib/subscription/ensure-country-fact';
-import { getPlanAi, hydrateMeraAi, TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
+import { getPlanAi, hydrateMeraAi, setMeraAiOff, TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
 
 export type TrialStartResult = 'started' | 'used' | 'offline' | 'failed';
 
@@ -208,7 +210,7 @@ export function useServerTrialOffer(): TrialOfferSnapshot | null | undefined {
 
 /**
  * One local notification at `endsAt` minus 3 days, or none: a missing, past or too-near end (and a
- * paid plan, which passes null) cancels it. Needs notification permission; a refusal schedules nothing.
+ * paid plan, which passes null, or Mera AI switched off) cancels it. Needs notification permission; a refusal schedules nothing.
  */
 export async function scheduleTrialNotice(endsAt: string | null, now: number = Date.now()): Promise<void> {
   try {
@@ -219,6 +221,9 @@ export async function scheduleTrialNotice(endsAt: string | null, now: number = D
     const at = end - TRIAL_NOTICE_LEAD_MS;
     if (at <= now) return;
     if ((await Notifications.getPermissionsAsync()).status !== 'granted') return;
+    // A cold start can read billing before the stored switch is loaded.
+    await hydrateMeraAi();
+    if (useSubscriptionStore.getState().aiOff) return;
     const date = new Intl.DateTimeFormat(i18next.language, { day: 'numeric', month: 'long' }).format(new Date(end));
     await Notifications.scheduleNotificationAsync({
       identifier: TRIAL_NOTICE_ID,
@@ -320,6 +325,8 @@ async function requestTrial(): Promise<TrialStartResult> {
     if (data.endsAt) await applyTrialOffer({ eligible: false, days: 30, endsAt: data.endsAt }, false);
     if (left()) return 'failed';
     turnOn(left);
+    // The reader asked for this start, so it also switches Mera AI on.
+    await setMeraAiOff(false);
     return 'started';
   } catch {
     // A transport failure or the give-up bound; an HTTP error comes back as `error` above.
