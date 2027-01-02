@@ -245,9 +245,9 @@ export async function isFeedbackRequestRoutePending(now: number = Date.now()): P
 
 /**
  * Called by the startup gate (app/logged-in/index.tsx) once it has sent the
- * user to their startup tab. From then on a tap in this JS context may
- * navigate immediately (PIN permitting). Memory only, on purpose: a reload
- * must go through the gate again.
+ * user to their startup tab, and when setup ends. From then on a tap in this
+ * JS context may navigate immediately (PIN permitting). Memory only, on
+ * purpose: a reload must go through the gate again.
  */
 export function markStartupGatePassed(): void {
   startupGatePassed = true;

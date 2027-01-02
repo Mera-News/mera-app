@@ -14,26 +14,37 @@ import type { FollowablePublication } from '@/components/custom/publication-pref
 import * as navigation from '@/components/custom/nav/navigate-to-page';
 import { isOnboardingDone } from '@/components/custom/onboarding/onboarding-done';
 import { flushPendingNotificationHours, savePendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
+import * as consent from '@/components/custom/feedback-request/feedback-request-consent';
+import WhatsNewHost, { __resetWhatsNewHostForTests } from '@/components/custom/notifications/WhatsNewHost';
 import SetupHost, { TAP_LOCK_MS } from '@/components/custom/setup/SetupHost';
 import { clearAppSheet, closeAppSheetThen, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { activeHolds } from '@/lib/app-restart';
+import { authClient } from '@/lib/auth-client';
 import { addFact } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
 import { addPlacePage } from '@/lib/explore/place-pages';
 import { addPublicationTab } from '@/lib/explore/publication-tabs';
 import logger from '@/lib/logger';
+import { setCurrentPathname } from '@/lib/nav-state';
 import { reportTabBarTop } from '@/lib/navigation/tab-bar';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { writeHomeTown } from '@/lib/subscription/ensure-country-fact';
+import { useOpenUpdateNotes } from '@/lib/ota-notice';
 import { platform } from '@/lib/platform';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { beginSetup, endSetup, isSetupOn } from '@/lib/setup/setup-store';
 import { writeTrialStartedHere } from '@/components/custom/setup/trial-mark';
+import {
+    __resetPendingNotificationRouteForTests,
+    isStartupGatePassed,
+    markStartupGatePassed,
+    stashPendingNotificationRoute,
+} from '@/lib/stores/pending-notification-route';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { startOnboardingBackgroundWork } from '@/lib/onboarding-data/background';
-import { initI18nEn, mockGql, server } from '@/test/helpers';
+import { initI18nEn, mockGql, server, setAppState, signInFixtureAccount, useFakeClock } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 
@@ -172,7 +183,8 @@ beforeEach(() => {
     jest.mocked(useFocusEffect).mockImplementation((effect) => React.useEffect(effect, [effect]));
     jest.mocked(router.navigate).mockImplementation(go);
     jest.mocked(router.replace).mockImplementation(go);
-    jest.mocked(router.push).mockImplementation(go);
+    jest.mocked(router.push).mockReset().mockImplementation(go);
+    __resetPendingNotificationRouteForTests();
     jest.mocked(flushPendingNotificationHours).mockClear();
     useAppSheet.setState({ sheet: null, closing: false });
     useUserStore.setState({ userId: null, userPersona: null, isLoading: false, lastFetchedAt: null });
@@ -501,6 +513,54 @@ it.each([
     await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalledWith(expect.any(String)));
     expect(tab()).toBe(where);
     await waitFor(() => expect(stages).toEqual(['FINISHED']));
+    // From here on a notification tap opens at once.
+    expect(isStartupGatePassed()).toBe(true);
+    expect(router.push).not.toHaveBeenCalled();
+});
+
+const ARTICLE = { pathname: '/logged-in/article-detail', params: { articleId: 'a9' } } as const;
+
+it.each([['the first setup', false], ['a second run', true]])('a notification tapped during %s opens once, after setup has gone', async (_run, again) => {
+    const setupUp: boolean[] = [];
+    jest.mocked(router.push).mockImplementation((href) => {
+        setupUp.push(isSetupOn());
+        go(href);
+    });
+    if (again) markStartupGatePassed();
+    await open('ending', again);
+    await screen.findByTestId('fake-ending');
+    await act(async () => stashPendingNotificationRoute(ARTICLE, 'user-1'));
+    await wait(300);
+    expect(isStartupGatePassed()).toBe(again);
+    expect(router.push).not.toHaveBeenCalled();
+    await press('fake-ending');
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith(ARTICLE), { timeout: 8000 });
+    await wait(2500);
+    expect(setupUp).toEqual([false]);
+    expect(await getSetting('pending_notification_route')).toBeNull();
+});
+
+it('a first setup just finished is followed by neither the tour offer nor What is new', async () => {
+    // An account from before the release, on a new phone.
+    useFakeClock(Date.UTC(2026, 11, 28, 9), { advanceTimers: true });
+    await signInFixtureAccount();
+    jest.useRealTimers();
+    const blocked = jest.spyOn(consent, 'consentBlocksFeedbackRequest').mockResolvedValue(false);
+    await setSetting('fresh_start', 'asked');
+    __resetWhatsNewHostForTests();
+    setCurrentPathname('/logged-in/app_container/feed');
+    setAppState('active');
+    await render(<WhatsNewHost />);
+    await open('ending');
+    await screen.findByTestId('fake-ending');
+    await press('fake-ending');
+    await waitFor(() => expect(isStartupGatePassed()).toBe(true), { timeout: 8000 });
+    await wait(4000);
+    // It did look.
+    expect(blocked).toHaveBeenCalled();
+    expect(useOpenUpdateNotes.getState().open).toBe(false);
+    blocked.mockRestore();
+    await act(async () => void (await authClient.signOut()));
 });
 
 it('a wipe ends setup', async () => {
@@ -585,6 +645,8 @@ describe('a second run', () => {
         await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalled());
         await wait(200);
         expect(stages).toEqual([]);
+        // Nothing was waiting, so nothing opens.
+        expect(router.push).not.toHaveBeenCalled();
     });
 
     it.each([
@@ -653,6 +715,8 @@ describe('a second run', () => {
         await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalled());
         await wait(200);
         expect(stages).toEqual([]);
+        // Nothing was waiting, so nothing opens.
+        expect(router.push).not.toHaveBeenCalled();
     });
 
     it('the x still leaves when the sheet never says it is gone, or the landing throws', async () => {

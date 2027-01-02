@@ -62,8 +62,9 @@ function checkAccountAfterRoute(): void {
  * (or reloaded) this process opens on top of the tab, so back returns there.
  * A held "Add to Mera News" link opens after it, the same way.
  * The stash is keyed to the user, so it is consumed only past identity.
+ * The end of setup calls it too: a first run never comes back through this gate.
  */
-async function openPendingNotificationRoute(
+export async function openPendingNotificationRoute(
     userId: string,
     isCancelled: () => boolean,
 ): Promise<void> {

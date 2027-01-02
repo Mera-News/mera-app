@@ -12,6 +12,7 @@ import { router, useSegments } from 'expo-router';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { openPendingNotificationRoute } from '@/components/custom/auth/useLoggedInGate';
 import { navigateToPage, navigateToTabScreen, popTab, setPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { tabRoute, type TabId } from '@/components/custom/nav/page-registry';
 import {
@@ -348,13 +349,18 @@ function Setup({ userId }: { userId: string }) {
     // Off once the landing's tab is on screen, so the app behind setup wakes there.
     useEffect(() => {
         if (!landed) return undefined;
-        if (tab === landed) {
+        const end = () => {
             endSetup();
+            // A tap during setup waited for this, and a first run's start stopped short of it.
+            void openPendingNotificationRoute(userId, () => false);
+        };
+        if (tab === landed) {
+            end();
             return undefined;
         }
-        const timer = setTimeout(endSetup, LANDING_WAIT_MS);
+        const timer = setTimeout(end, LANDING_WAIT_MS);
         return () => clearTimeout(timer);
-    }, [landed, tab]);
+    }, [landed, tab, userId]);
 
     const move = (to: SetupStep) => {
         if (finishing.current) return;
