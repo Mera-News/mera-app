@@ -1,6 +1,6 @@
 // The hours picked in setup, and those a server call has not taken yet. Setup writes them on every Save
-// and Remove and reads them back here; `flushPendingNotificationHours` sends them after the finish, and
-// from the launch gate once setup is done. Never throws.
+// and Remove and reads them back here; `flushPendingNotificationHours` adds them to the server's after the
+// finish, and from the launch gate once setup is done. Never throws.
 import { useEffect, useState } from 'react';
 
 import { AccountService } from '@/lib/account-service';
@@ -50,8 +50,13 @@ export async function flushPendingNotificationHours(userId: string): Promise<voi
             await deleteSetting(PENDING_HOURS_SETTING_KEY);
             return;
         }
-        await AccountService.updateNotificationPreferences(userId, hours as number[]);
-        await deleteSetting(PENDING_HOURS_SETTING_KEY);
+        // Added to what the server holds, never written over it: setup does not show those hours.
+        const held = (await AccountService.getUserPersona(userId))?.preferredNotificationWindow;
+        if (!held) return;
+        const merged = [...new Set([...held, ...(hours as number[])])].sort((a, b) => a - b);
+        await AccountService.updateNotificationPreferences(userId, merged);
+        // A time picked while this was on its way is not sent yet: its row waits for the next flush.
+        if ((await getSetting(PENDING_HOURS_SETTING_KEY)) === raw) await deleteSetting(PENDING_HOURS_SETTING_KEY);
     } catch (error) {
         logger.warn('[onboarding] notification hours not sent yet', { error: String(error) });
     }

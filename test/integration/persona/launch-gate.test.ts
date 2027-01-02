@@ -25,6 +25,7 @@ import { addFact, hasAnyFacts } from '@/lib/database/services/fact-service';
 import * as settingService from '@/lib/database/services/setting-service';
 import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { persistUserPersona } from '@/lib/database/services/user-persona-service';
+import { convertLocalHoursToUTC } from '@/lib/algorithms/notificationSlotUtils';
 import { ensureBackupKey } from '@/lib/backup/key-store';
 import * as endpoints from '@/lib/config/endpoints';
 import { configureIntercom, isIntercomEnabled } from '@/lib/intercom';
@@ -413,6 +414,15 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
         await markOnboardingDone();
         await addFact('I follow Formula 1 racing');
         await savePendingNotificationHours([8, 20]);
+        const [first, second] = convertLocalHoursToUTC([8, 20]);
+        const held = [3, 11, 15].find((hour) => hour !== first && hour !== second) as number;
+        server.use(
+            graphql.query('GetUserPersona', () =>
+                HttpResponse.json({
+                    data: { userPersonaByUserId: personaFor(Date.now(), { userId: ME, preferredNotificationWindow: [held] }) },
+                }),
+            ),
+        );
         const update = track(jest.spyOn(AccountService, 'updateNotificationPreferences').mockResolvedValue(undefined as never));
 
         await mountGate();
@@ -420,6 +430,7 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
         await drain();
 
         await waitFor(() => expect(update).toHaveBeenCalledTimes(1));
+        expect(update).toHaveBeenCalledWith(ME, [first, second, held].sort((a, b) => a - b));
         await waitFor(async () => expect(await getSetting(PENDING_HOURS_SETTING_KEY)).toBeNull());
     });
 
