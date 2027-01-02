@@ -836,14 +836,10 @@
         "withNewsLine": "Adaugă locuri, publicații și povești de urmărit și citește-le în ritmul tău",
         "withAi": "Cu Mera AI",
         "withAiLine": "Spune-i lui Mera ce contează pentru tine. Mera citește și selectează știrile pentru tine.",
-        "without": "Continuă fără Mera AI",
-        "noCard": "Nu ai nevoie de card pentru perioada de probă.",
         "published_one": "articol publicat azi în toată lumea",
         "published_few": "articole publicate azi în toată lumea",
         "published_other": "de articole publicate azi în toată lumea",
-        "titleMore": "cu cea mai puternică funcție a lui Mera",
-        "planTitle": "Mera AI este activat",
-        "planButton": "Configurează-ți profilul"
+        "titleMore": "cu cea mai puternică funcție a lui Mera"
       },
       "ending": {
         "title": "Totul e gata",

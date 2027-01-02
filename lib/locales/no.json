@@ -805,13 +805,9 @@
         "withNewsLine": "Legg til steder, publikasjoner og saker du vil følge, og les i ditt eget tempo",
         "withAi": "Med Mera AI",
         "withAiLine": "Fortell Mera hva som betyr noe for deg. Mera leser og velger ut nyheter for deg.",
-        "without": "Fortsett uten Mera AI",
-        "noCard": "Du trenger ikke bankkort for prøveperioden.",
         "published_one": "artikkel publisert over hele verden i dag",
         "published_other": "artikler publisert over hele verden i dag",
-        "titleMore": "med den kraftigste funksjonen i Mera",
-        "planTitle": "Mera AI er på",
-        "planButton": "Sett opp profilen din"
+        "titleMore": "med den kraftigste funksjonen i Mera"
       },
       "ending": {
         "title": "Du er klar",

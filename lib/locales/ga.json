@@ -898,16 +898,12 @@
         "withNewsLine": "Cuir d'áiteanna, d'fhoilseacháin agus do scéalta leanta leis agus léigh iad ar do chaoithiúlacht",
         "withAi": "Le Mera AI",
         "withAiLine": "Inis do Mera cad atá tábhachtach duit. Léann agus roghnaíonn Mera an nuacht duit.",
-        "without": "Lean ar aghaidh gan Mera AI",
-        "noCard": "Ní gá cárta bainc don triail.",
         "published_one": "alt foilsithe ar fud an domhain inniu",
         "published_two": "alt foilsithe ar fud an domhain inniu",
         "published_few": "alt foilsithe ar fud an domhain inniu",
         "published_many": "n-alt foilsithe ar fud an domhain inniu",
         "published_other": "alt foilsithe ar fud an domhain inniu",
-        "titleMore": "leis an ngné is cumhachtaí de chuid Mera",
-        "planTitle": "Tá Mera AI ar siúl",
-        "planButton": "Socraigh do phróifíl"
+        "titleMore": "leis an ngné is cumhachtaí de chuid Mera"
       },
       "ending": {
         "title": "Tá tú réidh",

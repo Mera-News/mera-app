@@ -408,13 +408,9 @@
         "withNewsLine": "Füge Orte, Medien und Geschichten zum Folgen hinzu und lies in deinem Tempo",
         "withAi": "Mit Mera AI",
         "withAiLine": "Sag Mera, was dir wichtig ist. Mera liest und filtert Nachrichten für dich.",
-        "without": "Weiter ohne Mera AI",
-        "noCard": "Für den Test brauchst du keine Zahlungskarte.",
         "published_one": "Artikel heute weltweit veröffentlicht",
         "published_other": "Artikel heute weltweit veröffentlicht",
-        "titleMore": "mit der stärksten Funktion von Mera",
-        "planTitle": "Mera AI ist aktiviert",
-        "planButton": "Profil einrichten"
+        "titleMore": "mit der stärksten Funktion von Mera"
       },
       "ending": {
         "title": "Du bist startklar",

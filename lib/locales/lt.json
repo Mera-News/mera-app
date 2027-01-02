@@ -867,15 +867,11 @@
         "withNewsLine": "Pridėk savo vietas, leidinius bei sekamas istorijas ir skaityk savu tempu",
         "withAi": "Su Mera AI",
         "withAiLine": "Pasakyk Mera, kas tau svarbu. Mera skaito ir atrenka tau naujienas.",
-        "without": "Tęsti be Mera AI",
-        "noCard": "Bandymui kortelės nereikia.",
         "published_one": "straipsnis, paskelbtas visame pasaulyje šiandien",
         "published_few": "straipsniai, paskelbti visame pasaulyje šiandien",
         "published_many": "straipsnių, paskelbtų visame pasaulyje šiandien",
         "published_other": "straipsnių, paskelbtų visame pasaulyje šiandien",
-        "titleMore": "su galingiausia Mera funkcija",
-        "planTitle": "Mera AI įjungta",
-        "planButton": "Susikurk profilį"
+        "titleMore": "su galingiausia Mera funkcija"
       },
       "ending": {
         "title": "Viskas paruošta",

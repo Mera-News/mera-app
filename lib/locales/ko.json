@@ -397,12 +397,8 @@
         "withNewsLine": "원하는 때에 장소, 언론사, 팔로우한 스토리를 추가하고 읽어 보세요",
         "withAi": "메라 AI와 함께",
         "withAiLine": "메라에게 관심 있는 것을 알려 주세요. 메라가 뉴스를 읽고 골라 줘요.",
-        "without": "메라 AI 없이 계속하기",
-        "noCard": "체험에는 카드가 필요 없어요.",
         "published_other": "오늘 전 세계에서 발행된 기사",
-        "titleMore": "메라의 가장 강력한 기능과 함께",
-        "planTitle": "메라 AI가 켜졌어요",
-        "planButton": "프로필 설정하기"
+        "titleMore": "메라의 가장 강력한 기능과 함께"
       },
       "ending": {
         "title": "준비가 끝났어요",

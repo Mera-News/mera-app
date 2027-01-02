@@ -408,13 +408,9 @@
         "withNewsLine": "Yerlerini, yayınlarını ve takip ettiğin hikayeleri ekle ve istediğin zaman oku",
         "withAi": "Mera AI ile",
         "withAiLine": "Senin için önemli olanları Mera ile paylaş. Mera haberleri senin için okur ve seçer.",
-        "without": "Mera AI olmadan devam et",
-        "noCard": "Deneme için kart gerekmez.",
         "published_one": "makale dünya genelinde bugün yayımlandı",
         "published_other": "makale dünya genelinde bugün yayımlandı",
-        "titleMore": "en güçlü Mera özelliğiyle",
-        "planTitle": "Mera AI etkin",
-        "planButton": "Profilini oluştur"
+        "titleMore": "en güçlü Mera özelliğiyle"
       },
       "ending": {
         "title": "Her şey hazır",

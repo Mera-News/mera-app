@@ -805,13 +805,9 @@
         "withNewsLine": "Bættu við stöðum, útgáfum og fréttum til að fylgjast með og lestu þegar þér hentar",
         "withAi": "Með Mera AI",
         "withAiLine": "Segðu Mera hvað skiptir þig máli. Mera les og síar fréttir fyrir þig.",
-        "without": "Halda áfram án Mera AI",
-        "noCard": "Þú þarft ekki greiðslukort fyrir prufuna.",
         "published_one": "grein birt um allan heim í dag",
         "published_other": "greinar birtar um allan heim í dag",
-        "titleMore": "með öflugasta eiginleika Mera",
-        "planTitle": "Mera AI er virkt",
-        "planButton": "Settu upp prófílinn þinn"
+        "titleMore": "með öflugasta eiginleika Mera"
       },
       "ending": {
         "title": "Allt klárt",

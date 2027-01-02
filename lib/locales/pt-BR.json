@@ -426,14 +426,10 @@
         "withNewsLine": "Adicione e leia seus lugares, publicações e histórias que acompanha, no seu ritmo",
         "withAi": "Com Mera AI",
         "withAiLine": "Conte para a Mera o que é importante para você. Ela lê e seleciona as notícias para você.",
-        "without": "Continuar sem Mera AI",
-        "noCard": "Não é preciso cartão de crédito para o teste.",
         "published_one": "artigo publicado em todo o mundo hoje",
         "published_many": "de artigos publicados em todo o mundo hoje",
         "published_other": "artigos publicados em todo o mundo hoje",
-        "titleMore": "com o recurso mais poderoso da Mera",
-        "planTitle": "Mera AI está ativada",
-        "planButton": "Configurar seu perfil"
+        "titleMore": "com o recurso mais poderoso da Mera"
       },
       "ending": {
         "title": "Tudo pronto!",

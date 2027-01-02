@@ -925,17 +925,13 @@
         "withNewsLine": "Ychwanegwch a darllenwch eich lleoedd, eich cyhoeddiadau a'r straeon rydych yn eu dilyn yn eich amser eich hun",
         "withAi": "Gyda Mera AI",
         "withAiLine": "Dywedwch wrth Mera beth sy'n bwysig i chi. Mae'n darllen ac yn dethol newyddion i chi.",
-        "without": "Parhau heb Mera AI",
-        "noCard": "Dim angen cerdyn ar gyfer y treial.",
         "published_zero": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_one": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_two": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_few": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_many": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_other": "erthygl a gyhoeddwyd ledled y byd heddiw",
-        "titleMore": "gyda nodwedd fwyaf pwerus Mera",
-        "planTitle": "Mae Mera AI ymlaen",
-        "planButton": "Gosodwch eich proffil"
+        "titleMore": "gyda nodwedd fwyaf pwerus Mera"
       },
       "ending": {
         "title": "Rydych chi'n barod",

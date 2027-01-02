@@ -832,14 +832,10 @@
         "withNewsLine": "Pievieno savas vietas, izdevumus un stāstus, kam seko, un lasi sev ērtā laikā",
         "withAi": "Ar Mera AI",
         "withAiLine": "Pastāsti Mera, kas tev ir svarīgi. Mera lasa un atlasa ziņas tavā vietā.",
-        "without": "Turpināt bez Mera AI",
-        "noCard": "Izmēģinājumam karte nav vajadzīga.",
         "published_zero": "rakstu šodien publicēti visā pasaulē",
         "published_one": "raksts šodien publicēts visā pasaulē",
         "published_other": "raksti šodien publicēti visā pasaulē",
-        "titleMore": "ar Mera jaudīgāko funkciju",
-        "planTitle": "Mera AI ir aktivizēts",
-        "planButton": "Iestatīt profilu"
+        "titleMore": "ar Mera jaudīgāko funkciju"
       },
       "ending": {
         "title": "Viss gatavs",

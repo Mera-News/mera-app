@@ -805,13 +805,9 @@
         "withNewsLine": "Ongeza na usome maeneo, machapisho na hadithi unazofuatilia kwa wakati wako mwenyewe",
         "withAi": "Na Mera AI",
         "withAiLine": "Mwambie Mera mambo muhimu kwako. Inasoma na kuchuja habari kwa ajili yako.",
-        "without": "Endelea bila Mera AI",
-        "noCard": "Huhitaji kadi ya benki kwa jaribio.",
         "published_one": "makala iliyochapishwa duniani kote leo",
         "published_other": "makala zilizochapishwa duniani kote leo",
-        "titleMore": "kwa kutumia kipengele chenye nguvu zaidi cha Mera",
-        "planTitle": "Mera AI imewashwa",
-        "planButton": "Weka wasifu wako"
+        "titleMore": "kwa kutumia kipengele chenye nguvu zaidi cha Mera"
       },
       "ending": {
         "title": "Uko tayari",

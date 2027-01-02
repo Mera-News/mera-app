@@ -460,15 +460,11 @@
         "withNewsLine": "Dodawaj i czytaj swoje miejsca, źródła oraz śledzone historie we własnym tempie",
         "withAi": "Z Mera AI",
         "withAiLine": "Powiedz Mera, co jest dla Ciebie ważne. Mera czyta i wybiera wiadomości za Ciebie.",
-        "without": "Kontynuuj bez Mera AI",
-        "noCard": "Karta płatnicza nie jest potrzebna do wersji próbnej.",
         "published_one": "artykuł opublikowany dziś na całym świecie",
         "published_few": "artykuły opublikowane dziś na całym świecie",
         "published_many": "artykułów opublikowanych dziś na całym świecie",
         "published_other": "artykułów opublikowanych dziś na całym świecie",
-        "titleMore": "z najmocniejszą funkcją Mera",
-        "planTitle": "Mera AI jest włączona",
-        "planButton": "Skonfiguruj swój profil"
+        "titleMore": "z najmocniejszą funkcją Mera"
       },
       "ending": {
         "title": "Wszystko gotowe",

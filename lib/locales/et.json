@@ -805,13 +805,9 @@
         "withNewsLine": "Lisa oma kohad, väljaanded ja jälgitavad lood ning loe neid just siis, kui sulle sobib",
         "withAi": "Mera AI-ga",
         "withAiLine": "Räägi, mis on sulle oluline. Mera loeb ja valib sinu jaoks uudiseid.",
-        "without": "Jäta Mera AI vahele",
-        "noCard": "Pangakaarti pole prooviks vaja.",
         "published_one": "artikkel avaldati täna üle maailma",
         "published_other": "artiklit avaldati täna üle maailma",
-        "titleMore": "Mera kõige võimsama funktsiooniga",
-        "planTitle": "Mera AI on sisse lülitatud",
-        "planButton": "Seadista oma profiil"
+        "titleMore": "Mera kõige võimsama funktsiooniga"
       },
       "ending": {
         "title": "Kõik on valmis",

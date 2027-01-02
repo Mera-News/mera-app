@@ -836,14 +836,10 @@
         "withNewsLine": "Dodaj i čitaj svoja mjesta, izvore i praćene priče kad ti odgovara",
         "withAi": "S Mera AI",
         "withAiLine": "Reci Mera što ti je važno. Mera će za tebe čitati i birati vijesti.",
-        "without": "Nastavi bez Mera AI",
-        "noCard": "Za probni period nije potrebna bankovna kartica.",
         "published_one": "članak objavljen diljem svijeta danas",
         "published_few": "članka objavljena diljem svijeta danas",
         "published_other": "članaka objavljeno diljem svijeta danas",
-        "titleMore": "uz najmoćniju značajku koju Mera nudi",
-        "planTitle": "Mera AI je uključen",
-        "planButton": "Postavi svoj profil"
+        "titleMore": "uz najmoćniju značajku koju Mera nudi"
       },
       "ending": {
         "title": "Sve je spremno",

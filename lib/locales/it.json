@@ -426,14 +426,10 @@
         "withNewsLine": "Aggiungi e leggi le tue località, testate e storie seguite, quando vuoi",
         "withAi": "Con Mera AI",
         "withAiLine": "Di' a Mera cosa ti interessa. Legge e seleziona le notizie per te.",
-        "without": "Continua senza Mera AI",
-        "noCard": "Per la prova non serve la carta di credito.",
         "published_one": "articolo pubblicato oggi in tutto il mondo",
         "published_many": "di articoli pubblicati oggi in tutto il mondo",
         "published_other": "articoli pubblicati oggi in tutto il mondo",
-        "titleMore": "con la funzione più potente di Mera",
-        "planTitle": "Mera AI è attiva",
-        "planButton": "Configura il tuo profilo"
+        "titleMore": "con la funzione più potente di Mera"
       },
       "ending": {
         "title": "Tutto pronto",

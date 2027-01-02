@@ -867,15 +867,11 @@
         "withNewsLine": "Pridávajte a čítajte svoje miesta, médiá a sledované príbehy vo svojom tempe",
         "withAi": "S Mera AI",
         "withAiLine": "Povedzte Mera, čo je pre vás dôležité. Správy za vás číta a vyberá.",
-        "without": "Pokračovať bez Mera AI",
-        "noCard": "Na skúšobnú verziu nie je potrebná karta.",
         "published_one": "článok publikovaný dnes na celom svete",
         "published_few": "články publikované dnes na celom svete",
         "published_many": "článkov publikovaných dnes na celom svete",
         "published_other": "článkov publikovaných dnes na celom svete",
-        "titleMore": "s najvýkonnejšou funkciou, akú Mera má",
-        "planTitle": "Plán Mera AI je zapnutý",
-        "planButton": "Nastavte si profil"
+        "titleMore": "s najvýkonnejšou funkciou, akú Mera má"
       },
       "ending": {
         "title": "Všetko je pripravené",

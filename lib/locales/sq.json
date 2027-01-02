@@ -805,13 +805,9 @@
         "withNewsLine": "Shto dhe lexo në kohën tënde vendet, publikimet dhe historitë që ndjek",
         "withAi": "Me Mera AI",
         "withAiLine": "Tregoji asistentit Mera çfarë ka rëndësi për ty. Mera lexon dhe përzgjedh lajmet për ty.",
-        "without": "Vazhdo pa Mera AI",
-        "noCard": "Nuk të duhet kartë pagese për provën.",
         "published_one": "artikull i publikuar në mbarë botën sot",
         "published_other": "artikuj të publikuar në mbarë botën sot",
-        "titleMore": "me veçorinë më të fuqishme nga Mera",
-        "planTitle": "Mera AI është aktiv",
-        "planButton": "Konfiguro profilin tënd"
+        "titleMore": "me veçorinë më të fuqishme nga Mera"
       },
       "ending": {
         "title": "Je gati",

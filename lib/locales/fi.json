@@ -805,13 +805,9 @@
         "withNewsLine": "Lisää ja lue omat paikkasi, julkaisusi ja seuraamasi jutut omaan tahtiisi",
         "withAi": "Mera AI mukana",
         "withAiLine": "Kerro, mikä sinulle on tärkeää. Mera lukee ja suodattaa uutisia puolestasi.",
-        "without": "Jatka ilman Mera AI -palvelua",
-        "noCard": "Kokeiluun ei tarvita korttia.",
         "published_one": "artikkeli julkaistu tänään ympäri maailmaa",
         "published_other": "artikkelia julkaistu tänään ympäri maailmaa",
-        "titleMore": "Mera-avustajan tehokkaimman ominaisuuden avulla",
-        "planTitle": "Mera AI on mukana",
-        "planButton": "Luo profiilisi"
+        "titleMore": "Mera-avustajan tehokkaimman ominaisuuden avulla"
       },
       "ending": {
         "title": "Kaikki on valmista",

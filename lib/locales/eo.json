@@ -805,13 +805,9 @@
         "withNewsLine": "Aldonu kaj legu viajn lokojn, gazetojn kaj sekvatajn rakontojn laŭ via propra rapido.",
         "withAi": "Kun Mera AI",
         "withAiLine": "Diru al Mera, kio gravas al vi. Ĝi legas kaj elektas novaĵojn por vi.",
-        "without": "Daŭrigi sen Mera AI",
-        "noCard": "Por la provo ne necesas bankkarto.",
         "published_one": "artikolo publikigita tutmonde hodiaŭ",
         "published_other": "artikoloj publikigitaj tutmonde hodiaŭ",
-        "titleMore": "kun la plej potenca trajto de Mera",
-        "planTitle": "Mera AI estas ŝaltita",
-        "planButton": "Agordi vian profilon"
+        "titleMore": "kun la plej potenca trajto de Mera"
       },
       "ending": {
         "title": "Ĉio pretas",

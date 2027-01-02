@@ -397,12 +397,8 @@
         "withNewsLine": "添加并阅读你关注的地点、媒体和报道，按自己的节奏来",
         "withAi": "搭配梅拉 AI",
         "withAiLine": "告诉梅拉什么对你重要。它会为你阅读并筛选新闻。",
-        "without": "不使用梅拉 AI 继续",
-        "noCard": "试用无需绑定银行卡。",
         "published_other": "篇文章今天在全球发布",
-        "titleMore": "借助梅拉最强大的功能",
-        "planTitle": "梅拉 AI 已开启",
-        "planButton": "设置个人资料"
+        "titleMore": "借助梅拉最强大的功能"
       },
       "ending": {
         "title": "一切就绪",

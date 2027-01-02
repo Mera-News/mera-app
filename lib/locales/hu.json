@@ -805,13 +805,9 @@
         "withNewsLine": "Add hozzá a helyeidet, kiadványaidat és követett történeteidet, és olvasd őket a saját tempódban",
         "withAi": "Mera AI-val",
         "withAiLine": "Mondd el, mi a fontos neked. A Mera helyetted olvassa és szűri a híreket.",
-        "without": "Folytatás Mera AI nélkül",
-        "noCard": "A próbaidőszakhoz nem kell bankkártya.",
         "published_one": "cikk jelent meg ma világszerte",
         "published_other": "cikk jelent meg ma világszerte",
-        "titleMore": "a Mera legerősebb funkciójával",
-        "planTitle": "A Mera AI be van kapcsolva",
-        "planButton": "Állítsd be a profilodat"
+        "titleMore": "a Mera legerősebb funkciójával"
       },
       "ending": {
         "title": "Minden kész",

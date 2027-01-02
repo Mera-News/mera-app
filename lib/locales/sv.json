@@ -805,13 +805,9 @@
         "withNewsLine": "Lägg till och läs dina platser, publikationer och följda berättelser i din egen takt",
         "withAi": "Med Mera AI",
         "withAiLine": "Berätta för Mera vad som är viktigt för dig. Mera läser och filtrerar nyheter åt dig.",
-        "without": "Fortsätt utan Mera AI",
-        "noCard": "Inget kort behövs för provperioden.",
         "published_one": "artikel publicerad över hela världen idag",
         "published_other": "artiklar publicerade över hela världen idag",
-        "titleMore": "med den kraftfullaste funktionen i Mera",
-        "planTitle": "Mera AI är på",
-        "planButton": "Ställ in din profil"
+        "titleMore": "med den kraftfullaste funktionen i Mera"
       },
       "ending": {
         "title": "Allt är klart",

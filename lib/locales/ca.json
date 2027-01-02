@@ -836,14 +836,10 @@
         "withNewsLine": "Afegeix i llegeix els teus llocs, publicacions i històries seguides quan et convingui",
         "withAi": "Amb Mera AI",
         "withAiLine": "Digues a Mera què t'importa. Mera llegeix i selecciona les notícies per a tu.",
-        "without": "Continua sense Mera AI",
-        "noCard": "No cal targeta per a la prova.",
         "published_one": "article publicat arreu del món avui",
         "published_many": "d'articles publicats arreu del món avui",
         "published_other": "articles publicats arreu del món avui",
-        "titleMore": "amb la funció més potent de Mera",
-        "planTitle": "Mera AI està activada",
-        "planButton": "Configura el teu perfil"
+        "titleMore": "amb la funció més potent de Mera"
       },
       "ending": {
         "title": "Ja ho tens tot a punt",
