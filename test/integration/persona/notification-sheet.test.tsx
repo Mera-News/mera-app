@@ -9,6 +9,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { t } from 'i18next';
+import * as Notifications from 'expo-notifications';
 import NotificationSheetHost from '@/components/custom/notifications/NotificationSheetHost';
 import { tapNotification, useNotificationSheet } from '@/components/custom/notifications/notification-actions';
 import WhatsNewHost, { __resetWhatsNewHostForTests } from '@/components/custom/notifications/WhatsNewHost';
@@ -25,6 +26,8 @@ import { __resetPendingNotificationRouteForTests, markStartupGatePassed } from '
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { usePinStore } from '@/lib/stores/pin-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { useUserStore } from '@/lib/stores/user-store';
+import { handleInitialNotification } from '@/lib/notification-service';
 import { getAll, notify } from '@/lib/database/services/notification-service';
 import { APP_UPDATED, useOpenUpdateNotes } from '@/lib/ota-notice';
 import { COLORS } from '@/lib/theme/tokens';
@@ -375,6 +378,18 @@ describe("What's new, by itself once per release", () => {
         const tour = () => screen.queryByTestId('setup-again-yes');
         const offer = () => jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue(DUE);
         const row = () => getSetting('fresh_start');
+        const freeTrial = () => {
+            useSubscriptionStore.setState({ serverTier: 'individual' });
+            server.use(
+                mockGql('GetTrialOffer', {
+                    userBilling: {
+                        __typename: 'UserBillingInfo',
+                        entitlementExpiresAt: null,
+                        trialOffer: { __typename: 'TrialOffer', eligible: false, days: 30, endsAt: TRIAL_ENDS_AT },
+                    },
+                }),
+            );
+        };
         const press = async (id: string) => {
             // The sheet hides its scrim from screen readers.
             await fireEvent.press(screen.getByTestId(id, { includeHiddenElements: true }));
@@ -455,6 +470,27 @@ describe("What's new, by itself once per release", () => {
             }
         });
 
+        it('a tap that starts the app opens it once the session is there, before What\'s new, also after No thanks', async () => {
+            await act(async () => void (await authClient.signOut()));
+            await setSetting('fresh_start', 'seen');
+            await setSetting('cached_user_id', 'user-1');
+            useUserStore.setState({ userId: null });
+            freeTrial();
+            (Notifications as { getLastNotificationResponseAsync: unknown }).getLastNotificationResponseAsync = async () => ({
+                notification: { request: { identifier: 'cold-1', content: { data: { type: 'fresh_start' } } } },
+            });
+            await handleInitialNotification();
+            await expect(row()).resolves.toBe('asked');
+
+            await app(false);
+            expect(tour()).toBeNull();
+            expect(card()).toBeNull();
+            await act(() => signInFixtureAccount());
+            await wait();
+            expect(tour()).toBeTruthy();
+            expect(card()).toBeNull();
+        });
+
         it.each([
             ['a tap', () => freshStart.askFreshStart()],
             ['a launch', async () => undefined],
@@ -500,16 +536,7 @@ describe("What's new, by itself once per release", () => {
 
         it('with its own rules: a tapped reminder on a running free trial gives the date', async () => {
             jest.setSystemTime(Date.parse(freshStart.FRESH_START_AT) + 24 * 60 * 60 * 1000);
-            useSubscriptionStore.setState({ serverTier: 'individual' });
-            server.use(
-                mockGql('GetTrialOffer', {
-                    userBilling: {
-                        __typename: 'UserBillingInfo',
-                        entitlementExpiresAt: null,
-                        trialOffer: { __typename: 'TrialOffer', eligible: false, days: 30, endsAt: TRIAL_ENDS_AT },
-                    },
-                }),
-            );
+            freeTrial();
             await signInFixtureAccount();
             await freshStart.askFreshStart();
             await app(false);

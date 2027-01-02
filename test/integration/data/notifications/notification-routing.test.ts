@@ -43,6 +43,7 @@ import {
 } from '@/lib/stores/pending-notification-route';
 import { usePinStore } from '@/lib/stores/pin-store';
 import { useUserStore } from '@/lib/stores/user-store';
+import { freshStartAsked, markFreshStartSeen } from '@/lib/subscription/fresh-start';
 import { edge, deliverTap, resetEdge, setLastTap, tapResponse } from './edge';
 import { freshGraph, seedSuggestion, settle, signIn, until } from './support';
 
@@ -352,6 +353,49 @@ describe('a tap goes through the startup gate and the PIN lock', () => {
     await coldTap(FACT_CHECK);
     expect(pushes()).toEqual([]);
     expect(await readStash()).toBeNull();
+  });
+
+  // The launch handles the tap before the user store is read from disk; the account on disk is the reader.
+  describe('the tap that starts the app (the user store still empty)', () => {
+    beforeEach(() => useUserStore.setState({ userId: null }));
+
+    it.each([
+      ['a fact check', FACT_CHECK, ARTICLE],
+      ['the trial reminder', { type: 'trial-ending' }, { pathname: '/logged-in/preferences/manage-subscription', params: { plans: '1' } }],
+      ['a feedback request', { type: 'feedback_request', feedbackRequestId: FEEDBACK_ID }, { pathname: '/logged-in/feedback-request', params: { id: FEEDBACK_ID } }],
+      ['the setup tour reminder', { type: 'fresh_start' }, FEED],
+    ])('%s waits for the startup gate', async (_label, data, route) => {
+      await setSetting('cached_user_id', USER);
+      await coldTap(data);
+      expect(pushes()).toEqual([]);
+      expect(await getSetting('fresh_start')).toBe(data.type === 'fresh_start' ? 'asked' : null);
+      expect(await getSetting(HANDLED_NOTIFICATION_ID_KEY)).toBe('n-1');
+      await expect(consumePendingNotificationRoute(USER)).resolves.toEqual(route);
+    });
+
+    it('after a sign-out the tap is spent, and leaves nothing for the next account', async () => {
+      await markFreshStartSeen(); // drops the flag an earlier test left in memory
+      await coldTap({ type: 'fresh_start' });
+      await setSetting('cached_user_id', 'next-reader');
+      await handleInitialNotification();
+      expect(freshStartAsked()).toBe(false);
+      expect(await getSetting('fresh_start')).toBe('seen');
+      expect(await readStash()).toBeNull();
+    });
+
+    it('with the database unreadable the tap is not marked as handled, and the next boot takes it', async () => {
+      await setSetting('cached_user_id', USER);
+      const realGet = settingService.getSetting;
+      const broken = spy(settingService, 'getSetting').mockImplementation((key: string) =>
+        key === 'cached_user_id' ? Promise.reject(new Error('database not open')) : realGet(key),
+      );
+      await coldTap({ type: 'fresh_start' });
+      broken.mockRestore();
+      expect(await getSetting(HANDLED_NOTIFICATION_ID_KEY)).toBeNull();
+
+      await handleInitialNotification();
+      expect(await getSetting('fresh_start')).toBe('asked');
+    });
   });
 
   it('a stash left for another account is not opened for this one', async () => {

@@ -400,7 +400,9 @@ async function handleNotificationTap(
     identifier: string | null,
 ): Promise<void> {
     try {
-        const userId = useUserStore.getState().userId;
+        // A tap that starts the app arrives before the store is read from disk. This row goes first at
+        // sign-out; an unreadable one throws, so the tap is not marked as handled.
+        const userId = useUserStore.getState().userId ?? (await getSetting('cached_user_id'));
         if (userId) {
             if (data?.type === 'fresh_start') {
                 // eslint-disable-next-line @typescript-eslint/no-require-imports
