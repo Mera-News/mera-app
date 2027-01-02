@@ -1,6 +1,8 @@
-// Opens What's new by itself, once per feature release (owner), when the launch gate has placed the reader
-// and nothing else is on screen. Looks once a second until it has: holds and dialogs tell nobody when they
-// end. Renders nothing. Mounted once in the logged-in layout.
+// Opens two cards by themselves when the launch gate has placed the reader and nothing else is on screen:
+// the offer to take the setup tour again (`freshStartDue` decides), else What's new, once per feature
+// release (owner). At most one by itself per launch. Looks once a second for as long as it is mounted:
+// holds and dialogs tell nobody when they end, and a reminder can be tapped at any time. Renders nothing.
+// Mounted once in the logged-in layout.
 import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 
@@ -20,12 +22,29 @@ import {
 import { isSetupOn } from '@/lib/setup/setup-store';
 import { usePinStore } from '@/lib/stores/pin-store';
 import { isStartupGatePassed } from '@/lib/stores/pending-notification-route';
+import { freshStartAsked, freshStartDue } from '@/lib/subscription/fresh-start';
 
 export const WHATS_NEW_TICK_MS = 1000;
 /** A "new terms" answer asks the server, so it is not asked again at once. */
 const CONSENT_RETRY_MS = 30_000;
-/** Marked but not yet opened. Outlives the host, which the PIN lock unmounts. */
+/** An answer that could not be read yet is asked for again this soon, What's new waiting for it. */
+const UNREAD_RETRY_MS = 2000;
+const UNREAD_TRIES = 10;
+/** A tapped reminder with no offer, or still unread after those tries, is asked again only this often. */
+const TAP_RETRY_MS = 30_000;
+/** The tour card opens by itself only this soon after the reader was placed, never in the middle of use. */
+const BY_ITSELF_MS = 10_000;
+// Module state outlives the host, which the PIN lock unmounts.
+/** What's new marked but not yet opened. */
 let owed = false;
+/** When the reader was first placed in this launch. */
+let placedAt: number | null = null;
+/** The tour offer was answered in this launch. */
+let checked = false;
+/** The tour card opened in this launch. */
+let opened = false;
+/** The PIN lock took the tour card away before the reader answered it. */
+let interrupted = false;
 /** A tab's own screen: a pushed article, the paywall or the sign-in is never one. */
 const TAB_ROOT = /^\/logged-in\/app_container\/[^/]+$/;
 /** Holds of work nobody sees. Every other hold is something on screen, or typed text. */
@@ -38,6 +57,14 @@ const clearScreen = (): boolean =>
     !usePinStore.getState().locked &&
     TAB_ROOT.test(getCurrentPathname()) &&
     !activeHolds().some((label) => !UNSEEN_HOLDS.includes(label));
+
+export function __resetWhatsNewHostForTests(): void {
+    owed = false;
+    placedAt = null;
+    checked = false;
+    opened = false;
+    interrupted = false;
+}
 
 export default function WhatsNewHost(): null {
     const { data: session } = authClient.useSession();
@@ -52,28 +79,74 @@ export default function WhatsNewHost(): null {
         // Two clear looks in a row: a notification tap opens its screen just after the gate passes.
         let clear = 0;
         let askAt = 0;
+        let newsSettled = false;
+        let freshAt = 0;
+        let unread = 0;
+        const askAgain = () => {
+            unread += 1;
+            checked = unread > UNREAD_TRIES;
+            freshAt = Date.now() + (checked ? TAP_RETRY_MS : UNREAD_RETRY_MS);
+        };
         const look = async () => {
             if (busy) return;
             clear = clearScreen() ? clear + 1 : 0;
+            if (isStartupGatePassed() && !usePinStore.getState().locked) placedAt ??= Date.now();
+            const wantFresh = (freshStartAsked() || interrupted || !checked) && Date.now() >= freshAt;
+            // What's new comes only after the tour's answer.
+            if (!wantFresh && (!checked || newsSettled || opened)) return;
             const u = user.current;
             if (clear < 2 || !u || Date.now() < askAt) return;
+            const late = () => Date.now() - (placedAt ?? 0) > BY_ITSELF_MS;
             busy = true;
             try {
+                // ConsentGate is drawn in place, and a card would cover it.
+                if (await consentBlocksFeedbackRequest(u.id, u)) {
+                    askAt = Date.now() + CONSENT_RETRY_MS;
+                    clear = 0;
+                    return;
+                }
+                if (wantFresh) {
+                    const auto = interrupted || (!opened && !late());
+                    const due = await freshStartDue(u, auto);
+                    if (due === 'unread') {
+                        askAgain();
+                        return;
+                    }
+                    if (!due) {
+                        interrupted = false;
+                        checked = true;
+                        if (freshStartAsked()) freshAt = Date.now() + TAP_RETRY_MS;
+                    } else {
+                        // A slow answer to a card nobody asked for.
+                        if (auto && !interrupted && !freshStartAsked() && late()) {
+                            checked = true;
+                            return;
+                        }
+                        if (cancelled || !clearScreen()) {
+                            clear = 0;
+                            return;
+                        }
+                        checked = true;
+                        opened = true;
+                        interrupted = false;
+                        // Marked when the reader answers or closes it (NotificationSheetHost), not here.
+                        useOpenUpdateNotes.setState({ open: true, notes: null, freshStart: due });
+                        return;
+                    }
+                }
+                if (newsSettled || opened) return;
                 // Set up on the store build after the release: no mark, but nothing here is news.
                 if (new Date(u.createdAt).getTime() > WHATS_NEW_RELEASED_AT) {
-                    clearInterval(timer);
+                    newsSettled = true;
                     await markWhatsNewSeen();
                     return;
                 }
-                // ConsentGate is drawn in place, and the card would cover it.
-                const consent = await consentBlocksFeedbackRequest(u.id, u);
-                if (consent) askAt = Date.now() + CONSENT_RETRY_MS;
                 // Read now, not at mount: setup marks it while this is mounted.
                 if (!owed && (await getSetting(WHATS_NEW_KEY)) === WHATS_NEW_RELEASE) {
-                    clearInterval(timer);
+                    newsSettled = true;
                     return;
                 }
-                if (cancelled || consent || !clearScreen()) {
+                if (cancelled || !clearScreen()) {
                     clear = 0;
                     return;
                 }
@@ -85,11 +158,12 @@ export default function WhatsNewHost(): null {
                     return;
                 }
                 owed = false;
-                clearInterval(timer);
-                useOpenUpdateNotes.setState({ open: true, notes: null });
+                newsSettled = true;
+                useOpenUpdateNotes.setState({ open: true, notes: null, freshStart: undefined });
             } catch {
                 // Not marked, so the next launch tries again.
-                clearInterval(timer);
+                newsSettled = true;
+                if (!checked || freshStartAsked()) askAgain();
             } finally {
                 busy = false;
             }
@@ -98,6 +172,8 @@ export default function WhatsNewHost(): null {
         return () => {
             cancelled = true;
             clearInterval(timer);
+            const card = useOpenUpdateNotes.getState();
+            if (card.open && card.freshStart) interrupted = true;
             // The store outlives the PIN lock, which would bring the card back over it.
             useOpenUpdateNotes.setState({ open: false });
         };

@@ -30,6 +30,8 @@ interface NotificationSheetProps {
     children?: React.ReactNode;
     /** The children hold a BottomSheetScrollView: only the grab strip and the list move the sheet. */
     scrolls?: boolean;
+    /** The largest text scale of the title and the buttons. None: they follow the phone. */
+    maxScale?: number;
     actions: readonly NotificationSheetAction[];
     testID: string;
 }
@@ -59,6 +61,7 @@ export default function NotificationSheet({
     body,
     children,
     scrolls,
+    maxScale,
     actions,
     testID,
 }: NotificationSheetProps) {
@@ -97,7 +100,11 @@ export default function NotificationSheet({
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>
                     <ToneBadge tone={tone} icon={icon} size={40} />
                     <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                        <Text accessibilityRole="header" style={{ color: c.ink, fontSize: 20, lineHeight: 26, fontWeight: '700' }}>
+                        <Text
+                            accessibilityRole="header"
+                            maxFontSizeMultiplier={maxScale}
+                            style={{ color: c.ink, fontSize: 20, lineHeight: 26, fontWeight: '700' }}
+                        >
                             {title}
                         </Text>
                         {age ? <Text style={{ color: c.ink3, fontSize: 13, lineHeight: 18 }}>{age}</Text> : null}
@@ -115,7 +122,9 @@ export default function NotificationSheet({
                             onPress={() => press(action)}
                             // Static styles: a function style is dropped on device.
                             style={{
-                                height: BUTTON_HEIGHT,
+                                minHeight: BUTTON_HEIGHT,
+                                paddingVertical: 10,
+                                paddingHorizontal: 16,
                                 borderRadius: 9999,
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -124,7 +133,16 @@ export default function NotificationSheet({
                                 backgroundColor: action.primary ? c.accent : 'transparent',
                             }}
                         >
-                            <Text style={{ color: action.primary ? c.onAccent : c.ink, fontSize: 17, lineHeight: 26, fontWeight: '600' }}>
+                            <Text
+                                maxFontSizeMultiplier={maxScale}
+                                style={{
+                                    color: action.primary ? c.onAccent : c.ink,
+                                    fontSize: 17,
+                                    lineHeight: 26,
+                                    fontWeight: '600',
+                                    textAlign: 'center',
+                                }}
+                            >
                                 {action.label}
                             </Text>
                         </Pressable>

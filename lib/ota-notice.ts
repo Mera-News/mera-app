@@ -33,8 +33,15 @@ export const WHATS_NEW_RELEASE = '1.5.3';
 export const WHATS_NEW_RELEASED_AT = Date.parse('2026-12-29T15:00:00Z');
 export const markWhatsNewSeen = (): Promise<void> => setSetting(WHATS_NEW_KEY, WHATS_NEW_RELEASE);
 
-/** The open "What's new" card: a row's release notes, or (null) the feature list. `open` false keeps them for the card's exit. */
-export const useOpenUpdateNotes = create<{ open: boolean; notes: UpdateNote[] | null }>(() => ({ open: false, notes: [] }));
+/**
+ * The open "What's new" card: a row's release notes, or (null) the feature list. With `freshStart` the
+ * card is the offer to take the setup tour again. `open` false keeps them for the card's exit.
+ */
+export const useOpenUpdateNotes = create<{
+    open: boolean;
+    notes: UpdateNote[] | null;
+    freshStart?: { until: string | null; off: boolean };
+}>(() => ({ open: false, notes: [] }));
 
 /** The update this session downloaded: `latestContext` reports it pending only after a later native event. */
 let fetchedId: string | null = null;

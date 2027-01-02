@@ -119,7 +119,7 @@ export async function openNotification(n: NotificationModel): Promise<void> {
         );
         const notes = parseJson<{ notes?: UpdateNote[] }>(n.contextJson)?.notes;
         useNotificationSheet.setState({ notesAt: n.createdAt });
-        useOpenUpdateNotes.setState({ open: true, notes: Array.isArray(notes) ? notes : [] });
+        useOpenUpdateNotes.setState({ open: true, notes: Array.isArray(notes) ? notes : [], freshStart: undefined });
         return;
     }
     if (!n.contextJson && !n.actionsJson) return; // informational: mark read only

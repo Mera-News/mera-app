@@ -11,7 +11,9 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { t } from 'i18next';
 import NotificationSheetHost from '@/components/custom/notifications/NotificationSheetHost';
 import { tapNotification, useNotificationSheet } from '@/components/custom/notifications/notification-actions';
-import WhatsNewHost from '@/components/custom/notifications/WhatsNewHost';
+import WhatsNewHost, { __resetWhatsNewHostForTests } from '@/components/custom/notifications/WhatsNewHost';
+import * as setupAgain from '@/components/custom/setup/begin-setup-again';
+import * as freshStart from '@/lib/subscription/fresh-start';
 import * as consent from '@/components/custom/feedback-request/feedback-request-consent';
 import * as settings from '@/lib/database/services/setting-service';
 import { __resetAppRestartForTests, holdAutoRestart, holdRestart } from '@/lib/app-restart';
@@ -23,9 +25,9 @@ import { __resetPendingNotificationRouteForTests, markStartupGatePassed } from '
 import { usePinStore } from '@/lib/stores/pin-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { getAll, notify } from '@/lib/database/services/notification-service';
-import { useOpenUpdateNotes } from '@/lib/ota-notice';
+import { APP_UPDATED, useOpenUpdateNotes } from '@/lib/ota-notice';
 import { COLORS } from '@/lib/theme/tokens';
-import { initI18nEn, setAppState, signInFixtureAccount, useFakeClock } from '@/test/helpers';
+import { initI18nEn, mockGql, server, setAppState, signInFixtureAccount, useFakeClock } from '@/test/helpers';
 import i18n, { ensureLocale } from '@/lib/i18n';
 
 jest.mock('@/components/custom/notifications/ota-notes.json', () => ({
@@ -62,12 +64,19 @@ jest.mock('expo-updates', () => ({
 
 const c = COLORS.dark;
 const statusOf = async (id: string) => (await getAll()).find((n) => n.id === id)?.status;
+// One fixed end for every mock: an end that changes on each read makes the app re-read billing for ever.
+const TRIAL_ENDS_AT = new Date(Date.parse(freshStart.FRESH_START_AT) + 30 * 24 * 60 * 60 * 1000).toISOString();
+const DUE = { until: TRIAL_ENDS_AT, off: false };
+const dayOf = (at: string) => new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long' }).format(new Date(at));
 
 beforeAll(initI18nEn);
 beforeEach(() => {
-    useOpenUpdateNotes.setState({ open: false, notes: [] });
+    useOpenUpdateNotes.setState({ open: false, notes: [], freshStart: undefined });
     useNotificationSheet.setState({ notesAt: null });
+    __resetWhatsNewHostForTests();
 });
+// Also drops the tap flag, which outlives a test.
+afterEach(() => freshStart.markFreshStartSeen());
 
 describe("What's new", () => {
     it('opens from the store anywhere (the "See what\'s new" toast), with dated notes, and Done closes it', async () => {
@@ -92,6 +101,22 @@ describe("What's new", () => {
 
         await fireEvent.press(screen.getByTestId('update-notes-done'));
         expect(useOpenUpdateNotes.getState().open).toBe(false);
+    });
+
+    it('a row tap after the setup tour card shows the notes, not the tour', async () => {
+        await render(<NotificationSheetHost />);
+        useOpenUpdateNotes.setState({ freshStart: DUE });
+        const row = await notify({
+            type: APP_UPDATED,
+            title: 'notificationCenter.update.updatedTitle',
+            body: 'notificationCenter.update.updatedBody',
+            source: 'ota',
+            context: { notes: [], since: null },
+        });
+        if (!row) throw new Error('no row');
+        await act(() => tapNotification(row));
+        expect(screen.getByTestId('update-notes-done')).toBeTruthy();
+        expect(screen.queryByTestId('setup-again-yes')).toBeNull();
     });
 
     it('shows the translation the bundle carries for the app language, else the note as published', async () => {
@@ -124,6 +149,59 @@ describe("What's new", () => {
     });
 });
 
+describe('The setup tour card', () => {
+    const open = async (due: { until: string | null; off: boolean }) => {
+        await render(<NotificationSheetHost />);
+        await act(() => useOpenUpdateNotes.setState({ open: true, notes: null, freshStart: due }));
+    };
+    const text = (key: 'title' | 'off' | 'body') => screen.queryByText(t(`notificationCenter.setupAgain.${key}`));
+    const gift = () => screen.queryByText(t('notificationCenter.setupAgain.gift', { date: dayOf(TRIAL_ENDS_AT) }));
+
+    it('stands in place of the feature list, and gives the free days with their date', async () => {
+        await open(DUE);
+        expect(text('title')).toBeTruthy();
+        expect(gift()).toBeTruthy();
+        expect(text('off')).toBeNull();
+        expect(text('body')).toBeTruthy();
+        expect(screen.queryByTestId('update-notes-done')).toBeNull();
+    });
+
+    it('says Mera AI stays off when the reader switched it off', async () => {
+        await open({ until: TRIAL_ENDS_AT, off: true });
+        expect(gift()).toBeTruthy();
+        expect(text('off')).toBeTruthy();
+    });
+
+    it.each([false, true])('with no free days says only what is new (off: %s)', async (off) => {
+        await open({ until: null, off });
+        expect(screen.queryByText(/free until/)).toBeNull();
+        expect(text('off')).toBeNull();
+        expect(text('body')).toBeTruthy();
+    });
+
+    it('at the largest text size the buttons grow, and the title leaves them room', async () => {
+        await open(DUE);
+        for (const id of ['setup-again-yes', 'setup-again-no']) {
+            const style = StyleSheet.flatten(screen.getByTestId(id).props.style);
+            expect(style).toMatchObject({ minHeight: 50, paddingVertical: 10, paddingHorizontal: 16 });
+            expect(style.height).toBeUndefined();
+        }
+        const label = screen.getByText(t('notificationCenter.setupAgain.yes'));
+        expect(StyleSheet.flatten(label.props.style)).toMatchObject({ textAlign: 'center' });
+        expect(label.props.maxFontSizeMultiplier).toBe(1.4);
+        expect(text('title')?.props.maxFontSizeMultiplier).toBe(1.4);
+        // The words scroll, so they are never capped.
+        expect(text('body')?.props.maxFontSizeMultiplier).toBeUndefined();
+    });
+
+    it('the other sheets keep following the phone\'s text size', async () => {
+        await render(<NotificationSheetHost />);
+        await act(() => useOpenUpdateNotes.setState({ open: true, notes: [] }));
+        expect(screen.getByText(t('notificationCenter.update.notesTitle')).props.maxFontSizeMultiplier).toBeUndefined();
+        expect(screen.getByText(t('common.done')).props.maxFontSizeMultiplier).toBeUndefined();
+    });
+});
+
 describe("What's new, by itself once per release", () => {
     const FEED = '/logged-in/app_container/feed';
     const FREE_LINES = ['openSource', 'names', 'searchScript', 'storyLanguage', 'siteData'] as const;
@@ -150,7 +228,9 @@ describe("What's new, by itself once per release", () => {
         setAppState('active');
         setCurrentPathname(FEED);
         usePinStore.setState({ locked: false });
-        useSubscriptionStore.setState({ tier: null, serverTier: 'none', lastKnownTier: 'none', serverPaid: false });
+        useSubscriptionStore.setState({
+            tier: null, serverTier: 'none', lastKnownTier: 'none', serverPaid: false, aiOff: false, trialEndsAt: null,
+        });
     });
     afterEach(async () => {
         jest.restoreAllMocks();
@@ -180,6 +260,14 @@ describe("What's new, by itself once per release", () => {
         useSubscriptionStore.setState({ serverTier: 'individual' });
         await app();
         expect(screen.getByTestId('whats-new-feedSort')).toBeTruthy();
+    });
+
+    it('with Mera AI switched off does not read about what only Mera AI does', async () => {
+        useSubscriptionStore.setState({ serverTier: 'individual', aiOff: true });
+        await app();
+        expect(card()).toBeTruthy();
+        expect(screen.queryByTestId('whats-new-feedSort')).toBeNull();
+        expect(screen.queryByTestId('whats-new-factSort')).toBeNull();
     });
 
     it('an account made after the release (setup on the store build) is marked and never shown it', async () => {
@@ -279,6 +367,248 @@ describe("What's new, by itself once per release", () => {
         await app();
         expect(card()).toBeTruthy();
         done();
+    });
+
+    describe('the setup tour, offered again', () => {
+        const tour = () => screen.queryByTestId('setup-again-yes');
+        const offer = () => jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue(DUE);
+        const row = () => getSetting('fresh_start');
+        const press = async (id: string) => {
+            // The sheet hides its scrim from screen readers.
+            await fireEvent.press(screen.getByTestId(id, { includeHiddenElements: true }));
+            await act(() => mockDismiss?.());
+            await wait(200);
+        };
+
+        it('opens by itself before What\'s new, which waits for the next launch', async () => {
+            const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValueOnce(DUE).mockResolvedValue(null);
+            const first = await app();
+            expect(tour()).toBeTruthy();
+            expect(due).toHaveBeenCalledWith(expect.objectContaining({ id: expect.any(String) }), true);
+            // Not answered yet.
+            await expect(row()).resolves.toBeNull();
+            await press('setup-again-no');
+            await wait();
+            await expect(row()).resolves.toBe('seen');
+            // The PIN lock unmounts the host: still the same launch.
+            await first.unmount();
+            const second = await app();
+            expect(card()).toBeNull();
+            expect(tour()).toBeNull();
+            await expect(getSetting('whats_new_seen')).resolves.toBeNull();
+
+            await second.unmount();
+            __resetWhatsNewHostForTests();
+            await app();
+            expect(card()).toBeTruthy();
+        });
+
+        it('a first clear look after 10 seconds asks for a tapped reminder only', async () => {
+            const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue(null);
+            const done = holdAutoRestart('overlay:sheet');
+            await app();
+            await wait(10_000);
+            expect(due).not.toHaveBeenCalled();
+            await act(async () => done());
+            await wait();
+            expect(due.mock.calls.map((call) => call[1])).toEqual([false]);
+            expect(card()).toBeTruthy();
+        });
+
+        it('an answer that arrives after 10 seconds opens nothing', async () => {
+            const due = jest
+                .spyOn(freshStart, 'freshStartDue')
+                .mockImplementation(() => new Promise((r) => setTimeout(() => r(DUE), 11_000)));
+            await app();
+            await wait(15_000);
+            expect(due).toHaveBeenCalledTimes(1);
+            expect(tour()).toBeNull();
+            await expect(row()).resolves.toBeNull();
+            expect(card()).toBeTruthy();
+        });
+
+        it('with no offer What\'s new opens as before, and it is not asked again', async () => {
+            const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue(null);
+            await app();
+            expect(card()).toBeTruthy();
+            await press('update-notes-done');
+            await wait();
+            expect(due.mock.calls.map((call) => call[1])).toEqual([true]);
+        });
+
+        it('a tapped reminder opens it long after launch, also after No thanks', async () => {
+            await setSetting('whats_new_seen', '1.5.3');
+            const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue(null);
+            await app();
+            await wait(60_000);
+            due.mockResolvedValue(DUE);
+            for (let i = 0; i < 2; i++) {
+                await act(() => freshStart.askFreshStart());
+                await wait();
+                expect(due).toHaveBeenLastCalledWith(expect.anything(), false);
+                expect(tour()).toBeTruthy();
+                await press('setup-again-no');
+                await wait();
+                expect(tour()).toBeNull();
+            }
+        });
+
+        it('a tap with no offer is asked again only after 30 seconds', async () => {
+            await setSetting('whats_new_seen', '1.5.3');
+            const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue(null);
+            await freshStart.askFreshStart();
+            await app();
+            expect(due).toHaveBeenCalledTimes(1);
+            await wait(20_000);
+            expect(due).toHaveBeenCalledTimes(1);
+            await wait(15_000);
+            expect(due).toHaveBeenCalledTimes(2);
+        });
+
+        it.each([
+            ['a tap', () => freshStart.askFreshStart()],
+            ['a launch', async () => undefined],
+        ])('after %s, an answer not read yet is asked again within 2 seconds, and What\'s new waits for it', async (_name, ask) => {
+            const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValueOnce('unread').mockResolvedValue(DUE);
+            await ask();
+            await app();
+            expect(due).toHaveBeenCalledTimes(1);
+            expect(card()).toBeNull();
+            await wait(2000);
+            expect(due).toHaveBeenCalledTimes(2);
+            expect(tour()).toBeTruthy();
+            expect(card()).toBeNull();
+        });
+
+        it('an error while asking is asked again as soon', async () => {
+            const due = jest.spyOn(freshStart, 'freshStartDue').mockRejectedValueOnce(new Error('busy')).mockResolvedValue(DUE);
+            await freshStart.askFreshStart();
+            await app();
+            await wait(2000);
+            expect(due).toHaveBeenCalledTimes(2);
+            expect(tour()).toBeTruthy();
+        });
+
+        it('a tap that stays unread slows down, and What\'s new opens meanwhile', async () => {
+            const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue('unread');
+            await freshStart.askFreshStart();
+            await app();
+            await wait(30_000);
+            expect(card()).toBeTruthy();
+            await press('update-notes-done');
+            const asked = due.mock.calls.length;
+            await wait(60_000);
+            expect(due.mock.calls.length - asked).toBeLessThanOrEqual(2);
+        });
+
+        it('before its date nothing opens and nothing is written, and What\'s new opens at once', async () => {
+            await app();
+            expect(tour()).toBeNull();
+            expect(card()).toBeTruthy();
+            await expect(row()).resolves.toBeNull();
+        });
+
+        it('with its own rules: a tapped reminder on a running free trial gives the date', async () => {
+            jest.setSystemTime(Date.parse(freshStart.FRESH_START_AT) + 24 * 60 * 60 * 1000);
+            useSubscriptionStore.setState({ serverTier: 'individual' });
+            server.use(
+                mockGql('GetTrialOffer', {
+                    userBilling: {
+                        __typename: 'UserBillingInfo',
+                        entitlementExpiresAt: null,
+                        trialOffer: { __typename: 'TrialOffer', eligible: false, days: 30, endsAt: TRIAL_ENDS_AT },
+                    },
+                }),
+            );
+            await signInFixtureAccount();
+            await freshStart.askFreshStart();
+            await app(false);
+            await wait();
+            expect(tour()).toBeTruthy();
+            expect(screen.getByText(t('notificationCenter.setupAgain.gift', { date: dayOf(TRIAL_ENDS_AT) }))).toBeTruthy();
+        });
+
+        it.each([
+            ['setup', () => beginSetup('user-1'), () => endSetup()],
+            ['the PIN lock', () => usePinStore.setState({ locked: true }), () => usePinStore.setState({ locked: false })],
+            ['the paywall', () => setCurrentPathname('/logged-in/preferences/manage-subscription'), () => setCurrentPathname(FEED)],
+        ])('waits while %s is up', async (_name, cover, uncover) => {
+            const due = offer();
+            cover();
+            await app();
+            expect(tour()).toBeNull();
+            expect(due).not.toHaveBeenCalled();
+
+            await act(async () => void uncover());
+            await wait();
+            expect(tour()).toBeTruthy();
+        });
+
+        it('a screen that opens while it is asked is not covered; the card comes after it', async () => {
+            let covered = false;
+            jest.spyOn(freshStart, 'freshStartDue').mockImplementation(async () => {
+                if (!covered) setCurrentPathname('/logged-in/preferences/manage-subscription');
+                covered = true;
+                return DUE;
+            });
+            await app();
+            expect(tour()).toBeNull();
+
+            await act(async () => setCurrentPathname(FEED));
+            await wait();
+            expect(tour()).toBeTruthy();
+        });
+
+        it.each([
+            ['by itself', async () => undefined],
+            ['from a tapped reminder', () => freshStart.askFreshStart()],
+        ])('opened %s, the PIN lock takes it and it comes back after, until the reader closes it', async (_name, ask) => {
+            offer();
+            await ask();
+            const view = await app();
+            expect(tour()).toBeTruthy();
+            await expect(row()).resolves.not.toBe('seen');
+
+            await wait(60_000);
+            usePinStore.setState({ locked: true });
+            await view.unmount();
+            usePinStore.setState({ locked: false });
+            const back = await app();
+            expect(tour()).toBeTruthy();
+
+            await press('setup-again-scrim');
+            await expect(row()).resolves.toBe('seen');
+            await back.unmount();
+            await app();
+            expect(tour()).toBeNull();
+        });
+
+        it('left unanswered when the app is closed, it is offered again at the next launch', async () => {
+            offer();
+            const first = await app();
+            expect(tour()).toBeTruthy();
+            await first.unmount();
+            __resetWhatsNewHostForTests();
+            await app();
+            expect(tour()).toBeTruthy();
+        });
+
+        it.each([
+            [false, 'asked'],
+            [true, 'seen'],
+        ])('Take the tour waits for the sheet to go; started %s leaves the row %s', async (started, left) => {
+            offer();
+            const begin = jest.spyOn(setupAgain, 'beginSetupAgain').mockResolvedValue(started);
+            await app();
+            await fireEvent.press(screen.getByTestId('setup-again-yes'));
+            expect(begin).not.toHaveBeenCalled();
+            await act(() => mockDismiss?.());
+            await wait();
+            expect(begin).toHaveBeenCalledTimes(1);
+            await expect(row()).resolves.toBe(left);
+            // Not again in this launch: a setup that could not start comes back at the next one.
+            expect(tour()).toBeNull();
+        });
     });
 });
 

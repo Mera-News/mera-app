@@ -1,8 +1,11 @@
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
+import { beginSetupAgain } from '@/components/custom/setup/begin-setup-again';
 import { noticeLook } from '@/components/custom/toast/notice-tone';
 import { FACTS_ENDED, RESTORE_ENDED_FACTS } from '@/lib/database/services/fact-expiry';
 import { APP_UPDATED, useOpenUpdateNotes } from '@/lib/ota-notice';
-import { usePlanAi } from '@/lib/subscription/use-mera-ai';
+import { askFreshStart, markFreshStartSeen } from '@/lib/subscription/fresh-start';
+import { useMeraAi, usePlanAi } from '@/lib/subscription/use-mera-ai';
 import { useSetupOn } from '@/lib/setup/setup-store';
 import { useColors } from '@/lib/theme/tokens';
 import { BottomSheetScrollView } from '@/components/ui/bottom-sheet';
@@ -17,7 +20,7 @@ import { parseJson, resolveText, runNotificationAction, useNotificationSheet } f
 const NOTES = noticeLook(APP_UPDATED);
 const ENDED = noticeLook(FACTS_ENDED);
 
-// The feature list of WHATS_NEW_RELEASE (lib/ota-notice), most useful first. `paid`: only for a plan with Mera AI.
+// The feature list of WHATS_NEW_RELEASE (lib/ota-notice), most useful first. `paid`: only on a plan with Mera AI on.
 const FEATURES = [
     { id: 'openSource' },
     { id: 'names' },
@@ -33,11 +36,25 @@ const FEATURES = [
 const bundledNote = (message: string, language: string): string | undefined =>
     (NOTE_TRANSLATIONS as Record<string, Record<string, string>>)[message.replace(/\s+/g, ' ').trim()]?.[language];
 
+const closeNotes = () => useOpenUpdateNotes.setState({ open: false });
+
+// Either button, the scrim, Back or a swipe. The PIN lock is none of these, so the card comes back after it.
+const closeTour = () => {
+    closeNotes();
+    void markFreshStartSeen();
+};
+
+async function takeTour(): Promise<void> {
+    // Setup could not start: the card comes back at the next launch.
+    if (!(await beginSetupAgain().catch(() => false))) await askFreshStart(false);
+}
+
 /**
  * The notification sheets, mounted ONCE in the logged-in layout so they open
  * wherever the reader is: What's new opens from an App updated row (dated release notes) and by itself
- * once per feature release (WhatsNewHost, the feature list); A fact ended opens from a facts_ended row.
- * Renders nothing while both are closed.
+ * once per feature release (WhatsNewHost, the feature list); the offer to take the setup tour again
+ * opens in its place (`freshStart`); A fact ended opens from a facts_ended row.
+ * Renders nothing while all are closed.
  */
 export default function NotificationSheetHost() {
     const { t, i18n } = useTranslation();
@@ -45,7 +62,11 @@ export default function NotificationSheetHost() {
     const { height } = useWindowDimensions();
     const notes = useOpenUpdateNotes();
     const { notesAt, factsEnded, factsEndedOpen } = useNotificationSheet();
-    const paid = usePlanAi() === 'on';
+    const plan = usePlanAi();
+    const meraAi = useMeraAi();
+    const paid = plan === 'on' && meraAi === 'on';
+    const tour = notes.freshStart;
+    const words = { color: c.ink2, fontSize: 16, lineHeight: 24 };
     const endedParams = parseJson<Record<string, unknown>>(factsEnded?.contextJson ?? null) ?? undefined;
     // Nothing opens over setup.
     if (useSetupOn()) return null;
@@ -54,8 +75,8 @@ export default function NotificationSheetHost() {
         <>
             <NotificationSheet
                 testID="update-notes"
-                open={notes.open}
-                onClose={() => useOpenUpdateNotes.setState({ open: false })}
+                open={notes.open && !tour}
+                onClose={closeNotes}
                 onClosed={() => useNotificationSheet.setState({ notesAt: null })}
                 tone={NOTES.tone}
                 icon={NOTES.icon}
@@ -116,6 +137,40 @@ export default function NotificationSheetHost() {
                         })}
                     </BottomSheetScrollView>
                 )}
+            </NotificationSheet>
+            <NotificationSheet
+                testID="setup-again"
+                open={notes.open && !!tour}
+                onClose={closeTour}
+                // Its words scroll; uncapped, the title and two buttons would leave them no room.
+                maxScale={SHEET_MAX_SCALE}
+                tone={NOTES.tone}
+                icon={NOTES.icon}
+                scrolls
+                title={t('notificationCenter.setupAgain.title')}
+                actions={[
+                    {
+                        label: t('notificationCenter.setupAgain.yes'),
+                        primary: true,
+                        testID: 'setup-again-yes',
+                        onPress: () => void takeTour(),
+                    },
+                    { label: t('notificationCenter.setupAgain.no'), testID: 'setup-again-no', onPress: () => {} },
+                ]}
+            >
+                <BottomSheetScrollView style={{ maxHeight: height * 0.4 }} contentContainerStyle={{ gap: 12 }}>
+                    {tour?.until ? (
+                        <Text style={words}>
+                            {t('notificationCenter.setupAgain.gift', {
+                                date: new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long' }).format(
+                                    new Date(tour.until),
+                                ),
+                            })}
+                        </Text>
+                    ) : null}
+                    {tour?.until && tour.off ? <Text style={words}>{t('notificationCenter.setupAgain.off')}</Text> : null}
+                    <Text style={words}>{t('notificationCenter.setupAgain.body')}</Text>
+                </BottomSheetScrollView>
             </NotificationSheet>
             <NotificationSheet
                 testID="facts-ended"

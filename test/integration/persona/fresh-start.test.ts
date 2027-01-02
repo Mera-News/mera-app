@@ -13,7 +13,6 @@ import {
     markFreshStartDone,
     markFreshStartSeen,
 } from '@/lib/subscription/fresh-start';
-import * as meraAi from '@/lib/subscription/use-mera-ai';
 import { http, HttpResponse, mockGql, mockGqlError, server, useFakeClock as fakeClock } from '@/test/helpers';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -91,10 +90,10 @@ describe('freshStartDue', () => {
         expect(await freshStartDue(USER, true)).toEqual({ until: null, off: false });
     });
 
-    it('offline: waits', async () => {
+    it('offline: not an answer, so it can be asked again', async () => {
         server.use(http.post('*/graphql', () => HttpResponse.error()));
         await askFreshStart();
-        expect(await freshStartDue(USER, true)).toBeNull();
+        expect(await freshStartDue(USER, true)).toBe('unread');
     });
 
     it('a reminder reader waits for the reminder until the seventh day', async () => {
@@ -112,7 +111,7 @@ describe('freshStartDue', () => {
     it('unread reminder settings: waits', async () => {
         useUserStore.setState({ userPersona: null, lastFetchedAt: null });
         server.use(mockGqlError('GetUserPersona', 'INTERNAL_SERVER_ERROR'));
-        expect(await freshStartDue(USER, true)).toBeNull();
+        expect(await freshStartDue(USER, true)).toBe('unread');
     });
 
     it('a new account is offered only by a tap', async () => {
@@ -130,11 +129,10 @@ describe('freshStartDue', () => {
         expect(await freshStartDue(USER, false)).not.toBeNull();
     });
 
-    it('says when a reader on a plan has Mera AI off', async () => {
-        useSubscriptionStore.setState({ serverTier: 'individual' });
-        const off = jest.spyOn(meraAi, 'getMeraAi').mockReturnValue('off');
+    // No plan read yet: the free days have only just been read.
+    it('says when the reader switched Mera AI off', async () => {
+        useSubscriptionStore.setState({ aiOff: true });
         expect(await freshStartDue(USER, true)).toEqual({ until: iso(GIFT_END), off: true });
-        off.mockRestore();
     });
 });
 
