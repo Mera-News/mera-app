@@ -21,15 +21,28 @@ import { importBackup, type ImportResult } from '@/lib/backup/import';
 import { BACKUP_FORMAT_VERSION, type BackupHeader } from '@/lib/backup/types';
 import appSchema from '@/lib/database/schema';
 import { addFact } from '@/lib/database/services/fact-service';
-import { upsertLocation } from '@/lib/database/services/location-service';
+import { setPlaceRemoved, upsertLocation } from '@/lib/database/services/location-service';
+import { recordDecline } from '@/lib/database/services/topic-decline-service';
 import { persistAndLinkV2Suggestions } from '@/lib/database/services/article-suggestion-persist';
 import { getSuggestionByArticleId } from '@/lib/database/services/article-suggestion-reads';
-import { upsertPreference } from '@/lib/database/services/publication-preference-service';
+import { setPreferenceKind, upsertPreference } from '@/lib/database/services/publication-preference-service';
 import { recordPublicationVisit } from '@/lib/database/services/publication-visit-service';
 import { keepArticleForFactCheck, saveSuggestion } from '@/lib/database/services/saved-article-suggestion-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import {
+  TOPIC_GENERATION_VERSION,
+  TOPIC_GENERATION_VERSION_KEY,
+} from '@/lib/database/services/topic-regeneration-service';
+import { TOPIC_SIGNAL_SINCE_KEY } from '@/lib/database/services/topic-signal-service';
 import { createTopics } from '@/lib/database/services/topic-service';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
+import { upsertSubscription } from '@/lib/database/services/user-publication-subscription-service';
+import { addBrowseCountry } from '@/lib/explore/browse-countries';
+import { addBrowsePlace } from '@/lib/explore/browse-places';
+import { addSuppressedScopeId } from '@/lib/explore/suppressed-scopes';
+import { addPublicationTab } from '@/lib/explore/publication-tabs';
+import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
+import { writeHomeTown } from '@/lib/subscription/ensure-country-fact';
 import type { ArticleWithClusters } from '@/lib/generated/graphql-types';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
@@ -313,6 +326,143 @@ export async function seedDevice(): Promise<SeededDevice> {
     retainedArticleId: 'art-retained',
     followedStoryId: story.id,
   };
+}
+
+// ---------------------------------------------------------------------------
+// A reader with a long history: something in every table
+// ---------------------------------------------------------------------------
+
+const AT = 1_790_000_000_000;
+
+export interface FullReader extends SeededDevice {
+  homeFactId: string;
+}
+
+/**
+ * `seedDevice()` plus what an older build and months of use leave behind: a home fact, a home row and
+ * other places with city and region, declined topics, starred, not preferred and subscribed
+ * publications, followed stories with each keep window, chats, reading history and scored feed rows.
+ * Settings are those of a reader who finished setup.
+ */
+export async function seedFullReader(userId: string): Promise<FullReader> {
+  const base = await seedDevice();
+  const [f1] = base.factIds;
+
+  const home = await addFact('Lives in Kreuzberg, Berlin', {}, { attribute: CANONICAL_LOCATION_KEY });
+  const work = await addFact('Works as a nurse in Rotterdam', { topics: ['healthcare'] }, { attribute: 'work' });
+  const family = await addFact('Parents live in Pune', {}, { attribute: 'family' });
+  const [nursing, pune] = await createTopics([
+    { factId: work.id, text: 'Hospital staffing', weight: 0.9 },
+    { factId: family.id, text: 'Pune floods', weight: 0.4 },
+  ]);
+  await recordDecline('Cricket', f1);
+  await recordDecline('Celebrity gossip', null);
+
+  // The rows an older build wrote, with city and region, beside seedDevice's city-less German row.
+  const place = (id: string, city: string, region: string, country: string, role: string, factId: string) => ({
+    id,
+    city,
+    region,
+    country_code: country,
+    role,
+    weight: 1,
+    valid_until: null,
+    pinned_for_weather: false,
+    provenance: 'user',
+    source_fact_id: factId,
+    created_at: AT,
+    updated_at: AT,
+  });
+  await bulkCreate('locations', [
+    place('loc-home', 'Berlin', 'Berlin', 'DE', 'home', home.id),
+    place('loc-work', 'Rotterdam', 'South Holland', 'NL', 'work', work.id),
+    place('loc-family', 'Pune', 'Maharashtra', 'IN', 'family', family.id),
+  ]);
+  await writeHomeTown({ countryCode: 'DE', region: 'Berlin', city: 'Berlin', normalized: 'berlin' });
+
+  await setPreferenceKind('Alpha', 'boost', 'user');
+  await setPreferenceKind('Bild', 'mute', 'user');
+  await setPreferenceKind('The Sun', 'deprioritize', 'user');
+  await upsertSubscription({ publisherId: 'c', publisherName: 'Charlie', countryCode: 'NLD', sourceNames: ['Charlie'] });
+  await addPublicationTab({ publisherId: 'a', rawName: 'Alpha', countryCode: 'NLD', sourceNames: ['Alpha'] });
+
+  await addBrowseCountry('FR');
+  await addBrowseCountry('NL');
+  await addBrowsePlace({ countryCode: 'NL', region: 'Utrecht', city: 'Utrecht', normalized: 'utrecht' });
+
+  // A country the reader took away once.
+  await addSuppressedScopeId('country:ITA');
+  await setPlaceRemoved('IT', null, true);
+
+  for (const [n, keep] of (['2d', '1m', 'always'] as const).entries()) {
+    await trackStory({
+      articleId: `art-keep-${keep}`,
+      title: `Followed for ${keep}`,
+      originSurface: 'chat',
+      topicId: n === 0 ? nursing.id : pune.id,
+      topicText: `Followed for ${keep}`,
+      keepFor: keep,
+    });
+  }
+
+  await landSuggestion('art-a');
+  await landSuggestion('art-b');
+  await database.write(async () => {
+    for (const row of await database.get('article_suggestions').query().fetch()) {
+      await row.update((r: any) => {
+        r._setRaw('relevance', r.id === 'art-a' ? 0.83 : 0.41);
+        r._setRaw('reason', `Why ${r.id} matters`);
+        r._setRaw('status', 'complete');
+      });
+    }
+  });
+  await keepArticleForFactCheck({
+    articleId: 'art-checked',
+    title: 'Checked headline',
+    articleUrl: 'https://example.com/art-checked',
+    publicationName: 'Alpha',
+  });
+  await recordPublicationVisit({ publicationName: 'Alpha', countryCode: 'NLD', articleId: 'art-a' });
+
+  const stamps = { created_at: AT, updated_at: AT };
+  const rows: Record<string, Record<string, unknown>> = {
+    conversations: { surface: 'floating', created_at: AT },
+    messages: { conversation_id: 'row-conversations', role: 'user', content: 'What happened at the port?', created_at: AT },
+    article_suggestion_facts: { article_suggestion_id: 'art-a', fact_id: f1, created_at: AT },
+    scheduler_jobs: { task_name: 'feed-sync', status: 'completed', attempt: 1, max_attempts: 3, scheduled_at: AT, completed_at: AT },
+    article_feedback: { article_id: 'art-a', sentiment: 'positive', title: 'Story art-a', processed_at: AT, created_at: AT },
+    inference_jobs: { job_type: 'topic_generation', status: 'completed', priority: 1, payload_json: '{}', attempts: 1, max_attempts: 3, ...stamps },
+    persona_suppressions: { pattern: 'royal family', keywords_json: '["royal"]', strength: 1, source: 'chat', status: 'active', created_at: AT },
+    persona_change_log: { action_type: 'add_fact', action_json: '{}', source: 'chat', summary: 'Added a fact', reverted: false, created_at: AT },
+    story_impressions: { article_id: 'art-a', surface: 'feed', opened: true, first_seen_at: AT, last_seen_at: AT, seen_count: 3 },
+    notifications: { type: 'fact_removed', title: 'A note', body: 'Still here', status: 'read', source: 'app', created_at: Date.now() },
+    persona_summary_strings: { text: 'A nurse who follows Formula 1', linked_fact_ids_json: '[]', linked_topic_ids_json: '[]', generated_at: AT },
+    translation_cache: { source_hash: 'hash-1', target_lang: 'de', source_text: 'Port strike', translated_text: 'Hafenstreik', created_at: AT, last_used_at: AT },
+    fact_checks: { article_id: 'art-checked', fact_check_id: 'fc-1', status: 'done', verdict: 'true', payload_json: '{}', requested_at: AT, resolved_at: AT },
+  };
+  for (const [table, row] of Object.entries(rows)) await bulkCreate(table, [{ id: `row-${table}`, ...row }]);
+
+  const settings = {
+    ...CARRIED_SETTINGS,
+    app_language: 'en',
+    nav_order_world: '["world","country:DE","country:FR","country:NL","pub:a","pub:c"]',
+    cached_user_id: userId,
+    onboarding_done: 'true',
+    whats_new_seen: '1.5.0',
+    push_token_fail_streak: '0',
+    push_token_fail_reported: '0',
+    // Their topics were rebuilt at some earlier launch, so none is owed now.
+    [TOPIC_GENERATION_VERSION_KEY]: String(TOPIC_GENERATION_VERSION),
+    [TOPIC_SIGNAL_SINCE_KEY]: String(AT),
+  };
+  for (const [k, v] of Object.entries(settings)) await setSetting(k, v);
+  await database.write(async () => {
+    for (const row of await database.get('settings').query().fetch()) {
+      if ((row as any).key === 'needs_reauth') await row.destroyPermanently();
+    }
+  });
+
+  return { ...base, homeFactId: home.id };
 }
 
 export { getSetting, setSetting };
