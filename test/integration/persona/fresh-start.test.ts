@@ -70,19 +70,19 @@ describe('freshStartDue', () => {
     ])('a tap opens it whatever came before: %s', async (_name, before) => {
         billing(null, START + 365 * DAY);
         await before();
-        await askFreshStart();
+        await askFreshStart(USER.id);
         expect(await freshStartDue(USER, false)).toEqual({ until: null, off: false });
     });
 
     it('a tap after the free days ended says nothing of them', async () => {
         at(GIFT_END + DAY);
-        await askFreshStart();
+        await askFreshStart(USER.id);
         expect(await freshStartDue(USER, false)).toEqual({ until: null, off: false });
     });
 
     it('a tap counts even when its row could not be written', async () => {
         const write = jest.spyOn(settings, 'setSetting').mockRejectedValueOnce(new Error('disk'));
-        await expect(askFreshStart()).rejects.toThrow('disk');
+        await expect(askFreshStart(USER.id)).rejects.toThrow('disk');
         write.mockRestore();
         expect(await freshStartDue(USER, false)).toEqual({ until: iso(GIFT_END), off: false });
     });
@@ -99,7 +99,7 @@ describe('freshStartDue', () => {
     it('a gift with 13 days left waits for a tap', async () => {
         at(GIFT_END - 13 * DAY);
         expect(await freshStartDue(USER, true)).toBeNull();
-        await askFreshStart();
+        await askFreshStart(USER.id);
         expect(await freshStartDue(USER, false)).toEqual({ until: iso(GIFT_END), off: false });
     });
 
@@ -115,7 +115,7 @@ describe('freshStartDue', () => {
 
     it('offline: not an answer, so it can be asked again', async () => {
         server.use(http.post('*/graphql', () => HttpResponse.error()));
-        await askFreshStart();
+        await askFreshStart(USER.id);
         expect(await freshStartDue(USER, true)).toBe('unread');
     });
 
@@ -155,7 +155,7 @@ describe('freshStartDue', () => {
     it('a new account is offered only by a tap', async () => {
         const fresh = { ...USER, createdAt: new Date(WHATS_NEW_RELEASED_AT + 1) };
         expect(await freshStartDue(fresh, true)).toBeNull();
-        await askFreshStart();
+        await askFreshStart(USER.id);
         expect(await freshStartDue(fresh, false)).not.toBeNull();
     });
 
@@ -163,7 +163,7 @@ describe('freshStartDue', () => {
         expect(await freshStartDue(USER, false)).toBeNull();
         await markFreshStartSeen();
         expect(await freshStartDue(USER, true)).toBeNull();
-        await askFreshStart();
+        await askFreshStart(USER.id);
         expect(await freshStartDue(USER, false)).not.toBeNull();
     });
 
@@ -181,16 +181,24 @@ describe('the row and the tap flag', () => {
         expect(await freshStartDue(USER, true)).toBeNull();
     });
 
+    it('a tap belongs to the account that made it, also after a wipe', async () => {
+        const other = { ...USER, id: 'user-2' };
+        await askFreshStart(USER.id);
+        await settings.deleteSetting('fresh_start'); // what a sign-out does to the row
+        expect([freshStartAsked(other.id), await freshStartDue(other, false)]).toEqual([false, null]);
+        expect(await freshStartDue(USER, false)).not.toBeNull();
+    });
+
     it('a tap sets the flag until the offer is seen or done; a caller may leave it unset', async () => {
-        await askFreshStart();
-        expect([await row(), freshStartAsked()]).toEqual(['asked', true]);
+        await askFreshStart(USER.id);
+        expect([await row(), freshStartAsked(USER.id)]).toEqual(['asked', true]);
         await markFreshStartSeen();
-        expect([await row(), freshStartAsked()]).toEqual(['seen', false]);
-        await askFreshStart(false);
-        expect([await row(), freshStartAsked()]).toEqual(['asked', false]);
-        await askFreshStart();
+        expect([await row(), freshStartAsked(USER.id)]).toEqual(['seen', false]);
+        await askFreshStart(null);
+        expect([await row(), freshStartAsked(USER.id)]).toEqual(['asked', false]);
+        await askFreshStart(USER.id);
         await markFreshStartDone();
-        expect([await row(), freshStartAsked()]).toEqual(['done', false]);
+        expect([await row(), freshStartAsked(USER.id)]).toEqual(['done', false]);
     });
 });
 

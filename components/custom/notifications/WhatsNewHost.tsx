@@ -93,10 +93,11 @@ export default function WhatsNewHost(): null {
             if (busy) return;
             clear = clearScreen() ? clear + 1 : 0;
             if (isStartupGatePassed() && !usePinStore.getState().locked) placedAt ??= Date.now();
-            const wantFresh = (freshStartAsked() || interrupted || !checked) && Date.now() >= freshAt;
+            const u = user.current;
+            const asked = () => !!u && freshStartAsked(u.id);
+            const wantFresh = (asked() || interrupted || !checked) && Date.now() >= freshAt;
             // What's new comes only after the tour's answer.
             if (!wantFresh && (!checked || newsSettled || opened)) return;
-            const u = user.current;
             if (clear < 2 || !u || Date.now() < askAt) return;
             const late = () => Date.now() - (placedAt ?? 0) > BY_ITSELF_MS;
             busy = true;
@@ -119,7 +120,7 @@ export default function WhatsNewHost(): null {
                         checked = true;
                     } else {
                         // A slow answer to a card nobody asked for.
-                        if (auto && !interrupted && !freshStartAsked() && late()) {
+                        if (auto && !interrupted && !asked() && late()) {
                             checked = true;
                             return;
                         }
@@ -164,7 +165,7 @@ export default function WhatsNewHost(): null {
             } catch {
                 // Not marked, so the next launch tries again.
                 newsSettled = true;
-                if (!checked || freshStartAsked()) askAgain();
+                if (!checked || asked()) askAgain();
             } finally {
                 busy = false;
             }

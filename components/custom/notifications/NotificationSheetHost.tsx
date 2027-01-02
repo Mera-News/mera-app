@@ -46,7 +46,7 @@ const closeTour = () => {
 
 async function takeTour(): Promise<void> {
     // Setup could not start: the card comes back at the next launch.
-    if (!(await beginSetupAgain().catch(() => false))) await askFreshStart(false);
+    if (!(await beginSetupAgain().catch(() => false))) await askFreshStart(null);
 }
 
 /**

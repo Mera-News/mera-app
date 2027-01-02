@@ -378,7 +378,7 @@ describe('a tap goes through the startup gate and the PIN lock', () => {
       await coldTap({ type: 'fresh_start' });
       await setSetting('cached_user_id', 'next-reader');
       await handleInitialNotification();
-      expect(freshStartAsked()).toBe(false);
+      expect(freshStartAsked('next-reader')).toBe(false);
       expect(await getSetting('fresh_start')).toBe('seen');
       expect(await readStash()).toBeNull();
     });

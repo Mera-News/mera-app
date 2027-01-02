@@ -407,7 +407,7 @@ async function handleNotificationTap(
             if (data?.type === 'fresh_start') {
                 // eslint-disable-next-line @typescript-eslint/no-require-imports
                 const { askFreshStart } = require('@/lib/subscription/fresh-start') as typeof import('@/lib/subscription/fresh-start');
-                await askFreshStart();
+                await askFreshStart(userId);
             }
             const href = await resolveNotificationRoute(data);
             await stashPendingNotificationRoute(href, userId);

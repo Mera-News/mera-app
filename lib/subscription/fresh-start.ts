@@ -15,24 +15,26 @@ export const FRESH_START_AT = '2099-01-01T10:00:00.000Z';
 const KEY = 'fresh_start';
 const DAY = 24 * 60 * 60 * 1000;
 
-let asked = false;
+// The account whose tap is not answered yet. Memory outlives a sign-out, so it never counts for another one.
+let askedBy: string | null = null;
 
-/** True from a tapped reminder until the offer is answered (`seen`) or setup is finished (`done`). */
-export const freshStartAsked = (): boolean => asked;
+/** True from this account's tapped reminder until the offer is answered (`seen`) or setup is finished (`done`). */
+export const freshStartAsked = (userId: string): boolean => askedBy === userId;
 
 // Any row stops the offer from opening by itself; `asked` opens it, also after an earlier `seen` or `done`.
-export async function askFreshStart(flag = true): Promise<void> {
-  asked = flag;
+/** `userId`: the account that tapped; null writes only the row, so the offer waits for the next launch. */
+export async function askFreshStart(userId: string | null): Promise<void> {
+  askedBy = userId;
   await setSetting(KEY, 'asked');
 }
 
 export async function markFreshStartSeen(): Promise<void> {
-  asked = false;
+  askedBy = null;
   await setSetting(KEY, 'seen');
 }
 
 export async function markFreshStartDone(): Promise<void> {
-  asked = false;
+  askedBy = null;
   await setSetting(KEY, 'done');
 }
 
@@ -54,7 +56,7 @@ export async function freshStartDue(
   auto: boolean,
 ): Promise<{ until: string | null; off: boolean } | 'unread' | null> {
   const row = await getSetting(KEY);
-  const byItself = !asked && row !== 'asked';
+  const byItself = !freshStartAsked(user.id) && row !== 'asked';
   const age = Date.now() - Date.parse(FRESH_START_AT);
   if (byItself) {
     if (!auto || row !== null || age < 0 || age >= 30 * DAY) return null;

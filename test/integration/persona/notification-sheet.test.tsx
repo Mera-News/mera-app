@@ -24,6 +24,7 @@ import { setCurrentPathname } from '@/lib/nav-state';
 import { beginSetup, endSetup } from '@/lib/setup/setup-store';
 import { __resetPendingNotificationRouteForTests, markStartupGatePassed } from '@/lib/stores/pending-notification-route';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
+import { wipeAllLocalUserData } from '@/lib/security/local-wipe';
 import { usePinStore } from '@/lib/stores/pin-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
@@ -31,7 +32,7 @@ import { handleInitialNotification } from '@/lib/notification-service';
 import { getAll, notify } from '@/lib/database/services/notification-service';
 import { APP_UPDATED, useOpenUpdateNotes } from '@/lib/ota-notice';
 import { COLORS } from '@/lib/theme/tokens';
-import { initI18nEn, mockGql, server, setAppState, signInFixtureAccount, useFakeClock } from '@/test/helpers';
+import { FIXTURE_ACCOUNT, initI18nEn, mockGql, server, setAppState, signInFixtureAccount, useFakeClock } from '@/test/helpers';
 import i18n, { ensureLocale } from '@/lib/i18n';
 
 jest.mock('@/components/custom/notifications/ota-notes.json', () => ({
@@ -390,6 +391,12 @@ describe("What's new, by itself once per release", () => {
                 }),
             );
         };
+        const tapReminder = () => {
+            (Notifications as { getLastNotificationResponseAsync: unknown }).getLastNotificationResponseAsync = async () => ({
+                notification: { request: { identifier: 'cold-1', content: { data: { type: 'fresh_start' } } } },
+            });
+            return handleInitialNotification();
+        };
         const press = async (id: string) => {
             // The sheet hides its scrim from screen readers.
             await fireEvent.press(screen.getByTestId(id, { includeHiddenElements: true }));
@@ -460,7 +467,7 @@ describe("What's new, by itself once per release", () => {
             await wait(60_000);
             due.mockResolvedValue(DUE);
             for (let i = 0; i < 2; i++) {
-                await act(() => freshStart.askFreshStart());
+                await act(() => freshStart.askFreshStart(FIXTURE_ACCOUNT.userId));
                 await wait();
                 expect(due).toHaveBeenLastCalledWith(expect.anything(), false);
                 expect(tour()).toBeTruthy();
@@ -473,13 +480,10 @@ describe("What's new, by itself once per release", () => {
         it('a tap that starts the app opens it once the session is there, before What\'s new, also after No thanks', async () => {
             await act(async () => void (await authClient.signOut()));
             await setSetting('fresh_start', 'seen');
-            await setSetting('cached_user_id', 'user-1');
+            await setSetting('cached_user_id', FIXTURE_ACCOUNT.userId);
             useUserStore.setState({ userId: null });
             freeTrial();
-            (Notifications as { getLastNotificationResponseAsync: unknown }).getLastNotificationResponseAsync = async () => ({
-                notification: { request: { identifier: 'cold-1', content: { data: { type: 'fresh_start' } } } },
-            });
-            await handleInitialNotification();
+            await tapReminder();
             await expect(row()).resolves.toBe('asked');
 
             await app(false);
@@ -491,8 +495,24 @@ describe("What's new, by itself once per release", () => {
             expect(card()).toBeNull();
         });
 
+        it('a tap never answered opens nothing for the next account on this phone', async () => {
+            useUserStore.setState({ userId: 'first-reader' });
+            freeTrial();
+            await tapReminder();
+            await expect(row()).resolves.toBe('asked');
+            await wipeAllLocalUserData(); // the sign-out, with no restart
+            await expect(row()).resolves.toBeNull();
+
+            freeTrial();
+            await setSetting('whats_new_seen', '1.5.3');
+            await app();
+            await wait(40_000);
+            expect(tour()).toBeNull();
+            expect(useOpenUpdateNotes.getState().open).toBe(false);
+        });
+
         it.each([
-            ['a tap', () => freshStart.askFreshStart()],
+            ['a tap', () => freshStart.askFreshStart(FIXTURE_ACCOUNT.userId)],
             ['a launch', async () => undefined],
         ])('after %s, an answer not read yet is asked again within 2 seconds, and What\'s new waits for it', async (_name, ask) => {
             const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValueOnce('unread').mockResolvedValue(DUE);
@@ -508,7 +528,7 @@ describe("What's new, by itself once per release", () => {
 
         it('an error while asking is asked again as soon', async () => {
             const due = jest.spyOn(freshStart, 'freshStartDue').mockRejectedValueOnce(new Error('busy')).mockResolvedValue(DUE);
-            await freshStart.askFreshStart();
+            await freshStart.askFreshStart(FIXTURE_ACCOUNT.userId);
             await app();
             await wait(2000);
             expect(due).toHaveBeenCalledTimes(2);
@@ -517,7 +537,7 @@ describe("What's new, by itself once per release", () => {
 
         it('a tap that stays unread slows down, and What\'s new opens meanwhile', async () => {
             const due = jest.spyOn(freshStart, 'freshStartDue').mockResolvedValue('unread');
-            await freshStart.askFreshStart();
+            await freshStart.askFreshStart(FIXTURE_ACCOUNT.userId);
             await app();
             await wait(30_000);
             expect(card()).toBeTruthy();
@@ -538,7 +558,7 @@ describe("What's new, by itself once per release", () => {
             jest.setSystemTime(Date.parse(freshStart.FRESH_START_AT) + 24 * 60 * 60 * 1000);
             freeTrial();
             await signInFixtureAccount();
-            await freshStart.askFreshStart();
+            await freshStart.askFreshStart(FIXTURE_ACCOUNT.userId);
             await app(false);
             await wait();
             expect(tour()).toBeTruthy();
@@ -578,7 +598,7 @@ describe("What's new, by itself once per release", () => {
 
         it.each([
             ['by itself', async () => undefined],
-            ['from a tapped reminder', () => freshStart.askFreshStart()],
+            ['from a tapped reminder', () => freshStart.askFreshStart(FIXTURE_ACCOUNT.userId)],
         ])('opened %s, the PIN lock takes it and it comes back after, until the reader closes it', async (_name, ask) => {
             offer();
             await ask();
@@ -604,7 +624,7 @@ describe("What's new, by itself once per release", () => {
             await setSetting('whats_new_seen', '1.5.3');
             offer();
             useFloatingChatStore.setState({ isExpanded: true });
-            await freshStart.askFreshStart();
+            await freshStart.askFreshStart(FIXTURE_ACCOUNT.userId);
             await app();
             await wait(60_000);
             expect(tour()).toBeNull();
