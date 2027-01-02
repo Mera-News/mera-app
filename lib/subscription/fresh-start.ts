@@ -8,9 +8,8 @@ import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { endsOnTheHour, fetchTrialOffer } from '@/lib/subscription/trial';
 
-// Must equal the server's grant instant; set at release (scripts/check-fresh-start.js). Far ahead until
-// then, so nothing opens by itself.
-export const FRESH_START_AT = '2099-01-01T10:00:00.000Z';
+// Must equal the server's grant instant (scripts/check-fresh-start.js checks it before a release).
+export const FRESH_START_AT = '2027-01-02T12:00:00.000Z';
 
 const KEY = 'fresh_start';
 const DAY = 24 * 60 * 60 * 1000;
