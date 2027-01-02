@@ -10,6 +10,7 @@ import { router, useFocusEffect, useSegments } from 'expo-router';
 import i18next from 'i18next';
 import { create } from 'zustand';
 
+import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
 import * as navigation from '@/components/custom/nav/navigate-to-page';
 import { isOnboardingDone } from '@/components/custom/onboarding/onboarding-done';
 import { flushPendingNotificationHours, savePendingNotificationHours } from '@/components/custom/onboarding/pending-notification-hours';
@@ -19,6 +20,8 @@ import { activeHolds } from '@/lib/app-restart';
 import { addFact } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
+import { addPlacePage } from '@/lib/explore/place-pages';
+import { addPublicationTab } from '@/lib/explore/publication-tabs';
 import logger from '@/lib/logger';
 import { reportTabBarTop } from '@/lib/navigation/tab-bar';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
@@ -550,6 +553,8 @@ it('with a time saved, Continue goes on without asking', async () => {
 });
 
 describe('a second run', () => {
+    const pub = (id: string) => ({ publisherId: id, rawName: `Paper ${id}` }) as FollowablePublication;
+    const follow = (articleId: string, title: string) => trackStory({ articleId, title, originSurface: 'chat', topicText: title });
     const reminder = (on: boolean) =>
         server.use(
             mockGql('GetUserPersona', () => ({
@@ -580,6 +585,44 @@ describe('a second run', () => {
         await waitFor(() => expect(flushPendingNotificationHours).toHaveBeenCalled());
         await wait(200);
         expect(stages).toEqual([]);
+    });
+
+    it.each([
+        ['live', 'placesAdded', 'trust', () => saveOnboardingCountry('NL'), () => addPlacePage({ countryCode: 'NL', region: 'Utrecht', city: 'Utrecht', normalized: 'utrecht' })],
+        ['trust', 'publicationsAdded', 'follow', () => addPublicationTab(pub('p1')), () => addPublicationTab(pub('p2'))],
+        ['follow', 'storiesFollowed', null, () => follow('a1', 'Port strike'), () => follow('a2', 'Rail talks')],
+        ['facts', 'factsAdded', 'feed', () => addFact('Lives in Utrecht'), () => addFact('Keeps bees')],
+    ] as const)('%s asks its question although the reader has an answer, until one more is added', async (step, said, next, had, add) => {
+        await act(async () => void (await had()));
+        await open(step, true);
+        await on(step);
+        await wait(300);
+        expect(line()).toBe(words(ASK[step]));
+        expect(screen.queryByTestId('setup-card-check', { includeHiddenElements: true })).toBeNull();
+
+        await act(async () => void (await add()));
+        // Only what this run added is counted.
+        await waitFor(() => expect(line()).toBe(words(`onboarding.v2.card.${said}`, { count: 1 })));
+        await press();
+        if (next) await on(next);
+        else await screen.findByTestId('fake-trial');
+        // Come back to, the answer of this run still shows.
+        await press(next ? 'setup-back' : 'fake-trial-back');
+        await waitFor(() => expect(line()).toBe(words(`onboarding.v2.card.${said}`, { count: 1 })));
+    });
+
+    it('with an answer there already, Continue goes on at once', async () => {
+        await saveOnboardingCountry('NL');
+        await open(undefined, true);
+        await on('live');
+        await press();
+        await on('trust');
+    });
+
+    it('a first run taken up after a restart still shows what was added before it', async () => {
+        await saveOnboardingCountry('NL');
+        await open('live');
+        await waitFor(() => expect(line()).toBe(words('onboarding.v2.card.placesAdded', { count: 1 })));
     });
 
     it.each([

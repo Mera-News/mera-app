@@ -1,5 +1,5 @@
 // Setup's question card: how far, one question, Back and Continue, and on a second run an x. Its light says how
-// the question went: blue while it is open, green once something is added, crimson at "are you sure". The host draws it over the screen, and a
+// the question went: blue while it is open, green once something is added (on a second run, in that run), crimson at "are you sure". The host draws it over the screen, and a
 // sheet in its own window.
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
@@ -25,6 +25,7 @@ import {
     reportSetupCardHeight,
     useSetupAgain,
     useSetupAsked,
+    useSetupBefore,
     useSetupBubble,
     useSetupNextLit,
     useSetupStep,
@@ -148,7 +149,10 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
     const edge = useThemeMode() === 'light' ? colors.line : '#555555';
     const step = useSetupStep();
     const again = useSetupAgain();
-    const live = useSetupAdded(step);
+    const total = useSetupAdded(step);
+    const before = useSetupBefore(step);
+    // On a second run only what this run adds: the question shows until then.
+    const live = total === null ? null : Math.max(0, total - before);
     // A sheet keeps the count it opened with, or the words change as it closes.
     const [atOpen, setAtOpen] = useState<number | null>(null);
     if (inSheet && atOpen === null && live !== null) setAtOpen(live);
@@ -171,7 +175,7 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                 ? t(words.skip)
                 : t(words.ask).replace('{blank}', '').trim();
     const tone: SetupTone = added && words?.added ? 'green' : asked && words?.skip ? 'crimson' : 'blue';
-    const ray = useRayOn(step, !inSheet && keyboard === 0 && (step === 'feed' || tone === 'green'));
+    const ray = useRayOn(step, !inSheet && keyboard === 0 && (step === 'feed' || tone === 'green' || (again && !!total)));
     const shown = step !== null && added !== null && keyboard === 0;
     const tight = !TALL.test(line);
     const scroller = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -272,7 +276,7 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                     </Pressable>
                 </SetupRay>
             </View>
-            {(added > 0 || step === 'feed') && !inSheet && tab ? (
+            {(!!total || step === 'feed') && !inSheet && tab ? (
                 <View style={[styles.arrow, { left: arrowLeft, backgroundColor: colors.surfaceRaised, borderColor: edge }]} testID="setup-card-arrow" />
             ) : null}
         </Appear>

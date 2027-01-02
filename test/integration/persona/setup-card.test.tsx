@@ -10,7 +10,7 @@ jest.mock('@/components/custom/setup/use-setup-added', () => ({ useSetupAdded: (
 
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import SetupCard from '@/components/custom/setup/SetupCard';
-import { beginSetup, endSetup, setSetupAsked, setSetupHandlers, setSetupStep } from '@/lib/setup/setup-store';
+import { beginSetup, endSetup, noteSetupBefore, setSetupAsked, setSetupHandlers, setSetupStep } from '@/lib/setup/setup-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { COLORS } from '@/lib/theme/tokens';
 import { initI18nEn, useFakeClock } from '@/test/helpers';
@@ -45,6 +45,24 @@ it('in a sheet, keeps the count of its opening', async () => {
     mockAdded = 1;
     await view.rerender(<SetupCard inSheet />);
     expect(line()).toBe(asked);
+});
+
+it('on a second run asks until the count goes past what the reader had, or past what they left of it', async () => {
+    endSetup();
+    beginSetup('user-1', true);
+    setSetupStep('follow');
+    mockAdded = 3;
+    const view = await render(<SetupCard />);
+    const asked = line();
+    expect(asked).toBe(i18next.t('onboarding.v2.card.stories'));
+    for (const [had, words] of [[3, asked], [2, i18next.t('onboarding.v2.card.storiesFollowed', { count: 1 })]] as const) {
+        await act(async () => noteSetupBefore('follow', had));
+        expect(line()).toBe(words);
+    }
+    // A later, higher count changes nothing.
+    await act(async () => noteSetupBefore('follow', 3));
+    expect(line()).not.toBe(asked);
+    await view.unmount();
 });
 
 it('over a screen, follows the count', async () => {

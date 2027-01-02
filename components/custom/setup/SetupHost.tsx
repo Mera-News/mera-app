@@ -48,6 +48,7 @@ import { useTabBarTop } from '@/lib/navigation/tab-bar';
 import { ensurePushTokenRegistered } from '@/lib/notification-service';
 import {
     endSetup,
+    noteSetupBefore,
     setSetupAsked,
     setSetupHandlers,
     setSetupStep,
@@ -248,6 +249,11 @@ function Setup({ userId }: { userId: string }) {
         sheetDecided.current = step;
         if (added === 0) openSheet();
     }, [step, tab, added, sheet, meraAi]);
+
+    // What a returning reader already has is no answer of this run.
+    useEffect(() => {
+        if (again && step && added !== null) noteSetupBefore(step, added);
+    }, [again, step, added]);
 
     // Something added: an answer all taken back starts at the question again.
     useEffect(() => {

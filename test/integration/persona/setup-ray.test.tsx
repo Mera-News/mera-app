@@ -162,6 +162,18 @@ describe('on the card', () => {
         expect(lit()).toBeNull();
     });
 
+    it('on a second run is there at the question for a reader who has answers, not for one who has none', async () => {
+        beginSetup('user-1', true);
+        const view = await open('trust');
+        expect(screen.queryByTestId('setup-card-check', hidden)).toBeNull();
+        await wait(600);
+        expect(lit()).toBe('ray');
+        mockAdded = 0;
+        await view.rerender(<SetupCard />);
+        await wait(1000);
+        expect(lit()).toBeNull();
+    });
+
     it('starts anew on the next question', async () => {
         await open('live');
         await wait(600);
