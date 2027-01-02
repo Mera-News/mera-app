@@ -22,6 +22,7 @@ import { Linking, Share, View } from 'react-native';
 import { TEXT_SIZE_LABEL_KEYS } from './DisplaySettingsScreen';
 import SettingsUsageCard from './SettingsUsageCard';
 import SupportIdCopy, { useSupportId } from './SupportIdCopy';
+import MeraAiSwitch from '@/components/custom/for-you/locked/MeraAiSwitch';
 import { useAppPreferences } from './useAppPreferences';
 import { PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 
@@ -55,7 +56,8 @@ const AccountRow: React.FC<{ testID: string; icon: keyof typeof MaterialIcons.gl
 
 
 /**
- * You > Settings (FinalSettings #1-#3): the plan card, then General, Privacy
+ * You > Settings (FinalSettings #1-#3): the plan card and the Mera AI switch,
+ * then General, Privacy
  * and security, Help, Account, Developer (only in developer mode), and a
  * footer of four text links and the version line. Every value is read from
  * the setting it names; a few re-read on focus (the tab stays mounted).
@@ -112,6 +114,9 @@ const AppPreferencesTab: React.FC = () => {
             {/* First content at the page baseline (header + PAGE_CONTENT_GAP),
                 like every tab page: no extra top margin. */}
             <SettingsUsageCard />
+            <View style={{ paddingHorizontal: 16, paddingTop: 12 }}>
+                <MeraAiSwitch testID="settings-mera-ai" />
+            </View>
 
             <GroupLabel testID="settings-group-general">{t('you.settings.groupGeneral')}</GroupLabel>
             <Group>

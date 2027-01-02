@@ -9,6 +9,7 @@
 // - Offer not known yet: the button's place is held empty, so an offer never appears and goes away.
 // - "No, I'll use the free version", always there under the main button, opens Explore on its first tab.
 // - Offline and failed say so, above the buttons so these stay put, and keep Try; there is no retry daemon.
+// - Switched off by the reader (not merely no plan): the logo and the Mera AI switch, nothing else.
 //
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
 // the app is in front, and only when motion is allowed; Lite and Reduce Motion hold STILL_MS.
@@ -31,10 +32,11 @@ import { TAB_BAR_HEIGHT, useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { openForYouProfileWithAddFact, openFreeExplore, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
-import { getMeraAi } from '@/lib/subscription/use-mera-ai';
+import { getMeraAi, useMeraAiOff } from '@/lib/subscription/use-mera-ai';
 
 import { Fx } from './Fx';
 import { LockedStage } from './LockedStage';
+import MeraAiSwitch from './MeraAiSwitch';
 import { CAPTIONS, LOOP_MS, STILL_MS } from './locked-timeline';
 import { TrialButton as Button, useTrialStart } from './trial-offer';
 
@@ -63,17 +65,44 @@ function useLoopClock() {
   return clock;
 }
 
-export default function LockedForYou() {
-  const { t } = useTranslation();
-  const colors = useColors();
-  const insets = useSafeAreaInsets();
-  const { width, fontScale } = useWindowDimensions();
+/** The room to keep under the content, right from the first layout. */
+function useLockedClearance(): number {
   // The bar joins the tab's safe area only after the first layout, and on the first landing nothing has
   // measured it yet: start from its known height, or the buttons jump up when it arrives. iOS 26's floating
   // bar takes 83 on every iPhone, also on an SE, which has no home indicator.
   const homeIndicator = initialWindowMetrics?.insets.bottom ?? 0;
   const barFloor = Platform.OS !== 'ios' ? 0 : parseInt(String(Platform.Version), 10) >= 26 ? 83 : homeIndicator + TAB_BAR_HEIGHT;
-  const clearance = Math.max(useTabBarClearance(), barFloor);
+  return Math.max(useTabBarClearance(), barFloor);
+}
+
+export default function LockedForYou() {
+  return useMeraAiOff() ? <SwitchedOff /> : <Offer />;
+}
+
+function SwitchedOff() {
+  const insets = useSafeAreaInsets();
+  const clearance = useLockedClearance();
+  return (
+    <View testID="feed-locked" style={{ flex: 1, paddingTop: insets.top + 8 }}>
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', gap: 24, paddingHorizontal: 28, paddingBottom: clearance + 8 }}
+        showsVerticalScrollIndicator={false}
+      >
+        <View testID="feed-locked-logo" style={{ alignItems: 'center' }}>
+          <MeraLogo size={56} />
+        </View>
+        <MeraAiSwitch testID="feed-locked-switch" />
+      </ScrollView>
+    </View>
+  );
+}
+
+function Offer() {
+  const { t } = useTranslation();
+  const colors = useColors();
+  const insets = useSafeAreaInsets();
+  const { width, fontScale } = useWindowDimensions();
+  const clearance = useLockedClearance();
   const motion = useMotionAllowed();
   const clock = useLoopClock();
   const offer = useServerTrialOffer();

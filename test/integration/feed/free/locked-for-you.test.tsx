@@ -16,6 +16,7 @@ import MeraAiRouteGate from '@/components/custom/for-you/locked/MeraAiRouteGate'
 import { consumePendingPage, resetPendingPage, usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
@@ -125,6 +126,8 @@ describe('For You while Mera AI is off', () => {
     expect(view.getByTestId('feed-locked')).toBeTruthy();
     expect(view.queryByTestId('tab-pages')).toBeNull();
     expect(view.queryByTestId('feed-pages')).toBeNull();
+    // No plan is not "switched off": the Try screen stays.
+    expect(view.queryByTestId('feed-locked-switch')).toBeNull();
   });
 
   it('shows loading, never the lock, while the access is unknown', async () => {
@@ -317,6 +320,50 @@ describe('For You while Mera AI is off', () => {
     expect(spoken).toHaveBeenCalledWith('Something went wrong. Try again.');
     spoken.mockRestore();
     expect(consumePendingPage('feed')).toBeNull();
+  });
+});
+
+describe('For You when the reader switched Mera AI off', () => {
+  const ENDS = Date.now() + 30 * 86_400_000;
+  let trigger: jest.SpyInstance;
+  beforeEach(() => {
+    trigger = jest.spyOn(AppScheduler, 'trigger').mockResolvedValue('busy' as never);
+  });
+  afterEach(() => trigger.mockRestore());
+
+  const freeDays = () => {
+    setScenario({ trial: 'running', trialEndsAt: ENDS, tier: 'individual' });
+    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: false, trialEndsAt: new Date(ENDS).toISOString() });
+  };
+
+  it.each([
+    ['with free days running', freeDays],
+    ['with free days not used', () => setAccess('none', { eligible: true })],
+    ['with none left', () => setAccess('none', { eligible: false })],
+  ])('shows the logo and the switch, and no button or link, %s', async (_name, seed) => {
+    seed();
+    useSubscriptionStore.setState({ aiOff: true });
+    const view = await render(<FeedPages />);
+    expect(view.getByTestId('feed-locked-logo')).toBeTruthy();
+    expect(view.getByTestId('feed-locked-switch').props.accessibilityState).toMatchObject({ checked: false });
+    await act(async () => new Promise((r) => setTimeout(r, 20))); // the phone check would have answered
+    expect(view.queryAllByRole('button')).toEqual([]);
+    expect(view.queryAllByRole('link')).toEqual([]);
+    expect(view.queryByTestId('feed-locked-narration')).toBeNull();
+    expect(view.queryByTestId('tab-pages')).toBeNull();
+  });
+
+  it.each([
+    ['running free days', freeDays],
+    ['unused free days', () => setAccess('none', { eligible: true })],
+  ])('turning the switch on opens For You, with %s', async (_name, seed) => {
+    seed();
+    useSubscriptionStore.setState({ aiOff: true });
+    const view = await render(<FeedPages />);
+    await fireEvent.press(view.getByTestId('feed-locked-switch'));
+    await waitFor(() => expect(view.getByTestId('tab-pages')).toBeTruthy());
+    expect(view.queryByTestId('feed-locked')).toBeNull();
+    expect(useSubscriptionStore.getState().aiOff).toBe(false);
   });
 });
 
