@@ -1,0 +1,71 @@
+// When the setup tour is offered again after the free days restart, and the phone's own record of
+// that offer. A trial end on an exact hour is the restarted one; an ordinary trial ends at any instant.
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { WHATS_NEW_RELEASED_AT } from '@/lib/ota-notice';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { useUserStore } from '@/lib/stores/user-store';
+import { fetchTrialOffer } from '@/lib/subscription/trial';
+import { getMeraAi, getPlanAi } from '@/lib/subscription/use-mera-ai';
+
+// Must equal the server's grant instant; set at release. Far ahead until then, so nothing opens.
+export const FRESH_START_AT = '2099-01-01T10:00:00.000Z';
+
+const KEY = 'fresh_start';
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+
+let asked = false;
+
+/** True from a tapped reminder until the offer is seen or done. */
+export const freshStartAsked = (): boolean => asked;
+
+async function mark(value: 'asked' | 'seen' | 'done'): Promise<void> {
+  if ((await getSetting(KEY)) !== 'done') await setSetting(KEY, value);
+}
+
+export async function askFreshStart(flag = true): Promise<void> {
+  await mark('asked');
+  asked = flag;
+}
+
+export async function markFreshStartSeen(): Promise<void> {
+  asked = false;
+  await mark('seen');
+}
+
+export async function markFreshStartDone(): Promise<void> {
+  asked = false;
+  await mark('done');
+}
+
+/**
+ * The offer to show now, or null. `auto`: it may open by itself, without a tapped reminder.
+ * `until`: the restarted trial's end. `off`: on a plan with Mera AI off.
+ */
+export async function freshStartDue(
+  user: { id: string; createdAt: Date | string },
+  auto: boolean,
+): Promise<{ until: string | null; off: boolean } | null> {
+  const row = await getSetting(KEY);
+  const age = Date.now() - Date.parse(FRESH_START_AT);
+  if (row === 'done' || age < 0 || age >= 30 * DAY) return null;
+  const byItself = row !== 'asked';
+  if (byItself && (!auto || row !== null || !(new Date(user.createdAt).getTime() <= WHATS_NEW_RELEASED_AT))) return null;
+
+  const offer = await fetchTrialOffer();
+  const { serverPaid, trialEndsAt } = useSubscriptionStore.getState();
+  // Offline or unread: wait, so the offer never leaves the free days out.
+  if (!offer && serverPaid !== true) return null;
+
+  const ends = trialEndsAt ? Date.parse(trialEndsAt) : NaN;
+  const restarted = ends > Date.now() && ends % HOUR === 0;
+  if (byItself) {
+    if (restarted && ends - Date.now() < 14 * DAY) return null;
+    // A reader with a reminder hour gets a week to be asked by it.
+    if (age < 7 * DAY) {
+      const persona = await useUserStore.getState().fetchUserPersona(user.id);
+      if (!persona || (persona.notificationsEnabled && persona.preferredNotificationWindow?.length)) return null;
+    }
+  }
+  return { until: restarted ? trialEndsAt : null, off: getPlanAi() === 'on' && getMeraAi() === 'off' };
+}

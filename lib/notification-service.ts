@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 import logger from '@/lib/logger';
 import { isTransportFailure } from '@/lib/algorithms/transient-error';
 import { E2E_MODE } from './e2e-mode';
+import { isSetupOn } from './setup/setup-store';
 import { AccountService } from '@/lib/account-service';
 import { useUserStore } from '@/lib/stores/user-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
@@ -364,11 +365,11 @@ export async function resolveNotificationRoute(
     return FEED_ROUTE;
 }
 
-/** Past the startup gate, PIN unlocked: a tap may navigate in this JS context.
+/** Past the startup gate, setup off, PIN unlocked: a tap may navigate in this JS context.
  *  pin-store is lazy-required so this module's import graph (and its suite)
  *  does not grow app-restart and the PIN service. */
 function gateIsOpen(): boolean {
-    if (!isStartupGatePassed()) return false;
+    if (!isStartupGatePassed() || isSetupOn()) return false;
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { usePinStore } = require('./stores/pin-store') as typeof import('./stores/pin-store');
     return usePinStore.getState().locked === false;
@@ -386,7 +387,7 @@ function gateIsOpen(): boolean {
  *      open it a second time. After the stash on purpose: a reload between the
  *      two re-handles the same tap, which only rewrites the same stash.
  *   3. navigate now only when the gate is open: startup gate passed in this
- *      context and the PIN unlocked. Never over the lock screen, never ahead of
+ *      context, setup off and the PIN unlocked. Never over the lock screen, never ahead of
  *      the startup gate; either of those consumes the stash itself (a PIN
  *      unlock goes back through /logged-in). Navigating now KEEPS the row,
  *      stamped, because the reload that follows the tap wipes this
@@ -401,6 +402,11 @@ async function handleNotificationTap(
     try {
         const userId = useUserStore.getState().userId;
         if (userId) {
+            if (data?.type === 'fresh_start') {
+                // eslint-disable-next-line @typescript-eslint/no-require-imports
+                const { askFreshStart } = require('@/lib/subscription/fresh-start') as typeof import('@/lib/subscription/fresh-start');
+                await askFreshStart();
+            }
             const href = await resolveNotificationRoute(data);
             await stashPendingNotificationRoute(href, userId);
         }

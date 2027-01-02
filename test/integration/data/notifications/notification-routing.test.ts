@@ -32,6 +32,7 @@ import {
 import { setAppLockEnabled } from '@/lib/security/app-lock-service';
 import { runPinForceResetOnce } from '@/lib/security/pin-force-reset';
 import { setPin } from '@/lib/security/pin-service';
+import { beginSetup, endSetup } from '@/lib/setup/setup-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import {
   PENDING_NOTIFICATION_ROUTE_KEY,
@@ -92,6 +93,7 @@ beforeEach(() => {
 afterEach(async () => {
   for (const s of spies.splice(0)) s.mockRestore();
   cleanupNotificationListeners();
+  endSetup();
   usePinStore.setState({ locked: false });
   await settle();
 });
@@ -179,6 +181,7 @@ describe('resolveNotificationRoute', () => {
       ['the server fact-check type, with every id it ever carried', { type: 'fact-check', factCheckId: 'fc1', articleId: 'a1', suggestionId: 's1' }],
       ['news-ready', { type: 'news-ready' }],
       ['calibration', { type: 'calibration' }],
+      ['the setup tour reminder', { type: 'fresh_start' }],
       ['model-download-complete', { type: 'model-download-complete' }],
       ['an unknown type', { type: 'whatever' }],
       ['an untyped payload', {}],
@@ -298,6 +301,35 @@ describe('a tap goes through the startup gate and the PIN lock', () => {
       await coldTap({ type: 'news-ready' });
       expect(useForYouStore.getState().suggestions).toEqual([]);
     });
+  });
+
+  describe('fresh_start (the reminder to take the setup tour again)', () => {
+    beforeEach(openGate);
+
+    it('is recorded before the route is stashed, and opens the Feed', async () => {
+      const set = spy(settingService, 'setSetting');
+      await coldTap({ type: 'fresh_start' });
+      const keys = set.mock.calls.map((c) => c[0]);
+      expect(keys.slice(0, 2)).toEqual(['fresh_start', PENDING_NOTIFICATION_ROUTE_KEY]);
+      expect(await getSetting('fresh_start')).toBe('asked');
+      expect(pushes()).toEqual([FEED]);
+    });
+
+    it('with no signed-in user records nothing', async () => {
+      useUserStore.setState({ userId: null });
+      await coldTap({ type: 'fresh_start' });
+      expect(await getSetting('fresh_start')).toBeNull();
+    });
+  });
+
+  it('a tap during setup is stashed, never navigated over it', async () => {
+    openGate();
+    beginSetup(USER);
+
+    await coldTap(FACT_CHECK);
+
+    expect(pushes()).toEqual([]);
+    expect(await readStash()).toMatchObject({ href: ARTICLE, navigatedAt: null });
   });
 
   describe('while the PIN lock is up', () => {
