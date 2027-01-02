@@ -1,5 +1,4 @@
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { beginSetupAgain } from '@/components/custom/setup/begin-setup-again';
 import { noticeLook } from '@/components/custom/toast/notice-tone';
 import { FACTS_ENDED, RESTORE_ENDED_FACTS } from '@/lib/database/services/fact-expiry';
@@ -80,7 +79,6 @@ export default function NotificationSheetHost() {
                 onClosed={() => useNotificationSheet.setState({ notesAt: null })}
                 tone={NOTES.tone}
                 icon={NOTES.icon}
-                scrolls
                 title={t('notificationCenter.update.notesTitle')}
                 // The feature list carries no date.
                 age={notes.notes ? relativeTime(t, notesAt ?? new Date()) : undefined}
@@ -106,7 +104,9 @@ export default function NotificationSheetHost() {
                         ))}
                     </BottomSheetScrollView>
                 ) : notes.notes.length === 0 ? (
-                    <Text style={{ color: c.ink, fontSize: 16, lineHeight: 24 }}>{t('notificationCenter.update.notesEmpty')}</Text>
+                    <BottomSheetScrollView style={{ maxHeight: height * 0.5 }}>
+                        <Text style={{ color: c.ink, fontSize: 16, lineHeight: 24 }}>{t('notificationCenter.update.notesEmpty')}</Text>
+                    </BottomSheetScrollView>
                 ) : (
                     // Up to 10 notes. A note scrolled into view asks for its translation on the list's tick.
                     <BottomSheetScrollView style={{ maxHeight: height * 0.5 }} contentContainerStyle={{ gap: 16 }}>
@@ -142,11 +142,8 @@ export default function NotificationSheetHost() {
                 testID="setup-again"
                 open={notes.open && !!tour}
                 onClose={closeTour}
-                // Its words scroll; uncapped, the title and two buttons would leave them no room.
-                maxScale={SHEET_MAX_SCALE}
                 tone={NOTES.tone}
                 icon={NOTES.icon}
-                scrolls
                 title={t('notificationCenter.setupAgain.title')}
                 actions={[
                     {

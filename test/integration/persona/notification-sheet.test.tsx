@@ -6,8 +6,8 @@
  * Modal native spec and expo-updates (native edges).
  */
 import React from 'react';
-import { StyleSheet } from 'react-native';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Dimensions, StyleSheet } from 'react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { t } from 'i18next';
 import * as Notifications from 'expo-notifications';
 import NotificationSheetHost from '@/components/custom/notifications/NotificationSheetHost';
@@ -74,10 +74,25 @@ const TRIAL_ENDS_AT = new Date(Date.parse(freshStart.FRESH_START_AT) + 30 * 24 *
 const DUE = { until: TRIAL_ENDS_AT, off: false };
 const dayOf = (at: string) => new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long' }).format(new Date(at));
 
+const openEndedFact = async () => {
+    const { FACTS_ENDED, RESTORE_ENDED_FACTS } = jest.requireActual('@/lib/database/services/fact-expiry');
+    const row = await notify({
+        type: FACTS_ENDED,
+        title: 'notifications.factsEndedTitle',
+        body: 'notifications.factsEndedBody',
+        source: 'test:facts_ended',
+        context: { statements: 'Visiting family in Porto', count: 1, facts: [{ statement: 'Visiting family in Porto' }], undoUntil: Date.now() + 1000 },
+        actions: [{ id: RESTORE_ENDED_FACTS, labelKey: 'notifications.factsEndedUndo' }],
+    });
+    if (!row) throw new Error('no row');
+    tapNotification(row);
+    return row.id;
+};
+
 beforeAll(initI18nEn);
 beforeEach(() => {
     useOpenUpdateNotes.setState({ open: false, notes: [], freshStart: undefined });
-    useNotificationSheet.setState({ notesAt: null });
+    useNotificationSheet.setState({ notesAt: null, factsEnded: null, factsEndedOpen: false });
     __resetWhatsNewHostForTests();
 });
 // Also drops the tap flag, which outlives a test.
@@ -199,11 +214,22 @@ describe('The setup tour card', () => {
         expect(text('body')?.props.maxFontSizeMultiplier).toBeUndefined();
     });
 
-    it('the other sheets keep following the phone\'s text size', async () => {
+    it.each([
+        ['What\'s new', async () => useOpenUpdateNotes.setState({ open: true, notes: null, freshStart: undefined }), 'update-notes-done', () => t('notificationCenter.whatsNew.names')],
+        ['no notes', async () => useOpenUpdateNotes.setState({ open: true, notes: [], freshStart: undefined }), 'update-notes-done', () => t('notificationCenter.update.notesEmpty')],
+        ['the tour', async () => useOpenUpdateNotes.setState({ open: true, notes: null, freshStart: DUE }), 'setup-again-yes', () => t('notificationCenter.setupAgain.body')],
+        ['a fact ended', openEndedFact, 'facts-ended-undo', () => /Visiting family in Porto/],
+    ])('at the largest text size %s keeps its buttons on screen: the words scroll, the rest is capped', async (_name, show, button, words) => {
         await render(<NotificationSheetHost />);
-        await act(() => useOpenUpdateNotes.setState({ open: true, notes: [] }));
-        expect(screen.getByText(t('notificationCenter.update.notesTitle')).props.maxFontSizeMultiplier).toBeUndefined();
-        expect(screen.getByText(t('common.done')).props.maxFontSizeMultiplier).toBeUndefined();
+        await act(async () => void (await show()));
+        for (const fixed of [screen.getByRole('header'), within(screen.getByTestId(button)).getByText(/./)]) {
+            expect(fixed.props.maxFontSizeMultiplier).toBe(1.4);
+        }
+        const text = screen.getByText(words());
+        expect(text.props.maxFontSizeMultiplier).toBeUndefined();
+        let box: typeof text | null = text;
+        while (box && !StyleSheet.flatten(box.props.style)?.maxHeight) box = box.parent;
+        expect(StyleSheet.flatten(box?.props.style)?.maxHeight).toBeLessThanOrEqual(Dimensions.get('window').height / 2);
     });
 });
 
@@ -664,23 +690,14 @@ describe("What's new, by itself once per release", () => {
 
 describe('A fact ended', () => {
     it('a row tap opens Undo and Not now, and Not now brings nothing back', async () => {
-        const { FACTS_ENDED, RESTORE_ENDED_FACTS } = jest.requireActual('@/lib/database/services/fact-expiry');
         await render(<NotificationSheetHost />);
-        const row = await notify({
-            type: FACTS_ENDED,
-            title: 'notifications.factsEndedTitle',
-            body: 'notifications.factsEndedBody',
-            source: 'test:facts_ended',
-            context: { statements: 'Visiting family in Porto', count: 1, facts: [{ statement: 'Visiting family in Porto' }], undoUntil: Date.now() + 1000 },
-            actions: [{ id: RESTORE_ENDED_FACTS, labelKey: 'notifications.factsEndedUndo' }],
-        });
-        if (!row) throw new Error('no row');
-        await act(() => tapNotification(row));
+        let id = '';
+        await act(async () => void (id = await openEndedFact()));
         expect(screen.getByTestId('facts-ended-undo')).toBeTruthy();
         await fireEvent.press(screen.getByTestId('facts-ended-not-now'));
         expect(useNotificationSheet.getState().factsEndedOpen).toBe(false);
         await act(() => mockDismiss?.());
         await act(() => new Promise((r) => setTimeout(r, 300)));
-        expect(await statusOf(row.id)).toBe('read');
+        expect(await statusOf(id)).toBe('read');
     });
 });

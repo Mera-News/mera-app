@@ -1,9 +1,10 @@
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { ToneBadge, type ToastTone } from '@/components/custom/toast/MeraToast';
-import { BottomSheet } from '@/components/ui/bottom-sheet';
+import { BottomSheet, BottomSheetScrollView } from '@/components/ui/bottom-sheet';
 import { useColors } from '@/lib/theme/tokens';
 import type { LucideIcon } from 'lucide-react-native';
 import React, { useCallback, useEffect, useRef } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 
 export interface NotificationSheetAction {
     label: string;
@@ -26,12 +27,8 @@ interface NotificationSheetProps {
     /** The notice's age, under the title. */
     age?: string;
     body?: string;
-    /** More to read, between the body and the actions. */
+    /** More to read, between the body and the actions: in a BottomSheetScrollView with a max height. */
     children?: React.ReactNode;
-    /** The children hold a BottomSheetScrollView: only the grab strip and the list move the sheet. */
-    scrolls?: boolean;
-    /** The largest text scale of the title and the buttons. None: they follow the phone. */
-    maxScale?: number;
     actions: readonly NotificationSheetAction[];
     testID: string;
 }
@@ -45,6 +42,10 @@ const BUTTON_HEIGHT = 50;
  * (design "Notification sheet", "What's new"): a 40 tone badge, a 20pt title
  * with the age under it, the body, then full-width actions, primary filled,
  * the rest outlined. Drawn on the one BottomSheet.
+ *
+ * At the largest text size on a small phone only the words grow with it, and
+ * they scroll; the title, age and actions stop at SHEET_MAX_SCALE, or the
+ * actions would leave the screen.
  *
  * An action CLOSES the sheet and runs once it has gone (BottomSheet
  * `onClosed`), at DISMISS_FALLBACK_MS if that never comes, or on unmount,
@@ -60,12 +61,11 @@ export default function NotificationSheet({
     age,
     body,
     children,
-    scrolls,
-    maxScale,
     actions,
     testID,
 }: NotificationSheetProps) {
     const c = useColors();
+    const { height } = useWindowDimensions();
     const pending = useRef<(() => void) | null>(null);
     const fallback = useRef<ReturnType<typeof setTimeout> | null>(null);
     const flush = useCallback(() => {
@@ -94,7 +94,7 @@ export default function NotificationSheet({
             }}
             testID={testID}
             // A plain ScrollView loses its swipe to the sheet's own drag.
-            dragHandleOnly={scrolls}
+            dragHandleOnly
         >
             <View style={{ paddingTop: 16, gap: 20 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>
@@ -102,15 +102,23 @@ export default function NotificationSheet({
                     <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                         <Text
                             accessibilityRole="header"
-                            maxFontSizeMultiplier={maxScale}
+                            maxFontSizeMultiplier={SHEET_MAX_SCALE}
                             style={{ color: c.ink, fontSize: 20, lineHeight: 26, fontWeight: '700' }}
                         >
                             {title}
                         </Text>
-                        {age ? <Text style={{ color: c.ink3, fontSize: 13, lineHeight: 18 }}>{age}</Text> : null}
+                        {age ? (
+                            <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={{ color: c.ink3, fontSize: 13, lineHeight: 18 }}>
+                                {age}
+                            </Text>
+                        ) : null}
                     </View>
                 </View>
-                {body ? <Text style={{ color: c.ink2, fontSize: 16, lineHeight: 24 }}>{body}</Text> : null}
+                {body ? (
+                    <BottomSheetScrollView style={{ maxHeight: height * 0.4 }}>
+                        <Text style={{ color: c.ink2, fontSize: 16, lineHeight: 24 }}>{body}</Text>
+                    </BottomSheetScrollView>
+                ) : null}
                 {children}
                 <View style={{ gap: 8, marginTop: 4 }}>
                     {actions.map((action) => (
@@ -134,7 +142,7 @@ export default function NotificationSheet({
                             }}
                         >
                             <Text
-                                maxFontSizeMultiplier={maxScale}
+                                maxFontSizeMultiplier={SHEET_MAX_SCALE}
                                 style={{
                                     color: action.primary ? c.onAccent : c.ink,
                                     fontSize: 17,
